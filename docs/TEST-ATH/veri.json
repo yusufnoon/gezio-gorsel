@@ -51,32 +51,32 @@
   {
    "ad": "Akropolis",
    "not": "Sabah erken git,\nkışın kuyruk kısa",
-   "foto": "https://pixabay.com/get/ge6180dffccd048df762b1d1654a4c1346872a327f2b0c1c3b5ddffe6e0d2a6cc290296e126fcf62f69dd68d9fc34a632bd1887303d92818a7493877a28208236_1280.jpg"
+   "foto": "acropolis parthenon"
   },
   {
    "ad": "Plaka",
    "not": "Taverna ve\ndar sokaklar",
-   "foto": "https://pixabay.com/get/g7296344f36c32e154dc6c6b85ef85804c937700fa0ff60aa5136bfcc4ba28159bef959ce878565e2b398e5c78337bea3f92a4902981c29354ea3b799940a5e8e_1280.jpg"
+   "foto": "plaka athens"
   },
   {
    "ad": "Monastiraki",
    "not": "Bit pazarı,\nmanzaralı teraslar",
-   "foto": "https://pixabay.com/get/g926d51d95785622b139dc5d7ae424d81835c4378f3dda3836143f5d1e9bfb12d14aea06e0c86823353667a1c922f7881685dfd7f5e22b871b6577ff9c4d3411a_1280.jpg"
+   "foto": "monastiraki athens"
   },
   {
    "ad": "Antik Agora",
    "not": "Attalos Stoası",
-   "foto": "https://pixabay.com/get/ge7a2299bc7b07a3f4fe0cfee0b3a0b48eadf3f9133ae83fb35091e5b7bcc38648378da3acbaf4ef820f17c97de0fe14ff1376bced2730637d5298722d25f6301_1280.jpg"
+   "foto": "ancient agora athens"
   },
   {
    "ad": "Likavitos",
    "not": "Şehrin en iyi\ngün batımı",
-   "foto": "https://pixabay.com/get/ga535fecf8618f4062c72bb98e08e8d1f12017506255979609448427c7e3e61b4fb723c4b381c22637e00f2467e18fd666eaa6652a68a6f19cb6abfe982d86122_1280.jpg"
+   "foto": "lycabettus athens"
   }
  ],
  "foto": {
-  "bilet": "https://pixabay.com/get/g5ce5888bd7b8263406498fceefd806e0fc67402588fed7f1ae2447c55a909050b36e1c4d998d96a43944ace217eb30f5062b5348dfebe52b17cfb3c6b03a63c1_1280.jpg",
-  "otel": "https://pixabay.com/get/g958a801ae7f9d56c6bc7965b0a6bc29c5fb8945a48ba802da4147041b21a34002662a8fb8d9ae09e17fb4215a28fc1db21977ec14c5ac7e810adf84dee82e4b6_1280.jpg",
-  "kapanis": "https://pixabay.com/get/g9b0201350e954fd0efd7ba52ca645817f640ec6773b877323fbf9e2cdeca6052212d4d62a0e4a7e339479c05dc2753fbee00b4c882517d6d8515fd3fa823df6d_1280.jpg"
+  "bilet": "acropolis athens sunset",
+  "otel": "acropolis athens city view",
+  "kapanis": "athens night acropolis"
  }
 }
