@@ -130,7 +130,7 @@ def main(yol):
         try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], V.get("ortak", "geziotatil")) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
     reel = KOK / "docs" / kimlik / "reel.mp4"
-    if "instagram" in hedefler and V.get("reels", True) and reel.exists() and sayfa:
+    if "instagram" in hedefler and V.get("reels", False) and reel.exists() and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
         try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/reel.mp4", V["ig"], V.get("ortak", "geziotatil"))
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
