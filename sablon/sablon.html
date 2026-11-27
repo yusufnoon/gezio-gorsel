@@ -182,7 +182,7 @@ h+=`<div class="p" style="background:#021028"><div class="top">${LT}<div class="
 }
 // 4 kapanış
 const TLk=(Array.isArray(V.tarihler)&&V.tarihler.length>1)?V.tarihler.slice(0,4):[{tarih:String(V.ucus||'').split('\n')[0].split(',')[0].split('·')[0].trim(),fiyat:V.fiyat}];
-const WA=V.fiyat&&V.varisYa?`<div class="wa"><div class="wh"><img src="logo/gezio_bilet_yatay_koyu_zemin.svg" style="height:58px"><div class="wn" style="margin-left:auto;text-align:right">Gezio Fırsatlar<small>WhatsApp kanalı</small></div></div>
+const WA=V.fiyat&&V.varisYa?`<div class="wa"><div class="wh"><img src="logo/gezio_g_ikon.svg" style="width:62px;height:62px"><div class="wn">Gezio Fırsatlar<small>WhatsApp kanalı</small></div></div>
 <div class="bb">${V.bayrak?`<img src="https://flagcdn.com/w40/${e(V.bayrak)}.png" style="height:22px;vertical-align:-2px;margin-right:8px;border-radius:3px">`:''}<b>${e(String(V.varisYa).toLocaleUpperCase('tr'))} ${e(V.fiyat)} TL'DEN!</b> ✈️<div style="color:#8696a0;font-size:22px;margin-top:4px">${e(V.kalkis)} → ${e(V.varis)} · ${e(V.yon||'')}</div>
 ${TLk.map(t=>`<div class="ln"><span><b>${e(t.tarih)}</b> · ${e(t.fiyat)} TL</span><span class="lk">aviasales.tpo.mx/xk29fa</span></div>`).join('')}
 ${V.otel&&V.otel.enUcuz?`<div class="ln"><span>${e((V.otel.liste||[]).length||3)} otel · gecelik ${e(V.otel.enUcuz)} TL'den</span><span class="lk">booking.com/hotel/7q</span></div>`:''}
