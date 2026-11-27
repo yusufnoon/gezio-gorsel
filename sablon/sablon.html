@@ -107,10 +107,10 @@ let h='';
 function ozet(){
   const L=(V.liste||[]).slice(0,10);let o='';
   o+=`<div class="p" style="background-image:url(${F.bilet||F.kapanis||''});background-color:#021028"><div class="shade"></div>
-<div class="top">${LB}<div class="kick">Haftanın özeti</div></div>
+<div class="top">${LB}<div class="kick">${e(V.etiket||'Haftanın özeti')}</div></div>
 <div class="body">
 <div class="country">${e(V.altbaslik||'YAKIN · UZAK · VİZESİZ · VİZELİ')}</div>
-<div class="route" style="font-size:120px;line-height:1.02">Haftanın<br>en ucuz <i>${L.length} uçuşu</i></div>
+<div class="route" style="font-size:${String(V.baslik||'').length>14?96:120}px;line-height:1.02">${e(V.baslik||'Haftanın')}<br>en ucuz <i>${e(V.vurgu||L.length+' uçuşu')}</i></div>
 <div class="meta" style="margin-top:18px">${e(V.enucuz?V.enucuz+" TL'den başlayan fiyatlar":'')}</div>
 <div class="meta" style="margin-top:6px">Kaydır, rotanı seç, kaydet</div>
 <div class="foot" style="margin-top:34px"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div>
@@ -137,7 +137,7 @@ h+=`<div class="p" style="background-image:url(${F.bilet})"><div class="shade"><
 <div class="pr"><div class="price">${e(V.fiyat)}<small>TL'den</small></div>${V.normal?`<div class="was">Normalde aynı rota<br><s>~${e(V.normal)} TL</s></div>`:''}</div>
 <div class="chips">
 <div class="chip"><b>FİYATLAR</b>${fiyatlar}</div>
-<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}</div>
+<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}${V.donus?`<br><span style="color:#FFB54D">Dönüş: ${e(V.donus)}</span>`:''}</div>
 <div class="chip"><b>BAGAJ</b>${br(V.bagaj)}</div>
 <div class="chip"><b>VİZE</b>${br(V.vize)}</div>
 </div>

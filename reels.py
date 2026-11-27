@@ -30,7 +30,7 @@ def baslik_ekle(arka, V):
     f1 = ImageFont.truetype(str(KOK / "sablon/font/baloo-2-800.ttf"), 76)
     f2 = ImageFont.truetype(str(KOK / "sablon/font/nunito-800.ttf"), 36)
     if V.get("tip") == "ozet":
-        ust = "Haftanın en ucuz uçuşları"
+        ust = f"{V.get('baslik') or 'Haftanın'} en ucuz uçuşlar"
         alt = f"{V.get('enucuz','')} TL'den başlayan {len(V.get('liste', []))} rota · kaydet" if V.get("enucuz") else "Kaydır, rotanı seç, kaydet"
     else:
         ust = f"{V.get('varisYa') or V.get('varis','')} {V.get('fiyat','')} TL!"
