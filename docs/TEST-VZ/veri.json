@@ -1,0 +1,82 @@
+{
+ "kimlik": "TEST-VZ",
+ "ulke": "YUNANİSTAN",
+ "bayrak": "gr",
+ "kalkis": "İstanbul",
+ "varis": "Atina",
+ "varisDa": "Atina'da",
+ "varisYa": "Atina'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Aegean Airlines",
+ "fiyat": "1.671",
+ "normal": "2.900",
+ "sky": "1.695",
+ "avia": "1.671",
+ "ucus": "14 Ocak · 22:00, direkt\nİstanbul Havalimanı → Atina",
+ "bagaj": "8 kg kabin bagajı dahil",
+ "vize": "Vize gerekmez\n(pasaportla 90 gün)",
+ "otel": {
+  "bolge": "PLAKA · AKROPOLİS'İN DİBİ",
+  "tarihler": "14–15 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.031",
+  "liste": [
+   {
+    "ad": "Kimon Hotel",
+    "puan": "8,2",
+    "fiyat": "3.031",
+    "not": "Ücretsiz iptal · konum 9,7"
+   },
+   {
+    "ad": "Nikis Penthouse",
+    "puan": "8,0",
+    "kampanya": "Black Friday",
+    "eski": "8.898",
+    "fiyat": "3.705",
+    "not": "2 yatak odalı daire · iade edilmez"
+   },
+   {
+    "ad": "NOOS Acropolis",
+    "puan": "8,8",
+    "kampanya": "Black Friday",
+    "eski": "8.453",
+    "fiyat": "5.559",
+    "not": "Manzaralı oda · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Akropolis",
+   "not": "Sabah erken git,\nkışın kuyruk kısa",
+   "foto": "acropolis parthenon"
+  },
+  {
+   "ad": "Plaka",
+   "not": "Taverna ve\ndar sokaklar",
+   "foto": "plaka athens"
+  },
+  {
+   "ad": "Monastiraki",
+   "not": "Bit pazarı,\nmanzaralı teraslar",
+   "foto": "monastiraki athens"
+  },
+  {
+   "ad": "Antik Agora",
+   "not": "Attalos Stoası",
+   "foto": "ancient agora athens"
+  },
+  {
+   "ad": "Likavitos",
+   "not": "Şehrin en iyi\ngün batımı",
+   "foto": "lycabettus athens"
+  }
+ ],
+ "foto": {
+  "bilet": "acropolis athens sunset",
+  "otel": "acropolis athens city view",
+  "kapanis": "athens night acropolis"
+ }
+}
