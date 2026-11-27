@@ -1,5 +1,5 @@
 {
- "guncelleme": "27.11.2026 23:50",
+ "guncelleme": "27.11.2026 23:55",
  "hesap": "geziobilet",
  "postlar": [
   {
@@ -11,9 +11,12 @@
    "kimlik": "",
    "likes": 1,
    "comments": 1,
-   "hata": "400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-U3FGbYIpFmifBwrcsjGXx\"}}",
-   "kaydet_orani": 0,
-   "paylas_orani": 0
+   "reach": 4,
+   "saved": 0,
+   "shares": 0,
+   "total_interactions": 2,
+   "kaydet_orani": 0.0,
+   "paylas_orani": 0.0
   }
  ]
 }
