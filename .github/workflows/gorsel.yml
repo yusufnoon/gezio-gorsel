@@ -1,0 +1,39 @@
+name: Gorsel uret
+on:
+  workflow_dispatch:
+    inputs:
+      veri:
+        description: "Gönderi verisi (JSON)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: gorsel
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+      - name: Slaytlari uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          VERI: ${{ github.event.inputs.veri }}
+        run: |
+          printf '%s' "$VERI" > /tmp/veri.json
+          python uret.py /tmp/veri.json
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Gorsel: $(python -c "import json;print(json.load(open('/tmp/veri.json'))['kimlik'])")" || echo "degisiklik yok"
+          git pull --rebase
+          git push
