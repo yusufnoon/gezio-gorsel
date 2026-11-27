@@ -1,0 +1,82 @@
+{
+ "kimlik": "IST-ATH-2027-01-14",
+ "ulke": "YUNANİSTAN",
+ "bayrak": "gr",
+ "kalkis": "İstanbul",
+ "varis": "Atina",
+ "varisDa": "Atina'da",
+ "varisYa": "Atina'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Aegean Airlines",
+ "fiyat": "1.671",
+ "normal": "2.900",
+ "sky": "1.695",
+ "avia": "1.671",
+ "ucus": "14 Ocak · 22:00, direkt\nİstanbul Havalimanı → Atina",
+ "bagaj": "8 kg kabin bagajı dahil",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "PLAKA · AKROPOLİS'İN DİBİ",
+  "tarihler": "14–15 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.031",
+  "liste": [
+   {
+    "ad": "Kimon Hotel",
+    "puan": "8,2",
+    "fiyat": "3.031",
+    "not": "Ücretsiz iptal · konum 9,7"
+   },
+   {
+    "ad": "Nikis Penthouse",
+    "puan": "8,0",
+    "kampanya": "Black Friday",
+    "eski": "8.898",
+    "fiyat": "3.705",
+    "not": "2 yatak odalı daire · iade edilmez"
+   },
+   {
+    "ad": "NOOS Acropolis",
+    "puan": "8,8",
+    "kampanya": "Black Friday",
+    "eski": "8.453",
+    "fiyat": "5.559",
+    "not": "Manzaralı oda · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Akropolis",
+   "not": "Sabah erken git,\nkışın kuyruk kısa",
+   "foto": "https://pixabay.com/get/g599bfde8a58519878a32aed8c367140a9d72d85f1869ac30c23c285bb988bcb2de1f86dd5d7c00867ef6812beeaae4e635249b62c9350ed66c74104f7f9b4a1f_1280.jpg"
+  },
+  {
+   "ad": "Plaka",
+   "not": "Taverna ve\ndar sokaklar",
+   "foto": "https://pixabay.com/get/gdc6b3f9fe0a28ac74958dd996ec803c2f8df8a89b074d2d7a51ed145a2fca6b6a1b6a3f81ab7525ed23aac40f943f00511f0c6dd2f0ca07293ab67639522aa73_1280.jpg"
+  },
+  {
+   "ad": "Monastiraki",
+   "not": "Bit pazarı,\nmanzaralı teraslar",
+   "foto": "https://pixabay.com/get/g6dfbb56515fc4a0c9bacb73932dea3c88c42725dfd38ba37b063b462a782f337e3f68b831b738b458ac4cde47c816bbb89a54d7be5d2657e40dccda85fbb8252_1280.jpg"
+  },
+  {
+   "ad": "Antik Agora",
+   "not": "Attalos Stoası",
+   "foto": "https://pixabay.com/get/ge5758e562ce6c25283dc31edd632330492c2deef3c56739be82c2ecea5054c8f98a4857105df9790cfafdf025d562c5652a2aecd96250460d14ecfeac9b57e62_1280.jpg"
+  },
+  {
+   "ad": "Likavitos",
+   "not": "Şehrin en iyi\ngün batımı",
+   "foto": "https://pixabay.com/get/gaa2d35de37d3be8189723e72d1375bcd52d7b767c82fe2fb9469730e64ad3bd2f6385b19ae77687fc8213176a5b71b4f932974d56088f0b6084c3f169ddaecad_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gf4329aa8982bd8ea19ce0b53795f992cfc47747d7f4753ab2992ebc9cdfc0a32fc8265f7a1824c593feed4bea1424010ebcaaa12828fab418df54daa47da27e1_1280.jpg",
+  "otel": "https://pixabay.com/get/gb18184be2ac8afb8d5df10172433eca1d2d8d02df6e2a7ba064d453c87e5aad153d821c3e61d4f0385b8885fe1e99a0067949b8d13aebbdfb6ed41c4d3063148_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ga12c9f6a8729b5d1f6c6f4f603002844b3741a9b94edfb440e4288c994bb2b4e79f6e88505aab3bf25edf0554586a93abfa836c68179a6375cb5eae0400ec07a_1280.jpg"
+ }
+}
