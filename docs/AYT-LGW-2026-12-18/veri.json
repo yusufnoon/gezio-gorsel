@@ -1,0 +1,84 @@
+{
+ "kimlik": "AYT-LGW-2026-12-18",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "Antalya",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "1.829",
+ "normal": "4.000",
+ "sky": "1.829",
+ "avia": "2.011",
+ "ucus": "18 Aralık · 09:55, direkt\nAntalya → Londra Gatwick",
+ "bagaj": "Küçük kişisel eşya dahil",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "COVENT GARDEN · WEST END",
+  "tarihler": "18–19 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "11.311",
+  "liste": [
+   {
+    "ad": "The Z Hotel Trafalgar",
+    "puan": "8,2",
+    "fiyat": "11.311",
+    "eski": "",
+    "kampanya": "",
+    "not": "Konum 9,7 · iade edilmez"
+   },
+   {
+    "ad": "The Lincoln Suites",
+    "puan": "8,9",
+    "fiyat": "18.178",
+    "eski": "",
+    "kampanya": "",
+    "not": "Stüdyo · iade edilmez"
+   },
+   {
+    "ad": "Strand Palace",
+    "puan": "8,5",
+    "fiyat": "18.510",
+    "eski": "26.443",
+    "kampanya": "Black Friday",
+    "not": "Superior oda · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Covent Garden",
+   "not": "Sokak sanatçıları,\nNoel süsleri",
+   "foto": "https://pixabay.com/get/ga2cfe29a81bf8f4103478783703e744735ab6c48b31b482b3add4c93995739f7e2f188c39b1fe3e6feea7e5bb393b68572dfe32c581c0ac926777ada5c875a91_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz",
+   "foto": "https://pixabay.com/get/g21c67d5087b9c93b44111f8b83f1065f1323b8be16c888fd72e02ea17c272538e29f3755ccb6099b6ebea833ddf467ff9a755abdaa1d71a48ddc2ecc31376a4c_1280.jpg"
+  },
+  {
+   "ad": "Westminster",
+   "not": "Big Ben ve\nParlamento",
+   "foto": "https://pixabay.com/get/gffa88abf291ccd8337a0b6b33f760e319bcf7e7086016a360489c2f3b926d2faa332380d24c91004b167656c98bb77e875c730b2a190e70b44726b1f2b2754f5_1280.jpg"
+  },
+  {
+   "ad": "Tower Bridge",
+   "not": "Thames boyunca\nyürüyüş",
+   "foto": "https://pixabay.com/get/gf93a5d44f28897363ef126baeac717637ec0fc029bbcd6fd3d237c37fa2dbd3adeb20e8b58a47e605f61ee75c010ba27e64eaac39ac0556fbcc12e48b781ec61_1280.jpg"
+  },
+  {
+   "ad": "Hyde Park",
+   "not": "Aralıkta Winter\nWonderland",
+   "foto": "https://pixabay.com/get/gdf250d1aa45ba482a5e6f8fff636682f7b578f292ca6b8e88b2bbe496d5ef2c690662f1fa52ac45c5d3f3b7e0e9db743746c36024776026e02c800fc14cb5abf_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g53132c649d87c03de1e67df984de59f5d6284f4fd971f50dc3e9c70bab209f4ed9d9d66c97713d3f988d1bd5f0464318e982c2ea2f73b05e118092762bbe0b1f_1280.jpg",
+  "otel": "https://pixabay.com/get/ge15fbcaec5117d666a586256bd8b68602cfaf843c20a75adacc95e1671897d24ba24184ed697e18309a9ff13ed4f61986603419d715ace08badd2b407e2708e6_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gce1ca867f4ad1d7b3bb880517eba2c7c0c2ada41c1cea85c7ee326245c36d787821d7cdff8178b607504dc1b287d09a6_1280.jpg"
+ }
+}
