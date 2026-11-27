@@ -85,6 +85,16 @@ body{margin:0;background:#111}
 
 .country img{width:60px;height:40px;border-radius:6px;object-fit:cover;display:block}
 .vzs{display:inline-block;margin-left:18px;background:#19b36b;color:#fff;font:900 italic 30px 'Nunito',sans-serif;letter-spacing:.06em;padding:6px 18px 6px 16px;border-radius:999px;vertical-align:middle;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ozl{position:absolute;left:56px;right:56px;top:210px;display:flex;flex-direction:column;gap:18px}
+.ozr{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:22px 30px;min-height:150px;box-sizing:border-box}
+.ozn{width:56px;height:56px;border-radius:50%;background:#FE8C01;display:grid;place-items:center;font:900 italic 30px N;flex:none}
+.ozr img{width:72px;height:48px;border-radius:8px;object-fit:cover;flex:none}
+.ozm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ozm b{font:800 46px/1.05 B}.ozm b i{font-style:normal;color:#FFB54D}
+.ozm span{font-size:26px;opacity:.85}
+.ozm em{align-self:flex-start;font:900 italic 22px N;font-style:italic;background:rgba(255,255,255,.16);padding:3px 14px;border-radius:999px;margin-top:4px}
+.ozm em.ok{background:#19b36b}
+.ozf{font:800 66px/1 B;white-space:nowrap}.ozf small{font:800 28px M;margin-left:6px;opacity:.9}
 </style></head><body><div id="kok"></div>
 <script>
 const V=window.VERI;
@@ -93,6 +103,27 @@ const br=s=>e(s).replace(/\n/g,'<br>');
 const LB='<img class="lgi" src="logo/gezio_bilet_yatay_koyu_zemin.svg">',LT='<img class="lgi" src="logo/gezio_tatil_yatay_koyu_zemin.svg">';
 const F=V.fotolar||{};
 let h='';
+
+function ozet(){
+  const L=(V.liste||[]).slice(0,10);let o='';
+  o+=`<div class="p" style="background-image:url(${F.bilet||F.kapanis||''});background-color:#021028"><div class="shade"></div>
+<div class="top">${LB}<div class="kick">Haftanın özeti</div></div>
+<div class="body">
+<div class="country">${e(V.altbaslik||'YAKIN · UZAK · VİZESİZ · VİZELİ')}</div>
+<div class="route" style="font-size:120px;line-height:1.02">Haftanın<br>en ucuz <i>${L.length} uçuşu</i></div>
+<div class="meta" style="margin-top:18px">${e(V.enucuz?V.enucuz+" TL'den başlayan fiyatlar":'')}</div>
+<div class="meta" style="margin-top:6px">Kaydır, rotanı seç, kaydet</div>
+<div class="foot" style="margin-top:34px"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div>
+</div></div>`;
+  for(let s=0;s<L.length;s+=5){
+    const P=L.slice(s,s+5);
+    o+=`<div class="p" style="background:#021028"><div class="top">${LB}<div class="kick">${s+1}–${s+P.length}</div></div>
+<div class="ozl">${P.map((x,i)=>`<div class="ozr"><div class="ozn">${s+i+1}</div>${x.bayrak?`<img src="https://flagcdn.com/w160/${e(x.bayrak)}.png">`:'<span></span>'}<div class="ozm"><b>${e(x.kalkis)} <i>→</i> ${e(x.varis)}</b><span>${e(x.tarih)}${x.havayolu?' · '+e(x.havayolu):''}</span>${x.vize?`<em class="${/VİZESİZ/.test(x.vize)?'ok':''}">${e(x.vize)}</em>`:''}</div><div class="ozf">${e(x.fiyat)}<small>TL</small></div></div>`).join('')}</div>
+<div class="body" style="bottom:48px"><div class="foot"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div></div></div>`;
+  }
+  return o;
+}
+if(V.tip==='ozet'){h=ozet();}else{
 // 1 bilet
 const vz=String(V.vize||'').toLocaleLowerCase('tr');
 const VIZESIZ=V.vizesiz===false?'':(V.vizesiz===true||/vizesiz|gerekmez|gerekmiyor|vize yok/.test(vz))?'VİZESİZ':(/kapıda|varışta/.test(vz)?'KAPIDA VİZE':(/e-vize|evize|elektronik/.test(vz)?'E-VİZE':''));
@@ -132,13 +163,14 @@ h+=`<div class="p" style="background:#021028"><div class="top">${LT}<div class="
 <div class="rota">${Y.map((y,i)=>`<div class="st"><i>${i+1}</i><div class="im" style="background-image:url(${F['yer'+i]||F.bilet})"></div><div><b>${e(y.ad)}</b><span>${br(y.not)}</span></div></div>`).join('')}</div>
 <div class="body" style="bottom:48px"><div class="foot"><span>Kaydet, gidince lazım olur</span><span>@geziotatil</span></div></div>
 </div>`;}
+}
 // 4 kapanış
 h+=`<div class="p" style="background-image:url(${F.kapanis||F.bilet})"><div class="shade"></div>
 <div class="top">${LB}</div>
 <div class="body">
 <div class="route" style="font-size:96px">Bilet + otel linkleri<br><i>WhatsApp kanalımızda</i></div>
 <div style="margin-top:34px;background:#FE8C01;border-radius:28px;padding:26px 32px;display:flex;align-items:center;gap:22px"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div><div style="font:800 50px/1 B">Daha fazla fırsat için takip et!</div><div style="font-size:26px;margin-top:8px;opacity:.95">Ucuz bilet ve kampanyalı oteller her gün burada</div></div></div>
-<div class="meta" style="margin-top:22px">Kaydet, ${e(V.varisYa)} birlikte gitmek istediğin kişiye gönder.</div>
+<div class="meta" style="margin-top:22px">${V.varisYa?`Kaydet, ${e(V.varisYa)} birlikte gitmek istediğin kişiye gönder.`:'Kaydet, birlikte gezmek istediğin kişiye gönder.'}</div>
 <div class="chips" style="grid-template-columns:1fr 1fr">
 <div class="chip" style="font:800 40px B;text-align:center">@geziobilet</div>
 <div class="chip" style="font:800 40px B;text-align:center;background:rgba(14,110,107,.55)">@geziotatil</div>

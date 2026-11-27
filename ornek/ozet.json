@@ -1,0 +1,12 @@
+{"kimlik":"TEST-OZET","tip":"ozet","enucuz":"961","foto":{"bilet":"airplane window sunset clouds","kapanis":"airport night travel"},
+"liste":[
+{"bayrak":"cy","kalkis":"Antalya","varis":"Ercan","tarih":"18 Ocak","havayolu":"SunExpress","fiyat":"961","vize":"VİZESİZ"},
+{"bayrak":"hu","kalkis":"Ankara","varis":"Budapeşte","tarih":"17 Aralık","havayolu":"Wizz Air","fiyat":"1.544","vize":"SCHENGEN"},
+{"bayrak":"gr","kalkis":"İstanbul","varis":"Atina","tarih":"14 Ocak","havayolu":"Aegean","fiyat":"1.671","vize":"SCHENGEN"},
+{"bayrak":"de","kalkis":"Antalya","varis":"Berlin","tarih":"21 Aralık","havayolu":"Pegasus","fiyat":"1.820","vize":"SCHENGEN"},
+{"bayrak":"eg","kalkis":"Antalya","varis":"Şarm El-Şeyh","tarih":"29 Kasım","havayolu":"Pegasus","fiyat":"1.868","vize":"KAPIDA VİZE"},
+{"bayrak":"ge","kalkis":"İstanbul","varis":"Tiflis","tarih":"9 Aralık","havayolu":"AJet","fiyat":"1.990","vize":"VİZESİZ"},
+{"bayrak":"az","kalkis":"İstanbul","varis":"Bakü","tarih":"12 Aralık","havayolu":"AJet","fiyat":"2.150","vize":"VİZESİZ"},
+{"bayrak":"rs","kalkis":"İstanbul","varis":"Belgrad","tarih":"5 Ocak","havayolu":"Air Serbia","fiyat":"2.300","vize":"VİZESİZ"},
+{"bayrak":"ae","kalkis":"Ankara","varis":"Dubai","tarih":"20 Ocak","havayolu":"AJet","fiyat":"3.900","vize":"E-VİZE"},
+{"bayrak":"th","kalkis":"İstanbul","varis":"Bangkok","tarih":"3 Şubat","havayolu":"THY","fiyat":"12.450","vize":"VİZESİZ"}]}

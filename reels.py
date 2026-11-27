@@ -29,9 +29,13 @@ def baslik_ekle(arka, V):
     d = ImageDraw.Draw(arka)
     f1 = ImageFont.truetype(str(KOK / "sablon/font/baloo-2-800.ttf"), 76)
     f2 = ImageFont.truetype(str(KOK / "sablon/font/nunito-800.ttf"), 36)
-    ust = f"{V.get('varisYa') or V.get('varis','')} {V.get('fiyat','')} TL!"
-    alt = f"{V.get('kalkis','')} - {V.get('varis','')} · {str(V.get('yon','')).lower()}"
-    if V.get("normal"): alt += f" · normalde ~{V['normal']} TL"
+    if V.get("tip") == "ozet":
+        ust = "Haftanın en ucuz uçuşları"
+        alt = f"{V.get('enucuz','')} TL'den başlayan {len(V.get('liste', []))} rota · kaydet" if V.get("enucuz") else "Kaydır, rotanı seç, kaydet"
+    else:
+        ust = f"{V.get('varisYa') or V.get('varis','')} {V.get('fiyat','')} TL!"
+        alt = f"{V.get('kalkis','')} - {V.get('varis','')} · {str(V.get('yon','')).lower()}"
+        if V.get("normal"): alt += f" · normalde ~{V['normal']} TL"
     for metin, font, y, renk in ((ust, f1, 70, (255, 255, 255)), (alt, f2, 172, (254, 140, 1))):
         while d.textlength(metin, font=font) > W - 80 and font.size > 24:
             font = ImageFont.truetype(font.path, font.size - 2)
