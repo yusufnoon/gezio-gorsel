@@ -85,6 +85,15 @@ def threads(token, resimler, metin):
 
 def main(yol):
     V = json.load(open(yol, encoding="utf-8"))
+    if V.get("kontrol"):
+        meta = os.environ.get("META_TOKEN", "")
+        print("META_TOKEN tanımlı:", bool(meta), "| THREADS_TOKEN tanımlı:", bool(os.environ.get("THREADS_TOKEN")))
+        hesaplar = istek(f"{G}/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,instagram_business_account{id,username}", "access_token": meta}))
+        for s in hesaplar.get("data", []):
+            print("Sayfa:", s["name"], "| Instagram:", (s.get("instagram_business_account") or {}).get("username"))
+        izin = istek(f"{G}/me/permissions?" + urllib.parse.urlencode({"access_token": meta}))
+        print("İzinler:", [p["permission"] for p in izin.get("data", []) if p.get("status") == "granted"])
+        return
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M"), "linkler": {}, "hatalar": {}}
