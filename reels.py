@@ -108,7 +108,7 @@ def tarih_yazisi(V):
 def sahneler(V, fotolar):
     S = []
     vz = str(V.get("vize", "")).lower()
-    vize = "VİZESİZ" if any(k in vz for k in ("vizesiz", "gerekmez", "gerekmiyor")) else ("KAPIDA VİZE" if "kapıda" in vz else ("E-VİZE" if "e-vize" in vz else ""))
+    vize = "KİMLİKLE" if "kimlik" in vz else "VİZESİZ" if any(k in vz for k in ("vizesiz", "gerekmez", "gerekmiyor")) else ("KAPIDA VİZE" if "kapıda" in vz else ("E-VİZE" if "e-vize" in vz else ""))
     yon = str(V.get("yon", "Tek yön"))
 
     # 1) Kanca: şehir + fiyat
@@ -125,7 +125,14 @@ def sahneler(V, fotolar):
     ], ALT)))
 
     # 2) Uçuş ve normal fiyat
-    oge = [(yazi(tarih_yazisi(V) or "Tarihler kanalda", FB, 110), 0.05, 0)]
+    TL = V.get("tarihler") or []
+    if len(TL) > 1:
+        oge = [(yazi(f"{len(TL)} FARKLI TARİH", FB, 110), 0.05, 0)]
+        oge.append((yazi("   ".join(t.get("tarih", "") + (f" {t['fiyat']}" if t.get("fiyat") else "") for t in TL[:2]), FN, 50, (255, 210, 150)), 0.15, -10))
+        if len(TL) > 2:
+            oge.append((yazi("   ".join(t.get("tarih", "") + (f" {t['fiyat']}" if t.get("fiyat") else "") for t in TL[2:4]), FN, 50, (255, 210, 150)), 0.2, -14))
+    else:
+        oge = [(yazi(tarih_yazisi(V) or "Tarihler kanalda", FB, 110), 0.05, 0)]
     alt = " · ".join(x for x in [V.get("havayolu", ""), V.get("aktarma", "")] if x)
     if alt: oge.append((yazi(alt, FN, 46), 0.2, -10))
     if V.get("normal"):
@@ -135,7 +142,7 @@ def sahneler(V, fotolar):
         except Exception: yuzde = 0
         oge.append((yazi(f"Normalde ~{V['normal']} TL", FN, 52, (215, 222, 235)), 0.45, 10))
         if yuzde > 0: oge.append((hap(f"%{yuzde} DAHA UCUZ", TURUNCU + (255,), boy=56), 0.7, -20))
-    if V.get("donus"):
+    if V.get("donus") and len(TL) <= 1:
         oge.append((yazi(f"Dönüş: {V['donus']}", FN, 52, (255, 210, 150)), 0.9, 0))
     S.append((next((k for k in ("yer4", "yer3", "otel") if k in fotolar), "bilet"), 2.5, ust_ust(oge, ALT)))
 

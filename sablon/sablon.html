@@ -118,7 +118,7 @@ function ozet(){
   for(let s=0;s<L.length;s+=5){
     const P=L.slice(s,s+5);
     o+=`<div class="p" style="background:#021028"><div class="top">${LB}<div class="kick">${s+1}–${s+P.length}</div></div>
-<div class="ozl">${P.map((x,i)=>`<div class="ozr"><div class="ozn">${s+i+1}</div>${x.bayrak?`<img src="https://flagcdn.com/w160/${e(x.bayrak)}.png">`:'<span></span>'}<div class="ozm"><b>${e(x.kalkis)} <i>→</i> ${e(x.varis)}</b><span>${e(x.tarih)}${x.havayolu?' · '+e(x.havayolu):''}</span>${x.vize?`<em class="${/VİZESİZ/.test(x.vize)?'ok':''}">${e(x.vize)}</em>`:''}</div><div class="ozf">${e(x.fiyat)}<small>TL</small></div></div>`).join('')}</div>
+<div class="ozl">${P.map((x,i)=>`<div class="ozr"><div class="ozn">${s+i+1}</div>${x.bayrak?`<img src="https://flagcdn.com/w160/${e(x.bayrak)}.png">`:'<span></span>'}<div class="ozm"><b>${e(x.kalkis)} <i>→</i> ${e(x.varis)}</b><span>${e(x.tarih)}${x.havayolu?' · '+e(x.havayolu):''}</span>${x.vize?`<em class="${/VİZESİZ|KİMLİK/.test(x.vize)?'ok':''}">${e(x.vize)}</em>`:''}</div><div class="ozf">${e(x.fiyat)}<small>TL</small></div></div>`).join('')}</div>
 <div class="body" style="bottom:48px"><div class="foot"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div></div></div>`;
   }
   return o;
@@ -126,7 +126,8 @@ function ozet(){
 if(V.tip==='ozet'){h=ozet();}else{
 // 1 bilet
 const vz=String(V.vize||'').toLocaleLowerCase('tr');
-const VIZESIZ=V.vizesiz===false?'':(V.vizesiz===true||/vizesiz|gerekmez|gerekmiyor|vize yok/.test(vz))?'VİZESİZ':(/kapıda|varışta/.test(vz)?'KAPIDA VİZE':(/e-vize|evize|elektronik/.test(vz)?'E-VİZE':''));
+const VIZESIZ=/kimlik/.test(vz)?'KİMLİKLE':V.vizesiz===false?'':(V.vizesiz===true||/vizesiz|gerekmez|gerekmiyor|vize yok/.test(vz))?'VİZESİZ':(/kapıda|varışta/.test(vz)?'KAPIDA VİZE':(/e-vize|evize|elektronik/.test(vz)?'E-VİZE':''));
+const TL=Array.isArray(V.tarihler)?V.tarihler:[];
 const fiyatlar=[V.sky?`Skyscanner'da ${e(V.sky)} TL`:'',V.avia?`Aviasales'te ${e(V.avia)} TL`:''].filter(Boolean).join('<br>');
 h+=`<div class="p" style="background-image:url(${F.bilet})"><div class="shade"></div>
 <div class="top">${LB}<div class="kick">${e(V.etiket||'Fiyat düştü!')}</div></div>
@@ -137,7 +138,7 @@ h+=`<div class="p" style="background-image:url(${F.bilet})"><div class="shade"><
 <div class="pr"><div class="price">${e(V.fiyat)}<small>TL'den</small></div>${V.normal?`<div class="was">Normalde aynı rota<br><s>~${e(V.normal)} TL</s></div>`:''}</div>
 <div class="chips">
 <div class="chip"><b>FİYATLAR</b>${fiyatlar}</div>
-<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}${V.donus?`<br><span style="color:#FFB54D">Dönüş: ${e(V.donus)}</span>`:''}</div>
+${TL.length>1?`<div class="chip"><b>${TL.length} FARKLI TARİH</b>${TL.slice(0,5).map(t=>e(t.tarih)+(t.fiyat?` <span style="color:#FFB54D">${e(t.fiyat)}</span>`:'')).join('<br>')}</div>`:`<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}${V.donus?`<br><span style="color:#FFB54D">Dönüş: ${e(V.donus)}</span>`:''}</div>`}
 <div class="chip"><b>BAGAJ</b>${br(V.bagaj)}</div>
 <div class="chip"><b>VİZE</b>${br(V.vize)}</div>
 </div>
