@@ -138,7 +138,7 @@ h+=`<div class="p" style="background-image:url(${F.bilet})"><div class="shade"><
 <div class="pr"><div class="price">${e(V.fiyat)}<small>TL'den</small></div>${V.normal?`<div class="was">Normalde aynı rota<br><s>~${e(V.normal)} TL</s></div>`:''}</div>
 <div class="chips">
 <div class="chip"><b>FİYATLAR</b>${fiyatlar}</div>
-${TL.length>1?`<div class="chip"><b>${TL.length} FARKLI TARİH</b>${TL.slice(0,5).map(t=>e(t.tarih)+(t.fiyat?` <span style="color:#FFB54D">${e(t.fiyat)}</span>`:'')).join('<br>')}</div>`:`<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}${V.donus?`<br><span style="color:#FFB54D">Dönüş: ${e(V.donus)}</span>`:''}</div>`}
+${TL.length>1?`<div class="chip"><b>UÇUŞ</b>${TL.slice(0,5).map(t=>e(t.tarih)+(t.fiyat?' · '+e(t.fiyat)+' TL':'')).join('<br>')}</div>`:`<div class="chip"><b>UÇUŞ</b>${br(V.ucus)}${V.donus?`<br><span style="color:#FFB54D">Dönüş: ${e(V.donus)}</span>`:''}</div>`}
 <div class="chip"><b>BAGAJ</b>${br(V.bagaj)}</div>
 <div class="chip"><b>VİZE</b>${br(V.vize)}</div>
 </div>

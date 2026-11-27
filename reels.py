@@ -127,10 +127,9 @@ def sahneler(V, fotolar):
     # 2) Uçuş ve normal fiyat
     TL = V.get("tarihler") or []
     if len(TL) > 1:
-        oge = [(yazi(f"{len(TL)} FARKLI TARİH", FB, 110), 0.05, 0)]
-        oge.append((yazi("   ".join(t.get("tarih", "") + (f" {t['fiyat']}" if t.get("fiyat") else "") for t in TL[:2]), FN, 50, (255, 210, 150)), 0.15, -10))
-        if len(TL) > 2:
-            oge.append((yazi("   ".join(t.get("tarih", "") + (f" {t['fiyat']}" if t.get("fiyat") else "") for t in TL[2:4]), FN, 50, (255, 210, 150)), 0.2, -14))
+        oge = [(yazi(TL[0].get("tarih", ""), FB, 110), 0.05, 0)]
+        for i, t in enumerate(TL[1:4]):
+            oge.append((yazi(f"{t.get('tarih','')} · {t.get('fiyat','')} TL", FN, 46), 0.15 + i * 0.07, -10))
     else:
         oge = [(yazi(tarih_yazisi(V) or "Tarihler kanalda", FB, 110), 0.05, 0)]
     alt = " · ".join(x for x in [V.get("havayolu", ""), V.get("aktarma", "")] if x)
