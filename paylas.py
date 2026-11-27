@@ -1,0 +1,114 @@
+"""Gezio paylaşım: docs/<kimlik>/ altındaki slaytları Instagram (ortak gönderi), Facebook sayfası ve Threads'e paylaşır.
+Girdi: JSON {"kimlik", "ig", "fb", "threads", "ortak": "geziotatil", "hedefler": ["instagram","facebook","threads"]}
+Gizli ayarlar: META_TOKEN (sistem kullanıcısı), THREADS_TOKEN (isteğe bağlı)."""
+import json, os, sys, time, urllib.parse, urllib.request, pathlib
+G = "https://graph.facebook.com/v23.0"
+T = "https://graph.threads.net/v1.0"
+KOK = pathlib.Path(__file__).parent
+
+def istek(url, veri=None, yontem=None):
+    data = urllib.parse.urlencode(veri).encode() if veri is not None else None
+    req = urllib.request.Request(url, data=data, method=yontem or ("POST" if data else "GET"))
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        govde = e.read().decode(errors="replace")
+        raise RuntimeError(f"{e.code} {govde[:600]}") from None
+
+def gorseller(kimlik):
+    klasor = KOK / "docs" / kimlik
+    adet = len(sorted(klasor.glob("*.jpg")))
+    if adet < 2: raise RuntimeError(f"docs/{kimlik} altında en az 2 slayt yok")
+    taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
+    return [f"{taban}/{kimlik}/{i}.jpg" for i in range(1, adet + 1)]
+
+def bekle_hazir(url_tpl, token, alan="status_code", tamam="FINISHED", deneme=30):
+    for _ in range(deneme):
+        d = istek(url_tpl + ("&" if "?" in url_tpl else "?") + urllib.parse.urlencode({"fields": alan, "access_token": token}))
+        if d.get(alan) == tamam: return
+        if d.get(alan) == "ERROR": raise RuntimeError(f"konteyner hatası: {d}")
+        time.sleep(5)
+    raise RuntimeError("konteyner zamanında hazır olmadı")
+
+def sayfa_bilgisi(meta):
+    hesaplar = istek(f"{G}/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,access_token,instagram_business_account{id,username}", "access_token": meta}))
+    sayfalar = hesaplar.get("data", [])
+    if not sayfalar: raise RuntimeError("Sistem kullanıcısına atanmış Facebook sayfası yok")
+    istenen = os.environ.get("SAYFA_ADI", "Gezio Bilet")
+    return next((s for s in sayfalar if s["name"] == istenen), sayfalar[0])
+
+def instagram(sayfa, resimler, metin, ortak):
+    ig = (sayfa.get("instagram_business_account") or {}).get("id")
+    if not ig: raise RuntimeError("Sayfaya bağlı Instagram hesabı bulunamadı")
+    tok = sayfa["access_token"]
+    cocuklar = []
+    for u in resimler:
+        c = istek(f"{G}/{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})
+        cocuklar.append(c["id"])
+    for c in cocuklar: bekle_hazir(f"{G}/{c}", tok)
+    veri = {"media_type": "CAROUSEL", "children": ",".join(cocuklar), "caption": metin, "access_token": tok}
+    if ortak: veri["collaborators"] = json.dumps([ortak])
+    try:
+        ust = istek(f"{G}/{ig}/media", veri)
+    except RuntimeError as e:
+        if ortak:
+            print("Ortak çalışan eklenemedi, ortaksız deneniyor:", e)
+            veri.pop("collaborators"); ust = istek(f"{G}/{ig}/media", veri)
+        else: raise
+    bekle_hazir(f"{G}/{ust['id']}", tok)
+    yayin = istek(f"{G}/{ig}/media_publish", {"creation_id": ust["id"], "access_token": tok})
+    link = istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
+    return link
+
+def facebook(sayfa, resimler, metin):
+    tok, pid = sayfa["access_token"], sayfa["id"]
+    ekler = []
+    for u in resimler:
+        f = istek(f"{G}/{pid}/photos", {"url": u, "published": "false", "access_token": tok})
+        ekler.append({"media_fbid": f["id"]})
+    veri = {"message": metin, "access_token": tok}
+    for i, e in enumerate(ekler): veri[f"attached_media[{i}]"] = json.dumps(e)
+    g = istek(f"{G}/{pid}/feed", veri)
+    return f"https://www.facebook.com/{g['id']}"
+
+def threads(token, resimler, metin):
+    cocuklar = []
+    for u in resimler:
+        c = istek(f"{T}/me/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true", "access_token": token})
+        cocuklar.append(c["id"])
+    time.sleep(10)
+    ust = istek(f"{T}/me/threads", {"media_type": "CAROUSEL", "children": ",".join(cocuklar), "text": metin[:500], "access_token": token})
+    time.sleep(10)
+    y = istek(f"{T}/me/threads_publish", {"creation_id": ust["id"], "access_token": token})
+    return istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
+
+def main(yol):
+    V = json.load(open(yol, encoding="utf-8"))
+    kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
+    resimler = gorseller(kimlik)
+    sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M"), "linkler": {}, "hatalar": {}}
+    meta = os.environ.get("META_TOKEN", "")
+    sayfa = None
+    if meta and ({"instagram", "facebook"} & set(hedefler)):
+        try: sayfa = sayfa_bilgisi(meta)
+        except Exception as e: sonuc["hatalar"]["meta"] = str(e)
+    if "instagram" in hedefler:
+        try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], V.get("ortak", "geziotatil")) if sayfa else None
+        except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
+    if "facebook" in hedefler:
+        try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
+        except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
+    if "threads" in hedefler:
+        tt = os.environ.get("THREADS_TOKEN", "")
+        if tt:
+            try: sonuc["linkler"]["threads"] = threads(tt, resimler, V.get("threads") or V["ig"])
+            except Exception as e: sonuc["hatalar"]["threads"] = str(e)
+        else: sonuc["hatalar"]["threads"] = "THREADS_TOKEN tanımlı değil"
+    print(json.dumps(sonuc, ensure_ascii=False, indent=1))
+    hedef = KOK / "docs" / kimlik / "paylasim.json"
+    json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not sonuc["linkler"] or not any(sonuc["linkler"].values()): sys.exit(1)
+
+if __name__ == "__main__":
+    main(sys.argv[1])
