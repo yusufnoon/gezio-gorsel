@@ -93,6 +93,13 @@ def main(yol):
             print("Sayfa:", s["name"], "| Instagram:", (s.get("instagram_business_account") or {}).get("username"))
         izin = istek(f"{G}/me/permissions?" + urllib.parse.urlencode({"access_token": meta}))
         print("İzinler:", [p["permission"] for p in izin.get("data", []) if p.get("status") == "granted"])
+        tt = os.environ.get("THREADS_TOKEN", "")
+        if tt:
+            try:
+                th = istek("https://graph.threads.net/v1.0/me?" + urllib.parse.urlencode({"fields": "id,username", "access_token": tt}))
+                print("Threads hesabı:", th.get("username"))
+            except Exception as e:
+                print("Threads hatası:", str(e)[:300])
         return
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
