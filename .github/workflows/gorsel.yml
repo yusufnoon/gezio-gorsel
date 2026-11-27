@@ -20,7 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Kurulum
         run: |
-          pip install playwright==1.48.0
+          pip install playwright==1.48.0 pillow
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python -m playwright install --with-deps chromium
       - name: Slaytlari uret
         env:
@@ -29,6 +30,7 @@ jobs:
         run: |
           printf '%s' "$VERI" > /tmp/veri.json
           python uret.py /tmp/veri.json
+          python reels.py "$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")" || echo "Reels üretilemedi (slaytlar hazır)"
       - name: Kaydet
         run: |
           git config user.name "gezio-bot"

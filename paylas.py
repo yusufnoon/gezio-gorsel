@@ -61,6 +61,23 @@ def instagram(sayfa, resimler, metin, ortak):
     link = istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
     return link
 
+def instagram_reel(sayfa, video_url, metin, ortak):
+    """Aynı gönderinin Reels videosunu paylaşır. Akışa ikinci kez düşmesin diye share_to_feed=false:
+    Reels sekmesinde ve Keşfet'te görünür, profil ızgarasını kalabalıklaştırmaz."""
+    ig = (sayfa.get("instagram_business_account") or {}).get("id")
+    tok = sayfa["access_token"]
+    veri = {"media_type": "REELS", "video_url": video_url, "caption": metin, "share_to_feed": "false", "access_token": tok}
+    if ortak: veri["collaborators"] = json.dumps([ortak])
+    try:
+        k = istek(f"{G}/{ig}/media", veri)
+    except RuntimeError as e:
+        if not ortak: raise
+        print("Reels ortak çalışan eklenemedi, ortaksız deneniyor:", e)
+        veri.pop("collaborators"); k = istek(f"{G}/{ig}/media", veri)
+    bekle_hazir(f"{G}/{k['id']}", tok, deneme=60)
+    yayin = istek(f"{G}/{ig}/media_publish", {"creation_id": k["id"], "access_token": tok})
+    return istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
+
 def facebook(sayfa, resimler, metin):
     tok, pid = sayfa["access_token"], sayfa["id"]
     ekler = []
@@ -112,6 +129,11 @@ def main(yol):
     if "instagram" in hedefler:
         try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], V.get("ortak", "geziotatil")) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
+    reel = KOK / "docs" / kimlik / "reel.mp4"
+    if "instagram" in hedefler and V.get("reels", True) and reel.exists() and sayfa:
+        taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
+        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/reel.mp4", V["ig"], V.get("ortak", "geziotatil"))
+        except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
         except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
