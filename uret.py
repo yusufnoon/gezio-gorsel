@@ -1,5 +1,6 @@
 """Gezio görsel fabrikası: veri.json -> docs/<kimlik>/1..4.jpg
-Kullanım: python uret.py veri.json   (PIXABAY_KEY ortam değişkeni gerekli)"""
+Kullanım: python uret.py veri.json
+veri.foto ve yerler[].foto değerleri doğrudan fotoğraf linki (Apps Script Pixabay'den bulur) ya da arama metni olabilir (PIXABAY_KEY gerekir)."""
 import json, os, re, sys, asyncio, urllib.parse, urllib.request, pathlib, shutil
 KOK = pathlib.Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0 GezioGorsel"}
@@ -44,7 +45,9 @@ def main(yol):
         if not q: continue
         try:
             url = None
-            for s in range(sira, sira + 5):
+            if str(q).startswith("http"):
+                url = q
+            for s in ([] if url else range(sira, sira + 5)):
                 url = pixabay(q, s)
                 if url and url not in kullanilan: break
             if not url: continue
