@@ -121,5 +121,26 @@
    "metin": "Bunu birlikte gideceğin kişiye gönder.",
    "video": "snowy forest night"
   }
+ },
+ "reels_metin": {
+  "kanca": {
+   "baslik": "Noel Baba'nın gerçek bir evi var.",
+   "alt": "Ve bu kış oraya gidebilirsin."
+  },
+  "yerler": [
+   "Noel Baba'yla tanış, kutup postanesinden sevdiklerine kart gönder.",
+   "Yerdeki çizgiyi geçtiğin an, resmen Kuzey Kutup Dairesi'ndesin.",
+   "Laponya'nın buzla şekillenen hikâyesi, tek bir çatı altında.",
+   "Şehrin tepesinden, şansın varsa kuzey ışıkları.",
+   "Husky'lerin çektiği kızakla, karlı ormanın tam içinden."
+  ],
+  "kolaj": {
+   "baslik": "Hangisi senin favorin?",
+   "alt": "Numarasını yorumlara bırak."
+  },
+  "kapanis": {
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "alt": "Bilet ve otel linkleri WhatsApp kanalımızda."
+  }
  }
 }
