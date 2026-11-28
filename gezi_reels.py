@@ -211,6 +211,13 @@ class Altyazi:
             ara = (kelimeler[i + 1][0] - s) if not son_kelime else 0
             if len(par) >= 3 or son_kelime or ara > 0.25 or re.search(r"[.,!?]$", k):
                 self.parcalar.append(par); par = []
+        birlesik = []   # tek kalan kelimeyi (ör. "lira") öncekiyle birleştir
+        for par in self.parcalar:
+            if birlesik and len(par) == 1 and not re.search(r"[.,!?]$", birlesik[-1][-1][2]) \
+                    and len(" ".join(k for _, _, k in birlesik[-1] + par)) <= 24:
+                birlesik[-1] = birlesik[-1] + par
+            else: birlesik.append(par)
+        self.parcalar = birlesik
         self.bas = [p[0][0] for p in self.parcalar]
     def ciz(self, kare, t):
         idx = None
@@ -237,6 +244,21 @@ class Altyazi:
             x += d0.textlength(k, font=f) + bos
         return img
 
+def sikistir(kelimeler, sure, en_fazla=0.32):
+    """Cümle aralarındaki uzun sessizlikleri kısaltır (tempo). Döner: korunan ses aralıkları ve kaydırılmış kelime zamanları."""
+    if not kelimeler: return [(0, sure)], []
+    kes = []   # (başla, bitir) çıkarılacak aralıklar
+    for (b1, s1, _), (b2, s2, _) in zip(kelimeler, kelimeler[1:]):
+        if b2 - s1 > en_fazla: kes.append((s1 + en_fazla / 2, b2 - en_fazla / 2))
+    son = min(sure, kelimeler[-1][1] + 0.25)
+    parcalar, a = [], max(0.0, kelimeler[0][0] - 0.05)
+    for k1, k2 in kes: parcalar.append((a, k1)); a = k2
+    parcalar.append((a, son))
+    def kaydir(t):
+        cikan = sum(k2 - k1 for k1, k2 in kes if k2 <= t) + max(0.0, kelimeler[0][0] - 0.05)
+        return t - cikan
+    return parcalar, [[kaydir(b), kaydir(s), k] for b, s, k in kelimeler]
+
 # ---------------- sahneler ----------------
 class Sahne2:
     def __init__(self, sure, kaynak, ogeler=(), altyazi=None, karart=0, ozel=None, cubuk=None, sonra=None, golge=True):
@@ -254,8 +276,10 @@ def sahneler(V, fotolar, plan, gk, ses):
     def sure_ve_ses(ad, en_az, ek=0.0):
         s = P.get(ad, {}); x = (s.get("ses") or {}).get(ses)
         if not x: return en_az, None
-        ses_parcalari.append((sum(z.sure for z in S) + ON, gk / x["dosya"]))
-        return max(en_az, ON + x["sure"] + ARKA + ek), Altyazi(x["kelimeler"], ON)
+        parcalar, kel = sikistir(x["kelimeler"], x["sure"])
+        ses_parcalari.append((sum(z.sure for z in S) + ON, gk / x["dosya"], parcalar))
+        konus = kel[-1][1] if kel else x["sure"]
+        return max(en_az, ON + konus + ARKA + ek), Altyazi(kel, ON)
 
     def kaynak(ad, foto, yon=1, z=(1.0, 1.12)):
         v = P.get(ad, {}).get("video")
@@ -397,13 +421,19 @@ def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
         ff.stdin.close(); ff.wait()
         if ff.returncode: raise SystemExit("ffmpeg hatası (görüntü)")
         girdiler, filtre = [], []
-        for j, (t0, dosya) in enumerate(parcalar):
+        for j, (t0, dosya, araliklar) in enumerate(parcalar):
             girdiler += ["-i", str(dosya)]; ms = int(t0 * 1000)
-            filtre.append(f"[{j + 1}:a]aresample=44100,adelay={ms}|{ms},volume=1.6[a{j}]")
+            kesit = "".join(f"[{j}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[k{j}_{m}];" for m, (a, b) in enumerate(araliklar))
+            filtre.append(kesit + "".join(f"[k{j}_{m}]" for m in range(len(araliklar))) +
+                          f"concat=n={len(araliklar)}:v=0:a=1,aresample=44100,adelay={ms}|{ms},volume=1.6[a{j}]")
         filtre.append("".join(f"[a{j}]" for j in range(len(parcalar))) + f"amix=inputs={len(parcalar)}:normalize=0,apad[ses]")
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sessiz)] + girdiler +
-                           ["-filter_complex", ";".join(filtre), "-map", "0:v", "-map", "[ses]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+        sesdosya = klasor / "_gezi_ses.wav"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + girdiler + ["-filter_complex", ";".join(filtre), "-map", "[ses]",
+                            "-t", f"{toplam:.2f}", str(sesdosya)])
+        if r.returncode == 0:
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sessiz), "-i", str(sesdosya), "-map", "0:v", "-map", "1:a",
+                                "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart", str(gecici)])
+        sesdosya.unlink(missing_ok=True)
         sessiz.unlink(missing_ok=True)
         if r.returncode: raise SystemExit("ffmpeg hatası (ses)")
         gecici.replace(klasor / ad)
