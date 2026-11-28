@@ -82,5 +82,44 @@
   "bilet": "https://pixabay.com/get/g47f3a275a24ca7e41798568a85f5c86edccca9eaa2fec472f909b2e7d17439bc40bcb90c06dbb1e7cd897d7b9b81cb2131052b52b6f9be8995b838013be03d13_1280.jpg",
   "otel": "https://pixabay.com/get/g8fd3fcc5ab406008a229345c5865bd0bbb4be8de3c0b1c566539230613d84958981ac6efe732c53c64df34f58f0419f95c085e43a1005e12abe1ca2242b2f879_1280.jpg",
   "kapanis": "https://pixabay.com/get/gc204f55ff7de6c2d5ca628bd7de71b0e4665050bac3bcacf34cd3ecf3a5afb440714b35b9212c5ac1f24790c8864fc769035df171530e9bdc7182db4d43affa7_1280.jpg"
+ },
+ "seslendirme": {
+  "kanca": {
+   "metin": "Noel Baba'nın gerçek bir evi var. Ve oraya 18.450 liraya gidebilirsin.",
+   "video": "santa claus village"
+  },
+  "bilet": {
+   "metin": "İstanbul'dan Rovaniemi'ye gidiş-dönüş, 18.450 lira. Normalde 31 bin.",
+   "video": "northern lights"
+  },
+  "yerler": [
+   {
+    "metin": "İlk durak Noel Baba Köyü. Noel Baba'yla tanış, kutup postanesinden kart at.",
+    "video": "santa claus"
+   },
+   {
+    "metin": "Köyün tam ortasından Kutup Dairesi geçiyor. Tek adımda kutup bölgesindesin.",
+    "video": "reindeer snow"
+   },
+   {
+    "metin": "Arktikum'da Laponya'nın buzlu hayatını keşfet.",
+    "video": "lapland winter"
+   },
+   {
+    "metin": "Akşam Ounasvaara tepesine çık. Şansın varsa kuzey ışıkları tam tepende.",
+    "video": "aurora borealis"
+   },
+   {
+    "metin": "Ve husky safarisi. Köpek kızağıyla karlı ormanın içinden geçiyorsun.",
+    "video": "husky sled"
+   }
+  ],
+  "kolaj": {
+   "metin": "Sen hangisini seçerdin? Numarasını yorumlara yaz."
+  },
+  "kapanis": {
+   "metin": "Bunu birlikte gideceğin kişiye gönder. Bilet ve otel linkleri WhatsApp kanalımızda.",
+   "video": "snowy forest night"
+  }
  }
 }
