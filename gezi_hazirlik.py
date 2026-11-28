@@ -6,7 +6,7 @@ import asyncio, json, os, re, sys, subprocess, urllib.parse, urllib.request
 from uret import indir, KOK, UA
 
 SESLER = {"Emel": "tr-TR-EmelNeural", "Ahmet": "tr-TR-AhmetNeural"}
-HIZ = "+8%"
+HIZ = "+12%"
 
 def okunus(fiyat):
     """'18.450' -> '18.450 lira' (TTS Türkçe okuyor)."""
@@ -20,7 +20,7 @@ def kalip_metin(V):
     s = {"kanca": {"metin": f"{ya} {okunus(V.get('fiyat'))}ya gidebileceğini biliyor muydun?"},
          "bilet": {"metin": f"İstanbul'dan {ya} {yon} {okunus(V.get('fiyat'))}." + (f" Normalde {okunus(V.get('normal'))}." if V.get("normal") else "")},
          "yerler": [], "kolaj": {"metin": "Sen hangisini seçerdin? Numarasını yorumlara yaz."},
-         "kapanis": {"metin": "Bunu birlikte gideceğin kişiye gönder. Bilet ve otel linkleri WhatsApp kanalımızda."}}
+         "kapanis": {"metin": "Bunu birlikte gideceğin kişiye gönder."}}
     for y in Y:
         nt = " ".join(str(y.get("not", "")).split())
         s["yerler"].append({"metin": f"{y['ad']}. {nt}." if nt else f"{y['ad']}."})
@@ -28,7 +28,8 @@ def kalip_metin(V):
 
 def pixabay_video(sorgu, kullanilan, en_az=4):
     key = os.environ.get("PIXABAY_KEY", "")
-    if not key or not sorgu: return None
+    if not sorgu: return None
+    if not key: print("PIXABAY_KEY tanımlı değil, video aranamadı"); return None
     q = {"key": key, "q": sorgu, "per_page": 20, "safesearch": "true", "order": "popular"}
     hits = json.load(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(q), headers=UA), timeout=30)).get("hits", [])
     for h in hits:

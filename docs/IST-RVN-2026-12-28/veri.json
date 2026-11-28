@@ -85,40 +85,40 @@
  },
  "seslendirme": {
   "kanca": {
-   "metin": "Noel Baba'nın gerçek bir evi var. Ve oraya 18.450 liraya gidebilirsin.",
+   "metin": "Noel Baba'nın gerçek bir evi var. Gitmek ister misin?",
    "video": "santa claus village"
   },
   "bilet": {
-   "metin": "İstanbul'dan Rovaniemi'ye gidiş-dönüş, 18.450 lira. Normalde 31 bin.",
+   "metin": "Gidiş-dönüş bilet 18.450 lira. Normalde 31 bin.",
    "video": "northern lights"
   },
   "yerler": [
    {
-    "metin": "İlk durak Noel Baba Köyü. Noel Baba'yla tanış, kutup postanesinden kart at.",
+    "metin": "Noel Baba'yla tanış, kutup postanesinden kart at.",
     "video": "santa claus"
    },
    {
-    "metin": "Köyün tam ortasından Kutup Dairesi geçiyor. Tek adımda kutup bölgesindesin.",
+    "metin": "Kutup Dairesi'nin üstünde dur. Tek adımda kutuptasın.",
     "video": "reindeer snow"
    },
    {
-    "metin": "Arktikum'da Laponya'nın buzlu hayatını keşfet.",
+    "metin": "Arktikum'da Laponya'yı keşfet.",
     "video": "lapland winter"
    },
    {
-    "metin": "Akşam Ounasvaara tepesine çık. Şansın varsa kuzey ışıkları tam tepende.",
+    "metin": "Ounasvaara'dan kuzey ışıklarını izle.",
     "video": "aurora borealis"
    },
    {
-    "metin": "Ve husky safarisi. Köpek kızağıyla karlı ormanın içinden geçiyorsun.",
+    "metin": "Husky'lerle karlı ormanda kızak sür.",
     "video": "husky sled"
    }
   ],
   "kolaj": {
-   "metin": "Sen hangisini seçerdin? Numarasını yorumlara yaz."
+   "metin": "Hangisini seçerdin? Yorumlara yaz."
   },
   "kapanis": {
-   "metin": "Bunu birlikte gideceğin kişiye gönder. Bilet ve otel linkleri WhatsApp kanalımızda.",
+   "metin": "Bunu birlikte gideceğin kişiye gönder.",
    "video": "snowy forest night"
   }
  }

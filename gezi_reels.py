@@ -164,125 +164,201 @@ def ortala(spec, y0):
         y += b; sonuc.append(Oge(img, (W - img.width) // 2, y, t0)); y += img.height - 30
     return sonuc
 
-def sahneler(V, fotolar):
-    S = []
-    sehir = V.get("varis", "")
-    Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:5]
-    n = len(Y)
+# ---------------- arka plan kaynakları ----------------
+class VideoKaynak:
+    """Pixabay videosunu 1080x1920'ye kırpıp kare kare verir; biterse başa sarar."""
+    def __init__(self, yol, sure):
+        uz = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(yol)],
+                                  capture_output=True, text=True).stdout.strip() or 0)
+        bas = min(1.0, max(0.0, uz - sure - 0.1))
+        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-ss", f"{bas:.2f}", "-i", str(yol), "-t", f"{sure + 0.5:.2f}",
+                                   "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.son = None
+    def kare(self, p):
+        b = self.p.stdout.read(W * H * 3)
+        if len(b) == W * H * 3: self.son = Image.frombytes("RGB", (W, H), b)
+        return self.son or Image.new("RGB", (W, H), LACI)
+    def kapat(self):
+        try: self.p.kill()
+        except Exception: pass
 
-    # 1) Kanca: en etkileyici yer (listenin ilki) + soru, ilk karede ekranda
-    kanca_foto = "yer0" if "yer0" in fotolar else "bilet"
-    S.append(Sahne(2.4, kanca_foto, ust_ust([
-        (yazi("Buraya gitmek", FB, 132), 0.0, 0),
-        (yazi("ister misin?", FB, 132, TURUNCU), 0.12, -44),
-        (yazi(f"{Y[0]['ad']} · {sehir}", FN, 50, KREM), 0.45, -18),
-    ], ALT), yon=1, z=(1.0, 1.16)))
+class FotoKaynak:
+    def __init__(self, bf, yon=1, z=(1.0, 1.12)): self.bf, self.yon, self.z = bf, yon, z
+    def kare(self, p): return yavas_kare(self.bf, p, self.yon, *self.z)
+    def kapat(self): pass
 
-    # 2) Bilet: fiyat normalden aşağı sayarak iner
+def video_karesi(yol, oran=0.4):
+    """Videonun ortalarından tek kare (polaroid için)."""
+    uz = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(yol)],
+                              capture_output=True, text=True).stdout.strip() or 0)
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{uz * oran:.2f}", "-i", str(yol), "-frames:v", "1",
+                        "-vf", "scale=1080:-2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    h = len(b) // (1080 * 3)
+    return Image.frombytes("RGB", (1080, h), b[:1080 * 3 * h]) if h else None
+
+# ---------------- altyazı ----------------
+def kelime_temiz(k): return k.strip()
+
+class Altyazi:
+    """Seslendirmeyle eş zamanlı, 1-3 kelimelik büyük altyazı; o an söylenen kelime turuncu."""
+    def __init__(self, kelimeler, ofset, y=1230):
+        self.y, self.parcalar, self.onbellek = y, [], {}
+        par = []
+        for i, (b, s, k) in enumerate(kelimeler):
+            par.append((b + ofset, s + ofset, kelime_temiz(k)))
+            son_kelime = i == len(kelimeler) - 1
+            ara = (kelimeler[i + 1][0] - s) if not son_kelime else 0
+            if len(par) >= 3 or son_kelime or ara > 0.25 or re.search(r"[.,!?]$", k):
+                self.parcalar.append(par); par = []
+        self.bas = [p[0][0] for p in self.parcalar]
+    def ciz(self, kare, t):
+        idx = None
+        for i, b in enumerate(self.bas):
+            son = self.bas[i + 1] if i + 1 < len(self.bas) else self.parcalar[i][-1][1] + 0.4
+            if b <= t < son: idx = i; break
+        if idx is None: return
+        par = self.parcalar[idx]
+        aktif = max([j for j, (b, s, k) in enumerate(par) if b <= t] or [0])
+        img = self.onbellek.get((idx, aktif))
+        if img is None: img = self.onbellek[(idx, aktif)] = self._ciz(par, aktif)
+        p = min(1, (t - self.bas[idx]) / 0.12); z = 0.86 + 0.14 * ease(p)
+        im = img if z >= 0.999 else img.resize((int(img.width * z), int(img.height * z)), Image.BILINEAR)
+        kare.alpha_composite(im, (int((W - im.width) / 2), int(self.y - im.height / 2)))
+    def _ciz(self, par, aktif):
+        boy = 104; f = yaziTipi(FB, boy); d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        kel = [k for _, _, k in par]; bos = d0.textlength(" ", font=f)
+        while sum(d0.textlength(k, font=f) for k in kel) + bos * (len(kel) - 1) > W - 140 and boy > 50:
+            boy -= 6; f = yaziTipi(FB, boy); bos = d0.textlength(" ", font=f)
+        gen = int(sum(d0.textlength(k, font=f) for k in kel) + bos * (len(kel) - 1)) + 60
+        img = Image.new("RGBA", (gen, int(boy * 1.5) + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img); x = 30
+        for j, k in enumerate(kel):
+            d.text((x, 20), k, font=f, fill=TURUNCU if j == aktif else (255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0))
+            x += d0.textlength(k, font=f) + bos
+        return img
+
+# ---------------- sahneler ----------------
+class Sahne2:
+    def __init__(self, sure, kaynak, ogeler=(), altyazi=None, karart=0, ozel=None, cubuk=None, sonra=None, golge=True):
+        self.sure, self.kaynak, self.ogeler, self.altyazi = sure, kaynak, list(ogeler), altyazi
+        self.karart, self.ozel, self.cubuk, self.sonra, self.golge = karart, ozel, cubuk, sonra, golge
+
+ON, ARKA = 0.12, 0.30   # seslendirme sahneye ON sn sonra başlar, bitince ARKA sn daha durur
+
+def sahneler(V, fotolar, plan, gk, ses):
+    """plan: gezi_hazirlik.py çıktısı. Her sahnenin süresi kendi seslendirmesine göre."""
+    S, ses_parcalari = [], []
+    sehir = V.get("varis", ""); Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:5]; n = len(Y)
+    P = {s["ad"]: s for s in plan["sahneler"]}
+
+    def sure_ve_ses(ad, en_az, ek=0.0):
+        s = P.get(ad, {}); x = (s.get("ses") or {}).get(ses)
+        if not x: return en_az, None
+        ses_parcalari.append((sum(z.sure for z in S) + ON, gk / x["dosya"]))
+        return max(en_az, ON + x["sure"] + ARKA + ek), Altyazi(x["kelimeler"], ON)
+
+    def kaynak(ad, foto, yon=1, z=(1.0, 1.12)):
+        v = P.get(ad, {}).get("video")
+        return ("video", gk / v) if v else ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
+
+    # 1) Kanca
+    sure, alt = sure_ve_ses("kanca", 2.0)
+    ulke = str(V.get("ulke", ""))
+    ust = hap(f"{buyuk(sehir)}" + (f" · {ulke}" if ulke else ""), LACI + (190,), boy=40)
+    S.append(Sahne2(sure, kaynak("kanca", "yer0", 1, (1.0, 1.16)), [Oge(ust, (W - ust.width) // 2, 200, 0.0, kayma=0)], alt))
+
+    # 2) Bilet
+    sure, alt = sure_ve_ses("bilet", 3.0)
     try:
         fiyat_s = float(str(V.get("fiyat", "")).replace(".", "")); normal_s = float(str(V.get("normal", "")).replace(".", ""))
-    except ValueError:
-        fiyat_s = normal_s = 0
-    fiyat_img = yazi(f"{V.get('fiyat', '')} TL", FB, 180, TURUNCU)
-    fiyat_oge = [(yazi(f"{V.get('kalkis', '')} – {sehir}", FN, 54), 0.05, 0),
-                 (fiyat_img, 0.15, -36)]
-    alt = " · ".join(x for x in [str(V.get("yon", "")), tarihler(V)] if x)
-    if alt: fiyat_oge.append((yazi(alt, FN, 50), 0.9, -24))
+    except ValueError: fiyat_s = normal_s = 0
+    oge = [(hap("BİLET", TURUNCU + (255,), boy=40), 0.0, 0), (yazi(f"{V.get('kalkis', '')} – {sehir}", FN, 54), 0.05, 0),
+           (yazi(f"{V.get('fiyat', '')} TL", FB, 180, TURUNCU), 0.15, -36)]
+    altb = " · ".join(x for x in [str(V.get("yon", "")), tarihler(V)] if x)
+    if altb: oge.append((yazi(altb, FN, 50), 0.9, -24))
     if normal_s > fiyat_s > 0:
-        fiyat_oge.append((ustu_cizili(f"Normalde ~{V['normal']} TL"), 1.15, -6))
+        oge.append((ustu_cizili(f"Normalde ~{V['normal']} TL"), 1.15, -6))
         yuzde = round((1 - fiyat_s / normal_s) * 100)
-        if yuzde > 0: fiyat_oge.append((hap(f"%{yuzde} DAHA UCUZ", YESIL + (255,), boy=50), 1.4, -10))
-    ogeler = ust_ust([(hap("BİLET", TURUNCU + (255,), boy=40), 0.0, 0)] + fiyat_oge, ALT)
-    if normal_s > fiyat_s > 0:   # fiyat yazısı yerine sayaç
+        if yuzde > 0: oge.append((hap(f"%{yuzde} DAHA UCUZ", YESIL + (255,), boy=50), 1.4, -10))
+    ogeler = ust_ust(oge, 1060)
+    if normal_s > fiyat_s > 0:
         sabit = ogeler[2]; ogeler[2] = Sayac(sabit.x, sabit.y, 0.15, 0.95, normal_s, fiyat_s)
-    S.append(Sahne(3.2, "kapanis" if "kapanis" in fotolar else "bilet", ogeler, yon=-1, karart=90))
+    S.append(Sahne2(sure, kaynak("bilet", "kapanis", -1), ogeler, alt, karart=70))
 
-    # 3) Yerler: yavaş, tek tek
+    # 3) Yerler
     for i, y in enumerate(Y):
-        nt = " ".join(str(y.get("not", "")).split())
-        bas = [(hap("GİDERSEN ŞUNLARI KAÇIRMA", LACI + (200,), boy=36), 0.05, 0)] if i == 0 else []
-        oge = ust_ust(bas + [(rozet(i + 1), 0.15, 0 if not bas else -6), (yazi(y["ad"], FB, 124), 0.3, -16)]
-                      + ([(yazi(nt, FN, 50, KREM), 0.55, -14)] if nt else [])
-                      + [(eklendi_hap(), 1.6, 4)], ALT)
-        S.append(Sahne(YER_SURE, f"yer{i}", oge, yon=-1 if i % 2 == 0 else 1, cubuk=(i, n)))
+        sure, alt = sure_ve_ses(f"yer{i}", 2.4)
+        ust = [Oge(rozet(i + 1), SOL - 20, 160, 0.05, kayma=30), Oge(yazi(y["ad"], FB, 100), SOL - 30, 270, 0.12, kayma=30)]
+        S.append(Sahne2(sure, kaynak(f"yer{i}", f"yer{i}", -1 if i % 2 == 0 else 1), ust, alt, cubuk=(i, n)))
 
-    # 4) Polaroid kolajı
+    # 4) Kolaj (polaroidler videolardan alınan karelerle)
+    sure, _ = sure_ve_ses("kolaj", 3.6, ek=0.6)
+    kaynaklar = dict(fotolar)
+    for i in range(n):
+        v = P.get(f"yer{i}", {}).get("video")
+        if v:
+            k = video_karesi(gk / v)
+            if k: kaynaklar[f"yer{i}"] = k
     arka = fotolar["bilet"].resize((W // 6, H // 6)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR).crop((0, 0, W, H)).convert("RGBA")
     arka.alpha_composite(Image.new("RGBA", (W, H), LACI + (150,)))
-    baslik = ortala([(yazi("Hangisi senin favorin?", FB, 96), 0.0, 0),
-                     (yazi("Numarasını yorumlara yaz", FN, 50, TURUNCU), 0.15, -6)], 150)
-    S.append(Sahne(4.0, None, baslik, ozel=kolaj_cizici(fotolar, Y, arka)))
+    baslik = ortala([(yazi("Hangisi senin favorin?", FB, 96), 0.0, 0), (yazi("Numarasını yorumlara yaz", FN, 50, TURUNCU), 0.15, -6)], 150)
+    S.append(Sahne2(sure, None, baslik, None, ozel=kolaj_cizici(kaynaklar, Y, arka)))
 
-    # 5) Gönder çağrısı
+    # 5) Kapanış
+    sure, _ = sure_ve_ses("kapanis", 3.3, ek=0.8)
     logo = Image.open(KOK / "sablon/logo/gezio_tatil_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((560, 300))
     u = ucak(150)
     cagri = [Oge(logo, (W - logo.width) // 2, 330, 0.05, kayma=40)]
-    cagri += ortala([(yazi("Bunu birlikte", FB, 104), 0.35, 0),
-                     (yazi("gideceğin kişiye", FB, 104, TURUNCU), 0.5, -20),
-                     (yazi("gönder", FB, 104, TURUNCU), 0.65, -20),
-                     (yazi("Bilet + otel linkleri WhatsApp kanalımızda", FN, 44), 1.2, 40),
-                     (hap("@geziotatil  ·  @geziobilet", (255, 255, 255, 50), boy=40), 1.45, 0)], 620)
+    cagri += ortala([(yazi("Bunu birlikte", FB, 104), 0.2, 0), (yazi("gideceğin kişiye", FB, 104, TURUNCU), 0.35, -20),
+                     (yazi("gönder", FB, 104, TURUNCU), 0.5, -20),
+                     (yazi("Bilet + otel linkleri WhatsApp kanalımızda", FN, 44), 1.6, 40),
+                     (hap("@geziotatil  ·  @geziobilet", (255, 255, 255, 50), boy=40), 1.8, 0)], 620)
     def ucak_ciz(kare, t):
-        p = ease((t - 0.9) / 0.5)
+        p = ease((t - 0.8) / 0.5)
         if p <= 0: return
         dy = math.sin(t * 4) * 10; im = u.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * p)))
         kare.alpha_composite(im, (int((W - u.width) / 2 + 30 * (1 - p)), int(1240 + dy - 30 * (1 - p))))
-    S.append(Sahne(3.3, "otel" if "otel" in fotolar else "bilet", cagri, karart=150, ozel=None, cubuk=None))
-    S[-1].sonra = ucak_ciz
-    return S
-
-# ---------------- müzik ----------------
-def muzik(yol, sure, bpm=96):
-    """Yumuşak, neşeli telifsiz fon: ped + hafif ritim + çan sesi arpej (sekizlik)."""
-    sr = 44100; vurus = 60 / bpm; sekiz = vurus / 2; n = int(sr * sure)
-    akor = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
-    rnd = random.Random(11); gurultu = [rnd.uniform(-1, 1) for _ in range(4096)]
-    tablo = [math.sin(2 * math.pi * i / 4096) for i in range(4096)]
-    sn = lambda f, t: tablo[int(f * t * 4096) % 4096]
-    veri = bytearray()
-    for i in range(n):
-        t = i / sr; v = t % vurus; a = akor[int(t / (vurus * 4)) % 4]
-        ped = sum(sn(f, t) for f in a) * 0.5
-        k = int(t / sekiz); e = t - k * sekiz
-        nota = a[(0, 1, 2, 1)[k % 4]] * 2
-        can = (sn(nota, t) + 0.35 * sn(nota * 2.01, t)) * math.exp(-e * 7)
-        kick = sn(50 + 60 * math.exp(-v * 25), v) * math.exp(-v * 10) if int(t / vurus) % 2 == 0 else 0
-        hat = gurultu[i % 4096] * math.exp(-((t + vurus / 2) % vurus) * 70) * 0.25
-        bas = sn(a[0] / 2, t) * 0.55 * math.exp(-v * 2.5)
-        genel = min(1, t / 0.6, (sure - t) / 1.2)
-        s = max(-1, min(1, (ped * 0.05 + can * 0.16 + kick * 0.2 + hat * 0.12 + bas * 0.16) * genel))
-        veri += struct.pack("<hh", int(s * 30000), int(s * 30000))
-    with wave.open(str(yol), "w") as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(bytes(veri))
+    S.append(Sahne2(sure, kaynak("kapanis", "otel", 1), cagri, None, karart=150, sonra=ucak_ciz))
+    return S, ses_parcalari
 
 # ---------------- ana akış ----------------
-def kare_uret(S, fotolar, golge):
-    """Her kareyi sırayla verir. Yer sahneleri arasında GECIS saniyelik yumuşak geçiş yapılır."""
+GECIS2 = 0.25
+
+def kare_uret(S, golge):
     onceki = None
     for si, sc in enumerate(S):
         karart = Image.new("RGBA", (W, H), LACI + (sc.karart,)) if sc.karart else None
+        k = sc.kaynak
+        src = VideoKaynak(k[1], sc.sure) if k and k[0] == "video" else (FotoKaynak(*k[1:]) if k else None)
         son = None
-        for k in range(int(round(sc.sure * FPS))):
-            t = k / FPS; p = t / sc.sure
-            if sc.foto:
-                kare = yavas_kare(fotolar.get(sc.foto, fotolar["bilet"]), p, sc.yon, *sc.z).convert("RGBA")
-                kare.alpha_composite(golge)
-            else:
-                kare = Image.new("RGBA", (W, H), LACI + (255,))
+        for fi in range(int(round(sc.sure * FPS))):
+            t = fi / FPS; p = t / sc.sure
+            kare = src.kare(p).convert("RGBA") if src else Image.new("RGBA", (W, H), LACI + (255,))
+            if src and sc.golge: kare.alpha_composite(golge)
             if karart: kare.alpha_composite(karart)
             if sc.ozel: sc.ozel(kare, t)
             if sc.cubuk: ilerleme_cubugu(kare, sc.cubuk[0], sc.cubuk[1], p)
             for o in sc.ogeler: o.ciz(kare, t)
-            if getattr(sc, "sonra", None): sc.sonra(kare, t)
+            if sc.altyazi: sc.altyazi.ciz(kare, t)
+            if sc.sonra: sc.sonra(kare, t)
             rgb = kare.convert("RGB")
-            if onceki is not None and t < GECIS:
-                rgb = Image.blend(onceki, rgb, ease(t / GECIS))
+            if onceki is not None and t < GECIS2: rgb = Image.blend(onceki, rgb, ease(t / GECIS2))
             son = rgb
             yield si, t, rgb
+        if src: src.kapat()
         onceki = son
 
-def fotograflar(foto_klasoru):
-    fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
+def golge2():
+    """Üstte isim, ortada-altta altyazı okunsun diye: üst ve alt karartma, orta açık."""
+    g = Image.new("L", (1, H))
+    for y in range(H):
+        a = 0
+        if y < 560: a = int(150 * (1 - y / 560))
+        if y > 900: a = max(a, int(170 * min(1, (y - 900) / 700)))
+        g.putpixel((0, y), a)
+    katman = Image.new("RGBA", (W, H), LACI + (0,)); katman.putalpha(g.resize((W, H))); return katman
+
+def fotograflar(fk):
     fotolar = {}
     for ad in ["bilet", "otel", "kapanis"] + [f"yer{i}" for i in range(5)]:
         p = fk / f"{ad}.jpg"
@@ -290,39 +366,51 @@ def fotograflar(foto_klasoru):
             try: fotolar[ad] = kapla(Image.open(p).convert("RGB"), 1.14)
             except Exception: pass
     if "bilet" not in fotolar: raise SystemExit("Fotoğraf yok, gezi reels üretilmedi")
+    for ad in ["otel", "kapanis"]: fotolar.setdefault(ad, fotolar["bilet"])
     return fotolar
 
-def main(kimlik, foto_klasoru=None, anlar=None):
+def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
     if V.get("tip") == "ozet" or len([y for y in (V.get("yerler") or []) if y.get("ad")]) < 3:
         print("Gezilecek yer yok (en az 3 gerekir), gezi reels üretilmedi"); return
-    fotolar = fotograflar(foto_klasoru)
-    S = sahneler(V, fotolar); toplam = sum(s.sure for s in S)
-    golge = golge_katmani()
-    if anlar:   # sadece belirli anların karelerini PNG olarak kaydet (deneme)
-        bas = 0; hedef = {}
-        for si, sc in enumerate(S):
-            for a in anlar:
-                if bas <= a < bas + sc.sure: hedef[(si, round((a - bas) * FPS))] = a
-            bas += sc.sure
-        for si, t, rgb in kare_uret(S, fotolar, golge):
-            a = hedef.get((si, round(t * FPS)))
-            if a is not None: rgb.save(klasor / f"_kare_{a:05.2f}.png"); print("kare", a)
-        return
-    ses = klasor / "_gezi_muzik.wav"; muzik(ses, toplam)
-    gecici = klasor / "_gezi_reel_tmp.mp4"; cikti = klasor / "gezi_reel.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-i", str(ses), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(gecici)], stdin=subprocess.PIPE)
-    for _, _, rgb in kare_uret(S, fotolar, golge):
-        ff.stdin.write(rgb.tobytes())
-    ff.stdin.close(); ff.wait(); ses.unlink()
-    if ff.returncode: raise SystemExit("ffmpeg hatası")
-    gecici.replace(cikti)
-    print(f"Gezi reels üretildi -> docs/{kimlik}/gezi_reel.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
+    fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
+    gk = fk / "gezi"; plan = json.load(open(gk / "plan.json", encoding="utf-8"))
+    fotolar = fotograflar(fk); golge = golge2()
+    for i, ses in enumerate(sesler or plan["sesler"]):
+        S, parcalar = sahneler(V, fotolar, plan, gk, ses); toplam = sum(s.sure for s in S)
+        if anlar:
+            bas = 0; hedef = {}
+            for si, sc in enumerate(S):
+                for a in anlar:
+                    if bas <= a < bas + sc.sure: hedef[(si, round((a - bas) * FPS))] = a
+                bas += sc.sure
+            for si, t, rgb in kare_uret(S, golge):
+                a = hedef.get((si, round(t * FPS)))
+                if a is not None: rgb.save(klasor / f"_kare_{ses}_{a:05.2f}.png")
+            print(ses, "kareler hazır, toplam", round(toplam, 1), "sn"); continue
+        ad = "gezi_reel.mp4" if i == 0 else f"gezi_reel_{ses}.mp4"
+        sessiz = klasor / "_gezi_video.mp4"; gecici = klasor / "_gezi_tmp.mp4"
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(sessiz)], stdin=subprocess.PIPE)
+        for _, _, rgb in kare_uret(S, golge): ff.stdin.write(rgb.tobytes())
+        ff.stdin.close(); ff.wait()
+        if ff.returncode: raise SystemExit("ffmpeg hatası (görüntü)")
+        girdiler, filtre = [], []
+        for j, (t0, dosya) in enumerate(parcalar):
+            girdiler += ["-i", str(dosya)]; ms = int(t0 * 1000)
+            filtre.append(f"[{j + 1}:a]aresample=44100,adelay={ms}|{ms},volume=1.6[a{j}]")
+        filtre.append("".join(f"[a{j}]" for j in range(len(parcalar))) + f"amix=inputs={len(parcalar)}:normalize=0,apad[ses]")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sessiz)] + girdiler +
+                           ["-filter_complex", ";".join(filtre), "-map", "0:v", "-map", "[ses]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+        sessiz.unlink(missing_ok=True)
+        if r.returncode: raise SystemExit("ffmpeg hatası (ses)")
+        gecici.replace(klasor / ad)
+        print(f"Gezi reels ({ses}) -> docs/{kimlik}/{ad} ({toplam:.1f} sn, {len(S)} sahne)")
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
-    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar)
+    sesler = a[a.index("--ses") + 1].split(",") if "--ses" in a else None
+    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar, sesler)
