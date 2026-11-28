@@ -1,0 +1,86 @@
+{
+ "kimlik": "IST-RVN-2026-12-28",
+ "ulke": "FİNLANDİYA",
+ "bayrak": "fi",
+ "kalkis": "İstanbul",
+ "varis": "Rovaniemi",
+ "varisDa": "Rovaniemi'de",
+ "varisYa": "Rovaniemi'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Lufthansa",
+ "fiyat": "18.450",
+ "normal": "31.200",
+ "sky": "18.450",
+ "avia": "",
+ "ucus": "28 Aralık 19:05 gidiş\n31 Aralık 18:05 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ROVANİEMİ · NOEL BABA'NIN MEMLEKETİ",
+  "tarihler": "29–31 Aralık",
+  "gece": 2,
+  "kisi": 2,
+  "enUcuz": "16.251",
+  "liste": [
+   {
+    "ad": "Motelli Rovaniemi",
+    "puan": "8,0",
+    "fiyat": "16.251",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · ekonomik oda"
+   },
+   {
+    "ad": "Cozy Studio · Noel Baba Köyü'ne 5 dk",
+    "puan": "9,7",
+    "fiyat": "19.168",
+    "eski": "27.779",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · stüdyo"
+   },
+   {
+    "ad": "Santasport Resort",
+    "puan": "8,6",
+    "fiyat": "20.001",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı + spa dahil · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Noel Baba Köyü",
+   "not": "Noel Baba ile tanış,\nkutup postanesi",
+   "foto": "https://pixabay.com/get/ge2dfed24c88b1b93c1e2f312260aad82cc91e6dea9b7b192ddd473aa243238567ecb60e477107515f0f2c21c4c7431cd221b907a58ec4249e8327632e0bbae28_1280.jpg"
+  },
+  {
+   "ad": "Kutup Dairesi çizgisi",
+   "not": "Köyün ortasından\ngeçen çizgide fotoğraf",
+   "foto": "https://pixabay.com/get/ge2889b1daf0d37fa0140636e683012780cc782f8ba5fe46d520ba703ed935b0b52b28f5a32ed21f20af0bccf1171bdbc4110eefb07cf8b555f5a640061c03d2c_1280.jpg"
+  },
+  {
+   "ad": "Arktikum Müzesi",
+   "not": "Laponya ve kutup\nyaşamını anlatır",
+   "foto": "https://pixabay.com/get/g2c524a43296adddc923a96bf594d21254efc6fcb4858369a60f459c13bd64cdcd5ff1cbefc3f0e72126a3be6917267e16006c9c9b4ba33f54cadb5297353af26_1280.jpg"
+  },
+  {
+   "ad": "Ounasvaara tepesi",
+   "not": "Kayak ve kuzey ışıkları\niçin manzara",
+   "foto": "https://pixabay.com/get/gb23d1ca1ec0b214183ac2348a2a9e10b5b3d05893f5bc2074409c32825135f5bc515683324f86b22fe7d10ac7cddca815d4262632685f03b97510c61b937937e_1280.jpg"
+  },
+  {
+   "ad": "Husky safarisi",
+   "not": "Köpek kızağıyla\nkarlı ormanlarda tur",
+   "foto": "https://pixabay.com/get/g9cf7eb3793a3cb8c8261908644f5468cbfeb38b267a6031d69095fcc7b4fba07c006281c4fdc37e110e9735c31ca247ed74d23317894561365b1de0572e0426c_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g47f3a275a24ca7e41798568a85f5c86edccca9eaa2fec472f909b2e7d17439bc40bcb90c06dbb1e7cd897d7b9b81cb2131052b52b6f9be8995b838013be03d13_1280.jpg",
+  "otel": "https://pixabay.com/get/g8fd3fcc5ab406008a229345c5865bd0bbb4be8de3c0b1c566539230613d84958981ac6efe732c53c64df34f58f0419f95c085e43a1005e12abe1ca2242b2f879_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc204f55ff7de6c2d5ca628bd7de71b0e4665050bac3bcacf34cd3ecf3a5afb440714b35b9212c5ac1f24790c8864fc769035df171530e9bdc7182db4d43affa7_1280.jpg"
+ }
+}
