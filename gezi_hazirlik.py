@@ -30,7 +30,7 @@ def pixabay_video(sorgu, kullanilan, en_az=4):
     key = os.environ.get("PIXABAY_KEY", "")
     if not sorgu: return None
     if not key: print("PIXABAY_KEY tanımlı değil, video aranamadı"); return None
-    q = {"key": key, "q": sorgu, "per_page": 20, "safesearch": "true", "order": "popular"}
+    q = {"key": key, "q": sorgu, "per_page": 20, "safesearch": "true", "order": "popular", "video_type": "film"}
     hits = json.load(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(q), headers=UA), timeout=30)).get("hits", [])
     for h in hits:
         if h["id"] in kullanilan or h.get("duration", 0) < en_az: continue

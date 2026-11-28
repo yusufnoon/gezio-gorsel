@@ -86,7 +86,7 @@
  "seslendirme": {
   "kanca": {
    "metin": "Noel Baba'nın gerçek bir evi var. Gitmek ister misin?",
-   "video": "santa claus village"
+   "video": null
   },
   "bilet": {
    "metin": "Gidiş-dönüş bilet 18.450 lira. Normalde 31 bin.",
@@ -95,11 +95,11 @@
   "yerler": [
    {
     "metin": "Noel Baba'yla tanış, kutup postanesinden kart at.",
-    "video": "santa claus"
+    "video": null
    },
    {
     "metin": "Kutup Dairesi'nin üstünde dur. Tek adımda kutuptasın.",
-    "video": "reindeer snow"
+    "video": "reindeer"
    },
    {
     "metin": "Arktikum'da Laponya'yı keşfet.",
@@ -111,7 +111,7 @@
    },
    {
     "metin": "Husky'lerle karlı ormanda kızak sür.",
-    "video": "husky sled"
+    "video": "dog sled"
    }
   ],
   "kolaj": {
