@@ -1,0 +1,86 @@
+{
+ "kimlik": "IST-PAR-2026-12-21",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "İstanbul",
+ "varis": "Paris",
+ "varisDa": "Paris'te",
+ "varisYa": "Paris'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Transavia",
+ "fiyat": "2.571",
+ "normal": "3.900",
+ "sky": "2.571",
+ "avia": "2.726",
+ "ucus": "21 Aralık · 20:40, direkt\nİstanbul Havalimanı → Paris Orly",
+ "donus": "31 Aralık · 4.021 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "LE MARAIS · TARİHİ MERKEZ",
+  "tarihler": "21–22 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "6.750",
+  "liste": [
+   {
+    "ad": "Hôtel Bellevue et du Chariot d'Or",
+    "puan": "8,0",
+    "fiyat": "6.750",
+    "eski": "",
+    "kampanya": "",
+    "not": "Çift kişilik oda · konum 9,3"
+   },
+   {
+    "ad": "The Originals City Hotel Paix Republique",
+    "puan": "8,5",
+    "fiyat": "8.225",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · konum 9,4"
+   },
+   {
+    "ad": "Hôtel Du Vieux Saule",
+    "puan": "8,0",
+    "fiyat": "9.870",
+    "eski": "11.503",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "Superior oda · konum 9,4"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eyfel Kulesi",
+   "not": "Akşam ışık\ngösterisi",
+   "foto": "https://pixabay.com/get/gabccde2bbfa2dadb63e07202ef081938c43672bcba7b6ef5ab3e5fc9a3b6aef6eab78611da3fb14dd5ac3f06d9e83dae625181532bafa64c7e7e479896b2e20e_1280.jpg"
+  },
+  {
+   "ad": "Louvre",
+   "not": "Mona Lisa için\nerken git",
+   "foto": "https://pixabay.com/get/g600876019de1cde4c6568eb3c2568e6f7d0ab3e8d819828e7adb5f4a6198bc963dac193ad7c39396354fc3f2f51340de95936eb14f3fc9461bd5b94412d5adf6_1280.jpg"
+  },
+  {
+   "ad": "Montmartre",
+   "not": "Sacré-Cœur ve\nmanzara",
+   "foto": "https://pixabay.com/get/g9980d1230e79f127d094a1fd0f53d8cf3ac51c65aed5f06bbea40324a936dafecd856a222dabe0eb814c4d5d334e17d9cc30bb2ad791fff666e3503da1a938d6_1280.jpg"
+  },
+  {
+   "ad": "Le Marais",
+   "not": "Kafeler ve\nbutikler",
+   "foto": "https://pixabay.com/get/g6ef4b97fe48e8ccdbb1d6bffa44a3fcfac80de94be2bdf2d551c700677513cf1ed70e3a21577212245891fc8a43ebbd6185140f769ad76c7d4574a459b1cfe37_1280.jpg"
+  },
+  {
+   "ad": "Champs-Élysées",
+   "not": "Noel ışıkları",
+   "foto": "https://pixabay.com/get/g9fa4b486d11a28493f572edf97242bec0e66e33fc43a15b0d392bdd1a4df5880bd6272b9577c5f184535c14a5ead5c4dcba7c03c95fb608a657c7213f83b48bb_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g157f9422dde9a2356bd6d4e487b9d1d813ee0c3ac7b7b78f28d390199498ac322b4d602c58c824649e84efd60e49171bbb82a2dc2698a54552952fca755cfe2a_1280.jpg",
+  "otel": "https://pixabay.com/get/g52fd8415d2db0ef12187761c6658239dc0b3f3a2349b419de5b4c0ef47ca66723d94e048bef4a60b2cc0bee84793e2152ace1e4a8ef8a7c53bdfeb44621bda16_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gea06a1b83a158dd80a2d0a93a8df04342021e446d44bcaeb96cfe76d761b0ff587b14161d82213719d39c1e5dd343542600bfa1b48d084aeddf0af88fdc8ecbf_1280.jpg"
+ }
+}
