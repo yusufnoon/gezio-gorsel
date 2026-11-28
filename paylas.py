@@ -19,7 +19,7 @@ def istek(url, veri=None, yontem=None):
 def gorseller(kimlik):
     klasor = KOK / "docs" / kimlik
     adet = len(sorted(klasor.glob("*.jpg")))
-    if adet < 2: raise RuntimeError(f"docs/{kimlik} altında en az 2 slayt yok")
+    if adet < 4: raise RuntimeError(f"docs/{kimlik} altında 4 slayt yok ({adet} var)")
     taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
     return [f"{taban}/{kimlik}/{i}.jpg" for i in range(1, adet + 1)]
 
@@ -100,6 +100,35 @@ def threads(token, resimler, metin):
     y = istek(f"{T}/me/threads_publish", {"creation_id": ust["id"], "access_token": token})
     return istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
 
+def _imza(metin):
+    """Gönderiyi tanımak için metnin ilk satırı (boşluk ve emojiden arındırılmış)."""
+    ilk = (metin or "").strip().split("\n")[0]
+    return "".join(ch for ch in ilk.lower() if ch.isalnum())[:60]
+
+def zaten_yayinda(platform, sayfa, threads_token, metin):
+    """Son gönderilerde aynı ilk satırla başlayan gönderi var mı? (link, None) ya da hata fırlatır.
+    Sonucu belirsiz kalan bir denemeden sonra aynı gönderiyi ikinci kez paylaşmamak için kullanılır."""
+    imza = _imza(metin)
+    if not imza:
+        raise RuntimeError("metin boş, kontrol edilemedi")
+    if platform == "instagram":
+        ig = (sayfa.get("instagram_business_account") or {}).get("id"); tok = sayfa["access_token"]
+        liste = istek(f"{G}/{ig}/media?" + urllib.parse.urlencode({"fields": "caption,permalink", "limit": 15, "access_token": tok})).get("data", [])
+        bul = [(m.get("caption"), m.get("permalink")) for m in liste]
+    elif platform == "facebook":
+        tok, pid = sayfa["access_token"], sayfa["id"]
+        liste = istek(f"{G}/{pid}/posts?" + urllib.parse.urlencode({"fields": "message,permalink_url", "limit": 15, "access_token": tok})).get("data", [])
+        bul = [(m.get("message"), m.get("permalink_url")) for m in liste]
+    elif platform == "threads":
+        liste = istek(f"{T}/me/threads?" + urllib.parse.urlencode({"fields": "text,permalink", "limit": 15, "access_token": threads_token})).get("data", [])
+        bul = [(m.get("text"), m.get("permalink")) for m in liste]
+    else:
+        raise RuntimeError("bilinmeyen platform")
+    for metin2, link in bul:
+        if _imza(metin2) == imza:
+            return link or "yayında (link alınamadı)"
+    return None
+
 def main(yol):
     V = json.load(open(yol, encoding="utf-8"))
     if V.get("kontrol"):
@@ -120,12 +149,35 @@ def main(yol):
         return
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
-    sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M"), "linkler": {}, "hatalar": {}}
+    sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""),
+             "linkler": {}, "hatalar": {}, "zaten_yayindaydi": []}
+    kuru = bool(V.get("kuru"))          # kuru deneme: hiçbir şey paylaşmaz, sadece ne yapılacağını yazar
+    tekrar = bool(V.get("tekrar")) or kuru
     meta = os.environ.get("META_TOKEN", "")
     sayfa = None
     if meta and ({"instagram", "facebook"} & set(hedefler)):
         try: sayfa = sayfa_bilgisi(meta)
         except Exception as e: sonuc["hatalar"]["meta"] = str(e)
+    tt = os.environ.get("THREADS_TOKEN", "")
+    metinler = {"instagram": V["ig"], "facebook": V.get("fb") or V["ig"], "threads": V.get("threads") or V["ig"]}
+    if tekrar:
+        # Önceki denemenin sonucu belirsizse: her kanalda gönderi zaten yayında mı? Yayındaysa gönderme.
+        # Kontrol yapılamazsa da gönderme (çift paylaşım riski yerine hata yaz).
+        for h in list(hedefler):
+            try:
+                if h in ("instagram", "facebook") and not sayfa: raise RuntimeError("Meta sayfa bilgisi yok")
+                if h == "threads" and not tt: raise RuntimeError("THREADS_TOKEN yok")
+                link = zaten_yayinda(h, sayfa, tt, metinler[h])
+            except Exception as e:
+                sonuc["hatalar"][h] = f"yayında olup olmadığı kontrol edilemedi, gönderilmedi: {str(e)[:200]}"
+                hedefler.remove(h); continue
+            if link:
+                sonuc["linkler"][h] = link; sonuc["zaten_yayindaydi"].append(h); hedefler.remove(h)
+    if kuru:
+        sonuc["kuru_deneme"] = True
+        sonuc["gonderilecekti"] = hedefler
+        print(json.dumps(sonuc, ensure_ascii=False, indent=1))
+        return
     if "instagram" in hedefler:
         try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], V.get("ortak", "geziotatil")) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
@@ -138,7 +190,6 @@ def main(yol):
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
         except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
     if "threads" in hedefler:
-        tt = os.environ.get("THREADS_TOKEN", "")
         if tt:
             try: sonuc["linkler"]["threads"] = threads(tt, resimler, V.get("threads") or V["ig"])
             except Exception as e: sonuc["hatalar"]["threads"] = str(e)
