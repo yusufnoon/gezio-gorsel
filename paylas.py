@@ -1,6 +1,8 @@
 """Gezio paylaşım: docs/<kimlik>/ altındaki slaytları Instagram (ortak gönderi), Facebook sayfası ve Threads'e paylaşır.
 Girdi: JSON {"kimlik", "ig", "fb", "threads", "ortak": "geziotatil", "hedefler": ["instagram","facebook","threads"]}
-Gizli ayarlar: META_TOKEN (sistem kullanıcısı), THREADS_TOKEN (isteğe bağlı)."""
+Gizli ayarlar: META_TOKEN (sistem kullanıcısı), THREADS_TOKEN (isteğe bağlı), THREADS_TATIL_TOKEN (isteğe bağlı).
+@geziobilet Threads gönderisi yayınlanınca, THREADS_TATIL_TOKEN varsa @geziotatil o gönderiyi otel slaytı (2.jpg)
+ve otel metniyle alıntılar (Threads'te ortak gönderi olmadığı için; Yusuf'un kararı 28.11)."""
 import json, os, sys, time, urllib.parse, urllib.request, pathlib
 G = "https://graph.facebook.com/v23.0"
 T = "https://graph.threads.net/v1.0"
@@ -98,6 +100,41 @@ def threads(token, resimler, metin):
     ust = istek(f"{T}/me/threads", {"media_type": "CAROUSEL", "children": ",".join(cocuklar), "text": metin[:500], "access_token": token})
     time.sleep(10)
     y = istek(f"{T}/me/threads_publish", {"creation_id": ust["id"], "access_token": token})
+    link = istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
+    return link, y["id"]
+
+def tatil_metni(kimlik):
+    """@geziotatil alıntı postunun metni; gönderinin kendi görsel verisinden (docs/<kimlik>/veri.json) kurulur.
+    Otel bilgisi olmayan gönderilerde (ör. haftalık özet) None döner."""
+    try:
+        V = json.load(open(KOK / "docs" / kimlik / "veri.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    otel = V.get("otel") or {}
+    if not otel.get("enUcuz") or not V.get("varisDa"):
+        return None
+    satirlar = [f"🏨 {V['varisDa']} nerede kalınır?"]
+    if otel.get("bolge"):
+        satirlar.append(f"📍 {otel['bolge']}")  # slayttaki gibi; büyük/küçük harf çevrilmez (yabancı adlarda I/ı karışıyor)
+    detay = " · ".join(x for x in [otel.get("tarihler", ""), f"{otel['gece']} gece" if otel.get("gece") else "",
+                                   f"{otel.get('kisi', 2)} kişi"] if x)
+    satirlar.append(f"{detay}: gecelik {otel['enUcuz']} TL'den oteller")
+    kampanyalar = sorted({o.get("kampanya") for o in otel.get("liste", []) if o.get("kampanya")})
+    if kampanyalar:
+        satirlar.append(f"🔥 {', '.join(kampanyalar)} indirimli seçenekler var")
+    yerler = [y.get("ad") for y in V.get("yerler", []) if y.get("ad")][:5]
+    if yerler:
+        satirlar.append("🗺️ " + " · ".join(yerler))
+    satirlar += ["", "✈️ Bilet fırsatı alıntıda 👇",
+                 "🔗 Otel linkleri WhatsApp kanalımızda: whatsapp.com/channel/0029Vb9pbYo4Y9lvQ5vsdn3Q"]
+    return "\n".join(satirlar)[:500]
+
+def threads_alinti(token, alinan_id, metin, resim_url):
+    """@geziotatil hesabından, @geziobilet'in Threads gönderisini alıntılayan tek görselli gönderi."""
+    c = istek(f"{T}/me/threads", {"media_type": "IMAGE", "image_url": resim_url, "text": metin,
+                                  "quote_post_id": alinan_id, "access_token": token})
+    bekle_hazir(f"{T}/{c['id']}", token, alan="status")
+    y = istek(f"{T}/me/threads_publish", {"creation_id": c["id"], "access_token": token})
     return istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
 
 def _imza(metin):
@@ -139,13 +176,17 @@ def main(yol):
             print("Sayfa:", s["name"], "| Instagram:", (s.get("instagram_business_account") or {}).get("username"))
         izin = istek(f"{G}/me/permissions?" + urllib.parse.urlencode({"access_token": meta}))
         print("İzinler:", [p["permission"] for p in izin.get("data", []) if p.get("status") == "granted"])
-        tt = os.environ.get("THREADS_TOKEN", "")
-        if tt:
+        for ad in ("THREADS_TOKEN", "THREADS_TATIL_TOKEN"):
+            tt = os.environ.get(ad, "")
+            if not tt:
+                print(ad, "tanımlı değil"); continue
             try:
                 th = istek("https://graph.threads.net/v1.0/me?" + urllib.parse.urlencode({"fields": "id,username", "access_token": tt}))
-                print("Threads hesabı:", th.get("username"))
+                print(ad, "→ Threads hesabı:", th.get("username"))
             except Exception as e:
-                print("Threads hatası:", str(e)[:300])
+                print(ad, "→ Threads hatası:", str(e)[:300])
+        if V.get("kimlik"):
+            print("Tatil alıntı metni önizleme:\n" + str(tatil_metni(V["kimlik"])))
         return
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
@@ -176,6 +217,8 @@ def main(yol):
     if kuru:
         sonuc["kuru_deneme"] = True
         sonuc["gonderilecekti"] = hedefler
+        if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
+            sonuc["tatil_alinti_metni"] = tatil_metni(kimlik)
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
         return
     if "instagram" in hedefler:
@@ -191,8 +234,19 @@ def main(yol):
         except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
     if "threads" in hedefler:
         if tt:
-            try: sonuc["linkler"]["threads"] = threads(tt, resimler, V.get("threads") or V["ig"])
+            threads_id = None
+            try: sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
             except Exception as e: sonuc["hatalar"]["threads"] = str(e)
+            ttt = os.environ.get("THREADS_TATIL_TOKEN", "")
+            if threads_id and ttt:
+                # @geziotatil alıntısı ana paylaşımın sonucunu etkilemez; hata olursa sadece not düşülür.
+                try:
+                    metin = tatil_metni(kimlik)
+                    if metin:
+                        sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, threads_id, metin, resimler[1])
+                    else:
+                        sonuc["hatalar"]["threads_tatil"] = "otel bilgisi yok, alıntı atılmadı"
+                except Exception as e: sonuc["hatalar"]["threads_tatil"] = str(e)
         else: sonuc["hatalar"]["threads"] = "THREADS_TOKEN tanımlı değil"
     print(json.dumps(sonuc, ensure_ascii=False, indent=1))
     hedef = KOK / "docs" / kimlik / "paylasim.json"

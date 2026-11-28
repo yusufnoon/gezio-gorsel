@@ -22,6 +22,7 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_TATIL_TOKEN: ${{ secrets.THREADS_TATIL_TOKEN }}
           VERI: ${{ github.event.inputs.veri }}
         run: |
           printf '%s' "$VERI" > /tmp/veri.json
