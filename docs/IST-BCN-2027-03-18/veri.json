@@ -1,0 +1,86 @@
+{
+ "kimlik": "IST-BCN-2027-03-18",
+ "ulke": "İSPANYA",
+ "bayrak": "es",
+ "kalkis": "İstanbul",
+ "varis": "Barselona",
+ "varisDa": "Barselona'da",
+ "varisYa": "Barselona'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Vueling",
+ "fiyat": "3.329",
+ "normal": "",
+ "sky": "3.333",
+ "avia": "3.329",
+ "ucus": "18 Mart · 19:20, direkt\nİstanbul Havalimanı → Barselona El Prat",
+ "donus": "26 Mart · 4.736 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (40×20×30 cm)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "EIXAMPLE · GAUDİ'NİN MAHALLESİ",
+  "tarihler": "18–19 Mart",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "7.823",
+  "liste": [
+   {
+    "ad": "Axel TWO Barcelona (Yetişkinlere özel)",
+    "puan": "8,7",
+    "fiyat": "7.823",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 3.215 yorum"
+   },
+   {
+    "ad": "Hotel Onix Fira",
+    "puan": "8,0",
+    "fiyat": "8.057",
+    "eski": "11.143",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · Plaza España yakını"
+   },
+   {
+    "ad": "Catalonia Roma",
+    "puan": "8,6",
+    "fiyat": "8.079",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · tesiste öde"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Sagrada Família",
+   "not": "Biletini önceden al,\nkuyruk uzun",
+   "foto": "https://pixabay.com/get/gdb131739b7ffb5d54040e8017424062675c86b6436118d11b7187d822fc24a4c2a7fc1f23cd537b3519ee98d055f3ab9ecb36a9ecdb797640778ab9c56a3ab41_1280.jpg"
+  },
+  {
+   "ad": "Park Güell",
+   "not": "Gün batımında\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gb5175bd601e91b83d3ce9a4efd69e641b03ad9456ec10f4fa8fef7e9289aea55a2897ecf19d2aee46eaf1d0a63fd9e24a0ff035377e63770875fa150a6f035ec_1280.jpg"
+  },
+  {
+   "ad": "Gotik Mahalle",
+   "not": "Dar sokaklarda\nkaybol",
+   "foto": "https://pixabay.com/get/gf892e619c974398f29b8b66d122d511e44579e5a3139925aec73afda6ff09773838cd3ba1ad6006339f3dc88192d1185d9baa5b3a7fdc7d50d0ebc43239cd69a_1280.jpg"
+  },
+  {
+   "ad": "La Boqueria",
+   "not": "La Rambla'da\ntaze meyve, tapas",
+   "foto": "https://pixabay.com/get/gd73a51b94ebf6729b99c52b3159c8ff662b9928e2bc3b1bb39152c3fc80ee243702f25214ca03329174ac7a206164c106e8e9831da95dbebe31ec1c9e2606d10_1280.jpg"
+  },
+  {
+   "ad": "Barceloneta",
+   "not": "Sahilde yürüyüş\nve deniz ürünleri",
+   "foto": "https://pixabay.com/get/g26947c37286015246688748850a77f42148cd795da25942c980ffb04463613fd5e66d13aa8e26b05dfb3d63c95d46e56abbf71cfea1a0935d081010df73c0831_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gdc4484e3b62a839c4cfc4a3b0277c73b0e18645d986e28971bf7031e597c7d461bcbf58816ab0dad6a253c38d3a33395f22aa06acdf309f7050f440cfca24e6b_1280.jpg",
+  "otel": "https://pixabay.com/get/g52c2bf54493d2b8cd125d75b3ca8d8f92baead92695df8682dad2ef5352f5d86ff92f370d170cc420e00dfec15ba5fd5690b4d9f38ff44d7f6ba0ddd998cc760_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gb762410c9c588c40dbb35443413859827cd415fcf2c63c1296d3638fbf3d586e0e0d77f434e67ac3865f5024e2a588012e683cb8adc24230cec2fed3d05de815_1280.jpg"
+ }
+}
