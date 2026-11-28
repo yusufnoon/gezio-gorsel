@@ -104,30 +104,35 @@ def threads(token, resimler, metin):
     return link, y["id"]
 
 def tatil_metni(kimlik):
-    """@geziotatil alıntı postunun metni; gönderinin kendi görsel verisinden (docs/<kimlik>/veri.json) kurulur.
-    Otel bilgisi olmayan gönderilerde (ör. haftalık özet) None döner."""
+    """@geziotatil alıntı postu: (metin, slayt_sirasi). Gezilecek yerler slaytı ve ona göre samimi, az emojili metin.
+    Metin gönderinin kendi verisinden (docs/<kimlik>/veri.json) kurulur; yerler yoksa (ör. haftalık özet) None döner."""
     try:
         V = json.load(open(KOK / "docs" / kimlik / "veri.json", encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    otel = V.get("otel") or {}
-    if not otel.get("enUcuz") or not V.get("varisDa"):
+    yerler = [y for y in V.get("yerler", []) if y.get("ad")][:5]
+    if not yerler or not V.get("varisYa") or not V.get("varisDa"):
         return None
-    satirlar = [f"🏨 {V['varisDa']} nerede kalınır?"]
-    if otel.get("bolge"):
-        satirlar.append(f"📍 {otel['bolge']}")  # slayttaki gibi; büyük/küçük harf çevrilmez (yabancı adlarda I/ı karışıyor)
-    detay = " · ".join(x for x in [otel.get("tarihler", ""), f"{otel['gece']} gece" if otel.get("gece") else "",
-                                   f"{otel.get('kisi', 2)} kişi"] if x)
-    satirlar.append(f"{detay}: gecelik {otel['enUcuz']} TL'den oteller")
-    kampanyalar = sorted({o.get("kampanya") for o in otel.get("liste", []) if o.get("kampanya")})
-    if kampanyalar:
-        satirlar.append(f"🔥 {', '.join(kampanyalar)} indirimli seçenekler var")
-    yerler = [y.get("ad") for y in V.get("yerler", []) if y.get("ad")][:5]
-    if yerler:
-        satirlar.append("🗺️ " + " · ".join(yerler))
-    satirlar += ["", "✈️ Bilet fırsatı alıntıda 👇",
-                 "🔗 Otel linkleri WhatsApp kanalımızda: whatsapp.com/channel/0029Vb9pbYo4Y9lvQ5vsdn3Q"]
-    return "\n".join(satirlar)[:500]
+    # slayt sırası şablondaki gibi: bilet, (otel varsa) otel, (yerler varsa) yerler, kapanış
+    sira = 1 + (1 if (V.get("otel") or {}).get("liste") else 0)
+    yon = (V.get("yon") or "").lower()
+    fiyat = f"{yon} {V['fiyat']} TL" if V.get("fiyat") else ""
+    girisler = [
+        f"{V['varisYa']} gitmek isteyen var mı? Bilet {fiyat}'ye inmiş, alıntıda 👇",
+        f"{V['varisYa']} bilet {fiyat} olmuş. Gidersen diye kısa bir liste hazırladık 👇",
+        f"Bir süredir {V['varisYa']} gitmeyi düşünüyorsan tam sırası. Bilet {fiyat}, detaylar alıntıda 👇",
+    ]
+    if not fiyat:
+        girisler = [f"{V['varisYa']} yolun düşerse diye kısa bir liste hazırladık 👇"]
+    giris = girisler[sum(map(ord, kimlik)) % len(girisler)]  # her gönderide aynı kalıp olmasın
+    satirlar = [giris, "", f"{V['varisDa']} şunları atlama:"]
+    for y in yerler:
+        not_ = " ".join((y.get("not") or "").split())
+        satirlar.append(f"- {y['ad']}" + (f": {not_}" if not_ else ""))
+    kapanis = ["", "Kaydet, gidince lazım olur. Uygun oteller WhatsApp kanalımızda: whatsapp.com/channel/0029Vb9pbYo4Y9lvQ5vsdn3Q"]
+    while len("\n".join(satirlar + kapanis)) > 500 and len(satirlar) > 4:
+        satirlar.pop()  # Threads sınırı 500: link kesilmesin diye sondaki yeri at
+    return "\n".join(satirlar + kapanis)[:500], sira
 
 def threads_alinti(token, alinan_id, metin, resim_url):
     """@geziotatil hesabından, @geziobilet'in Threads gönderisini alıntılayan tek görselli gönderi."""
@@ -186,7 +191,8 @@ def main(yol):
             except Exception as e:
                 print(ad, "→ Threads hatası:", str(e)[:300])
         if V.get("kimlik"):
-            print("Tatil alıntı metni önizleme:\n" + str(tatil_metni(V["kimlik"])))
+            tm = tatil_metni(V["kimlik"])
+            print("Tatil alıntı önizleme (slayt " + (str(tm[1] + 1) if tm else "-") + "):\n" + (tm[0] if tm else "yerler yok, alıntı atılmaz"))
         return
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
@@ -218,7 +224,7 @@ def main(yol):
         sonuc["kuru_deneme"] = True
         sonuc["gonderilecekti"] = hedefler
         if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
-            sonuc["tatil_alinti_metni"] = tatil_metni(kimlik)
+            sonuc["tatil_alinti_metni"] = (tatil_metni(kimlik) or [None])[0]
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
         return
     if "instagram" in hedefler:
@@ -241,11 +247,11 @@ def main(yol):
             if threads_id and ttt:
                 # @geziotatil alıntısı ana paylaşımın sonucunu etkilemez; hata olursa sadece not düşülür.
                 try:
-                    metin = tatil_metni(kimlik)
-                    if metin:
-                        sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, threads_id, metin, resimler[1])
+                    tm = tatil_metni(kimlik)  # (metin, gezilecek yerler slaytının sırası)
+                    if tm:
+                        sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, threads_id, tm[0], resimler[min(tm[1], len(resimler) - 1)])
                     else:
-                        sonuc["hatalar"]["threads_tatil"] = "otel bilgisi yok, alıntı atılmadı"
+                        sonuc["hatalar"]["threads_tatil"] = "gezilecek yerler yok, alıntı atılmadı"
                 except Exception as e: sonuc["hatalar"]["threads_tatil"] = str(e)
         else: sonuc["hatalar"]["threads"] = "THREADS_TOKEN tanımlı değil"
     print(json.dumps(sonuc, ensure_ascii=False, indent=1))
