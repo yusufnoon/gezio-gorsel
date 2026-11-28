@@ -51,32 +51,32 @@
   {
    "ad": "Akropolis",
    "not": "Sabah erken git,\nkışın kuyruk kısa",
-   "foto": "acropolis parthenon"
+   "foto": "https://pixabay.com/get/gf9bc4d24da3c1993f8731eafeed6255177d296b3e7030a82b02eb070e25c86e290b422e87aefa91804c38d26b726fcdd90a56b8ae399d8e5a042c37a17159c05_1280.jpg"
   },
   {
    "ad": "Plaka",
    "not": "Taverna ve\ndar sokaklar",
-   "foto": "plaka athens"
+   "foto": "https://pixabay.com/get/g4930d6a59d22f34962cbb348b3bf43b280077baf534dcaa48fa3b2ccea6ba489a6b74d8449e198e08a87d585cd887f848b090279ba151e87c16ddcdbddc7be86_1280.jpg"
   },
   {
    "ad": "Monastiraki",
    "not": "Bit pazarı,\nmanzaralı teraslar",
-   "foto": "monastiraki athens"
+   "foto": "https://pixabay.com/get/gc0105db3d550b7d95c66ebbc5b8e94a9c7c2e9c78fe536d07a3156ff69ca5db519e6c0bd0cfc548f84e1d7109a842d4a5c844c3bf1af67ceb44d07c9ea5bac54_1280.jpg"
   },
   {
    "ad": "Antik Agora",
    "not": "Attalos Stoası",
-   "foto": "ancient agora athens"
+   "foto": "https://pixabay.com/get/ge871603177618ee5e4c94bd1d7a62f8f6d6e45a462d92d7f260cc1133d329242d89bc8172600be009fde6352bbe7161cb6d6d1f79a82d6b26dc0374d4541a843_1280.jpg"
   },
   {
    "ad": "Likavitos",
    "not": "Şehrin en iyi\ngün batımı",
-   "foto": "lycabettus athens"
+   "foto": "https://pixabay.com/get/gf149a9609b35c2f759107c5d3f041486d6e6a95dbac297043763134d28a3e68d10592f30c7440003b44f63983e9f5cf9e9b464e47e6309a8f967c5e39911b82c_1280.jpg"
   }
  ],
  "foto": {
-  "bilet": "acropolis athens sunset",
-  "otel": "acropolis athens city view",
-  "kapanis": "athens night acropolis"
+  "bilet": "https://pixabay.com/get/gbee4ace0b73a4ae583c5802980cb3717a0a806014c9058bc93dff7a0a6a222c99804f8301d59b1d4f607d14a388ca7dd979ed6b1cdd3bbba3db85695022a80b0_1280.jpg",
+  "otel": "https://pixabay.com/get/g25297e2fcfdbea3f08130fd25b71baecfc1a9ade1f7bb6e139bfb49066d7112dc9adc9db12def7401d89677d5f706d054e2d0935bcf164f311c3f6e2ee072020_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ga99df45d8f5927216e54dec4358ad107dad313d08eda449a9b05206d62e2a32346668c84b7c630631eff3f596b267fe305c7862c8c12d59c4e931794ed0ddc52_1280.jpg"
  }
 }
