@@ -171,6 +171,28 @@ def zaten_yayinda(platform, sayfa, threads_token, metin):
             return link or "yayında (link alınamadı)"
     return None
 
+def sadece_tatil(kimlik, tekrar=False):
+    """Daha önce paylaşılmış bir bilet postu için sadece @geziotatil alıntısını atar.
+    Bilet Threads gönderisinin kimliği paylasim.json'daki linkten, @geziobilet'in son gönderileri taranarak bulunur."""
+    hedef = KOK / "docs" / kimlik / "paylasim.json"
+    sonuc = json.load(open(hedef, encoding="utf-8"))
+    if sonuc.get("linkler", {}).get("threads_tatil") and not tekrar:
+        print("Bu gönderinin alıntısı zaten atılmış:", sonuc["linkler"]["threads_tatil"]); return
+    link = sonuc.get("linkler", {}).get("threads") or ""
+    kod = link.rstrip("/").rsplit("/", 1)[-1]
+    if not kod: raise RuntimeError("paylasim.json'da Threads linki yok")
+    tt, ttt = os.environ.get("THREADS_TOKEN", ""), os.environ.get("THREADS_TATIL_TOKEN", "")
+    liste = istek(f"{T}/me/threads?" + urllib.parse.urlencode({"fields": "id,permalink", "limit": 50, "access_token": tt}))
+    bulunan = [g["id"] for g in liste.get("data", []) if (g.get("permalink") or "").rstrip("/").endswith("/" + kod)]
+    if not bulunan: raise RuntimeError(f"Threads gönderisi bulunamadı: {link}")
+    tm = tatil_metni(kimlik)
+    if not tm: raise RuntimeError("gezilecek yerler yok, alıntı atılmadı")
+    resimler = gorseller(kimlik)
+    sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, bulunan[0], tm[0], resimler[min(tm[1], len(resimler) - 1)])
+    sonuc.setdefault("hatalar", {}).pop("threads_tatil", None)
+    print(json.dumps(sonuc, ensure_ascii=False, indent=1))
+    json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 def main(yol):
     V = json.load(open(yol, encoding="utf-8"))
     if V.get("kontrol"):
@@ -194,6 +216,8 @@ def main(yol):
             tm = tatil_metni(V["kimlik"])
             print("Tatil alıntı önizleme (slayt " + (str(tm[1] + 1) if tm else "-") + "):\n" + (tm[0] if tm else "yerler yok, alıntı atılmaz"))
         return
+    if V.get("sadece_tatil"):
+        return sadece_tatil(V["kimlik"], bool(V.get("tekrar")))
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     resimler = gorseller(kimlik)
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""),
