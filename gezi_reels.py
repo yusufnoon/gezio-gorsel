@@ -1,7 +1,7 @@
 """Gezio "gezi" Reels'i: gezilecek yerler odaklı, yavaş akan, paylaşılmaya uygun 9:16 video (~27 sn).
-Sahneler: 1) kanca: GİDİLECEKLER LİSTESİ + şehir  2) her yer ayrı sahne (yavaş yakınlaşma, yumuşak geçiş,
-üstte ilerleme çubuğu, "listeye eklendi" işareti)  3) polaroid kolajı: "Hangisi senin favorin?"
-4) bilet fiyatı  5) "Bunu birlikte gideceğin kişiye gönder" + WhatsApp kanalı.
+Sahneler: 1) kanca: listenin ilk (en etkileyici) yeri + "Buraya gitmek ister misin?"
+2) bilet: fiyat normalden aşağı sayarak iner  3) her yer ayrı sahne (yavaş yakınlaşma, yumuşak geçiş,
+üstte ilerleme çubuğu, "listeye eklendi" işareti)  4) polaroid kolajı: "Hangisi senin favorin?"  5) "Bunu birlikte gideceğin kişiye gönder" + WhatsApp kanalı.
 Fotoğraflar: sablon/is/{bilet,otel,kapanis,yer0..4}.jpg (foto_indir.py ya da uret.py indirir) ya da --foto <klasör>.
 Çıktı: docs/<kimlik>/gezi_reel.mp4
 Kullanım: python gezi_reels.py <kimlik> [--foto klasör] [--kare saniye,saniye,...]  (--kare: sadece o anların PNG'si)"""
@@ -91,10 +91,24 @@ def polaroid(foto, ad, n, gen=360):
     tam.alpha_composite(img, (30, 30))
     return tam
 
+class Sayac:
+    """Fiyatı normal fiyattan gerçek fiyata doğru sayarak indiren yazı."""
+    def __init__(self, x, y, t0, sure, bas, son):
+        self.x, self.y, self.t0, self.sure, self.bas, self.son = x, y, t0, sure, bas, son
+        self.onbellek = {}
+    def ciz(self, kare, t):
+        if t < self.t0: return
+        p = ease((t - self.t0) / self.sure)
+        v = int(round((self.bas + (self.son - self.bas) * p) / 10) * 10) if p < 1 else int(self.son)
+        img = self.onbellek.get((v, p >= 1))
+        if img is None:
+            img = self.onbellek[(v, p >= 1)] = yazi(f"{v:,.0f}".replace(",", ".") + " TL", FB, 180, TURUNCU if p >= 1 else (255, 255, 255))
+        kare.alpha_composite(img, (int(self.x), int(self.y)))
+
 # ---------------- sahne çizicileri ----------------
 class Sahne:
-    def __init__(self, sure, foto=None, ogeler=None, yon=1, karart=0, ozel=None, cubuk=None):
-        self.sure, self.foto, self.ogeler, self.yon = sure, foto, ogeler or [], yon
+    def __init__(self, sure, foto=None, ogeler=None, yon=1, karart=0, ozel=None, cubuk=None, z=(1.0, 1.10)):
+        self.sure, self.foto, self.ogeler, self.yon, self.z = sure, foto, ogeler or [], yon, z
         self.karart, self.ozel, self.cubuk = karart, ozel, cubuk
 
 def ilerleme_cubugu(kare, sira, adet, p):
@@ -156,41 +170,48 @@ def sahneler(V, fotolar):
     Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:5]
     n = len(Y)
 
-    # 1) Kanca
-    S.append(Sahne(3.0, "kapanis" if "kapanis" in fotolar else "bilet", ust_ust([
-        (hap("GİDİLECEKLER LİSTESİ", TURUNCU + (255,), boy=44), 0.1, 0),
-        (yazi(buyuk(sehir), FB, 210), 0.3, -30),
-        (yazi(f"Gitmeden önce bilmen gereken {n} yer", FN, 52), 0.75, -24),
-    ], ALT), yon=1))
+    # 1) Kanca: en etkileyici yer (listenin ilki) + soru, ilk karede ekranda
+    kanca_foto = "yer0" if "yer0" in fotolar else "bilet"
+    S.append(Sahne(2.4, kanca_foto, ust_ust([
+        (yazi("Buraya gitmek", FB, 132), 0.0, 0),
+        (yazi("ister misin?", FB, 132, TURUNCU), 0.12, -44),
+        (yazi(f"{Y[0]['ad']} · {sehir}", FN, 50, KREM), 0.45, -18),
+    ], ALT), yon=1, z=(1.0, 1.16)))
 
-    # 2) Yerler: yavaş, tek tek
+    # 2) Bilet: fiyat normalden aşağı sayarak iner
+    try:
+        fiyat_s = float(str(V.get("fiyat", "")).replace(".", "")); normal_s = float(str(V.get("normal", "")).replace(".", ""))
+    except ValueError:
+        fiyat_s = normal_s = 0
+    fiyat_img = yazi(f"{V.get('fiyat', '')} TL", FB, 180, TURUNCU)
+    fiyat_oge = [(yazi(f"{V.get('kalkis', '')} – {sehir}", FN, 54), 0.05, 0),
+                 (fiyat_img, 0.15, -36)]
+    alt = " · ".join(x for x in [str(V.get("yon", "")), tarihler(V)] if x)
+    if alt: fiyat_oge.append((yazi(alt, FN, 50), 0.9, -24))
+    if normal_s > fiyat_s > 0:
+        fiyat_oge.append((ustu_cizili(f"Normalde ~{V['normal']} TL"), 1.15, -6))
+        yuzde = round((1 - fiyat_s / normal_s) * 100)
+        if yuzde > 0: fiyat_oge.append((hap(f"%{yuzde} DAHA UCUZ", YESIL + (255,), boy=50), 1.4, -10))
+    ogeler = ust_ust([(hap("BİLET", TURUNCU + (255,), boy=40), 0.0, 0)] + fiyat_oge, ALT)
+    if normal_s > fiyat_s > 0:   # fiyat yazısı yerine sayaç
+        sabit = ogeler[2]; ogeler[2] = Sayac(sabit.x, sabit.y, 0.15, 0.95, normal_s, fiyat_s)
+    S.append(Sahne(3.2, "kapanis" if "kapanis" in fotolar else "bilet", ogeler, yon=-1, karart=90))
+
+    # 3) Yerler: yavaş, tek tek
     for i, y in enumerate(Y):
         nt = " ".join(str(y.get("not", "")).split())
-        oge = ust_ust([(rozet(i + 1), 0.15, 0), (yazi(y["ad"], FB, 124), 0.3, -16)]
+        bas = [(hap("GİDERSEN ŞUNLARI KAÇIRMA", LACI + (200,), boy=36), 0.05, 0)] if i == 0 else []
+        oge = ust_ust(bas + [(rozet(i + 1), 0.15, 0 if not bas else -6), (yazi(y["ad"], FB, 124), 0.3, -16)]
                       + ([(yazi(nt, FN, 50, KREM), 0.55, -14)] if nt else [])
-                      + [(eklendi_hap(), 1.7, 4)], ALT)
-        S.append(Sahne(YER_SURE, f"yer{i}", oge, yon=-1 if i % 2 else 1, cubuk=(i, n)))
+                      + [(eklendi_hap(), 1.6, 4)], ALT)
+        S.append(Sahne(YER_SURE, f"yer{i}", oge, yon=-1 if i % 2 == 0 else 1, cubuk=(i, n)))
 
-    # 3) Polaroid kolajı
+    # 4) Polaroid kolajı
     arka = fotolar["bilet"].resize((W // 6, H // 6)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR).crop((0, 0, W, H)).convert("RGBA")
     arka.alpha_composite(Image.new("RGBA", (W, H), LACI + (150,)))
     baslik = ortala([(yazi("Hangisi senin favorin?", FB, 96), 0.0, 0),
                      (yazi("Numarasını yorumlara yaz", FN, 50, TURUNCU), 0.15, -6)], 150)
     S.append(Sahne(4.0, None, baslik, ozel=kolaj_cizici(fotolar, Y, arka)))
-
-    # 4) Bilet
-    fiyat_oge = [(yazi("PEKİ BİLET?", FN, 46, TURUNCU, aralik=5), 0.1, 0),
-                 (yazi(f"{V.get('kalkis', '')} – {sehir}", FN, 54), 0.25, -10),
-                 (yazi(f"{V.get('fiyat', '')} TL", FB, 180, TURUNCU), 0.5, -36)]
-    alt = " · ".join(x for x in [str(V.get("yon", "")), tarihler(V)] if x)
-    if alt: fiyat_oge.append((yazi(alt, FN, 50), 0.75, -24))
-    if V.get("normal"):
-        fiyat_oge.append((ustu_cizili(f"Normalde ~{V['normal']} TL"), 1.0, -6))
-        try:
-            yuzde = round((1 - float(str(V["fiyat"]).replace(".", "")) / float(str(V["normal"]).replace(".", ""))) * 100)
-            if yuzde > 0: fiyat_oge.append((hap(f"%{yuzde} DAHA UCUZ", YESIL + (255,), boy=50), 1.25, -10))
-        except Exception: pass
-    S.append(Sahne(3.2, "bilet", ust_ust(fiyat_oge, ALT), yon=-1, karart=110))
 
     # 5) Gönder çağrısı
     logo = Image.open(KOK / "sablon/logo/gezio_tatil_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((560, 300))
@@ -244,7 +265,7 @@ def kare_uret(S, fotolar, golge):
         for k in range(int(round(sc.sure * FPS))):
             t = k / FPS; p = t / sc.sure
             if sc.foto:
-                kare = yavas_kare(fotolar.get(sc.foto, fotolar["bilet"]), p, sc.yon).convert("RGBA")
+                kare = yavas_kare(fotolar.get(sc.foto, fotolar["bilet"]), p, sc.yon, *sc.z).convert("RGBA")
                 kare.alpha_composite(golge)
             else:
                 kare = Image.new("RGBA", (W, H), LACI + (255,))
