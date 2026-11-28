@@ -296,7 +296,8 @@ def sahneler(V, fotolar, plan, gk, ses, sessiz=False):
     S.append(Sahne2(sure, kaynak("kanca", "yer0", 1, (1.0, 1.16)), [Oge(ust, (W - ust.width) // 2, 200, 0.0, kayma=0)], alt))
 
     # 2) Bilet
-    sure, alt = sure_ve_ses("bilet", 3.0)
+    if sessiz: sure, alt = 3.4, None   # yazılı sürümde fiyat bloğu zaten anlatıyor, altyazı tekrar etmesin
+    else: sure, alt = sure_ve_ses("bilet", 3.0)
     try:
         fiyat_s = float(str(V.get("fiyat", "")).replace(".", "")); normal_s = float(str(V.get("normal", "")).replace(".", ""))
     except ValueError: fiyat_s = normal_s = 0
