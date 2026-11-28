@@ -1,0 +1,86 @@
+{
+ "kimlik": "IST-TPE-2027-01-15",
+ "ulke": "TAYVAN",
+ "bayrak": "tw",
+ "kalkis": "İstanbul",
+ "varis": "Taipei",
+ "varisDa": "Taipei'de",
+ "varisYa": "Taipei'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "China Eastern",
+ "fiyat": "25.431",
+ "normal": "43.700",
+ "sky": "25.431",
+ "avia": "25.463",
+ "ucus": "15 Ocak 14:10 gidiş\n24 Ocak 15:00 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "23 kg bagaj dahil\n(Turna biletinde)",
+ "vize": "E-vize\n(online, 30 gün)",
+ "otel": {
+  "bolge": "XIMENDING · ŞEHRİN KALBİ",
+  "tarihler": "16–24 Ocak",
+  "gece": 8,
+  "kisi": 2,
+  "enUcuz": "2.772",
+  "liste": [
+   {
+    "ad": "Fu Chang Hotel",
+    "puan": "8,2",
+    "fiyat": "2.772",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · penceresiz oda"
+   },
+   {
+    "ad": "Hub Hotel Ximen-inn Kunming",
+    "puan": "8,6",
+    "fiyat": "3.774",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · superior oda"
+   },
+   {
+    "ad": "Fun Stay Inn Ximen",
+    "puan": "8,4",
+    "fiyat": "4.121",
+    "eski": "5.888",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal · standart oda"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Taipei 101",
+   "not": "89. kattan\nşehir manzarası",
+   "foto": "https://pixabay.com/get/ga47c16f72b00c9a71937ce4a497a5eeffaf9918595c99796ae659365646a70dcaca58442d58053fcdee9696a9485fc260c46e7de8d77d52d001a5e9934f6bd43_1280.jpg"
+  },
+  {
+   "ad": "Shilin gece pazarı",
+   "not": "Sokak lezzetleri,\nakşam git",
+   "foto": "https://pixabay.com/get/g77d63ca2301b332458635017b80366e55eb88cb14d5759c23d598b7e7027bfa177892ffb663d847a4f8c36afb5092dd63879d07865834eb23e64c730259d4b54_1280.jpg"
+  },
+  {
+   "ad": "Jiufen",
+   "not": "Fenerli dağ köyü,\ntrenle 1 saat",
+   "foto": "https://pixabay.com/get/g0b7c2a102619648575a043e445c357d6ec3ddba36cf1ca9510aa2c093a0d7b2fae262dc9449e57c0aeea03321a82617d_1280.jpg"
+  },
+  {
+   "ad": "Elephant Mountain",
+   "not": "Gün batımında\n101 manzarası",
+   "foto": "https://pixabay.com/get/gf61cfb8b97ee6a051d2bc56db9e4570099959dba19e3834054c9874e3bb12a24732b55d85b0422918e1f718a627a349863b17c572321995ecc023df3e05cc478_1280.jpg"
+  },
+  {
+   "ad": "Longshan Tapınağı",
+   "not": "Ximending'e\nyürüme mesafesi",
+   "foto": "https://pixabay.com/get/g8ff27a5494ef3cf9f21e7317a4f6108a6a4b3a5485b8beccdb3cb0793c779294ac27ef7a4b175fcda31c11cdee7738183e23ccfd965102d73a87cb71c93b4f10_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g7c71b42f84052237fa101c302566de85c110075a0ec350a81264b769711fce438ae088a045289a7b96847d605f7a9775bee551f9262ed719724dade8519d712d_1280.jpg",
+  "otel": "https://pixabay.com/get/ga7896d129daa7020bb4af6f7e2e2537b8237ee643f78debaaca5a3bd7ab726ea1dcf121be94294ba93eb5326355859d61b2b72af7ee289faef13ec1efcabae07_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gba0f94664864775cd1a100de992c8ed33db12c2351999bb3f4c1eb19875570d57033ca68b100097a88402c481a93881abaf428da4ab4cd7c7798ea554ac22c80_1280.jpg"
+ }
+}
