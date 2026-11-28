@@ -265,9 +265,10 @@ class Sahne2:
         self.sure, self.kaynak, self.ogeler, self.altyazi = sure, kaynak, list(ogeler), altyazi
         self.karart, self.ozel, self.cubuk, self.sonra, self.golge = karart, ozel, cubuk, sonra, golge
 
-ON, ARKA = 0.12, 0.30   # seslendirme sahneye ON sn sonra başlar, bitince ARKA sn daha durur
+ON, ARKA = 0.12, 0.30
+OKUMA = 1.18   # yazılı (sessiz) sürümde altyazı süreleri bu kadar uzar
 
-def sahneler(V, fotolar, plan, gk, ses):
+def sahneler(V, fotolar, plan, gk, ses, sessiz=False):
     """plan: gezi_hazirlik.py çıktısı. Her sahnenin süresi kendi seslendirmesine göre."""
     S, ses_parcalari = [], []
     sehir = V.get("varis", ""); Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:5]; n = len(Y)
@@ -277,7 +278,10 @@ def sahneler(V, fotolar, plan, gk, ses):
         s = P.get(ad, {}); x = (s.get("ses") or {}).get(ses)
         if not x: return en_az, None
         parcalar, kel = sikistir(x["kelimeler"], x["sure"])
-        ses_parcalari.append((sum(z.sure for z in S) + ON, gk / x["dosya"], parcalar))
+        if sessiz:   # yazılı sürüm: ses yok, okuma payı için zamanlar biraz uzatılır
+            kel = [[b * OKUMA, e * OKUMA, k] for b, e, k in kel]
+        else:
+            ses_parcalari.append((sum(z.sure for z in S) + ON, gk / x["dosya"], parcalar))
         konus = kel[-1][1] if kel else x["sure"]
         return max(en_az, ON + konus + ARKA + ek), Altyazi(kel, ON)
 
@@ -393,7 +397,7 @@ def fotograflar(fk):
     for ad in ["otel", "kapanis"]: fotolar.setdefault(ad, fotolar["bilet"])
     return fotolar
 
-def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
+def main(kimlik, foto_klasoru=None, anlar=None, sesler=None, sessiz=False):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
     if V.get("tip") == "ozet" or len([y for y in (V.get("yerler") or []) if y.get("ad")]) < 3:
@@ -402,7 +406,7 @@ def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
     gk = fk / "gezi"; plan = json.load(open(gk / "plan.json", encoding="utf-8"))
     fotolar = fotograflar(fk); golge = golge2()
     for i, ses in enumerate(sesler or plan["sesler"]):
-        S, parcalar = sahneler(V, fotolar, plan, gk, ses); toplam = sum(s.sure for s in S)
+        S, parcalar = sahneler(V, fotolar, plan, gk, ses, sessiz); toplam = sum(s.sure for s in S)
         if anlar:
             bas = 0; hedef = {}
             for si, sc in enumerate(S):
@@ -413,13 +417,20 @@ def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
                 a = hedef.get((si, round(t * FPS)))
                 if a is not None: rgb.save(klasor / f"_kare_{ses}_{a:05.2f}.png")
             print(ses, "kareler hazır, toplam", round(toplam, 1), "sn"); continue
-        ad = "gezi_reel.mp4" if i == 0 else f"gezi_reel_{ses}.mp4"
-        sessiz = klasor / "_gezi_video.mp4"; gecici = klasor / "_gezi_tmp.mp4"
+        ad = "gezi_reel_yazili.mp4" if sessiz else ("gezi_reel.mp4" if i == 0 else f"gezi_reel_{ses}.mp4")
+        goruntu = klasor / "_gezi_video.mp4"; gecici = klasor / "_gezi_tmp.mp4"
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(sessiz)], stdin=subprocess.PIPE)
+                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(goruntu)], stdin=subprocess.PIPE)
         for _, _, rgb in kare_uret(S, golge): ff.stdin.write(rgb.tobytes())
         ff.stdin.close(); ff.wait()
         if ff.returncode: raise SystemExit("ffmpeg hatası (görüntü)")
+        if sessiz:   # sessiz ses izi: müzik Instagram uygulamasından eklenecek
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest",
+                                "-movflags", "+faststart", str(gecici)])
+            goruntu.unlink(missing_ok=True)
+            if r.returncode: raise SystemExit("ffmpeg hatası (yazılı)")
+            gecici.replace(klasor / ad); print(f"Gezi reels (yazılı) -> docs/{kimlik}/{ad} ({toplam:.1f} sn, {len(S)} sahne)"); break
         girdiler, filtre = [], []
         for j, (t0, dosya, araliklar) in enumerate(parcalar):
             girdiler += ["-i", str(dosya)]; ms = int(t0 * 1000)
@@ -431,10 +442,10 @@ def main(kimlik, foto_klasoru=None, anlar=None, sesler=None):
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + girdiler + ["-filter_complex", ";".join(filtre), "-map", "[ses]",
                             "-t", f"{toplam:.2f}", str(sesdosya)])
         if r.returncode == 0:
-            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sessiz), "-i", str(sesdosya), "-map", "0:v", "-map", "1:a",
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-i", str(sesdosya), "-map", "0:v", "-map", "1:a",
                                 "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-movflags", "+faststart", str(gecici)])
         sesdosya.unlink(missing_ok=True)
-        sessiz.unlink(missing_ok=True)
+        goruntu.unlink(missing_ok=True)
         if r.returncode: raise SystemExit("ffmpeg hatası (ses)")
         gecici.replace(klasor / ad)
         print(f"Gezi reels ({ses}) -> docs/{kimlik}/{ad} ({toplam:.1f} sn, {len(S)} sahne)")
@@ -443,4 +454,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
     sesler = a[a.index("--ses") + 1].split(",") if "--ses" in a else None
-    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar, sesler)
+    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar, sesler, "--yazili" in a)

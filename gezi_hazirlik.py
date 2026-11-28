@@ -35,7 +35,7 @@ def pixabay_video(sorgu, kullanilan, en_az=4):
     for h in hits:
         if h["id"] in kullanilan or h.get("duration", 0) < en_az: continue
         v = h.get("videos", {})
-        sec = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k].get("height", 0) >= 1080), None) \
+        sec = next((v[k] for k in ("medium", "large") if v.get(k, {}).get("url") and 1080 <= v[k].get("height", 0) <= 1440), None) \
             or next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url")), None)
         if sec: kullanilan.add(h["id"]); return sec["url"]
     return None
@@ -70,7 +70,13 @@ def main(kimlik, sesler=("Emel", "Ahmet")):
             try:
                 url = pixabay_video(sorgu, kullanilan)
                 if url:
-                    hedef = klasor / f"v{i:02d}_{ad}.mp4"; indir(url, hedef); sahne["video"] = hedef.name
+                    ham = klasor / f"_ham{i:02d}.mp4"; indir(url, ham)
+                    hedef = klasor / f"v{i:02d}_{ad}.mp4"
+                    # dikey 1080x1920'ye kırp, en fazla 12 sn, küçük dosya (hem önbellek hem çizim hızı için)
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.5", "-i", str(ham), "-t", "12", "-an",
+                                    "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+                                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(hedef)], check=True)
+                    ham.unlink(); sahne["video"] = hedef.name
                     print(ad, "video:", sorgu)
                 else: print(ad, "video bulunamadı:", sorgu)
             except Exception as e: print(ad, "video hatası:", str(e)[:150])
