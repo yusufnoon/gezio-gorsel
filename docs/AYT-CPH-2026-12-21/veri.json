@@ -95,5 +95,44 @@
   "bilet": "https://pixabay.com/get/gb41ea886ecbcd7c1d26b42b32b9baca80a01bccb4832ddff2d3615968f845eeab67e655ca5b7901144bdf8581c1ce0e593e8366df93cb0b2212491d32aa77443_1280.jpg",
   "otel": "https://pixabay.com/get/g22fca92c1565618610075235e1e4d12becec4b7fd06ede424bef2d41b8b371f9bfef0367e4d5e5f45d3f451c6857cb33c9216b347bd246449700fa581f89ea2c_1280.jpg",
   "kapanis": "https://pixabay.com/get/g38a3d27459687a8d0604a7cb9caad8bf857e83170328c38050cdef60e99b744cdd8977f07486079cda71f8d5d7f09a664ac05dc216640932c9a668fb41f59c71_1280.jpg"
+ },
+ "seslendirme": {
+  "kanca": {
+   "metin": "Kopenhag.",
+   "video": null
+  },
+  "bilet": {
+   "metin": "Bilet.",
+   "video": "airplane wing clouds"
+  },
+  "yerler": [
+   {
+    "metin": "Nyhavn.",
+    "video": "nyhavn copenhagen"
+   },
+   {
+    "metin": "Tivoli Bahçeleri.",
+    "video": "copenhagen christmas"
+   },
+   {
+    "metin": "Küçük Deniz Kızı.",
+    "video": "copenhagen palace"
+   },
+   {
+    "metin": "Strøget.",
+    "video": "copenhagen canal"
+   },
+   {
+    "metin": "Christiansborg Sarayı.",
+    "video": "copenhagen"
+   }
+  ],
+  "kolaj": {
+   "metin": "Kolaj."
+  },
+  "kapanis": {
+   "metin": "Kapanış.",
+   "video": "copenhagen night"
+  }
  }
 }
