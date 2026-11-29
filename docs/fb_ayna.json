@@ -1,5 +1,6 @@
 {
- "aktarilan": {
+ "aktarilan": {},
+ "atlanan": {
   "18140612674657428": {
    "hesap": "geziotatil",
    "tarih": "2026-11-29T12:47",
@@ -9,10 +10,7 @@
     "Gezio Tatil",
     "Gezio Bilet"
    ],
-   "fb": {
-    "Gezio Tatil": "HATA: 'media_url'",
-    "Gezio Bilet": "HATA: 'media_url'"
-   }
+   "neden": "telifli müzik: Instagram videoyu vermiyor (IG uygulamasında 'Facebook'ta paylaş' açık olmalı)"
   },
   "18122224243797537": {
    "hesap": "geziotatil",
@@ -23,11 +21,7 @@
     "Gezio Tatil",
     "Gezio Bilet"
    ],
-   "fb": {
-    "Gezio Tatil": "HATA: 'media_url'",
-    "Gezio Bilet": "HATA: 'media_url'"
-   }
+   "neden": "telifli müzik: Instagram videoyu vermiyor (IG uygulamasında 'Facebook'ta paylaş' açık olmalı)"
   }
- },
- "atlanan": {}
+ }
 }

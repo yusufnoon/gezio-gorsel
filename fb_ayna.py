@@ -72,12 +72,18 @@ def main():
                 continue
             if kuru:
                 rapor.append(("AKTARILACAKTI", kayit)); continue
+            if not m.get("media_url"):
+                # Instagram, telifli (trend) müzik eklenmiş Reels'in videosunu API'ye vermiyor → aktarılamaz.
+                kayit["neden"] = "telifli müzik: Instagram videoyu vermiyor (IG uygulamasında 'Facebook'ta paylaş' açık olmalı)"
+                durum["atlanan"][mid] = kayit; rapor.append(("ATLANDI", kayit)); continue
             kayit["fb"] = {}
             for ad in hedef_adlar:
                 if ad not in sayfalar: kayit["fb"][ad] = "sayfa sistem kullanıcısına bağlı değil"; continue
                 try: kayit["fb"][ad] = reels_aktar(sayfalar[ad], m["media_url"], m.get("caption") or "")
                 except Exception as e: kayit["fb"][ad] = "HATA: " + str(e)[:300]
-            durum["aktarilan"][mid] = kayit; durum["atlanan"].pop(mid, None)
+            if all(str(v).startswith("HATA") or "bağlı değil" in str(v) for v in kayit["fb"].values()):
+                durum.setdefault("hatali", {})[mid] = kayit; rapor.append(("HATA", kayit)); continue  # bir sonraki turda yeniden denenir
+            durum["aktarilan"][mid] = kayit; durum["atlanan"].pop(mid, None); durum.get("hatali", {}).pop(mid, None)
             rapor.append(("AKTARILDI", kayit))
     for durum_adi, k in rapor: print(durum_adi, json.dumps(k, ensure_ascii=False))
     if not rapor: print("Yeni Reels yok")
