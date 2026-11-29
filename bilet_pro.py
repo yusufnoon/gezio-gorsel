@@ -131,31 +131,40 @@ def sahneler(V, fotolar, plan, gk):
 
     # 0) KANCA (ilk 2,4 sn): şehrin hareketli görüntüsü + posta özel çarpıcı cümle, ilk karede ekranda
     R = V.get("reels_bilet") or {}
-    k1 = str(R.get("kanca") or f"{V.get('varisYa', sehir)} {V.get('fiyat', '')} TL?").strip()
-    k2 = str(R.get("kanca_alt") or (f"Normalin %{ind} altında." if ind >= 15 else "Evet, doğru okudun.")).strip()
+    Yk = [y for y in (V.get("yerler") or []) if y.get("ad")]
+    k1 = str(R.get("kanca") or (f"{sehir}: {Yk[0]['ad']}" if Yk else sehir)).strip()
+    k2 = str(R.get("kanca_alt") or (" ".join(str(Yk[0].get("not", "")).split()) if Yk else "")).strip()
     m = re.search(r"(\d[\d.]*\s*TL\??)", k1)
     parca = [(k1[:m.start()].strip(), "ust"), (m.group(1), "fiyat"), (k1[m.end():].strip(), "alt")] if m else [(k1, "tek")]
     spec = []
     for metin_, tur in parca:
         if not metin_: continue
         if tur == "fiyat": spec.append((blok(metin_, kalin_f(170), ALTIN, hiza="orta", gen=W - 60), 0.0, -18))
-        elif tur == "tek": spec.append((blok(metin_, kalin_f(96), hiza="orta", gen=W - 100, satir_ara=1.05), 0.0, 0))
+        elif tur == "tek": spec.append((blok(metin_, baslik_f(100 if len(metin_) <= 30 else 84), hiza="orta", gen=W - 100, satir_ara=1.06), 0.0, 0))
         else: spec.append((blok(metin_, baslik_f(92), hiza="orta", gen=W - 100, satir_ara=1.05), 0.0, -10))
-    spec.append((blok(k2, metin_f(52), hiza="orta", gen=W - 120), 0.35, 4))
-    kanca_og = ortadan(spec, 820)
+    if k2: spec.append((blok(k2, metin_f(52), ALTIN, hiza="orta", gen=W - 120), 0.6, 8))
+    kanca_og = ortadan(spec, 760)
     for o in kanca_og: o.sure, o.kayma = 0.16, 12
-    S.append(Sahne(2.4, kaynak("kanca", "yer0" if "yer0" in fotolar else "bilet", 1, (1.0, 1.2)), kanca_og))
+    S.append(Sahne(2.8, kaynak("kanca", "yer0" if "yer0" in fotolar else "bilet", 1, (1.0, 1.2)), kanca_og))
+
+    # 0b) BİLGİ: 3 yer kesiti (merakı büyütür; fiyat henüz yok)
+    Y3 = Yk[:3]; cumleler = R.get("yerler") or []
+    for i, y in enumerate(Y3):
+        spec_y = [(etiket(f"{i + 1:02d} · {sehir}", ALTIN), 0.0, 0), (blok(y["ad"], baslik_f(96)), 0.05, 0)]
+        c = cumleler[i] if i < len(cumleler) and cumleler[i] else " ".join(str(y.get("not", "")).split())
+        if c: spec_y.append((blok(str(c), metin_f(44), SOLUK), 0.25, 6))
+        S.append(Sahne(1.8, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), alttan(spec_y)))
 
     # 1) Kalkış panosu
     kanca2 = "yarı fiyatına." if ind >= 45 else (f"%{ind} daha ucuz." if ind else "çok uygun.")
     ust = [Yaz(etiket(f"{kalkis} — {sehir}", ALTIN), 0, 250, 0.0),
-           Yaz(blok(f"{V.get('varisYa', sehir)} uçmak", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1),
-           Yaz(blok(kanca2, baslik_f(92), ALTIN, hiza="orta", gen=W - 80), 0, 400, 0.3)]
+           Yaz(blok("Peki bilet ne kadar?", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1),
+           Yaz(blok(kanca2, baslik_f(92), ALTIN, hiza="orta", gen=W - 80), 0, 400, 2.3)]
     for o in ust: o.x = (W - o.img.width) // 2
     satirlar = [("Nereye", buyuk(sehir), YAZI_P)]
     if ilk: satirlar.append(("Tarih", f"{ilk.day:02d} {AYLAR[ilk.month - 1]}"[:10], YAZI_P))
     satirlar.append(("Fiyat", tl(fs), ALTIN))
-    S.append(Sahne(3.2, kaynak("pano", "bilet"), ust + [Pano(satirlar, 760, 0.25)], karart=175, bulanik=True))
+    S.append(Sahne(3.6, kaynak("pano", "bilet"), ust + [Pano(satirlar, 760, 0.25)], karart=175, bulanik=True))
 
     # 2) Fiyat
     og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), SOL - 40, 330, 0.0)]
@@ -184,14 +193,6 @@ def sahneler(V, fotolar, plan, gk):
             kart = bilet_karti(f"{d.day} {AY_AD[d.month - 1]}" if d else str(tr), GUNLER[d.weekday()] if d else "", tl(say(fy)) if fy else "")
             og.append(Yaz(kart, (W - kart.width) // 2, 640 + i * 200, 0.4 + i * 0.18, kayma=40))
         S.append(Sahne(3.8, kaynak("tarihler", "kapanis"), og, karart=150, bulanik=True))
-
-    # 4) Şehirden hızlı kesitler
-    Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:3]
-    cumleler = R.get("yerler") or []
-    for i, y in enumerate(Y):
-        spec = [(etiket(f"{sehir}", ALTIN), 0.0, 0), (blok(y["ad"], baslik_f(96)), 0.05, 0)]
-        if i < len(cumleler) and cumleler[i]: spec.append((blok(str(cumleler[i]), metin_f(44), SOLUK), 0.25, 6))
-        S.append(Sahne(1.6 if i < len(cumleler) else 1.15, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), alttan(spec)))
 
     # 5) Kapanış
     logo = Image.open(KOK / "sablon/logo/gezio_bilet_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
