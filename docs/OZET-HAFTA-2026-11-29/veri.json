@@ -1,0 +1,102 @@
+{
+ "kimlik": "OZET-HAFTA-2026-11-29",
+ "tip": "ozet",
+ "enucuz": "1.083",
+ "liste": [
+  {
+   "bayrak": "tw",
+   "kalkis": "İstanbul",
+   "varis": "Taipei",
+   "tarih": "15–24 Ocak",
+   "havayolu": "China Eastern",
+   "fiyat": "25.018",
+   "vize": "E-VİZE"
+  },
+  {
+   "bayrak": "ph",
+   "kalkis": "İstanbul",
+   "varis": "Manila",
+   "tarih": "3 Şubat",
+   "havayolu": "AirAsia X",
+   "fiyat": "12.417",
+   "vize": "VİZESİZ"
+  },
+  {
+   "bayrak": "se",
+   "kalkis": "Antalya",
+   "varis": "Stockholm",
+   "tarih": "12 Aralık",
+   "havayolu": "Pegasus",
+   "fiyat": "2.301",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "fr",
+   "kalkis": "İstanbul",
+   "varis": "Paris",
+   "tarih": "21 Aralık",
+   "havayolu": "Transavia",
+   "fiyat": "2.491",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "de",
+   "kalkis": "Antalya",
+   "varis": "Münih",
+   "tarih": "19 Aralık",
+   "havayolu": "Freebird",
+   "fiyat": "2.044",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "dk",
+   "kalkis": "Antalya",
+   "varis": "Kopenhag",
+   "tarih": "21 Aralık",
+   "havayolu": "Pegasus",
+   "fiyat": "2.301",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "gb",
+   "kalkis": "Antalya",
+   "varis": "Londra",
+   "tarih": "21 Aralık",
+   "havayolu": "easyJet",
+   "fiyat": "1.083",
+   "vize": "VİZE GEREKLİ"
+  },
+  {
+   "bayrak": "ba",
+   "kalkis": "Antalya",
+   "varis": "Saraybosna",
+   "tarih": "24 Aralık",
+   "havayolu": "SunExpress",
+   "fiyat": "2.336",
+   "vize": "VİZESİZ"
+  },
+  {
+   "bayrak": "rs",
+   "kalkis": "İzmir",
+   "varis": "Belgrad",
+   "tarih": "7–18 Şubat",
+   "havayolu": "AJet",
+   "fiyat": "8.361",
+   "vize": "VİZESİZ"
+  },
+  {
+   "bayrak": "ge",
+   "kalkis": "Ankara",
+   "varis": "Tiflis",
+   "tarih": "7–10 Aralık",
+   "havayolu": "AJet",
+   "fiyat": "6.813",
+   "vize": "KİMLİKLE"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gdf2c7dcf291d48aef0e768ce5961d7f98f7ae181c9536d11ff8b2006a6307480c0168b41a78956e474b7713b924be205bb5eed28954fba2f5522902764fa965a_1280.jpg",
+  "otel": "https://pixabay.com/get/ga8c32046a49dde6d51127c295eec6dc8396dd3facd6745626fe787086ff43da1e99caf5f7d18399ab74607ed2558a8d76f62401255c095feb91ca1bfa75d23ab_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g845a65cfd222dff0e73b6bfcdb94b75a54006d95a5469a0d1356c877dc393bdb3a135b3e0e31beb88e25787a39bd2ce75e9359ae4502ab2123591cbc6066c40c_1280.jpg"
+ }
+}
