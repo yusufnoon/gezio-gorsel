@@ -2,7 +2,10 @@
 Girdi: JSON {"kimlik", "ig", "fb", "threads", "ortak": "geziotatil", "hedefler": ["instagram","facebook","threads"]}
 Gizli ayarlar: META_TOKEN (sistem kullanıcısı), THREADS_TOKEN (isteğe bağlı), THREADS_TATIL_TOKEN (isteğe bağlı).
 @geziobilet Threads gönderisi yayınlanınca, THREADS_TATIL_TOKEN varsa @geziotatil o gönderiyi otel slaytı (2.jpg)
-ve otel metniyle alıntılar (Threads'te ortak gönderi olmadığı için; Yusuf'un kararı 28.11)."""
+ve otel metniyle alıntılar (Threads'te ortak gönderi olmadığı için; Yusuf'un kararı 28.11).
+TATİL modu (kimlik "TATIL-" ile başlar ya da "hesap": "tatil"): biletten bağımsız @geziotatil postu. Instagram ve Facebook
+"Gezio Tatil" sayfasından (bulunamazsa ASLA bilet sayfasına düşmez, hata yazar), Threads THREADS_TATIL_TOKEN ile, alıntı yok.
+THREADS METNİ modu (kimlik "THR-" ile başlar): @geziotatil Threads'e sadece yazı (görselsiz) gönderi."""
 import json, os, sys, time, urllib.parse, urllib.request, pathlib
 G = "https://graph.facebook.com/v23.0"
 T = "https://graph.threads.net/v1.0"
@@ -33,12 +36,22 @@ def bekle_hazir(url_tpl, token, alan="status_code", tamam="FINISHED", deneme=30)
         time.sleep(5)
     raise RuntimeError("konteyner zamanında hazır olmadı")
 
-def sayfa_bilgisi(meta):
+def sayfa_bilgisi(meta, istenen=None, kesin=False):
     hesaplar = istek(f"{G}/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,access_token,instagram_business_account{id,username}", "access_token": meta}))
     sayfalar = hesaplar.get("data", [])
     if not sayfalar: raise RuntimeError("Sistem kullanıcısına atanmış Facebook sayfası yok")
-    istenen = os.environ.get("SAYFA_ADI", "Gezio Bilet")
-    return next((s for s in sayfalar if s["name"] == istenen), sayfalar[0])
+    istenen = istenen or os.environ.get("SAYFA_ADI", "Gezio Bilet")
+    bulunan = next((s for s in sayfalar if s["name"] == istenen), None)
+    if bulunan: return bulunan
+    if kesin: raise RuntimeError(f'"{istenen}" Facebook sayfası sistem kullanıcısına bağlı değil (bağlı sayfalar: {", ".join(s["name"] for s in sayfalar)})')
+    return sayfalar[0]
+
+def threads_metin(token, metin):
+    """Görselsiz, sadece yazı Threads gönderisi."""
+    k = istek(f"{T}/me/threads", {"media_type": "TEXT", "text": metin[:500], "access_token": token})
+    time.sleep(5)
+    y = istek(f"{T}/me/threads_publish", {"creation_id": k["id"], "access_token": token})
+    return istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
 
 def instagram(sayfa, resimler, metin, ortak):
     ig = (sayfa.get("instagram_business_account") or {}).get("id")
@@ -193,6 +206,31 @@ def sadece_tatil(kimlik, tekrar=False):
     print(json.dumps(sonuc, ensure_ascii=False, indent=1))
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+def sadece_threads_metni(V):
+    """THR- kimlikli günlük tatil yazısı: @geziotatil Threads'e görselsiz gönderi. Aynı kimlik ikinci kez gönderilmez."""
+    kimlik = V["kimlik"]; klasor = KOK / "docs" / kimlik; klasor.mkdir(parents=True, exist_ok=True)
+    hedef = klasor / "paylasim.json"
+    sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""), "linkler": {}, "hatalar": {}}
+    if hedef.exists():
+        try:
+            eski = json.load(open(hedef, encoding="utf-8"))
+            if eski.get("linkler", {}).get("threads") and not V.get("tekrar"):
+                print("Bu yazı zaten paylaşılmış:", eski["linkler"]["threads"]); return
+        except Exception: pass
+    tok = os.environ.get("THREADS_TATIL_TOKEN", ""); metin = (V.get("threads") or V.get("ig") or "").strip()
+    if not tok: sonuc["hatalar"]["threads"] = "THREADS_TATIL_TOKEN tanımlı değil"
+    elif not metin: sonuc["hatalar"]["threads"] = "metin boş"
+    elif V.get("kuru"): sonuc["kuru_deneme"] = True; sonuc["metin"] = metin
+    else:
+        try:
+            link = zaten_yayinda("threads", None, tok, metin)
+            sonuc["linkler"]["threads"] = link or threads_metin(tok, metin)
+        except Exception as e: sonuc["hatalar"]["threads"] = str(e)
+    print(json.dumps(sonuc, ensure_ascii=False, indent=1))
+    if V.get("kuru"): return
+    json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not sonuc["linkler"]: sys.exit(1)
+
 def main(yol):
     V = json.load(open(yol, encoding="utf-8"))
     if V.get("kontrol"):
@@ -219,6 +257,9 @@ def main(yol):
     if V.get("sadece_tatil"):
         return sadece_tatil(V["kimlik"], bool(V.get("tekrar")))
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
+    if kimlik.startswith("THR-"):
+        return sadece_threads_metni(V)
+    tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
     resimler = gorseller(kimlik)
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""),
              "linkler": {}, "hatalar": {}, "zaten_yayindaydi": []}
@@ -227,9 +268,10 @@ def main(yol):
     meta = os.environ.get("META_TOKEN", "")
     sayfa = None
     if meta and ({"instagram", "facebook"} & set(hedefler)):
-        try: sayfa = sayfa_bilgisi(meta)
+        try: sayfa = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True) if tatil else sayfa_bilgisi(meta)
         except Exception as e: sonuc["hatalar"]["meta"] = str(e)
-    tt = os.environ.get("THREADS_TOKEN", "")
+    tt = os.environ.get("THREADS_TATIL_TOKEN" if tatil else "THREADS_TOKEN", "")
+    ortak = V.get("ortak", "" if tatil else "geziotatil")
     metinler = {"instagram": V["ig"], "facebook": V.get("fb") or V["ig"], "threads": V.get("threads") or V["ig"]}
     if tekrar:
         # Önceki denemenin sonucu belirsizse: her kanalda gönderi zaten yayında mı? Yayındaysa gönderme.
@@ -252,12 +294,12 @@ def main(yol):
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
         return
     if "instagram" in hedefler:
-        try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], V.get("ortak", "geziotatil")) if sayfa else None
+        try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], ortak) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
     reel = KOK / "docs" / kimlik / "reel.mp4"
     if "instagram" in hedefler and V.get("reels", False) and reel.exists() and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
-        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/reel.mp4", V["ig"], V.get("ortak", "geziotatil"))
+        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/reel.mp4", V["ig"], ortak)
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
@@ -267,7 +309,7 @@ def main(yol):
             threads_id = None
             try: sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
             except Exception as e: sonuc["hatalar"]["threads"] = str(e)
-            ttt = os.environ.get("THREADS_TATIL_TOKEN", "")
+            ttt = "" if tatil else os.environ.get("THREADS_TATIL_TOKEN", "")
             if threads_id and ttt:
                 # @geziotatil alıntısı ana paylaşımın sonucunu etkilemez; hata olursa sadece not düşülür.
                 try:
@@ -277,7 +319,7 @@ def main(yol):
                     else:
                         sonuc["hatalar"]["threads_tatil"] = "gezilecek yerler yok, alıntı atılmadı"
                 except Exception as e: sonuc["hatalar"]["threads_tatil"] = str(e)
-        else: sonuc["hatalar"]["threads"] = "THREADS_TOKEN tanımlı değil"
+        else: sonuc["hatalar"]["threads"] = ("THREADS_TATIL_TOKEN" if tatil else "THREADS_TOKEN") + " tanımlı değil"
     print(json.dumps(sonuc, ensure_ascii=False, indent=1))
     hedef = KOK / "docs" / kimlik / "paylasim.json"
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
