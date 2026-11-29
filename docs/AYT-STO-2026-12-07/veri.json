@@ -99,5 +99,44 @@
   "bilet": "https://pixabay.com/get/g561448def0ff589747e6750284897251ed6159046dcd0a0d880db9428b06043a3f6f10c79e139b3f6ce43c1bed3c768de6d1d7453a863ab663134d437a4f4096_1280.jpg",
   "otel": "https://pixabay.com/get/ga1e1efa0bf1fde7e8ea888b45bd6e32826df5fba689e3ebcfb973aa5df2b6c163c420062515fad81ac1538fe979fb65b593add4e9371e2c40f5a3953c5cfc5c6_1280.jpg",
   "kapanis": "https://pixabay.com/get/g45a2b199832f41aa2212c6edbf93d66dbbb88f922847f2957a728a0c3b0815f78e5c4b3c845865b405fe500842e9c523a04191ff386deaec10719e74d4a8a8ab_1280.jpg"
+ },
+ "seslendirme": {
+  "kanca": {
+   "metin": "Stockholm.",
+   "video": "stockholm city"
+  },
+  "bilet": {
+   "metin": "Bilet.",
+   "video": "airplane takeoff"
+  },
+  "yerler": [
+   {
+    "metin": "Gamla Stan.",
+    "video": "stockholm old town"
+   },
+   {
+    "metin": "Vasa Müzesi.",
+    "video": "stockholm palace"
+   },
+   {
+    "metin": "Skansen.",
+    "video": "stockholm winter"
+   },
+   {
+    "metin": "Stadshuset.",
+    "video": "stockholm night"
+   },
+   {
+    "metin": "Fotografiska.",
+    "video": "stockholm"
+   }
+  ],
+  "kolaj": {
+   "metin": "Kolaj."
+  },
+  "kapanis": {
+   "metin": "Kapanış.",
+   "video": "airplane window clouds"
+  }
  }
 }
