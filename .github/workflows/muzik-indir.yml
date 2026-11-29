@@ -1,0 +1,33 @@
+name: Muzik indir
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: "Satır başına: dosya_adı URL (Pixabay telifsiz, Content ID'siz parçalar)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Indir, ilk 60 sn, ses seviyesi esitle
+        env:
+          LISTE: ${{ github.event.inputs.liste }}
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p sablon/muzik /tmp/ham
+          printf '%s\n' "$LISTE" | tr ';' '\n' | while read -r ad url; do
+            [ -z "$ad" ] && continue
+            curl -sSL -A "Mozilla/5.0" -e "https://pixabay.com/" -o "/tmp/ham/$ad.mp3" "$url" || { echo "indirilemedi: $ad"; continue; }
+            ffmpeg -v error -y -i "/tmp/ham/$ad.mp3" -t 60 -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 -b:a 160k "sablon/muzik/$ad.mp3" && echo "tamam: $ad $(du -h sablon/muzik/$ad.mp3 | cut -f1)"
+          done
+          ls -la sablon/muzik
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add sablon/muzik
+          git commit -m "Müzik kütüphanesi (Pixabay, telifsiz)" || echo "degisiklik yok"
+          git pull --rebase && git push
