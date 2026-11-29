@@ -1,0 +1,17 @@
+name: Izin testi
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Arama izinlerini dene (sadece okuma)
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_TATIL_TOKEN: ${{ secrets.THREADS_TATIL_TOKEN }}
+        run: python izin_testi.py
