@@ -147,6 +147,21 @@ def tatil_metni(kimlik):
         satirlar.pop()  # Threads sınırı 500: link kesilmesin diye sondaki yeri at
     return "\n".join(satirlar + kapanis)[:500], sira
 
+def fb_tatil_metni(metin):
+    """Threads alıntı metnini Facebook'a uyarlar: FB'de alıntı yok, 'alıntıda 👇' yerine bilet sayfasına yönlendirir."""
+    for eski in (", detaylar alıntıda 👇", ", alıntıda 👇", " alıntıda 👇"):
+        metin = metin.replace(eski, ". Bilet detayları Gezio Bilet sayfamızda ✈️")
+    return metin
+
+def facebook_tatil(meta, kimlik, resimler):
+    """Bilet postunun @geziotatil karşılığı: Gezio Tatil Facebook sayfasına bilet slaytı + gezilecek yerler slaytı
+    ve tatil metni. Ana paylaşımın sonucunu etkilemez. (link) döner; yerler yoksa None."""
+    tm = tatil_metni(kimlik)
+    if not tm: return None
+    sayfa_t = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True)
+    gorsel = [resimler[0], resimler[min(tm[1], len(resimler) - 1)]]
+    return facebook(sayfa_t, gorsel, fb_tatil_metni(tm[0]))
+
 def threads_alinti(token, alinan_id, metin, resim_url):
     """@geziotatil hesabından, @geziobilet'in Threads gönderisini alıntılayan tek görselli gönderi."""
     c = istek(f"{T}/me/threads", {"media_type": "IMAGE", "image_url": resim_url, "text": metin,
@@ -291,6 +306,9 @@ def main(yol):
         sonuc["gonderilecekti"] = hedefler
         if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
             sonuc["tatil_alinti_metni"] = (tatil_metni(kimlik) or [None])[0]
+        if "facebook" in hedefler and not tatil:
+            tm = tatil_metni(kimlik)
+            sonuc["facebook_tatil_metni"] = fb_tatil_metni(tm[0]) if tm else None
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
         return
     if "instagram" in hedefler:
@@ -304,6 +322,13 @@ def main(yol):
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
         except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
+        if not tatil and meta and sonuc["linkler"].get("facebook"):
+            # @geziotatil'de yapılan Gezio Tatil Facebook'ta da olsun (Yusuf 29.11). Hata ana paylaşımı etkilemez.
+            try:
+                l = facebook_tatil(meta, kimlik, resimler)
+                if l: sonuc["linkler"]["facebook_tatil"] = l
+                else: sonuc["hatalar"]["facebook_tatil"] = "gezilecek yerler yok, atılmadı"
+            except Exception as e: sonuc["hatalar"]["facebook_tatil"] = str(e)
     if "threads" in hedefler:
         if tt:
             threads_id = None
