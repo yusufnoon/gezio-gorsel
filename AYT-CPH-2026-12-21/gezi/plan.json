@@ -1,0 +1,310 @@
+{
+ "kimlik": "AYT-CPH-2026-12-21",
+ "sesler": [
+  "Emel",
+  "Ahmet"
+ ],
+ "sahneler": [
+  {
+   "ad": "kanca",
+   "metin": "Kopenhag.",
+   "video": null,
+   "ses": {
+    "Emel": {
+     "dosya": "s00_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.6415,
+       "Kopenhag"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s00_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.697291,
+       "Kopenhag"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "bilet",
+   "metin": "Bilet.",
+   "video": "v01_bilet.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s01_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.429458,
+       "Bilet"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s01_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.507583,
+       "Bilet"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "yer0",
+   "metin": "Nyhavn.",
+   "video": "v02_yer0.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s02_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.574541,
+       "Nyhavn"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s02_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.719625,
+       "Nyhavn"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "yer1",
+   "metin": "Tivoli Bahçeleri.",
+   "video": "v03_yer1.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s03_Emel.mp3",
+     "sure": 1.944,
+     "kelimeler": [
+      [
+       0.094625,
+       0.429458,
+       "Tivoli"
+      ],
+      [
+       0.429458,
+       1.009833,
+       "Bahçeleri"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s03_Ahmet.mp3",
+     "sure": 1.992,
+     "kelimeler": [
+      [
+       0.094625,
+       0.45175,
+       "Tivoli"
+      ],
+      [
+       0.451791,
+       1.009832,
+       "Bahçeleri"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "yer2",
+   "metin": "Küçük Deniz Kızı.",
+   "video": "v04_yer2.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s04_Emel.mp3",
+     "sure": 1.944,
+     "kelimeler": [
+      [
+       0.094625,
+       0.373625,
+       "Küçük"
+      ],
+      [
+       0.384833,
+       0.686166,
+       "Deniz"
+      ],
+      [
+       0.697333,
+       0.987499,
+       "Kızı"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s04_Ahmet.mp3",
+     "sure": 2.16,
+     "kelimeler": [
+      [
+       0.094625,
+       0.507583,
+       "Küçük"
+      ],
+      [
+       0.507583,
+       0.831249,
+       "Deniz"
+      ],
+      [
+       0.83125,
+       1.121416,
+       "Kızı"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "yer3",
+   "metin": "Strøget.",
+   "video": "v05_yer3.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s05_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.652666,
+       "Strøget"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s05_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.686125,
+       "Strøget"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "yer4",
+   "metin": "Christiansborg Sarayı.",
+   "video": "v06_yer4.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s06_Emel.mp3",
+     "sure": 2.232,
+     "kelimeler": [
+      [
+       0.094625,
+       0.853541,
+       "Christiansborg"
+      ],
+      [
+       0.853583,
+       1.266541,
+       "Sarayı"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s06_Ahmet.mp3",
+     "sure": 2.424,
+     "kelimeler": [
+      [
+       0.094625,
+       0.976333,
+       "Christiansborg"
+      ],
+      [
+       0.9875,
+       1.378125,
+       "Sarayı"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "kolaj",
+   "metin": "Kolaj.",
+   "video": null,
+   "ses": {
+    "Emel": {
+     "dosya": "s07_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.48525,
+       "Kolaj"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s07_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.529875,
+       "Kolaj"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "ad": "kapanis",
+   "metin": "Kapanış.",
+   "video": "v08_kapanis.mp4",
+   "ses": {
+    "Emel": {
+     "dosya": "s08_Emel.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.585708,
+       "Kapanış"
+      ]
+     ]
+    },
+    "Ahmet": {
+     "dosya": "s08_Ahmet.mp3",
+     "sure": 1.872,
+     "kelimeler": [
+      [
+       0.094625,
+       0.619166,
+       "Kapanış"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
