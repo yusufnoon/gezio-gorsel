@@ -8,10 +8,11 @@ def main():
     s = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True); tok, pid = s["access_token"], s["id"]
     ig = (s.get("instagram_business_account") or {}).get("id")
     taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
-    try:
+    if os.environ.get("PROFIL") == "1":
+      try:
         pp = istek(f"{G}/{ig}?" + urllib.parse.urlencode({"fields": "profile_picture_url", "access_token": tok}))["profile_picture_url"]
         print("Profil foto yüklendi (yayınsız):", istek(f"{G}/{pid}/photos", {"url": pp, "published": "false", "access_token": tok}))
-    except Exception as e: print("Profil HATA:", e)
+      except Exception as e: print("Profil HATA:", e)
     try:
         f = istek(f"{G}/{pid}/photos", {"url": f"{taban}/marka/gezio_tatil_kapak.png", "published": "false", "access_token": tok})
         print("Kapak foto yüklendi (yayınsız):", f)
