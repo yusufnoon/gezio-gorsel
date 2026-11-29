@@ -5,7 +5,8 @@ Gizli ayarlar: META_TOKEN (sistem kullanıcısı), THREADS_TOKEN (isteğe bağl�
 ve otel metniyle alıntılar (Threads'te ortak gönderi olmadığı için; Yusuf'un kararı 28.11).
 TATİL modu (kimlik "TATIL-" ile başlar ya da "hesap": "tatil"): biletten bağımsız @geziotatil postu. Instagram ve Facebook
 "Gezio Tatil" sayfasından (bulunamazsa ASLA bilet sayfasına düşmez, hata yazar), Threads THREADS_TATIL_TOKEN ile, alıntı yok.
-THREADS METNİ modu (kimlik "THR-" ile başlar): @geziotatil Threads'e sadece yazı (görselsiz) gönderi."""
+THREADS METNİ modu (kimlik "THR-" ile başlar): @geziotatil Threads'e sadece yazı (görselsiz) gönderi.
+"THRB-" ile başlarsa aynı mod @geziobilet Threads'e (THREADS_TOKEN) gider."""
 import json, os, sys, time, urllib.parse, urllib.request, pathlib
 G = "https://graph.facebook.com/v23.0"
 T = "https://graph.threads.net/v1.0"
@@ -222,7 +223,7 @@ def sadece_tatil(kimlik, tekrar=False):
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 def sadece_threads_metni(V):
-    """THR- kimlikli günlük tatil yazısı: @geziotatil Threads'e görselsiz gönderi. Aynı kimlik ikinci kez gönderilmez."""
+    """THR- kimlikli günlük yazı @geziotatil, THRB- kimlikli @geziobilet Threads'e görselsiz gönderi. Aynı kimlik ikinci kez gönderilmez."""
     kimlik = V["kimlik"]; klasor = KOK / "docs" / kimlik; klasor.mkdir(parents=True, exist_ok=True)
     hedef = klasor / "paylasim.json"
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""), "linkler": {}, "hatalar": {}}
@@ -232,8 +233,9 @@ def sadece_threads_metni(V):
             if eski.get("linkler", {}).get("threads") and not V.get("tekrar"):
                 print("Bu yazı zaten paylaşılmış:", eski["linkler"]["threads"]); return
         except Exception: pass
-    tok = os.environ.get("THREADS_TATIL_TOKEN", ""); metin = (V.get("threads") or V.get("ig") or "").strip()
-    if not tok: sonuc["hatalar"]["threads"] = "THREADS_TATIL_TOKEN tanımlı değil"
+    ad = "THREADS_TOKEN" if kimlik.startswith("THRB-") else "THREADS_TATIL_TOKEN"
+    tok = os.environ.get(ad, ""); metin = (V.get("threads") or V.get("ig") or "").strip()
+    if not tok: sonuc["hatalar"]["threads"] = ad + " tanımlı değil"
     elif not metin: sonuc["hatalar"]["threads"] = "metin boş"
     elif V.get("kuru"): sonuc["kuru_deneme"] = True; sonuc["metin"] = metin
     else:
@@ -272,7 +274,7 @@ def main(yol):
     if V.get("sadece_tatil"):
         return sadece_tatil(V["kimlik"], bool(V.get("tekrar")))
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
-    if kimlik.startswith("THR-"):
+    if kimlik.startswith("THR-") or kimlik.startswith("THRB-"):
         return sadece_threads_metni(V)
     tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
     resimler = gorseller(kimlik)
