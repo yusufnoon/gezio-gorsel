@@ -1,0 +1,103 @@
+{
+ "kimlik": "AYT-STO-2026-12-07",
+ "ulke": "İSVEÇ",
+ "bayrak": "se",
+ "kalkis": "Antalya",
+ "varis": "Stockholm",
+ "varisDa": "Stockholm'de",
+ "varisYa": "Stockholm'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.301",
+ "normal": "4.600",
+ "sky": "2.301",
+ "avia": "2.372",
+ "ucus": "7 Aralık · 10:55, direkt\nAntalya → Stockholm Arlanda",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "7 Ara",
+   "fiyat": "2.301"
+  },
+  {
+   "tarih": "12 Ara",
+   "fiyat": "2.301"
+  },
+  {
+   "tarih": "14 Ara",
+   "fiyat": "2.301"
+  },
+  {
+   "tarih": "19 Ara",
+   "fiyat": "2.301"
+  }
+ ],
+ "bagaj": "Sadece küçük kabin çantası (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "NORRMALM · ŞEHİR MERKEZİ",
+  "tarihler": "7–8 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.408",
+  "liste": [
+   {
+    "ad": "Generator Stockholm",
+    "puan": "8,0",
+    "fiyat": "3.408",
+    "eski": "4.854",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "İade edilmez · Central'a yakın"
+   },
+   {
+    "ad": "Hotel With Urban Deli",
+    "puan": "8,1",
+    "fiyat": "5.899",
+    "eski": "8.427",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · penceresiz oda"
+   },
+   {
+    "ad": "Hotel Bema",
+    "puan": "8,2",
+    "fiyat": "6.012",
+    "eski": "7.423",
+    "kampanya": "",
+    "not": "İade edilmez · iptallisi 6.413 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gamla Stan",
+   "not": "Renkli sokaklar,\nNoel pazarı",
+   "foto": "https://pixabay.com/get/g71fad66a9129db3f9ae908d16874fe6785b33fa275582818b0126ddd9f4df6b3f8e3a103093754c6320d047fd0be08817cc62e1abdaf6769b8a1e0bdbf2bf1db_1280.jpg"
+  },
+  {
+   "ad": "Vasa Müzesi",
+   "not": "1628'den kalma\nsavaş gemisi",
+   "foto": "https://pixabay.com/get/g0c3236d2ff80d0938817106fd4a5544ec530381815a08fe3d05c25cd270f811d305369b90b4bc76a8175e5e227d50657dda30ce6017bb5087f73ac8b42e3d316_1280.jpg"
+  },
+  {
+   "ad": "Skansen",
+   "not": "Açık hava müzesi,\nkışın Noel pazarı",
+   "foto": "https://pixabay.com/get/g38c53d15c37a9cb27319d1eb0b2046f32bef93e023a0da94375d861e9222b216a821130be894ab06d85759ebffdf7998489cd418e2fb801f8f51d42baf1bc56b_1280.jpg"
+  },
+  {
+   "ad": "Stadshuset",
+   "not": "Belediye kulesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g6295591606904fed652d550a484187c94539b9b49e91d8c9a0a5817a92bc862540ee81d9299a0c2f6ef28273f2ae1d109611269643e2ee72da9b621178bcaabd_1280.jpg"
+  },
+  {
+   "ad": "Fotografiska",
+   "not": "Su kenarında\nfotoğraf müzesi",
+   "foto": "https://pixabay.com/get/g699d1f7824f9eaab1bc2a42d764b9f9a9bc465b715e72c5586f1fc10d10e8340f797ada1ee53b20a48285f5d9d4f92ba671a9419bd97d27c9fd57322ff60a41e_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g561448def0ff589747e6750284897251ed6159046dcd0a0d880db9428b06043a3f6f10c79e139b3f6ce43c1bed3c768de6d1d7453a863ab663134d437a4f4096_1280.jpg",
+  "otel": "https://pixabay.com/get/ga1e1efa0bf1fde7e8ea888b45bd6e32826df5fba689e3ebcfb973aa5df2b6c163c420062515fad81ac1538fe979fb65b593add4e9371e2c40f5a3953c5cfc5c6_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g45a2b199832f41aa2212c6edbf93d66dbbb88f922847f2957a728a0c3b0815f78e5c4b3c845865b405fe500842e9c523a04191ff386deaec10719e74d4a8a8ab_1280.jpg"
+ }
+}
