@@ -133,7 +133,11 @@ def main():
         if os.environ.get(ad): cikti["threads"].append(threads_hesap(os.environ[ad], et))
     (KOK / "docs").mkdir(exist_ok=True)
     json.dump(cikti, open(KOK / "docs" / "istatistik_tam.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("Yazıldı: docs/istatistik_tam.json")
+    # Günlük kayıt: her gün ayrı dosya (aynı gün tekrar çalışırsa üstüne yazar). 12.12 değerlendirmesi bunlardan yapılır.
+    gun = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 3 * 3600))  # Türkiye günü
+    (KOK / "docs" / "istatistik_gunluk").mkdir(exist_ok=True)
+    json.dump(cikti, open(KOK / "docs" / "istatistik_gunluk" / f"{gun}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Yazıldı: docs/istatistik_tam.json ve docs/istatistik_gunluk/" + gun + ".json")
 
 if __name__ == "__main__":
     main()
