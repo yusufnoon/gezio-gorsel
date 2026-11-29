@@ -59,8 +59,9 @@ def main():
         for m in medya:
             if m.get("media_product_type") != "REELS": continue
             mid = m["id"]
-            if mid in durum["aktarilan"] or mid in durum["atlanan"]: continue
+            if mid in durum["aktarilan"]: continue
             if sadece and mid not in sadece: continue
+            if mid in durum["atlanan"] and mid not in sadece: continue  # elle istenirse atlanan da aktarılır
             yas = (simdi - calendar.timegm(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))) / 3600  # IG zamanı UTC
             hedef_adlar = [ESLEME[iba["username"]]] + [ESLEME[o] for o in ortaklar(mid, tok) if o in ESLEME and ESLEME[o] != ESLEME[iba["username"]]]
             kayit = {"hesap": iba["username"], "tarih": m["timestamp"][:16], "ig": m.get("permalink"), "baslik": (m.get("caption") or "").split("\n")[0][:80], "hedefler": hedef_adlar}
@@ -76,7 +77,7 @@ def main():
                 if ad not in sayfalar: kayit["fb"][ad] = "sayfa sistem kullanıcısına bağlı değil"; continue
                 try: kayit["fb"][ad] = reels_aktar(sayfalar[ad], m["media_url"], m.get("caption") or "")
                 except Exception as e: kayit["fb"][ad] = "HATA: " + str(e)[:300]
-            durum["aktarilan"][mid] = kayit
+            durum["aktarilan"][mid] = kayit; durum["atlanan"].pop(mid, None)
             rapor.append(("AKTARILDI", kayit))
     for durum_adi, k in rapor: print(durum_adi, json.dumps(k, ensure_ascii=False))
     if not rapor: print("Yeni Reels yok")
