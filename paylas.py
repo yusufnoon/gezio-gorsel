@@ -316,10 +316,16 @@ def main(yol):
     if "instagram" in hedefler:
         try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], ortak) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
-    reel = KOK / "docs" / kimlik / "reel.mp4"
-    if "instagram" in hedefler and V.get("reels", False) and reel.exists() and sayfa:
+    # Reels: müzikli kalkış panosu Reels'i (bilet_reel_pro.mp4) varsa Paylaş ile birlikte otomatik gider ("reels": false ile kapatılır).
+    # Müziksizse otomatik gitmez (Yusuf telefondan trend müzikle elle atar). Eski reel.mp4 sadece "reels": true ile.
+    pro, pro_bilgi = KOK / "docs" / kimlik / "bilet_reel_pro.mp4", KOK / "docs" / kimlik / "bilet_reel_pro.json"
+    try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
+    except ValueError: pro_muzik = None
+    reel_ad = "bilet_reel_pro.mp4" if (pro.exists() and pro_muzik and V.get("reels", True) is not False) else \
+              ("reel.mp4" if V.get("reels") is True and (KOK / "docs" / kimlik / "reel.mp4").exists() else None)
+    if "instagram" in hedefler and reel_ad and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
-        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/reel.mp4", V["ig"], ortak)
+        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", V["ig"], ortak)
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None

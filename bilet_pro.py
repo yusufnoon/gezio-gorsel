@@ -17,6 +17,14 @@ AY_AD = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 HARFLER = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789"
 PANO, HUCRE, YAZI_P = (14, 18, 28), (24, 29, 42), (240, 236, 226)
+SABIT_UCAK = KOK / "sablon" / "video" / "ucak_bulut.mp4"   # Pixabay, telifsiz
+MUZIK = KOK / "sablon" / "muzik"                           # Yusuf'un seçtiği telifsiz parçalar (mp3/m4a)
+
+def muzik_sec(kimlik):
+    """Kimliğe göre sabit ama dönüşümlü bir parça seçer (aynı posta hep aynı müzik)."""
+    parcalar = sorted([p for p in MUZIK.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".aac")]) if MUZIK.exists() else []
+    if not parcalar: return None
+    return parcalar[sum(map(ord, kimlik)) % len(parcalar)]
 
 def say(x):
     try: return float(str(x).replace(".", "").replace(",", "."))
@@ -109,7 +117,9 @@ def sahneler(V, fotolar, plan, gk):
     P = {s["ad"]: s for s in (plan or {}).get("sahneler", [])}
     def kaynak(ad, foto, yon=1, z=(1.0, 1.12)):
         v = P.get(ad, {}).get("video")
-        return ("video", gk / v) if v and (gk / v).exists() else ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
+        if v and (gk / v).exists(): return ("video", gk / v)
+        if ad == "bilet" and SABIT_UCAK.exists(): return ("video", SABIT_UCAK)   # otomatik üretimde güvenli genel uçak görüntüsü
+        return ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
     sehir, kalkis = V.get("varis", ""), V.get("kalkis", "")
     fs, ns = say(V.get("fiyat")), say(V.get("normal"))
     ind = round((1 - fs / ns) * 100) if ns > fs > 0 else 0
@@ -199,6 +209,8 @@ def kare_uret(S, golge):
 def main(kimlik, foto_klasoru=None, anlar=None):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
+    if V.get("tip") == "ozet" or not V.get("fiyat") or not V.get("varis"):
+        print("Özet ya da eksik veri: bilet Reels'i üretilmedi"); return
     fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
     gk = fk / "gezi"; plan = json.load(open(gk / "plan.json", encoding="utf-8")) if (gk / "plan.json").exists() else None
     fotolar = fotograflar(fk); golge = golge2()
@@ -219,11 +231,19 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     for _, rgb, _ in kare_uret(S, golge): ff.stdin.write(rgb.tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hatası")
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", str(gecici)])
+    parca = muzik_sec(kimlik)
+    if parca:   # müzik: baştan, yumuşak giriş ve çıkış
+        filtre = f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st={max(0, toplam - 1.5):.2f}:d=1.5,volume=0.9[a]"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca),
+                            "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+    else:       # müzik yoksa sessiz ses izi (elle paylaşımda Instagram'dan müzik eklenir)
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", str(gecici)])
     goruntu.unlink(missing_ok=True)
     if r.returncode: raise SystemExit("ffmpeg hatası (ses izi)")
     gecici.replace(klasor / "bilet_reel_pro.mp4")
+    json.dump({"muzik": parca.name if parca else None, "sure": round(toplam, 1)}, open(klasor / "bilet_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(f"Bilet reels (pro) -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
 
 if __name__ == "__main__":

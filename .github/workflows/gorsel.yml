@@ -30,7 +30,9 @@ jobs:
         run: |
           printf '%s' "$VERI" > /tmp/veri.json
           python uret.py /tmp/veri.json
-          python reels.py "$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")" || echo "Reels üretilemedi (slaytlar hazır)"
+          K="$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")"
+          python reels.py "$K" || echo "Reels üretilemedi (slaytlar hazır)"
+          python bilet_pro.py "$K" || echo "Bilet Reels'i (kalkış panosu) üretilemedi"
       - name: Kaydet
         run: |
           git config user.name "gezio-bot"
