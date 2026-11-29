@@ -46,7 +46,7 @@ def tum_medya(ig, tok):
 
 def hesap_ozet(ig, tok):
     o = {}
-    try: o.update(istek(f"{G}/{ig}?" + q({"fields": "username,followers_count,follows_count,media_count", "access_token": tok})))
+    try: o.update(istek(f"{G}/{ig}?" + q({"fields": "username,name,biography,website,profile_picture_url,followers_count,follows_count,media_count", "access_token": tok})))
     except Exception as e: o["hata"] = str(e)[:200]
     simdi = int(time.time())
     # Son 28 gün (API en fazla 30 gün aralık kabul eder)
