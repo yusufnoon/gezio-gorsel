@@ -1,0 +1,99 @@
+{
+ "kimlik": "AYT-CPH-2026-12-21",
+ "ulke": "DANİMARKA",
+ "bayrak": "dk",
+ "kalkis": "Antalya",
+ "varis": "Kopenhag",
+ "varisDa": "Kopenhag'da",
+ "varisYa": "Kopenhag'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.301",
+ "normal": "3.300",
+ "sky": "2.301",
+ "avia": "2.372",
+ "ucus": "21 Aralık · 11:00, direkt\nAntalya → Kopenhag",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "18 Ara",
+   "fiyat": "2.301"
+  },
+  {
+   "tarih": "20 Ara",
+   "fiyat": "2.301"
+  },
+  {
+   "tarih": "21 Ara",
+   "fiyat": "2.301"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "VESTERBRO · ŞEHİR MERKEZİ",
+  "tarihler": "21–22 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.126",
+  "liste": [
+   {
+    "ad": "CityHub Copenhagen",
+    "puan": "9,2",
+    "fiyat": "3.126",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Vesterbro"
+   },
+   {
+    "ad": "Scandic Kødbyen",
+    "puan": "8,3",
+    "fiyat": "4.902",
+    "eski": "7.003",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · Kødbyen"
+   },
+   {
+    "ad": "Wakeup Copenhagen – Borgergade",
+    "puan": "8,0",
+    "fiyat": "5.486",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · konum 9,6"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Nyhavn",
+   "not": "Renkli evli\neski liman",
+   "foto": "https://pixabay.com/get/g4b0ff74ed60670ac715be6e1ab57872d962cef16d5f2dcbc230bcbf39c7344b0b4204392ca1b5e5364031092244c1fb5d631bd9f703a8da5581011cac012b8ca_1280.jpg"
+  },
+  {
+   "ad": "Tivoli Bahçeleri",
+   "not": "Noel'de ışıl ışıl\nlunapark",
+   "foto": "https://pixabay.com/get/g36cbe8f944b2a35324b9f15d5b3b0a0ab85b8a3299fcde54d529195f3f929592f69fd615be72a21e947fbafcc8e78e75ab6d7b99f11ffbcc85d7f4e89f250d57_1280.jpg"
+  },
+  {
+   "ad": "Küçük Deniz Kızı",
+   "not": "Şehrin simgesi\nheykel",
+   "foto": "https://pixabay.com/get/g3f486ff46514b33987ab4ecd95a393996da6f00ef18dac5c1a3e272916d2a86889caa243b46cd7edf5c42f00d621006ef8d57ff162bbe7cc46a79caad2c1f785_1280.jpg"
+  },
+  {
+   "ad": "Strøget",
+   "not": "Uzun yaya\nalışveriş caddesi",
+   "foto": "https://pixabay.com/get/g05d68f6bcd6dbc5dcd3977b50ffa30e29f46c7a584b61ad3cb4c560518397ece9e097ce137a0a4b1ad02e4d954c7ce54e2549e2ac3b63a5d96a3261cffb0e84c_1280.jpg"
+  },
+  {
+   "ad": "Christiansborg Sarayı",
+   "not": "Kulesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gd2567e9ce4fb37301f5ccdb7519e4faced6ea55293ef596bdb9203412697169c09d5a92cd628aa14b5319899fb9df3d441a14a09d230fadc6edb579f6b36e420_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb41ea886ecbcd7c1d26b42b32b9baca80a01bccb4832ddff2d3615968f845eeab67e655ca5b7901144bdf8581c1ce0e593e8366df93cb0b2212491d32aa77443_1280.jpg",
+  "otel": "https://pixabay.com/get/g22fca92c1565618610075235e1e4d12becec4b7fd06ede424bef2d41b8b371f9bfef0367e4d5e5f45d3f451c6857cb33c9216b347bd246449700fa581f89ea2c_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g38a3d27459687a8d0604a7cb9caad8bf857e83170328c38050cdef60e99b744cdd8977f07486079cda71f8d5d7f09a664ac05dc216640932c9a668fb41f59c71_1280.jpg"
+ }
+}
