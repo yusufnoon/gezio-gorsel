@@ -100,6 +100,8 @@ body{margin:0;background:#111}
 .ozm em.ok{background:#19b36b}
 .ozf{font:800 66px/1 B;white-space:nowrap}.ozf small{font:800 28px M;margin-left:6px;opacity:.9}
 
+.ozbs{display:flex;padding-left:18px}
+.ozb{width:96px;height:96px;border-radius:50%;object-fit:cover;border:5px solid #fff;margin-left:-18px;box-shadow:0 8px 20px rgba(0,0,0,.45);position:relative}
 .wa{position:absolute;left:64px;right:64px;top:192px;font-style:normal;background:rgba(11,20,26,.94);border-radius:34px;padding:22px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-1.2deg)}
 .wa .wh{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .wa .av{width:58px;height:58px;border-radius:50%;background:#FE8C01;display:flex;align-items:center;justify-content:center;font:800 34px B;color:#fff}
@@ -124,14 +126,20 @@ const sayi=x=>parseFloat(String(x||'').replace(/\./g,'').replace(',','.'))||1e12
 const OZL=(V.liste||[]).slice().sort((a,b)=>sayi(a.fiyat)-sayi(b.fiyat)).slice(0,10);
 function ozet(){
   const L=OZL;let o='';
+  const E0=L[0]||{};
+  const ulkeSay=new Set(L.map(x=>x.bayrak).filter(Boolean)).size;
+  const vizesiz=L.filter(x=>/VİZESİZ|KİMLİK/.test(x.vize||'')).length;
+  const ozetSay=[`${L.length} ROTA`,ulkeSay?`${ulkeSay} ÜLKE`:'',vizesiz?`${vizesiz} VİZESİZ`:''].filter(Boolean).join(' · ');
+  const bayraklar=L.filter(x=>x.bayrak).map((x,i)=>`<img class="ozb" style="z-index:${20-i}" src="https://flagcdn.com/w160/${e(x.bayrak)}.png">`).join('');
   o+=`<div class="p" style="background-image:url(${F.bilet||F.kapanis||''});background-color:#021028"><div class="shade"></div>
 <div class="top">${LB}<div class="kick">${e(V.etiket||'Haftanın özeti')}</div></div>
 <div class="body">
-<div class="country">${e(V.altbaslik||'YAKIN · UZAK · VİZESİZ · VİZELİ')}</div>
-<div class="route" style="font-size:${String(V.baslik||'').length>14?96:120}px;line-height:1.02">${e(V.baslik||'Haftanın')}<br>en ucuz <i>${e(V.vurgu||L.length+' uçuşu')}</i></div>
-<div class="meta" style="margin-top:18px">${e(V.enucuz?V.enucuz+" TL'den başlayan fiyatlar":'')}</div>
-<div class="meta" style="margin-top:6px">Kaydır, rotanı seç, kaydet</div>
-<div class="foot" style="margin-top:34px"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div>
+<div class="ozbs">${bayraklar}</div>
+<div class="country" style="margin-top:26px">${e(V.altbaslik||ozetSay)}</div>
+<div class="route" style="font-size:132px;line-height:.98;margin-top:14px">${e(E0.fiyat||V.enucuz)} TL'ye<br><i>${e(E0.varis||'')}.</i></div>
+<div class="meta" style="margin-top:18px;font-size:38px">${e(V.baslik||'Haftanın')} en ucuz ${e(V.vurgu||L.length+' uçuşu')} bu postta</div>
+<div class="meta" style="margin-top:6px;opacity:.75">Kaydır, rotanı seç, kaydet</div>
+<div class="foot" style="margin-top:30px"><span>Linkler WhatsApp kanalımızda · biyografide</span><span>@geziobilet</span></div>
 </div></div>`;
   for(let s=0;s<L.length;s+=5){
     const P=L.slice(s,s+5);
