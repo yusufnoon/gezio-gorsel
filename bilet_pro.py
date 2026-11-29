@@ -1,0 +1,232 @@
+"""Bilet Reels (profesyonel sürüm): ucuzluğu vurgulayan, kalkış panosu (split-flap) temalı 9:16 video.
+Sahneler: 1) kalkış panosu harf harf dönerek şehir/tarih/fiyatı yazar + "…yarı fiyatına."  2) fiyat: normal fiyat
+çizilir, gerçek fiyat iner, indirim  3) bu fiyattan uygun tarihler (biniş kartı)  4) şehirden hızlı kesitler  5) kaydet + WhatsApp.
+Ses izi boş: trend müzik Instagram'dan eklenir. Medya: sablon/is (+ gezi/plan.json videoları) ya da --foto <klasör>.
+Çıktı: docs/<kimlik>/bilet_reel_pro.mp4
+Kullanım: python bilet_pro.py <kimlik> [--foto klasör] [--kare s1,s2]"""
+import sys, json, math, random, re, datetime, subprocess, pathlib
+from PIL import Image, ImageDraw, ImageFilter
+from reels import KOK, W, H, FPS, SOL, ease, buyuk
+from gezi_reels import VideoKaynak, FotoKaynak, fotograflar, LACI, ucak
+from gezi_yazili import (blok, etiket, Yaz, alttan, ortadan, Sayac2, baslik_f, metin_f, kalin_f, etiket_f, golge2,
+                         BEYAZ, SOLUK, ALTIN, cizgi)
+
+AYLAR = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"]
+KISA = {"Oca": 1, "Şub": 2, "Mar": 3, "Nis": 4, "May": 5, "Haz": 6, "Tem": 7, "Ağu": 8, "Eyl": 9, "Eki": 10, "Kas": 11, "Ara": 12}
+AY_AD = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+HARFLER = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789"
+PANO, HUCRE, YAZI_P = (14, 18, 28), (24, 29, 42), (240, 236, 226)
+
+def say(x):
+    try: return float(str(x).replace(".", "").replace(",", "."))
+    except ValueError: return 0.0
+
+def tl(v): return f"{v:,.0f}".replace(",", ".") + " TL"
+
+def tarih_coz(s, yil):
+    m = re.match(r"(\d{1,2})\s+(\w{3})", str(s))
+    if not m or m.group(2) not in KISA: return None
+    ay = KISA[m.group(2)]; y = yil + (1 if ay < datetime.date.today().month - 1 else 0)
+    try: return datetime.date(y, ay, int(m.group(1)))
+    except ValueError: return None
+
+# ---------------- kalkış panosu ----------------
+class Pano:
+    """Satır satır split-flap pano. satirlar: [(etiket, metin, renk)]; her hücre rastgele harflerden geçip yerine oturur."""
+    def __init__(self, satirlar, y0, t0=0.2, en_fazla=10):
+        self.satirlar, self.y0, self.t0 = satirlar, y0, t0
+        n = self.n = max(len(m) for _, m, _ in satirlar)
+        self.hg = min(92, (W - 2 * 70) // max(n, 7)); self.hy = int(self.hg * 1.36); self.ara = 7
+        self.f = kalin_f(int(self.hy * 0.62)); self.lf = etiket_f(28)
+        self.rnd = random.Random(7); self.onbellek = {}
+    def hucre(self, ch, renk):
+        k = (ch, renk)
+        if k in self.onbellek: return self.onbellek[k]
+        g, h = self.hg - self.ara, self.hy
+        img = Image.new("RGBA", (g, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        d.rounded_rectangle((0, 0, g - 1, h - 1), radius=8, fill=HUCRE + (255,))
+        d.rounded_rectangle((0, 0, g - 1, h // 2), radius=8, fill=(30, 36, 51, 255))
+        if ch.strip():
+            l, u, r, a = d.textbbox((0, 0), ch, font=self.f)
+            d.text(((g - (r - l)) / 2 - l, (h - (a - u)) / 2 - u), ch, font=self.f, fill=renk)
+        d.line([(0, h // 2), (g, h // 2)], fill=(8, 10, 16, 255), width=3)
+        self.onbellek[k] = img; return img
+    def ciz(self, kare, t):
+        y = self.y0; d = ImageDraw.Draw(kare)
+        for si, (lab, metin, renk) in enumerate(self.satirlar):
+            gor = min(1, max(0, (t - self.t0 - si * 0.25) / 0.3))
+            if gor <= 0: y += self.hy + 92; continue
+            x0 = (W - self.n * self.hg) // 2   # tüm satırlar aynı soldan başlar (pano düzeni)
+            d.text((x0 + 4, y - 44), buyuk(lab), font=self.lf, fill=SOLUK + (int(200 * gor),))
+            for ci, ch in enumerate(metin):
+                otur = self.t0 + si * 0.35 + 0.35 + ci * 0.055
+                if ch == " ": goster = " "
+                elif t >= otur: goster = ch
+                else:
+                    r = random.Random(hash((si, ci, int(t * 20))))
+                    goster = r.choice(HARFLER)
+                img = self.hucre(goster, renk if t >= otur else YAZI_P)
+                if gor < 1: img = img.copy(); img.putalpha(img.getchannel("A").point(lambda v: int(v * gor)))
+                kare.alpha_composite(img, (x0 + ci * self.hg, y))
+            y += self.hy + 92
+
+class CizilenFiyat:
+    """Normal fiyat yazılır, üstüne çizgi çekilir, sonra soluklaşır."""
+    def __init__(self, metin, x, y, t0, t_cizgi):
+        self.img = blok(metin, kalin_f(88), (205, 210, 222)); self.x, self.y, self.t0, self.tc = x, y, t0, t_cizgi
+    def ciz(self, kare, t):
+        if t < self.t0: return
+        a = min(1, (t - self.t0) / 0.3); sol = 1 - 0.55 * ease((t - self.tc - 0.4) / 0.5)
+        img = self.img.copy(); img.putalpha(img.getchannel("A").point(lambda v: int(v * a * sol)))
+        kare.alpha_composite(img, (self.x, self.y))
+        p = ease((t - self.tc) / 0.35)
+        if p > 0:
+            d = ImageDraw.Draw(kare); y = self.y + self.img.height // 2 + 4
+            d.line([(self.x + 36, y), (self.x + 36 + (self.img.width - 72) * p, y)], fill=(235, 87, 87), width=8)
+
+def bilet_karti(tarih, gun, fiyat, gen=640):
+    """Biniş kartı koçanı görünümünde tarih kartı."""
+    yuk = 168; img = Image.new("RGBA", (gen + 40, yuk + 40), (0, 0, 0, 0))
+    g = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(g).rounded_rectangle((22, 26, 22 + gen, 26 + yuk), 18, fill=(0, 0, 0, 140))
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(img); d.rounded_rectangle((20, 20, 20 + gen, 20 + yuk), 18, fill=(248, 246, 240, 255))
+    kes = 20 + int(gen * 0.64)
+    for yy in range(34, 20 + yuk - 10, 16): d.line([(kes, yy), (kes, yy + 8)], fill=(190, 186, 176), width=2)
+    for cy in (20, 20 + yuk): d.ellipse((kes - 14, cy - 14, kes + 14, cy + 14), fill=(0, 0, 0, 0))
+    d.text((48, 40), tarih, font=kalin_f(58), fill=(22, 26, 38))
+    d.text((50, 114), gun, font=metin_f(34), fill=(110, 114, 126))
+    f = kalin_f(46); l, u, r, a = d.textbbox((0, 0), fiyat, font=f)
+    d.text((kes + (20 + gen - kes - (r - l)) / 2 - l, 20 + (yuk - (a - u)) / 2 - u), fiyat, font=f, fill=(20, 120, 80))
+    return img
+
+# ---------------- sahneler ----------------
+class Sahne:
+    def __init__(self, sure, kaynak, ogeler=(), karart=0, bulanik=False, sonra=None):
+        self.sure, self.kaynak, self.ogeler, self.karart, self.bulanik, self.sonra = sure, kaynak, list(ogeler), karart, bulanik, sonra
+
+def sahneler(V, fotolar, plan, gk):
+    P = {s["ad"]: s for s in (plan or {}).get("sahneler", [])}
+    def kaynak(ad, foto, yon=1, z=(1.0, 1.12)):
+        v = P.get(ad, {}).get("video")
+        return ("video", gk / v) if v and (gk / v).exists() else ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
+    sehir, kalkis = V.get("varis", ""), V.get("kalkis", "")
+    fs, ns = say(V.get("fiyat")), say(V.get("normal"))
+    ind = round((1 - fs / ns) * 100) if ns > fs > 0 else 0
+    yil = int(V["kimlik"].split("-")[2]) if V.get("kimlik", "").count("-") >= 3 else datetime.date.today().year
+    tarihler = [(x.get("tarih"), x.get("fiyat")) for x in (V.get("tarihler") or [])][:4]
+    ilk = tarih_coz(tarihler[0][0], yil) if tarihler else None
+    yon = "gidiş-dönüş" if "dönüş" in str(V.get("yon", "")).lower() else "tek yön"
+    S = []
+
+    # 1) Kalkış panosu + kanca
+    kanca2 = "yarı fiyatına." if ind >= 45 else (f"%{ind} daha ucuz." if ind else "çok uygun.")
+    ust = [Yaz(etiket(f"{kalkis} — {sehir}", ALTIN), 0, 250, 0.0),
+           Yaz(blok(f"{V.get('varisYa', sehir)} uçmak", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1),
+           Yaz(blok(kanca2, baslik_f(92), ALTIN, hiza="orta", gen=W - 80), 0, 400, 0.3)]
+    for o in ust: o.x = (W - o.img.width) // 2
+    satirlar = [("Nereye", buyuk(sehir), YAZI_P)]
+    if ilk: satirlar.append(("Tarih", f"{ilk.day:02d} {AYLAR[ilk.month - 1]}"[:10], YAZI_P))
+    satirlar.append(("Fiyat", tl(fs), ALTIN))
+    S.append(Sahne(3.6, kaynak("kanca", "bilet"), ust + [Pano(satirlar, 760, 0.35)], karart=175, bulanik=True))
+
+    # 2) Fiyat
+    og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), SOL - 40, 330, 0.0)]
+    if ns > fs:
+        og.append(Yaz(blok("Normalde", metin_f(40), SOLUK), SOL - 40, 420, 0.1))
+        og.append(CizilenFiyat(tl(ns), SOL - 40, 470, 0.15, 0.7))
+    og.append(Yaz(blok("Şimdi", metin_f(40), SOLUK), SOL - 40, 640, 1.0))
+    og.append(Sayac2(SOL - 40, 690, 1.1, 0.9, ns if ns > fs else fs, fs, boy=190))
+    alt = [x for x in [V.get("havayolu", ""), "direkt uçuş" if "direkt" in str(V.get("ucus", "")).lower() or V.get("aktarma") == "aktarmasız" else V.get("aktarma", "")] if x]
+    if ind: og.append(Yaz(blok(f"%{ind} daha ucuz", etiket_f(46), (20, 22, 30)), SOL - 40, 930, 2.1, kayma=12))
+    if alt: og.append(Yaz(blok("  ·  ".join(alt), metin_f(42), SOLUK), SOL - 40, 1010, 2.3))
+    if ind:   # yeşil hap zemini (yazının altına)
+        hap_ = og[-2] if alt else og[-1]
+        zemin = Image.new("RGBA", (hap_.img.width - 40, 70), (0, 0, 0, 0))
+        ImageDraw.Draw(zemin).rounded_rectangle((0, 0, zemin.width - 1, 69), 35, fill=(120, 220, 160, 255))
+        og.insert(og.index(hap_), Yaz(zemin, hap_.x + 20, hap_.y + 27, 2.1, kayma=12))
+    S.append(Sahne(4.2, kaynak("bilet", "bilet", -1), og, karart=95))
+
+    # 3) Tarihler
+    if len(tarihler) >= 2:
+        og = [Yaz(etiket("Bu fiyattan uygun tarihler", ALTIN), 0, 380, 0.0),
+              Yaz(blok(f"{len(tarihler)} farklı gün, aynı fiyat.", baslik_f(76), hiza="orta", gen=W - 100), 0, 430, 0.1)]
+        for o in og: o.x = (W - o.img.width) // 2
+        for i, (tr, fy) in enumerate(tarihler):
+            d = tarih_coz(tr, yil)
+            kart = bilet_karti(f"{d.day} {AY_AD[d.month - 1]}" if d else str(tr), GUNLER[d.weekday()] if d else "", tl(say(fy)) if fy else "")
+            og.append(Yaz(kart, (W - kart.width) // 2, 640 + i * 200, 0.4 + i * 0.18, kayma=40))
+        S.append(Sahne(3.8, kaynak("tarihler", "kapanis"), og, karart=150, bulanik=True))
+
+    # 4) Şehirden hızlı kesitler
+    Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:3]
+    for i, y in enumerate(Y):
+        og = alttan([(etiket(f"{sehir}", ALTIN), 0.0, 0), (blok(y["ad"], baslik_f(96)), 0.05, 0)])
+        S.append(Sahne(1.15, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), og))
+
+    # 5) Kapanış
+    logo = Image.open(KOK / "sablon/logo/gezio_bilet_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
+    og = [Yaz(logo, (W - logo.width) // 2, 400, 0.05)]
+    og += ortadan([(blok("Kaydet, fiyat değişmeden yakala.", baslik_f(86), hiza="orta", gen=880, satir_ara=1.12), 0.2, 0),
+                   (cizgi(), 0.6, 10),
+                   (blok("Bilet linki WhatsApp kanalımızda, bağlantı profilde.", metin_f(42), SOLUK, hiza="orta", gen=860), 0.7, 6),
+                   (blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1.0, 20)], 680)
+    S.append(Sahne(3.4, kaynak("kapanis", "kapanis"), og, karart=160))
+    return S
+
+GECIS = 0.22
+
+def kare_uret(S, golge):
+    onceki = None
+    for sc in S:
+        kar = Image.new("RGBA", (W, H), LACI + (sc.karart,)) if sc.karart else None
+        k = sc.kaynak
+        src = VideoKaynak(k[1], sc.sure) if k[0] == "video" else FotoKaynak(*k[1:])
+        son = None
+        for fi in range(int(round(sc.sure * FPS))):
+            t = fi / FPS; p = t / sc.sure
+            arka = src.kare(p)
+            if sc.bulanik: arka = arka.resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+            kare = arka.convert("RGBA")
+            if not sc.bulanik: kare.alpha_composite(golge)
+            if kar: kare.alpha_composite(kar)
+            for o in sc.ogeler: o.ciz(kare, t)
+            rgb = kare.convert("RGB")
+            if onceki is not None and t < GECIS: rgb = Image.blend(onceki, rgb, ease(t / GECIS))
+            son = rgb; yield t, rgb, sc
+        src.kapat(); onceki = son
+
+def main(kimlik, foto_klasoru=None, anlar=None):
+    klasor = KOK / "docs" / kimlik
+    V = json.load(open(klasor / "veri.json", encoding="utf-8"))
+    fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
+    gk = fk / "gezi"; plan = json.load(open(gk / "plan.json", encoding="utf-8")) if (gk / "plan.json").exists() else None
+    fotolar = fotograflar(fk); golge = golge2()
+    S = sahneler(V, fotolar, plan, gk); toplam = sum(s.sure for s in S)
+    if anlar:
+        bas, hedef = 0, {}
+        for sc in S:
+            for a in anlar:
+                if bas <= a < bas + sc.sure: hedef[(id(sc), round((a - bas) * FPS))] = a
+            bas += sc.sure
+        for t, rgb, sc in kare_uret(S, golge):
+            a = hedef.get((id(sc), round(t * FPS)))
+            if a is not None: rgb.save(klasor / f"_kare_{a:05.2f}.png")
+        print("kareler hazır, toplam", round(toplam, 1), "sn"); return
+    goruntu, gecici = klasor / "_pro_v.mp4", klasor / "_pro_tmp.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(goruntu)], stdin=subprocess.PIPE)
+    for _, rgb, _ in kare_uret(S, golge): ff.stdin.write(rgb.tobytes())
+    ff.stdin.close(); ff.wait()
+    if ff.returncode: raise SystemExit("ffmpeg hatası")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", str(gecici)])
+    goruntu.unlink(missing_ok=True)
+    if r.returncode: raise SystemExit("ffmpeg hatası (ses izi)")
+    gecici.replace(klasor / "bilet_reel_pro.mp4")
+    print(f"Bilet reels (pro) -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
+    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar)
