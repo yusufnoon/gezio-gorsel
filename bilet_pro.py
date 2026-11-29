@@ -129,7 +129,24 @@ def sahneler(V, fotolar, plan, gk):
     yon = "gidiş-dönüş" if "dönüş" in str(V.get("yon", "")).lower() else "tek yön"
     S = []
 
-    # 1) Kalkış panosu + kanca
+    # 0) KANCA (ilk 2,4 sn): şehrin hareketli görüntüsü + posta özel çarpıcı cümle, ilk karede ekranda
+    R = V.get("reels_bilet") or {}
+    k1 = str(R.get("kanca") or f"{V.get('varisYa', sehir)} {V.get('fiyat', '')} TL?").strip()
+    k2 = str(R.get("kanca_alt") or (f"Normalin %{ind} altında." if ind >= 15 else "Evet, doğru okudun.")).strip()
+    m = re.search(r"(\d[\d.]*\s*TL\??)", k1)
+    parca = [(k1[:m.start()].strip(), "ust"), (m.group(1), "fiyat"), (k1[m.end():].strip(), "alt")] if m else [(k1, "tek")]
+    spec = []
+    for metin_, tur in parca:
+        if not metin_: continue
+        if tur == "fiyat": spec.append((blok(metin_, kalin_f(170), ALTIN, hiza="orta", gen=W - 60), 0.0, -18))
+        elif tur == "tek": spec.append((blok(metin_, kalin_f(96), hiza="orta", gen=W - 100, satir_ara=1.05), 0.0, 0))
+        else: spec.append((blok(metin_, baslik_f(92), hiza="orta", gen=W - 100, satir_ara=1.05), 0.0, -10))
+    spec.append((blok(k2, metin_f(52), hiza="orta", gen=W - 120), 0.35, 4))
+    kanca_og = ortadan(spec, 820)
+    for o in kanca_og: o.sure, o.kayma = 0.16, 12
+    S.append(Sahne(2.4, kaynak("kanca", "yer0" if "yer0" in fotolar else "bilet", 1, (1.0, 1.2)), kanca_og))
+
+    # 1) Kalkış panosu
     kanca2 = "yarı fiyatına." if ind >= 45 else (f"%{ind} daha ucuz." if ind else "çok uygun.")
     ust = [Yaz(etiket(f"{kalkis} — {sehir}", ALTIN), 0, 250, 0.0),
            Yaz(blok(f"{V.get('varisYa', sehir)} uçmak", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1),
@@ -138,7 +155,7 @@ def sahneler(V, fotolar, plan, gk):
     satirlar = [("Nereye", buyuk(sehir), YAZI_P)]
     if ilk: satirlar.append(("Tarih", f"{ilk.day:02d} {AYLAR[ilk.month - 1]}"[:10], YAZI_P))
     satirlar.append(("Fiyat", tl(fs), ALTIN))
-    S.append(Sahne(3.6, kaynak("kanca", "bilet"), ust + [Pano(satirlar, 760, 0.35)], karart=175, bulanik=True))
+    S.append(Sahne(3.2, kaynak("pano", "bilet"), ust + [Pano(satirlar, 760, 0.25)], karart=175, bulanik=True))
 
     # 2) Fiyat
     og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), SOL - 40, 330, 0.0)]
@@ -170,9 +187,11 @@ def sahneler(V, fotolar, plan, gk):
 
     # 4) Şehirden hızlı kesitler
     Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:3]
+    cumleler = R.get("yerler") or []
     for i, y in enumerate(Y):
-        og = alttan([(etiket(f"{sehir}", ALTIN), 0.0, 0), (blok(y["ad"], baslik_f(96)), 0.05, 0)])
-        S.append(Sahne(1.15, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), og))
+        spec = [(etiket(f"{sehir}", ALTIN), 0.0, 0), (blok(y["ad"], baslik_f(96)), 0.05, 0)]
+        if i < len(cumleler) and cumleler[i]: spec.append((blok(str(cumleler[i]), metin_f(44), SOLUK), 0.25, 6))
+        S.append(Sahne(1.6 if i < len(cumleler) else 1.15, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), alttan(spec)))
 
     # 5) Kapanış
     logo = Image.open(KOK / "sablon/logo/gezio_bilet_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
@@ -206,13 +225,42 @@ def kare_uret(S, golge):
             son = rgb; yield t, rgb, sc
         src.kapat(); onceki = son
 
+def videolari_hazirla(V, gk):
+    """Onay hazırlığının seçtiği Pixabay video ID'lerini indirir (1080x1920, 12 sn) ve plan.json yazar."""
+    import os, urllib.request
+    secim = (V.get("reels_bilet") or {}).get("videolar") or {}
+    key = os.environ.get("PIXABAY_KEY", "")
+    if not secim or not key: return None
+    gk.mkdir(parents=True, exist_ok=True)
+    plan = {"sahneler": []}
+    for ad, vid in secim.items():
+        try:
+            d = json.load(urllib.request.urlopen(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", timeout=30))
+            v = (d.get("hits") or [{}])[0].get("videos", {})
+            sec = next((v[k] for k in ("medium", "large") if v.get(k, {}).get("url") and 1080 <= v[k].get("height", 0) <= 1440), None) \
+                or next((v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url")), None)
+            if not sec: print("video yok:", ad, vid); continue
+            ham, hedef = gk / f"_ham_{ad}.mp4", gk / f"v_{ad}.mp4"
+            urllib.request.urlretrieve(sec["url"], ham)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.3", "-i", str(ham), "-t", "12", "-an",
+                            "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(hedef)], check=True)
+            ham.unlink(missing_ok=True)
+            plan["sahneler"].append({"ad": ad, "video": hedef.name}); print("video:", ad, vid)
+        except Exception as e:
+            print("video alınamadı:", ad, vid, str(e)[:120])
+    json.dump(plan, open(gk / "plan.json", "w", encoding="utf-8"), ensure_ascii=False)
+    return plan
+
 def main(kimlik, foto_klasoru=None, anlar=None):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
     if V.get("tip") == "ozet" or not V.get("fiyat") or not V.get("varis"):
         print("Özet ya da eksik veri: bilet Reels'i üretilmedi"); return
     fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
-    gk = fk / "gezi"; plan = json.load(open(gk / "plan.json", encoding="utf-8")) if (gk / "plan.json").exists() else None
+    gk = fk / "gezi"
+    plan = videolari_hazirla(V, gk) if not foto_klasoru else None
+    if plan is None and (gk / "plan.json").exists(): plan = json.load(open(gk / "plan.json", encoding="utf-8"))
     fotolar = fotograflar(fk); golge = golge2()
     S = sahneler(V, fotolar, plan, gk); toplam = sum(s.sure for s in S)
     if anlar:
