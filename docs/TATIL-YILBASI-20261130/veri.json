@@ -1,0 +1,106 @@
+{
+ "tip": "kampanya",
+ "kimlik": "TATIL-YILBASI-20261130",
+ "etiket": "Yılbaşı kampanyası",
+ "ust": "YILBAŞI GECESİ · 5 OTEL",
+ "baslik": "Yeni yılı\nbir otelde karşıla",
+ "birim": "2 kişi · 1 gece",
+ "tarih": "31 Aralık – 1 Ocak · 1 gece · 2 kişi",
+ "kaynak": "Etstur",
+ "wa_baslik": "Yılbaşı kampanyalı oteller",
+ "oteller": [
+  {
+   "ad": "Manaspark Deluxe Hotel",
+   "yer": "Fethiye, Muğla",
+   "bolge": "Fethiye",
+   "pansiyon": "Sadece oda",
+   "puan": "8,0",
+   "eski": "4.800",
+   "fiyat": "2.400",
+   "indirim": "50",
+   "etiketler": [
+    "Sadece oda fiyatı"
+   ]
+  },
+  {
+   "ad": "Begonville Beach Hotel",
+   "yer": "Marmaris, Muğla",
+   "bolge": "Marmaris",
+   "pansiyon": "Sadece oda",
+   "puan": "8,7",
+   "eski": "3.734",
+   "fiyat": "3.174",
+   "indirim": "15",
+   "etiketler": [
+    "Yetişkin oteli (+16)"
+   ]
+  },
+  {
+   "ad": "Kaila City Hotel",
+   "yer": "Alanya, Antalya",
+   "bolge": "Alanya",
+   "pansiyon": "Kahvaltı dahil",
+   "puan": "9,1",
+   "eski": "4.800",
+   "fiyat": "3.984",
+   "indirim": "17",
+   "etiketler": [
+    "Yılbaşı galası"
+   ]
+  },
+  {
+   "ad": "Charisma De Luxe Hotel",
+   "yer": "Kuşadası, Aydın",
+   "bolge": "Kuşadası",
+   "pansiyon": "Kahvaltı dahil",
+   "puan": "9,0",
+   "eski": "14.400",
+   "fiyat": "11.520",
+   "indirim": "20",
+   "etiketler": [
+    "Yılbaşı programı"
+   ]
+  },
+  {
+   "ad": "Adrina Termal Health & Spa",
+   "yer": "Edremit, Balıkesir",
+   "bolge": "Edremit",
+   "pansiyon": "Yarım pansiyon",
+   "puan": "8,7",
+   "eski": "15.200",
+   "fiyat": "12.920",
+   "indirim": "15",
+   "etiketler": [
+    "Yılbaşı galası",
+    "Termal"
+   ]
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g7aca2e4e903f2d174335c269861c376aae69ee6baea2e3a5f2eb9a434d9136d7c12329e875d4693983cf6b4041ffc3e9089d8e799682b21815b52b16b351d2c9_1280.jpg",
+  "otel": "https://pixabay.com/get/gceb8122c0c7c14456e92a0f7895b4371d974ce3abed226205757277d58219154f408f5514a98cb39aad012b144101771c85b54e842a148e01c1d95309fac40fc_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gbb82c1a27f13cd6edb87138f78266b39a3d71f3590f00b08840700572b840e222a07691e1e05c5191370b65529ceb6ca821f0c861697dfb5fe8ff4f594e4463a_1280.jpg"
+ },
+ "yerler": [
+  {
+   "ad": "Fethiye",
+   "foto": "https://pixabay.com/get/gdcc51da797a35673419ad6fad514b790d7eb5957e36555f94f9a0e8e16f00f5bb8e3e6d15c5ef56b321b21897b214878e4361c246b6b26c242ea5e631a40b1e8_1280.jpg"
+  },
+  {
+   "ad": "Marmaris",
+   "foto": "https://pixabay.com/get/gc56aa65b184e4949b4b443ecfb7ee6e95bb3adf94e1311a6434dc4b6d95d970ee8b8fea04564e978bf240ded9a04cd21ebc0dfa9a0a81d2f9bfd4a1423a501a6_1280.jpg"
+  },
+  {
+   "ad": "Alanya",
+   "foto": "https://pixabay.com/get/g4bb7741b0bdb2a4a3817680e8f06e7eb3c9f8de1474952b841549b62b3dfc397a76b375ad13591e4474599fd5650831b248cd3c1537c899e77ed41863673ebe5_1280.jpg"
+  },
+  {
+   "ad": "Kuşadası",
+   "foto": "https://pixabay.com/get/gb622886d297357153840097a94f8e9eed12e14bdf2656db25a18eea55223a73a8eca67b8976cd428e5021700fb7e925edc4ed5143900569248aa45be100f7708_1280.jpg"
+  },
+  {
+   "ad": "Edremit",
+   "foto": "https://pixabay.com/get/g11721fcbeadc15e00013fee09e206a6b76d427c9a58110567e645ecc42fe1d76e8b0d530988181d80d16abf68a8f9e119f3bdf08dfca349bd3d266bff3dc6fe1_1280.jpg"
+  }
+ ]
+}
