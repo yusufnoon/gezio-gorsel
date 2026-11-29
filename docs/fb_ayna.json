@@ -1,6 +1,5 @@
 {
- "aktarilan": {},
- "atlanan": {
+ "aktarilan": {
   "18140612674657428": {
    "hesap": "geziotatil",
    "tarih": "2026-11-29T12:47",
@@ -10,7 +9,10 @@
     "Gezio Tatil",
     "Gezio Bilet"
    ],
-   "neden": "başlangıç"
+   "fb": {
+    "Gezio Tatil": "HATA: 'media_url'",
+    "Gezio Bilet": "HATA: 'media_url'"
+   }
   },
   "18122224243797537": {
    "hesap": "geziotatil",
@@ -21,7 +23,11 @@
     "Gezio Tatil",
     "Gezio Bilet"
    ],
-   "neden": "başlangıç"
+   "fb": {
+    "Gezio Tatil": "HATA: 'media_url'",
+    "Gezio Bilet": "HATA: 'media_url'"
+   }
   }
- }
+ },
+ "atlanan": {}
 }
