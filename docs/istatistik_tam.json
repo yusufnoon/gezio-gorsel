@@ -1,31 +1,31 @@
 {
- "guncelleme": "29.11.2026 17:20",
+ "guncelleme": "29.11.2026 20:50",
  "instagram": [
   {
    "hesap": "geziobilet",
    "sayfa": "Gezio Bilet",
    "ozet": {
     "id": "17841429593972389",
-    "followers_count": 2,
+    "followers_count": 3,
     "follows_count": 0,
-    "media_count": 7,
+    "media_count": 8,
     "username": "geziobilet",
     "erisim_takip_kirilimi": {
      "reach": {
-      "FOLLOWER": 1,
-      "NON_FOLLOWER": 11
+      "NON_FOLLOWER": 11,
+      "FOLLOWER": 1
      },
      "views": {
-      "FOLLOWER": 21,
-      "NON_FOLLOWER": 256
+      "FOLLOWER": 23,
+      "NON_FOLLOWER": 300
      }
     },
     "son28gun": {
      "reach": 12,
-     "views": 277,
+     "views": 323,
      "accounts_engaged": 3,
-     "total_interactions": 16,
-     "likes": 10,
+     "total_interactions": 17,
+     "likes": 11,
      "comments": 1,
      "saves": 2,
      "shares": 1,
@@ -34,6 +34,25 @@
     "gunluk_yeni_takipci": {}
    },
    "medya": [
+    {
+     "id": "18087377327352278",
+     "tarih": "2026-11-29 17:26",
+     "tur": "FEED",
+     "medya_tipi": "CAROUSEL_ALBUM",
+     "link": "https://www.instagram.com/p/DgVXNwtCVkQ/",
+     "baslik": "Bu haftanın en ucuz 10 uçuşu, en ucuzu 1.083 TL 👇",
+     "likes_alan": 1,
+     "comments_alan": 0,
+     "reach": 1,
+     "views": 3,
+     "likes": 1,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 1,
+     "follows": 0,
+     "profile_visits": 0
+    },
     {
      "id": "18129731438002638",
      "tarih": "2026-11-29 16:06",
@@ -175,12 +194,25 @@
    "etiket": "bilet",
    "gonderiler": [
     {
+     "id": "17905032336386163",
+     "tarih": "2026-11-29 17:27",
+     "link": "https://www.threads.com/@geziobilet/post/DgVXTfLGwRJ",
+     "baslik": "Haftanın en ucuz 10 uçuşu 👇",
+     "alinti": false,
+     "views": 3,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
      "id": "18007984758010714",
      "tarih": "2026-11-29 16:07",
      "link": "https://www.threads.com/@geziobilet/post/DgVOImqoMA7",
      "baslik": "Kopenhag'a birlikte gitmek istediğin kişiye gönder! 🇩🇰❤️",
      "alinti": false,
-     "views": 4,
+     "views": 6,
      "likes": 0,
      "replies": 0,
      "reposts": 0,
@@ -193,7 +225,7 @@
      "link": "https://www.threads.com/@geziobilet/post/DgUoWoToWPQ",
      "baslik": "Stockholm'e tek yön 2.301 TL'den ✈️ Normalde ~4.600 TL, şu an %50 ucuz",
      "alinti": false,
-     "views": 12,
+     "views": 14,
      "likes": 0,
      "replies": 0,
      "reposts": 0,
@@ -206,7 +238,7 @@
      "link": "https://www.threads.com/@geziobilet/post/DgTHFF0Hd9v",
      "baslik": "Barselona'ya birlikte gitmek istediğin kişiye gönder! 🇪🇸",
      "alinti": false,
-     "views": 17,
+     "views": 18,
      "likes": 0,
      "replies": 0,
      "reposts": 0,
@@ -219,7 +251,7 @@
      "link": "https://www.threads.com/@geziobilet/post/DgSudYylBv5",
      "baslik": "Rovaniemi'ye gidiş-dönüş 18.450 TL'den ✈️ Normalde ~31.200 TL, %40 ucuz",
      "alinti": false,
-     "views": 10,
+     "views": 11,
      "likes": 1,
      "replies": 0,
      "reposts": 0,
@@ -232,7 +264,7 @@
      "link": "https://www.threads.com/@geziobilet/post/DgSnCCpEYLw",
      "baslik": "Taipei'ye gidiş-dönüş 25.431 TL'den ✈️ Normalde ~43.700 TL, %41 ucuz",
      "alinti": false,
-     "views": 33,
+     "views": 34,
      "likes": 3,
      "replies": 0,
      "reposts": 0,
@@ -258,7 +290,7 @@
      "link": "https://www.threads.com/@geziobilet/post/DgQMjGUDd3h",
      "baslik": "Atina'ya 1.671 TL'ye uç! 🇬🇷✈️",
      "alinti": false,
-     "views": 30,
+     "views": 31,
      "likes": 2,
      "replies": 0,
      "reposts": 1,
@@ -291,7 +323,7 @@
      "link": "https://www.threads.com/@geziotatil/post/DgU3h2OiHSn",
      "baslik": "Antalya'dan Stockholm'e, yarı fiyatına.",
      "alinti": false,
-     "views": 13,
+     "views": 17,
      "likes": 0,
      "replies": 1,
      "reposts": 0,
