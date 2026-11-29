@@ -119,8 +119,11 @@ const LB='<img class="lgi" src="logo/gezio_bilet_yatay_koyu_zemin.svg">',LT='<im
 const F=V.fotolar||{};
 let h='';
 
+// Özet listesi her zaman fiyata göre artan (en ucuz en üstte)
+const sayi=x=>parseFloat(String(x||'').replace(/\./g,'').replace(',','.'))||1e12;
+const OZL=(V.liste||[]).slice().sort((a,b)=>sayi(a.fiyat)-sayi(b.fiyat)).slice(0,10);
 function ozet(){
-  const L=(V.liste||[]).slice(0,10);let o='';
+  const L=OZL;let o='';
   o+=`<div class="p" style="background-image:url(${F.bilet||F.kapanis||''});background-color:#021028"><div class="shade"></div>
 <div class="top">${LB}<div class="kick">${e(V.etiket||'Haftanın özeti')}</div></div>
 <div class="body">
@@ -182,15 +185,21 @@ h+=`<div class="p" style="background:#021028"><div class="top">${LT}<div class="
 }
 // 4 kapanış
 const TLk=(Array.isArray(V.tarihler)&&V.tarihler.length>1)?V.tarihler.slice(0,4):[{tarih:String(V.ucus||'').split('\n')[0].split(',')[0].split('·')[0].trim(),fiyat:V.fiyat}];
+const WAozet=V.tip==='ozet'&&OZL.length?`<div class="wa"><div class="wh"><img src="logo/gezio_g_ikon.svg" style="width:62px;height:62px"><div class="wn">Gezio Fırsatlar<small>WhatsApp kanalı</small></div></div>
+<div class="bb"><b>✈️ ${e(String(V.baslik||'Haftanın').toLocaleUpperCase('tr'))} EN UCUZ ${OZL.length} UÇUŞU</b><div style="color:#8696a0;font-size:22px;margin-top:4px">En ucuzu ${e(V.enucuz||OZL[0].fiyat)} TL · tüm linkler kanalda</div>
+${OZL.slice(0,4).map(x=>`<div class="ln"><span>${x.bayrak?`<img src="https://flagcdn.com/w40/${e(x.bayrak)}.png" style="height:20px;vertical-align:-2px;margin-right:8px;border-radius:3px">`:''}<b>${e(x.varis)}</b> · ${e(x.fiyat)} TL</span><span class="lk">aviasales.tpo.mx/xk29fa</span></div>`).join('')}
+${OZL.length>4?`<div class="ot">+ ${OZL.length-4} rota daha, hepsi linkleriyle kanalda</div>`:''}
+</div></div>`:'';
 const WA=V.fiyat&&V.varisYa?`<div class="wa"><div class="wh"><img src="logo/gezio_g_ikon.svg" style="width:62px;height:62px"><div class="wn">Gezio Fırsatlar<small>WhatsApp kanalı</small></div></div>
 <div class="bb">${V.bayrak?`<img src="https://flagcdn.com/w40/${e(V.bayrak)}.png" style="height:22px;vertical-align:-2px;margin-right:8px;border-radius:3px">`:''}<b>${e(String(V.varisYa).toLocaleUpperCase('tr'))} ${e(V.fiyat)} TL'DEN!</b> ✈️<div style="color:#8696a0;font-size:22px;margin-top:4px">${e(V.kalkis)} → ${e(V.varis)} · ${e(V.yon||'')}</div>
 ${TLk.map(t=>`<div class="ln"><span><b>${e(t.tarih)}</b> · ${e(t.fiyat)} TL</span><span class="lk">aviasales.tpo.mx/xk29fa</span></div>`).join('')}
 ${V.otel&&V.otel.enUcuz?`<div class="ln"><span>${e((V.otel.liste||[]).length||3)} otel · gecelik ${e(V.otel.enUcuz)} TL'den</span><span class="lk">booking.com/hotel/7q</span></div>`:''}
 </div></div>`:'';
+const WAX=WA||WAozet;
 h+=`<div class="p" style="background-image:url(${F.kapanis||F.bilet})"><div class="shade"></div>
-<div class="top">${LB}</div>${WA}
+<div class="top">${LB}</div>${WAX}
 <div class="body">
-<div class="route" style="font-size:${WA?80:96}px">Bilet + otel linkleri<br><i>WhatsApp kanalımızda</i></div>
+<div class="route" style="font-size:${WAX?80:96}px">Bilet + otel linkleri<br><i>WhatsApp kanalımızda</i></div>
 <div style="margin-top:34px;background:#FE8C01;border-radius:28px;padding:26px 32px;display:flex;align-items:center;gap:22px"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div><div style="font:800 50px/1 B">Daha fazla fırsat için takip et!</div><div style="font-size:26px;margin-top:8px;opacity:.95">Ucuz bilet ve kampanyalı oteller her gün burada</div></div></div>
 <div class="meta" style="margin-top:22px">${V.varisYa?`Kaydet, ${e(V.varisYa)} birlikte gitmek istediğin kişiye gönder.`:'Kaydet, birlikte gezmek istediğin kişiye gönder.'}</div>
 <div class="chips" style="grid-template-columns:1fr 1fr">
