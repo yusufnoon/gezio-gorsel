@@ -14,7 +14,7 @@ def main():
         print("Profil foto yüklendi (yayınsız):", istek(f"{G}/{pid}/photos", {"url": pp, "published": "false", "access_token": tok}))
       except Exception as e: print("Profil HATA:", e)
     try:
-        f = istek(f"{G}/{pid}/photos", {"url": f"{taban}/marka/gezio_tatil_kapak.png", "published": "false", "access_token": tok})
+        f = istek(f"{G}/{pid}/photos", {"url": f"{taban}/marka/gezio_tatil_kapak.png?v={int(__import__('time').time())}", "published": "false", "access_token": tok})
         print("Kapak foto yüklendi (yayınsız):", f)
     except Exception as e: print("Kapak HATA:", e)
 
