@@ -1,6 +1,77 @@
 {
- "guncelleme": "29.11.2026 20:51",
+ "guncelleme": "29.11.2026 20:53",
  "instagram": [
+  {
+   "hesap": "geziotatil",
+   "sayfa": "Gezio Tatil",
+   "ozet": {
+    "id": "17841445856687092",
+    "followers_count": 1,
+    "follows_count": 1,
+    "media_count": 9,
+    "username": "geziotatil",
+    "erisim_takip_kirilimi": {
+     "reach": {
+      "NON_FOLLOWER": 218
+     },
+     "views": {
+      "NON_FOLLOWER": 320
+     }
+    },
+    "son28gun": {
+     "reach": 218,
+     "views": 320,
+     "accounts_engaged": 3,
+     "total_interactions": 15,
+     "likes": 10,
+     "comments": 1,
+     "saves": 1,
+     "shares": 1,
+     "profile_links_taps": 0
+    },
+    "gunluk_yeni_takipci": {}
+   },
+   "medya": [
+    {
+     "id": "18140612674657428",
+     "tarih": "2026-11-29 12:47",
+     "tur": "REELS",
+     "medya_tipi": "VIDEO",
+     "link": "https://www.instagram.com/reel/DgU3EcusYbH/",
+     "baslik": "Antalya’dan Stockholm’e, yarı fiyatına.",
+     "likes_alan": 0,
+     "comments_alan": 0,
+     "reach": 102,
+     "views": 118,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 2388,
+     "ig_reels_video_view_total_time": 253160
+    },
+    {
+     "id": "18122224243797537",
+     "tarih": "2026-11-29 10:21",
+     "tur": "REELS",
+     "medya_tipi": "VIDEO",
+     "link": "https://www.instagram.com/reel/DgUmhpHMLBd/",
+     "baslik": "Noel Baba’nın gerçek bir evi var. Ve bu kış oraya gidebilirsin.",
+     "likes_alan": 3,
+     "comments_alan": 0,
+     "reach": 117,
+     "views": 130,
+     "likes": 3,
+     "comments": 0,
+     "saved": 0,
+     "shares": 1,
+     "total_interactions": 5,
+     "ig_reels_avg_watch_time": 3366,
+     "ig_reels_video_view_total_time": 410747
+    }
+   ]
+  },
   {
    "hesap": "geziobilet",
    "sayfa": "Gezio Bilet",
