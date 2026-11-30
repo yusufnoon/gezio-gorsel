@@ -248,6 +248,40 @@ def sadece_threads_metni(V):
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not sonuc["linkler"]: sys.exit(1)
 
+def bugun_firsat_reels_var(haric=""):
+    """Bugün (İstanbul saati) bir bilet fırsatının Reels'i paylaşıldı mı? Günde 1 fırsat Reels'i kuralı için (Yusuf 30.11).
+    paylasim.json'daki zamanlar UTC yazılır; +3 saatle İstanbul gününe çevrilir. TATIL- ve özet postları sayılmaz."""
+    import datetime as _dt
+    bugun = (_dt.datetime.utcnow() + _dt.timedelta(hours=3)).date()
+    for pj in (KOK / "docs").glob("*/paylasim.json"):
+        k = pj.parent.name
+        if k == haric or k.startswith(("TATIL-", "OZET", "THR", "TEST", "SABIT")): continue
+        try: d = json.load(open(pj, encoding="utf-8"))
+        except (OSError, ValueError): continue
+        if not (d.get("linkler") or {}).get("reels"): continue
+        z = d.get("reels_zaman") or d.get("zaman") or ""
+        try: t = _dt.datetime.strptime(z, "%d.%m.%Y %H:%M:%S") + _dt.timedelta(hours=3)
+        except ValueError: continue
+        if t.date() == bugun: return k
+    return None
+
+def gunun_reelsi_mi(V, kimlik):
+    """Bilet postunun Reels'i gitsin mi? (Yusuf 30.11: günde 1 fırsat Reels'i; Ofis'te Yusuf seçer, seçmezse Claude'un önerisi.)
+    V["reels"]: True/"evet" → Yusuf seçti, gider · False/"hayir" → gitmez · yoksa: hazırlığın önerisi (reels_bilet.oneri ya da
+    puan ≥ 8; ikisi de yoksa ilk gelen) ve bugün henüz fırsat Reels'i çıkmadıysa gider."""
+    sec = V.get("reels")
+    if sec is True or str(sec).lower() in ("evet", "true", "1"): return True, "Yusuf seçti"
+    if sec is False or str(sec).lower() in ("hayir", "hayır", "false", "0"): return False, "Yusuf istemedi"
+    try: R = json.load(open(KOK / "docs" / kimlik / "veri.json", encoding="utf-8")).get("reels_bilet") or {}
+    except (OSError, ValueError): R = {}
+    if "oneri" in R or "puan" in R:
+        try: oner = bool(R.get("oneri")) if "oneri" in R else float(R.get("puan") or 0) >= 8
+        except (TypeError, ValueError): oner = False
+        if not oner: return False, f"önerilmedi (puan {R.get('puan', '-')})"
+    onceki = bugun_firsat_reels_var(kimlik)
+    if onceki: return False, f"bugün fırsat Reels'i zaten çıktı ({onceki})"
+    return True, "Claude önerisi"
+
 def sadece_reels(V):
     """Sadece Reels paylaşır (karusel, Facebook, Threads yok): sonradan yeniden üretilen ya da ayrı zamanlanan Reels için.
     V: kimlik, ig (Reels açıklaması), dosya (varsayılan bilet_reel_pro.mp4), ortak (varsayılan geziotatil), kuru.
@@ -356,14 +390,18 @@ def main(yol):
         pro, pro_bilgi = KOK / "docs" / kimlik / "gezi_reel_pro.mp4", KOK / "docs" / kimlik / "gezi_reel_pro.json"
         try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
         except ValueError: pro_muzik = None
-    reel_ad = pro.name if (pro.exists() and pro_muzik and V.get("reels", True) is not False) else \
-              ("reel.mp4" if V.get("reels") is True and (KOK / "docs" / kimlik / "reel.mp4").exists() else None)
+    if tatil: gitsin, neden = V.get("reels", True) is not False, ""
+    else: gitsin, neden = gunun_reelsi_mi(V, kimlik)
+    if not gitsin: sonuc["reels_notu"] = "Reels gönderilmedi: " + neden
+    reel_ad = pro.name if (pro.exists() and pro_muzik and gitsin) else None
     if "instagram" in hedefler and reel_ad and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
         # Açıklamanın ilk satırı gönderme çağrısı (Yusuf 30.11): Instagram'ın yeni kişilere dağıtmada en çok baktığı sinyal DM ile gönderilme.
         gonder = "Bunu birlikte gideceğin kişiye gönder."
         reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
-        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak)
+        try:
+            sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak)
+            if not tatil: sonuc["reels_notu"] = "Günün Reels'i: " + neden
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
