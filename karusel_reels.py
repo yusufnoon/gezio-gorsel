@@ -417,7 +417,11 @@ def bilgi_kutusu(etiket, satirlar, gen, altin_son=False):
     d.text((0, 0), etiket, font=F("M", 21), fill=(255, 255, 255, 180), spacing=0); y = 32
     for i, s_ in enumerate([x for x in satirlar if x][:4]):
         renk = ALTIN if (altin_son and i == len(satirlar) - 1) else BEYAZ
-        m = Metin([(s_, renk)], "M", 27, gen=gen - 44, golge=False, en_az=22, satir=1.25).img
+        parca = []
+        for j, pc in enumerate(str(s_).split("→")):   # ok işareti Nunito'da yok: Inter ile
+            if j: parca.append(("→", renk, "I"))
+            if pc: parca.append((pc, renk))
+        m = Metin(parca or [("", renk)], "M", 27, gen=gen - 44, golge=False, en_az=22, satir=1.25).img
         ic.alpha_composite(m.crop((24, 0, min(m.width, ic.width + 24), m.height)), (0, y - 24))
         y += m.height - 48 + 4
     return ic.crop((0, 0, ic.width, y + 4))
