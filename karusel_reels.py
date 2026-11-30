@@ -465,14 +465,14 @@ def bilgi_kutulari(V):
     if V.get("vize"): kutular.append(("VİZE", str(V["vize"]).split("\n")[:3], False))
     return kutular
 
-def video_arka(V, fk, sure):
+def video_arka(V, fk, sure, ton=None):
     """İlk ekranın arkası için gerçek video (Yusuf 01.12): K JSON "reels_video" (Pixabay video ID). Kareler diske JPEG
     olarak açılır (döngü sonu ve kapak 0. kareyi tekrar okuyabilsin). Yoksa/inemezse None → fotoğraf."""
     import os
     vid = V.get("reels_video") or ((V.get("reels_bilet") or {}).get("videolar") or {}).get("kanca")
     key = os.environ.get("PIXABAY_KEY", "")
     hedef = fk / "_vid"; hazir = sorted(hedef.glob("*.jpg")) if hedef.exists() else []
-    if hazir and (hedef / "id.txt").exists() and (hedef / "id.txt").read_text().strip() == str(vid): return hazir
+    if hazir and (hedef / "id.txt").exists() and (hedef / "id.txt").read_text().strip() == f"{vid}|{bool(ton)}": return hazir
     if not vid or not key: return None
     try:
         d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
@@ -485,9 +485,9 @@ def video_arka(V, fk, sure):
         hedef.mkdir(parents=True, exist_ok=True)
         for f_ in hedef.glob("*.jpg"): f_.unlink()
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.3", "-i", str(ham), "-t", f"{sure + 0.2:.2f}",
-                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}", "-q:v", "3",
+                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}" + (f",{ton}" if ton else ""), "-q:v", "3",
                         str(hedef / "%04d.jpg")], check=True)
-        ham.unlink(missing_ok=True); (hedef / "id.txt").write_text(str(vid))
+        ham.unlink(missing_ok=True); (hedef / "id.txt").write_text(f"{vid}|{bool(ton)}")
         k = sorted(hedef.glob("*.jpg")); print("ilk ekran videosu:", vid, len(k), "kare"); return k or None
     except Exception as e:
         print("video alınamadı:", vid, str(e)[:120]); return None
@@ -881,6 +881,17 @@ def fotograflar(fk, n_yer=7):
     return F_
 
 def sahneler(V, fotolar, klasor):
+    if str(V.get("reels_ilk") or "cam") == "cam":   # Yusuf 01.12 02:19: cam bilet ilk ekranı + önem sıralı bilgiler + göz kırpan yerler
+        import cam_reels as C
+        fotolar = {k_: C.renk_tonu(v_) for k_, v_ in fotolar.items()}
+        S = [C.bilet_cam(V, fotolar, klasor), C.bilgi_cam(V, fotolar)]
+        g = C.GozSahne(V, fotolar, int(V.get("reels_yer_adet") or 6))
+        if g.Y: S.append(g)
+        o = otel_sahnesi(V, fotolar, 5)
+        if o: S.append(o)
+        S.append(kapanis_sahnesi(V, fotolar))
+        if V.get("reels_dongu", True) is not False: S.append(DonguSahne(S[0]))
+        return S
     iki = str(V.get("reels_duzen") or "iki") != "tek"      # Yusuf 01.12: B düzeni (bilgiler ikinci ekranda) varsayılan
     S = [bilet_sahnesi_b(V, fotolar, klasor) if iki else bilet_sahnesi(V, fotolar, klasor)]
     if iki:
@@ -941,7 +952,18 @@ def main(kimlik, foto_klasoru=None, anlar=None, efekt_zorla=None):
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hatası")
     parca = muzik_sec(V, kimlik)
-    if parca:
+    ding = None
+    if parca and str(V.get("reels_ilk") or "cam") == "cam" and V.get("ses_logosu", True) is not False:
+        try:
+            import cam_reels as C; ding = C.ses_logosu()
+        except Exception as e: print("ses logosu yok:", e)
+    if parca and ding:   # Gezio ses logosu başta, müzik altından yükselerek girer
+        filtre = (f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,volume=0.85,afade=t=in:st=0.4:d=1.2,afade=t=out:st={max(0, toplam - 2):.2f}:d=2[m];"
+                  f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[d];[m][d]amix=inputs=2:duration=first:normalize=0[a]")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca), "-i", str(ding),
+                            "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+    elif parca:
         filtre = f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st={max(0, toplam - 2):.2f}:d=2,volume=0.9[a]"
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca),
                             "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
