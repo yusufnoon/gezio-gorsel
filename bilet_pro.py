@@ -177,32 +177,25 @@ def sahneler(V, fotolar, plan, gk, tarz="merak"):
         if c: spec_y.append((blok(str(c), metin_f(44), SOLUK), 0.25, 6))
         S.append(Sahne(1.8, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), alttan(spec_y)))
 
-    # 1) Kalkış panosu
-    kanca2 = "yarı fiyatına." if ind >= 45 else (f"%{ind} daha ucuz." if ind else "çok uygun.")
-    ust = [Yaz(etiket(f"{kalkis} — {sehir}", ALTIN), 0, 250, 0.0),
-           Yaz(blok("Peki bilet ne kadar?", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1),
-           Yaz(blok(kanca2, baslik_f(92), ALTIN, hiza="orta", gen=W - 80), 0, 400, 2.3)]
+    # 1) Kalkış panosu: fiyat TEK kez burada açılır (Yusuf 30.11: fiyat iki kez gösterilmesin, "çok uygun" ifadesi olmasın).
+    #    Pano oturunca altında normal fiyat (çizili) + indirim hapı + havayolu/aktarma belirir; ayrı fiyat sahnesi yok.
+    kanca2 = "yarı fiyatına." if ind >= 45 else (f"%{ind} daha ucuz." if ind else "")
+    ust = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), 0, 250, 0.0),
+           Yaz(blok("Peki bilet ne kadar?", baslik_f(92), hiza="orta", gen=W - 80), 0, 300, 0.1)]
+    if kanca2: ust.append(Yaz(blok(kanca2, baslik_f(92), ALTIN, hiza="orta", gen=W - 80), 0, 400, 2.3))
     for o in ust: o.x = (W - o.img.width) // 2
     satirlar = [("Nereye", buyuk(sehir), YAZI_P)]
     if ilk: satirlar.append(("Tarih", f"{ilk.day:02d} {AYLAR[ilk.month - 1]}"[:10], YAZI_P))
     satirlar.append(("Fiyat", tl(fs), ALTIN))
-    S.append(Sahne(3.6, kaynak("pano", "bilet"), ust + [Pano(satirlar, 760, 0.25)], karart=175, bulanik=True))
-
-    # 2) Fiyat
-    og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), SOL - 40, 330, 0.0)]
+    pano = Pano(satirlar, 760, 0.25)
+    alt_og, y = [], 760 + len(satirlar) * (pano.hy + 92) - 20
     if ns > fs:
-        og.append(Yaz(blok("Normalde", metin_f(40), SOLUK), SOL - 40, 420, 0.1))
-        og.append(CizilenFiyat(tl(ns), SOL - 40, 470, 0.15, 0.7))
-    og.append(Yaz(blok("Şimdi" if ns > fs else "Bilet", metin_f(40), SOLUK), SOL - 40, 640, 1.0))
-    og.append(Sayac2(SOL - 40, 690, 1.1, 0.9, ns if ns > fs else fs, fs, boy=190 if fs < 10000 else 150))   # 5 haneli fiyat sığsın
-    if ind: og.append(Yaz(blok(f"%{ind} daha ucuz", etiket_f(46), (20, 22, 30)), SOL - 40, 930, 2.1, kayma=12))
-    if alt: og.append(Yaz(blok("  ·  ".join(alt), metin_f(42), SOLUK), SOL - 40, 1010, 2.3))
-    if ind:   # yeşil hap zemini (yazının altına)
-        hap_ = og[-2] if alt else og[-1]
-        zemin = Image.new("RGBA", (hap_.img.width - 40, 70), (0, 0, 0, 0))
-        ImageDraw.Draw(zemin).rounded_rectangle((0, 0, zemin.width - 1, 69), 35, fill=(120, 220, 160, 255))
-        og.insert(og.index(hap_), Yaz(zemin, hap_.x + 20, hap_.y + 27, 2.1, kayma=12))
-    S.append(Sahne(4.2, kaynak("bilet", "bilet", -1), og, karart=95))
+        e = blok("Normalde", metin_f(36), SOLUK); alt_og.append(Yaz(e, (W - e.width) // 2, y, 2.4))
+        c = CizilenFiyat(tl(ns), 0, y + 36, 2.5, 2.9); c.img = blok(tl(ns), kalin_f(60), (205, 210, 222)); c.x = (W - c.img.width) // 2
+        alt_og.append(c); y += 36 + c.img.height
+    if alt:
+        a_ = blok("  ·  ".join(alt), metin_f(38), SOLUK, hiza="orta", gen=W - 120); alt_og.append(Yaz(a_, (W - a_.width) // 2, y + 10, 2.8))
+    S.append(Sahne(4.8, kaynak("pano", "bilet"), ust + [pano] + alt_og, karart=175, bulanik=True))
 
     son_sahneler(S, kaynak, tarihler, yil)
     return S
