@@ -1,0 +1,106 @@
+{
+ "kimlik": "AYT-VIE-2026-12-26",
+ "ulke": "AVUSTURYA",
+ "bayrak": "at",
+ "kalkis": "Antalya",
+ "varis": "Viyana",
+ "varisDa": "Viyana'da",
+ "varisYa": "Viyana'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.549",
+ "normal": "3.700",
+ "sky": "2.549",
+ "avia": "2.631",
+ "ucus": "26 Aralık · 07:05, direkt\nAntalya → Viyana",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "26 Ara",
+   "fiyat": "2.549"
+  },
+  {
+   "tarih": "27 Ara",
+   "fiyat": "2.590"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "VİYANA · METROYA YAKIN",
+  "tarihler": "26–27 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.945",
+  "liste": [
+   {
+    "ad": "Lenas West Hotel",
+    "puan": "8,3",
+    "fiyat": "4.945",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Westbahnhof"
+   },
+   {
+    "ad": "smartments Heiligenstadt",
+    "puan": "8,7",
+    "fiyat": "5.733",
+    "eski": "8.083",
+    "kampanya": "Black Friday",
+    "not": "Mutfaklı stüdyo · iade edilmez"
+   },
+   {
+    "ad": "Living Hotel Kaiser Franz Joseph",
+    "puan": "8,2",
+    "fiyat": "7.970",
+    "eski": "",
+    "kampanya": "",
+    "not": "Mutfaklı daire · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Schönbrunn Sarayı",
+   "not": "Habsburg sarayı,\nönünde kış pazarı",
+   "foto": "https://pixabay.com/get/gce96bb2bc2706a410675de8c963021ce383b0b590ba4987f8facc0a69609d5fe91c7c6c8c75f3fd521ea14b4b506c2046e81f240035be24f0ee87be384c1c491_1280.jpg"
+  },
+  {
+   "ad": "Stephansdom",
+   "not": "Gotik katedral,\nşehrin kalbi",
+   "foto": "https://pixabay.com/get/gf57e56be425e9d82758cffeb0ceff755717a3d216dfb39a75b42059e6a283a111c4d2c2cfe869ff55db69d5b19dad4f73cf9f2bceaf47f53222fbf1858f08119_1280.jpg"
+  },
+  {
+   "ad": "Belvedere Sarayı",
+   "not": "Klimt'in Öpücük\ntablosu burada",
+   "foto": "https://pixabay.com/get/gfdaf9f8cd08249c9086c8142a54e7119cc96eaa9924becadd12b38b39194dc54d9ad1bf16bf626c8808541d351ca41a0e02df3656ef27bf98a54b113446b5058_1280.jpg"
+  },
+  {
+   "ad": "Hofburg",
+   "not": "İmparatorluk sarayı\nve Sisi Müzesi",
+   "foto": "https://pixabay.com/get/g79e48ec3d81f3812f9119738368ca4aff8e69a1e2b9c795ac6170b25e8a9a924013b38502f43e86f261f070322bd0d399dc198a7cbf0690a548d49caa93dc97e_1280.jpg"
+  },
+  {
+   "ad": "Prater dönme dolabı",
+   "not": "1897'den beri\ndönen dev çark",
+   "foto": "https://pixabay.com/get/g62c39ee7a229a271cd81b5f12384c94b54271666bf25b214af949fc1221807fc42e0c955bd0e04c3e40756eb4c79b9c9140807a0de0c0efcd1da122f50043487_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gab4f4aef7cc8f5ae6e0314d908a2f023df77b42b9dd2e847f1bc93363aad96dda67fbc942938d375c0d18c114d16b209790c2450ac9d4e549ce70f86f6b6ae80_1280.jpg",
+  "otel": "https://pixabay.com/get/gd93ff9d1630937c94fdde64b447c4163ef85bc3453941079dda2108ef4c9a968a44080554ae3748dcf6b309ef8fbd990611d4ed7bb6264421456127f93bc9fce_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g82ff9a5a61b2f80146678a653afeb85f66c44ee1e0a71df6cdb373d1623269323090ac02dda394a17d57ae2c71f77db382d5f8db39a4729a977e6bda9f486f85_1280.jpg"
+ },
+ "reels_bilet": {
+  "kanca": "Bu dönme dolap 1897'den beri döner",
+  "kanca_alt": "Viyana'nın simgesi, Prater'de.",
+  "yerler": [
+   "Habsburg'ların kış sarayı",
+   "Gotik kulesiyle şehrin kalbi",
+   "Klimt'in Öpücük tablosu burada"
+  ],
+  "puan": 6,
+  "neden": "Viyana çok istenen rota, %31 ucuz ve Noel tatiline denk; ama uygun video bulunamadı."
+ }
+}
