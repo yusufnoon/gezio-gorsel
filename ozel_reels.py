@@ -135,12 +135,22 @@ def kareler(sc_list, golge, X):
         yield T, kare
     for k in kay.values(): k.kapat()
 
+def kapak_yap(S, gk, klasor):
+    from kapak import kapak_ciz
+    v = gk / f"v_{S['videolar'][0]}.mp4"
+    if S["tur"] == "tahmin":
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"))
+    else:
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""))
+
 def main(kimlik, anlar=None):
     klasor = KOK / "docs" / kimlik
     S = json.load(open(klasor / "ozel.json", encoding="utf-8"))
     gk = pathlib.Path("/tmp/ozel_v"); gk.mkdir(exist_ok=True)
     yavas = 1.35 if S["tur"] == "tahmin" else 1.0
     for vid in dict.fromkeys(S["videolar"]): video_indir(vid, gk / f"v_{vid}.mp4", yavas)
+    kapak_yap(S, gk, klasor)
+    if anlar == "kapak": print("kapak hazır"); return
     sc = sahneler(S, gk); X = GECIS[S["tur"]]; golge = golge2()
     toplam = sum(s.sure for s in sc) - X * (len(sc) - 1)
     if anlar:
@@ -170,4 +180,4 @@ def main(kimlik, anlar=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(a[0], [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None)
+    main(a[0], "kapak" if "--kapak" in a else [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None)

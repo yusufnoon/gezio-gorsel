@@ -77,12 +77,13 @@ def instagram(sayfa, resimler, metin, ortak):
     link = istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
     return link
 
-def instagram_reel(sayfa, video_url, metin, ortak):
+def instagram_reel(sayfa, video_url, metin, ortak, kapak_url=None):
     """Aynı gönderinin Reels videosunu paylaşır. share_to_feed=true (30.11): Reels hem ana ızgarada hem takipçilerin
     akışında görünür; ızgaradan gizlemek takipçi erişimini ve profil ziyaretçisinin onu görmesini azaltıyor."""
     ig = (sayfa.get("instagram_business_account") or {}).get("id")
     tok = sayfa["access_token"]
     veri = {"media_type": "REELS", "video_url": video_url, "caption": metin, "share_to_feed": "true", "access_token": tok}
+    if kapak_url: veri["cover_url"] = kapak_url   # Yusuf 30.11: her Reels'e aynı düzende minimal kapak (kapak.py)
     if ortak: veri["collaborators"] = json.dumps([ortak])
     try:
         k = istek(f"{G}/{ig}/media", veri)
@@ -300,10 +301,12 @@ def sadece_reels(V):
     taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
     url = f"{taban}/{kimlik}/{dosya}"
     if V.get("kuru"):
-        print(json.dumps({"kuru_deneme": True, "video": url, "metin": metin, "ortak": V.get("ortak", "geziotatil")}, ensure_ascii=False, indent=1)); return
+        print(json.dumps({"kuru_deneme": True, "video": url, "metin": metin, "ortak": V.get("ortak", "geziotatil"),
+                          "kapak": (KOK / "docs" / kimlik / "kapak.jpg").exists()}, ensure_ascii=False, indent=1)); return
     meta = os.environ.get("META_TOKEN", "")
     try:
-        link = instagram_reel(sayfa_bilgisi(meta), url, metin, V.get("ortak", "geziotatil"))
+        kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
+        link = instagram_reel(sayfa_bilgisi(meta), url, metin, V.get("ortak", "geziotatil"), kp)
         onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
         print("Reels:", link)
     except Exception as e:
@@ -400,7 +403,8 @@ def main(yol):
         gonder = "Bunu birlikte gideceğin kişiye gönder."
         reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
         try:
-            sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak)
+            kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
+            sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak, kp)
             if not tatil: sonuc["reels_notu"] = "Günün Reels'i: " + neden
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:

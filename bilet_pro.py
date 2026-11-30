@@ -349,6 +349,13 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     if r.returncode: raise SystemExit("ffmpeg hatası (ses izi)")
     gecici.replace(klasor / "bilet_reel_pro.mp4")
     json.dump({"muzik": parca.name if parca else None, "sure": round(toplam, 1), "tarz": tarz}, open(klasor / "bilet_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
+    try:   # Reels kapağı (kapak.py): kancanın videosundan bir kare, yoksa postun fotoğrafı
+        from kapak import kapak_ciz
+        P = {s_["ad"]: s_ for s_ in (plan or {}).get("sahneler", [])}
+        v = next((gk / P[a]["video"] for a in ("kanca", "yer0") if a in P and (gk / P[a]["video"]).exists()), None)
+        yon_ = "gidiş-dönüş" if "dönüş" in str(V.get("yon", "")).lower() else "tek yön"
+        kapak_ciz(v or fotolar.get("yer0", fotolar["bilet"]), klasor / "kapak.jpg", f"{V.get('kalkis', '')} → {V['varis']}", V["varis"], f"{tl(say(V['fiyat']))}'den · {yon_}")
+    except Exception as e: print("kapak üretilemedi:", e)
     print(f"Bilet reels (pro, {tarz}) -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
 
 if __name__ == "__main__":

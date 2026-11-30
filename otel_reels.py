@@ -170,6 +170,15 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     if r.returncode: raise SystemExit("ffmpeg hatası (müzik)")
     gecici.replace(klasor / "gezi_reel_pro.mp4")
     json.dump({"muzik": parca.name, "sure": round(toplam, 1), "tarz": "gezi"}, open(klasor / "gezi_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
+    try:
+        from kapak import kapak_ciz
+        O = ogeler(V); Y = O[yildiz_sec(V, O)]
+        P = {s_["ad"]: s_ for s_ in (plan or {}).get("sahneler", [])}
+        v = gk / P["kanca"]["video"] if "kanca" in P and (gk / P["kanca"]["video"]).exists() else None
+        fiyatlar = [o["fiyat"] for o in O if o.get("fiyat")]
+        kapak_ciz(v or fotolar.get(Y["foto"], fotolar["bilet"]), klasor / "kapak.jpg", V.get("ust") or V.get("etiket") or "",
+                  " ".join(str(V.get("baslik") or "").split()), (f"{V.get('birim', '')}, {tl(min(fiyatlar))}'den" if fiyatlar else ""), "tatil")
+    except Exception as e: print("kapak üretilemedi:", e)
     print(f"Gezi Reels'i -> docs/{kimlik}/gezi_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne, {parca.name})")
 
 if __name__ == "__main__":
