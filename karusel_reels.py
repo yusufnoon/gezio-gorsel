@@ -446,7 +446,7 @@ def kanca_metni(V, ind):
     ya = V.get("varisYa") or (V.get("varis", "") + "'ya")
     yon = "gidiş-dönüş" if "dönüş" in str(V.get("yon", "")).lower() else "tek yön"
     if ind >= 45: return [(f"{ya} ", BEYAZ), ("yarı fiyatına.", ALTIN)]
-    if ind >= 15: return [(f"{ya} ", BEYAZ), (f"%{ind} daha ucuz.", ALTIN)]
+    if ind >= 15: return [(f"{ya} ", BEYAZ), ("fiyat düştü.", ALTIN)]   # ilk ekranda yüzde yok (Yusuf 01.12)
     return [(f"{ya} {yon} ", BEYAZ), ("kaça?", ALTIN)]
 
 def bilgi_kutulari(V):
@@ -560,6 +560,86 @@ def bilet_sahnesi(V, fotolar, klasor, kutulu=True):
     y += int(pboy * 0.82) + 34
     for i, (img, dx, dy) in enumerate(izgara):
         og.append(Oge(img, SOL + dx, y + dy, 2.0 + i * 0.22, 0.5, 34))
+    return Sahne("bilet", sure_, arka, [shade], og)
+
+AY_TAM = {"Oca": "Ocak", "Şub": "Şubat", "Mar": "Mart", "Nis": "Nisan", "May": "Mayıs", "Haz": "Haziran", "Tem": "Temmuz",
+          "Ağu": "Ağustos", "Eyl": "Eylül", "Eki": "Ekim", "Kas": "Kasım", "Ara": "Aralık"}
+def tarih_satiri(V):
+    """İlk ekrandaki tarih: çok tarihse "12, 14, 19 Aralık", tek tarihse "17 Ocak", dönüş varsa "· dönüş 24 Ocak"."""
+    TL = [str(t.get("tarih", "")).strip() for t in (V.get("tarihler") or []) if t.get("tarih")]
+    if len(TL) > 1:
+        m = [re.match(r"^(\d{1,2})\s+(\w{3})$", t) for t in TL]
+        if all(m) and len({x.group(2) for x in m}) == 1:
+            return ", ".join(x.group(1) for x in m[:5]) + " " + AY_TAM.get(m[0].group(2), m[0].group(2))
+        return " · ".join(TL[:4])
+    ilk = str(V.get("ucus", "")).split("\n")[0].split("·")[0].split(",")[0].strip()
+    if not ilk and TL: ilk = TL[0]
+    d = str(V.get("donus", "")).split("·")[0].strip()
+    return ilk + (f"  ·  dönüş {d}" if d else "")
+
+def bilet_sahnesi_b(V, fotolar, klasor):
+    """B düzeni (Yusuf 01.12 seçimi): ilk ekranda az yazı. Kanca · büyük bayrak + ülke + vize · rota · büyük TEK YÖN / AKTARMASIZ ·
+    fiyat (sayarak) · tarih. Yüzde hapı yok. Bilgi kutuları sonraki ekranda (bilgi_sahnesi)."""
+    sure_ = 5.0
+    bf = kapla(fotolar["bilet"], W, H)
+    vk = video_arka(V, klasor, sure_ + 1.0)
+    arka = (lambda p, vk=vk: Image.open(vk[min(len(vk) - 1, int(p * sure_ * FPS))]).convert("RGB")) if vk else (lambda p: kenburns(bf, p, W, H, 1.0, 1.07))
+    og = ust_bar("bilet", None, None)
+    kick = hap(V.get("etiket") or "Fiyat düştü!", "N", 34, TURUNCU, px=28, py=10)
+    lgh = logo("bilet").height - 40
+    og.append(OgePop(kick, W - SOL - kick.width, 150 + (lgh - kick.height) // 2, 0.5, 0.55))
+    fs, ns = say(V.get("fiyat")), say(V.get("normal"))
+    ind = round((1 - fs / ns) * 100) if ns > fs > 0 else 0
+    TL = [t for t in (V.get("tarihler") or []) if t.get("tarih")]
+    vz = str(V.get("vize", "")).lower()
+    vizesiz = "KİMLİKLE" if "kimlik" in vz else (("VİZESİZ" if (V.get("vizesiz") is True or re.search(r"vizesiz|gerekmez|gerekmiyor|vize yok", vz))
+              else ("KAPIDA VİZE" if re.search(r"kapıda|varışta", vz) else ("E-VİZE" if re.search(r"e-vize|evize|elektronik", vz) else ""))) if V.get("vizesiz") is not False else "")
+    kanca = Metin(kanca_metni(V, ind), "B", 96, satir=1.0)
+    # büyük bayrak + ülke adı (merak uyandıran kısım)
+    b = bayrak(V.get("bayrak"), 132, 88, klasor=klasor)
+    u_img, pad = yazi(buyuk(V.get("ulke", "")), F("M", 44), BEYAZ, aralik=7)
+    u_img = u_img.crop((pad - 4, pad - 8, u_img.width - pad + 4, pad + 62))
+    vz_hap = hap(vizesiz, "N", 36, YESIL, px=22, py=9) if vizesiz else None
+    rota_p = [(f"{V.get('kalkis', '')} ", BEYAZ), ("→ ", ALTIN, "I"), (V.get("varis", ""), BEYAZ)]
+    rota = Metin(rota_p, "B", 88, satir=1.0, gen=5000)
+    if rota.img.width - 48 > W - 2 * SOL:
+        boy = int(88 * (W - 2 * SOL) / (rota.img.width - 48)); rota = Metin(rota_p, "B", max(boy, 60), satir=1.0, gen=5000)
+    # yön ve aktarma: büyük haplar (Yusuf: çok önemli)
+    gd = "dönüş" in str(V.get("yon", "")).lower()
+    akt = str(V.get("aktarma", "")).split("·")[0].strip() or ("aktarmasız" if "direkt" in str(V.get("ucus", "")).lower() else "")
+    h1 = hap("GİDİŞ-DÖNÜŞ" if gd else "TEK YÖN", "N", 38, (255, 255, 255, 255), LACI, px=24, py=10)
+    h2 = hap(buyuk(akt), "N", 38, YESIL if "aktarmasız" in akt.lower() or "direkt" in akt.lower() else TEAL, px=24, py=10) if akt else None
+    hy = Metin(str(V.get("havayolu", "")), "M", 32, opak=225) if V.get("havayolu") else None
+    pboy = 180 if fs < 100000 else 156
+    ek = Metin([("TL'den", BEYAZ)], "N", 50).img
+    tarih = Metin([("TARİH  ", ALTIN), (tarih_satiri(V), BEYAZ)], "M", 42, gen=W - 2 * SOL) if tarih_satiri(V) else None
+    normal_h = 58 if ns > fs else 0
+    blok_h = (kanca.img.height - 48 + 30) + 100 + (rota.img.height - 48 + 14) + 76 + (hy.img.height - 48 + 14 if hy else 0) \
+        + normal_h + int(pboy * 0.82) + 26 + (tarih.img.height - 48 if tarih else 0)
+    y = 1600 - blok_h
+    o = y / H
+    shade = dikey_golge([(0, .5), (.09, 0), (max(.12, o - .14), .06), (o + .02, .70), (min(.97, o + .16), .9), (1, .96)])
+    og.append(KancaOge(kanca.img, SOL - 24, y - 24)); y += kanca.img.height - 48 + 30
+    x = SOL
+    if b: og.append(OgePop(b, SOL, y + 6, 0.3, 0.55)); x += b.width + 22
+    og.append(OgeKay(u_img, x, y + 6 + (88 - u_img.height) // 2, 0.4, 0.5, 50, -1)); x += u_img.width + 18
+    if vz_hap: og.append(OgePop(vz_hap, x, y + 6 + (88 - vz_hap.height) // 2, 0.95, 0.55))
+    y += 100
+    og.append(OgeKay(rota.img, SOL - 24, y - 24, 0.2, 0.5, 80, -1)); y += rota.img.height - 48 + 14
+    og.append(OgePop(h1, SOL, y, 0.6, 0.5))
+    if h2: og.append(OgePop(h2, SOL + h1.width + 14, y, 0.75, 0.5))
+    y += 76
+    if hy: og.append(Oge(hy.img, SOL - 24, y - 24, 0.9, 0.4, 10)); y += hy.img.height - 48 + 14
+    if ns > fs:   # normal fiyat çizilir; yüzde hapı yok (Yusuf 01.12)
+        n1 = Metin("Normalde aynı rota", "M", 30, opak=225).img
+        n2 = Metin(f"~{tlf(ns)} TL", "B", 40, opak=225).img
+        x2 = SOL + n1.width - 48 + 14
+        og += [Oge(n1, SOL - 24, y - 24 + 8, 1.75, 0.4, 10), Oge(n2, x2 - 24, y - 24, 1.8, 0.4, 10),
+               Cizgi(x2 - 4, x2 + n2.width - 48 + 4, y + 26, 2.2)]
+        y += normal_h
+    og.append(FiyatSayac(SOL, y - int(pboy * 0.18), ns if ns > fs else 0, fs, 0.1, 1.75, pboy, ek, int(pboy * 0.40)))
+    y += int(pboy * 0.82) + 26
+    if tarih: og.append(Oge(tarih.img, SOL - 24, y - 24, 1.9, 0.5, 20))
     return Sahne("bilet", sure_, arka, [shade], og)
 
 def bilgi_sahnesi(V, fotolar):
@@ -800,8 +880,8 @@ def fotograflar(fk, n_yer=7):
     return F_
 
 def sahneler(V, fotolar, klasor):
-    iki = str(V.get("reels_duzen") or "") == "iki"
-    S = [bilet_sahnesi(V, fotolar, klasor, kutulu=not iki)]
+    iki = str(V.get("reels_duzen") or "iki") != "tek"      # Yusuf 01.12: B düzeni (bilgiler ikinci ekranda) varsayılan
+    S = [bilet_sahnesi_b(V, fotolar, klasor) if iki else bilet_sahnesi(V, fotolar, klasor)]
     if iki:
         b = bilgi_sahnesi(V, fotolar)
         if b: S.append(b)
