@@ -23,5 +23,63 @@
    ],
    "neden": "telifli müzik: Instagram videoyu vermiyor (IG uygulamasında 'Facebook'ta paylaş' açık olmalı)"
   }
+ },
+ "hatali": {
+  "18117114659618390": {
+   "hesap": "geziobilet",
+   "tarih": "2026-11-30T18:15",
+   "ig": "https://www.instagram.com/reel/DgYBj6ABrDR/",
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "hedefler": [
+    "Gezio Bilet",
+    "Gezio Tatil"
+   ],
+   "fb": {
+    "Gezio Bilet": "HATA: HTTP Error 422: -",
+    "Gezio Tatil": "HATA: HTTP Error 422: -"
+   }
+  },
+  "18095666813700397": {
+   "hesap": "geziobilet",
+   "tarih": "2026-11-30T15:40",
+   "ig": "https://www.instagram.com/reel/DgXv6RcOgiG/",
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "hedefler": [
+    "Gezio Bilet",
+    "Gezio Tatil"
+   ],
+   "fb": {
+    "Gezio Bilet": "HATA: HTTP Error 422: -",
+    "Gezio Tatil": "HATA: HTTP Error 422: -"
+   }
+  },
+  "18120201050268820": {
+   "hesap": "geziobilet",
+   "tarih": "2026-11-30T12:46",
+   "ig": "https://www.instagram.com/reel/DgXb8VlylR2/",
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "hedefler": [
+    "Gezio Bilet",
+    "Gezio Tatil"
+   ],
+   "fb": {
+    "Gezio Bilet": "HATA: HTTP Error 422: -",
+    "Gezio Tatil": "HATA: HTTP Error 422: -"
+   }
+  },
+  "17979637946938579": {
+   "hesap": "geziobilet",
+   "tarih": "2026-11-30T10:15",
+   "ig": "https://www.instagram.com/reel/DgXKuUSBg9H/",
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "hedefler": [
+    "Gezio Bilet",
+    "Gezio Tatil"
+   ],
+   "fb": {
+    "Gezio Bilet": "HATA: HTTP Error 422: -",
+    "Gezio Tatil": "HATA: HTTP Error 422: -"
+   }
+  }
  }
 }
