@@ -208,7 +208,7 @@ def bilet_cam(V, fotolar, klasor):
     return K.Sahne("bilet", sure, arka, [shade], og)
 
 # ---------------- 2) bilgiler: önem sırasıyla ----------------
-def bilgi_cam(V, fotolar):
+def bilgi_cam(V, fotolar, klasor=None):
     """Bilet alırken bakılan sıra: 1 uçuş (ne zaman, kaç saat/aktarma, dönüş) 2 bagaj (ek ücret) 3 vize 4 nereden alınır (fiyatlar)."""
     B = bilgiler(V)
     TL = [t for t in (V.get("tarihler") or []) if t.get("tarih")]
@@ -223,7 +223,9 @@ def bilgi_cam(V, fotolar):
     if V.get("vize"): satirlar.append(("VİZE", [" ".join(str(V["vize"]).split("\n"))]))
     fy = [x for x in [f"Skyscanner'da {V['sky']} TL" if V.get("sky") else "", f"Aviasales'te {V['avia']} TL" if V.get("avia") else ""] if x]
     satirlar.append(("NEREDEN ALINIR", (fy or []) + ["Linkler WhatsApp kanalımızda, bağlantı profilde"]))
-    bf = K.kapla(fotolar["bilet"], W, H, 1.0).resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BILINEAR)
+    vk = sorted((klasor / "_vid").glob("*.jpg")) if klasor and (klasor / "_vid").exists() else []
+    kaynak = Image.open(vk[-1]).convert("RGB") if vk else K.kapla(fotolar["bilet"], W, H, 1.0)   # ilk ekranın videosundan devam
+    bf = kaynak.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BILINEAR)
     zemin = Image.blend(bf, Image.new("RGB", (W, H), K.LACI), 0.55)
     og = []
     lg = logo_img(250); og.append(Sabit((lg, W // 2 - lg.width // 2, 232)))

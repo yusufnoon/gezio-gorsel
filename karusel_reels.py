@@ -884,7 +884,7 @@ def sahneler(V, fotolar, klasor):
     if str(V.get("reels_ilk") or "cam") == "cam":   # Yusuf 01.12 02:19: cam bilet ilk ekranı + önem sıralı bilgiler + göz kırpan yerler
         import cam_reels as C
         fotolar = {k_: C.renk_tonu(v_) for k_, v_ in fotolar.items()}
-        S = [C.bilet_cam(V, fotolar, klasor), C.bilgi_cam(V, fotolar)]
+        S = [C.bilet_cam(V, fotolar, klasor), C.bilgi_cam(V, fotolar, klasor)]
         g = C.GozSahne(V, fotolar, int(V.get("reels_yer_adet") or 6))
         if g.Y: S.append(g)
         o = otel_sahnesi(V, fotolar, 5)
