@@ -1,0 +1,32 @@
+name: Video aday
+on:
+  workflow_dispatch:
+    inputs:
+      aramalar:
+        description: "Noktalı virgülle: anahtar=arama metni (İngilizce)"
+        required: true
+jobs:
+  aday:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video_aday.py
+            sablon/font
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kolaj
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          ARAMALAR: ${{ github.event.inputs.aramalar }}
+        run: |
+          pip install -q pillow
+          IFS=';' read -ra A <<< "$ARAMALAR"
+          python video_aday.py "${A[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aday
+          path: /tmp/aday
+          retention-days: 2
