@@ -1,0 +1,37 @@
+name: Bilet reel
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Görselleri hazır bilet postunun kimliği (docs/<kimlik>/veri.json reels_bilet ile)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: gorsel
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reels uret (sadece Reels, slaytlara dokunmaz)
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          K: ${{ github.event.inputs.kimlik }}
+        run: |
+          pip install -q pillow
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p sablon/is && cp "docs/$K/1.jpg" sablon/is/bilet.jpg && cp "docs/$K/4.jpg" sablon/is/kapanis.jpg
+          rm -f "docs/$K/bilet_reel_pro.json"
+          python bilet_pro.py "$K"
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add "docs/${{ github.event.inputs.kimlik }}/bilet_reel_pro.mp4" "docs/${{ github.event.inputs.kimlik }}/bilet_reel_pro.json"
+          git commit -m "Bilet Reels: ${{ github.event.inputs.kimlik }}" || echo "degisiklik yok"
+          git pull --rebase --autostash && git push

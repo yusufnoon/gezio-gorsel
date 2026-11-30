@@ -92,12 +92,15 @@
    "Ubud'un yeşil pirinç terasları"
   ],
   "videolar": {
-   "kanca": 50593,
-   "yer0": 202683,
-   "yer1": 156576,
-   "yer2": 37663
+   "kanca": 41753,
+   "yer0": 386063,
+   "yer1": 192216,
+   "yer2": 37663,
+   "pano": 114315,
+   "kapanis": 41749
   },
   "puan": 8,
-  "neden": "Herkesin hayali Bali; Nyepi bilgisi şaşırtır, Kelingking görüntüsü ilk saniyede durdurur."
+  "neden": "Herkesin hayali Bali; Nyepi bilgisi şaşırtır, Kelingking görüntüsü ilk saniyede durdurur.",
+  "tarz": "merak"
  }
 }
