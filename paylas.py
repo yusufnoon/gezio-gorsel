@@ -33,7 +33,10 @@ def bekle_hazir(url_tpl, token, alan="status_code", tamam="FINISHED", deneme=30)
     for _ in range(deneme):
         d = istek(url_tpl + ("&" if "?" in url_tpl else "?") + urllib.parse.urlencode({"fields": alan, "access_token": token}))
         if d.get(alan) == tamam: return
-        if d.get(alan) == "ERROR": raise RuntimeError(f"konteyner hatası: {d}")
+        if d.get(alan) == "ERROR":
+            try: d = istek(url_tpl + ("&" if "?" in url_tpl else "?") + urllib.parse.urlencode({"fields": "status_code,status", "access_token": token}))
+            except Exception: pass
+            raise RuntimeError(f"konteyner hatası: {d}")
         time.sleep(5)
     raise RuntimeError("konteyner zamanında hazır olmadı")
 
@@ -305,7 +308,7 @@ def sadece_reels(V):
                           "kapak": (KOK / "docs" / kimlik / "kapak.jpg").exists()}, ensure_ascii=False, indent=1)); return
     meta = os.environ.get("META_TOKEN", "")
     try:
-        kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
+        kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() and V.get("kapak", True) is not False else None
         link = instagram_reel(sayfa_bilgisi(meta), url, metin, V.get("ortak", "geziotatil"), kp)
         onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
         print("Reels:", link)
