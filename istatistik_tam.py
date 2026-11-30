@@ -9,7 +9,7 @@ from paylas import G, T, istek
 KOK = pathlib.Path(__file__).parent
 POST_M = ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions", "follows", "profile_visits"]
 REEL_M = ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions",
-          "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
+          "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "follows", "profile_visits"]
 STORY_M = ["reach", "views", "replies", "shares", "total_interactions"]
 THREADS_M = ["views", "likes", "replies", "reposts", "quotes", "shares"]
 
@@ -76,7 +76,19 @@ def hesap_ozet(ig, tok):
         o["gunluk_yeni_takipci_hata"] = str(e)[:200]
     return o
 
+def reels_tarzlari():
+    """Otomatik bilet Reels'lerinin tarzı (merak / fiyat), Reels linkine göre: iki tarzın karşılaştırması için (Yusuf 30.11)."""
+    harita = {}
+    for pj in (KOK / "docs").glob("*/paylasim.json"):
+        try:
+            link = (json.load(open(pj, encoding="utf-8")).get("linkler") or {}).get("reels")
+            tarz = json.load(open(pj.parent / "bilet_reel_pro.json", encoding="utf-8")).get("tarz")
+        except (OSError, ValueError): continue
+        if link and tarz: harita[link.rstrip("/").split("/")[-1]] = (tarz, pj.parent.name)
+    return harita
+
 def instagram_hesaplar(meta):
+    tarzlar = reels_tarzlari()
     hesaplar = istek(f"{G}/me/accounts?" + q({"fields": "id,name,access_token,instagram_business_account{id,username}", "access_token": meta}))
     sonuc = []
     for s in hesaplar.get("data", []):
@@ -92,6 +104,11 @@ def instagram_hesaplar(meta):
             r = {"id": m["id"], "tarih": m.get("timestamp", "")[:16].replace("T", " "), "tur": tur, "medya_tipi": m.get("media_type"),
                  "link": m.get("permalink", ""), "baslik": (m.get("caption") or "").split("\n")[0][:100],
                  "likes_alan": m.get("like_count"), "comments_alan": m.get("comments_count"), **ins}
+            kod = r["link"].rstrip("/").split("/")[-1]
+            if kod in tarzlar: r["reels_tarz"], r["kimlik"] = tarzlar[kod]
+            if tur == "REELS" and r.get("reach"):
+                r["gonderilme_orani"] = round(100 * (r.get("shares") or 0) / r["reach"], 2)   # sends per reach, %
+                r["kaydetme_orani"] = round(100 * (r.get("saved") or 0) / r["reach"], 2)
             if hat: r["metrik_hatalari"] = hat
             h["medya"].append(r)
         print(" ", len(h["medya"]), "medya")

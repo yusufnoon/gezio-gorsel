@@ -325,7 +325,10 @@ def main(yol):
               ("reel.mp4" if V.get("reels") is True and (KOK / "docs" / kimlik / "reel.mp4").exists() else None)
     if "instagram" in hedefler and reel_ad and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
-        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", V["ig"], ortak)
+        # Açıklamanın ilk satırı gönderme çağrısı (Yusuf 30.11): Instagram'ın yeni kişilere dağıtmada en çok baktığı sinyal DM ile gönderilme.
+        gonder = "Bunu birlikte gideceğin kişiye gönder."
+        reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
+        try: sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak)
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
     if "facebook" in hedefler:
         try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None

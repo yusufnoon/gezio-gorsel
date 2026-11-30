@@ -26,6 +26,24 @@ def muzik_sec(kimlik):
     if not parcalar: return None
     return parcalar[sum(map(ord, kimlik)) % len(parcalar)]
 
+def tarz_sec(kimlik, V):
+    """İki Reels tarzı sırayla denenir (Yusuf 30.11): "merak" = bilgi/merak kancası, fiyat sonra;
+    "fiyat" = postlardaki gibi ilk karede fiyat etiketi. Aynı post hep aynı tarzı alır; elle "reels_bilet.tarz" ile seçilebilir."""
+    R = V.get("reels_bilet") or {}
+    if R.get("tarz") in ("merak", "fiyat"): return R["tarz"]
+    kendi = KOK / "docs" / kimlik / "bilet_reel_pro.json"
+    try:
+        t = json.load(open(kendi, encoding="utf-8")).get("tarz")
+        if t: return t
+    except (OSError, ValueError): pass
+    onceki = []
+    for j in (KOK / "docs").glob("*/bilet_reel_pro.json"):
+        try: t = json.load(open(j, encoding="utf-8")).get("tarz")
+        except (OSError, ValueError): t = None
+        if t: onceki.append((j.stat().st_mtime, t))
+    son = max(onceki)[1] if onceki else "fiyat"
+    return "fiyat" if son == "merak" else "merak"
+
 def say(x):
     try: return float(str(x).replace(".", "").replace(",", "."))
     except ValueError: return 0.0
@@ -113,7 +131,7 @@ class Sahne:
     def __init__(self, sure, kaynak, ogeler=(), karart=0, bulanik=False, sonra=None):
         self.sure, self.kaynak, self.ogeler, self.karart, self.bulanik, self.sonra = sure, kaynak, list(ogeler), karart, bulanik, sonra
 
-def sahneler(V, fotolar, plan, gk):
+def sahneler(V, fotolar, plan, gk, tarz="merak"):
     P = {s["ad"]: s for s in (plan or {}).get("sahneler", [])}
     def kaynak(ad, foto, yon=1, z=(1.0, 1.12)):
         v = P.get(ad, {}).get("video")
@@ -129,9 +147,13 @@ def sahneler(V, fotolar, plan, gk):
     yon = "gidiş-dönüş" if "dönüş" in str(V.get("yon", "")).lower() else "tek yön"
     S = []
 
-    # 0) KANCA (ilk 2,4 sn): şehrin hareketli görüntüsü + posta özel çarpıcı cümle, ilk karede ekranda
     R = V.get("reels_bilet") or {}
     Yk = [y for y in (V.get("yerler") or []) if y.get("ad")]
+    alt = [x for x in [V.get("havayolu", ""), "direkt uçuş" if "direkt" in str(V.get("ucus", "")).lower() or V.get("aktarma") == "aktarmasız" else V.get("aktarma", "")] if x]
+    if tarz == "fiyat":
+        return fiyat_once(V, R, Yk, S, kaynak, fotolar, sehir, kalkis, fs, ns, ind, yon, alt, tarihler, yil)
+
+    # 0) KANCA (ilk 2,4 sn): şehrin hareketli görüntüsü + posta özel çarpıcı cümle, ilk karede ekranda
     k1 = str(R.get("kanca") or (f"{sehir}: {Yk[0]['ad']}" if Yk else sehir)).strip()
     k2 = str(R.get("kanca_alt") or (" ".join(str(Yk[0].get("not", "")).split()) if Yk else "")).strip()
     m = re.search(r"(\d[\d.]*\s*TL\??)", k1)
@@ -173,7 +195,6 @@ def sahneler(V, fotolar, plan, gk):
         og.append(CizilenFiyat(tl(ns), SOL - 40, 470, 0.15, 0.7))
     og.append(Yaz(blok("Şimdi", metin_f(40), SOLUK), SOL - 40, 640, 1.0))
     og.append(Sayac2(SOL - 40, 690, 1.1, 0.9, ns if ns > fs else fs, fs, boy=190))
-    alt = [x for x in [V.get("havayolu", ""), "direkt uçuş" if "direkt" in str(V.get("ucus", "")).lower() or V.get("aktarma") == "aktarmasız" else V.get("aktarma", "")] if x]
     if ind: og.append(Yaz(blok(f"%{ind} daha ucuz", etiket_f(46), (20, 22, 30)), SOL - 40, 930, 2.1, kayma=12))
     if alt: og.append(Yaz(blok("  ·  ".join(alt), metin_f(42), SOLUK), SOL - 40, 1010, 2.3))
     if ind:   # yeşil hap zemini (yazının altına)
@@ -183,6 +204,11 @@ def sahneler(V, fotolar, plan, gk):
         og.insert(og.index(hap_), Yaz(zemin, hap_.x + 20, hap_.y + 27, 2.1, kayma=12))
     S.append(Sahne(4.2, kaynak("bilet", "bilet", -1), og, karart=95))
 
+    son_sahneler(S, kaynak, tarihler, yil)
+    return S
+
+def son_sahneler(S, kaynak, tarihler, yil):
+    """Tarihler (biniş kartları) + kapanış: iki tarzda da aynı."""
     # 3) Tarihler
     if len(tarihler) >= 2:
         og = [Yaz(etiket("Bu fiyattan uygun tarihler", ALTIN), 0, 380, 0.0),
@@ -197,11 +223,41 @@ def sahneler(V, fotolar, plan, gk):
     # 5) Kapanış
     logo = Image.open(KOK / "sablon/logo/gezio_bilet_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
     og = [Yaz(logo, (W - logo.width) // 2, 400, 0.05)]
-    og += ortadan([(blok("Kaydet, fiyat değişmeden yakala.", baslik_f(86), hiza="orta", gen=880, satir_ara=1.12), 0.2, 0),
+    og += ortadan([(blok("Bunu birlikte gideceğin kişiye gönder.", baslik_f(86), hiza="orta", gen=880, satir_ara=1.12), 0.2, 0),
                    (cizgi(), 0.6, 10),
                    (blok("Bilet linki WhatsApp kanalımızda, bağlantı profilde.", metin_f(42), SOLUK, hiza="orta", gen=860), 0.7, 6),
-                   (blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1.0, 20)], 680)
-    S.append(Sahne(3.4, kaynak("kapanis", "kapanis"), og, karart=160))
+                   (blok("Takip et, sıradaki fırsatı kaçırma.", metin_f(42), ALTIN, hiza="orta", gen=860), 1.0, 4),
+                   (blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1.3, 20)], 640)
+    S.append(Sahne(3.8, kaynak("kapanis", "kapanis"), og, karart=160))
+
+def fiyat_once(V, R, Yk, S, kaynak, fotolar, sehir, kalkis, fs, ns, ind, yon, alt, tarihler, yil):
+    """"fiyat" tarzı: postlardaki fiyat etiketi ilk karede (rota + büyük fiyat), normal fiyat çizilir, indirim hapı;
+    sonra 3 yer kesiti, tarihler, kapanış. Pano ve sayaç yok: fiyat zaten baştan ekranda."""
+    og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), 0, 560, 0.0, sure=0.16, kayma=0),
+          Yaz(blok(sehir, baslik_f(130 if len(sehir) <= 10 else 104), hiza="orta", gen=W - 80), 0, 620, 0.0, sure=0.16, kayma=0),
+          Yaz(blok(tl(fs), kalin_f(200), ALTIN, hiza="orta", gen=W - 60), 0, 800, 0.0, sure=0.16, kayma=0)]
+    for o in og: o.x = (W - o.img.width) // 2
+    y = 1050
+    if ns > fs:
+        e = blok("Normalde", metin_f(40), SOLUK); og.append(Yaz(e, (W - e.width) // 2, y, 0.35))
+        c = CizilenFiyat(tl(ns), 0, y + 40, 0.4, 0.8); c.x = (W - c.img.width) // 2; og.append(c); y += 200
+    if ind:
+        hap = blok(f"%{ind} daha ucuz", etiket_f(50), (20, 22, 30))
+        zemin = Image.new("RGBA", (hap.width - 30, 80), (0, 0, 0, 0))
+        ImageDraw.Draw(zemin).rounded_rectangle((0, 0, zemin.width - 1, 79), 40, fill=(120, 220, 160, 255))
+        og += [Yaz(zemin, (W - zemin.width) // 2, y + 20, 1.3, kayma=12), Yaz(hap, (W - hap.width) // 2, y - 8, 1.3, kayma=12)]
+        y += 120
+    if alt:
+        a = blok("  ·  ".join(alt), metin_f(42), SOLUK, hiza="orta", gen=W - 100); og.append(Yaz(a, (W - a.width) // 2, y + 10, 1.6))
+    S.append(Sahne(3.6, kaynak("kanca", "yer0" if "yer0" in fotolar else "bilet", 1, (1.0, 1.15)), og, karart=120))
+    # Fiyatın karşılığı: oraya gidince ne var (3 yer kesiti, merak tarzıyla aynı görünüm)
+    cumleler = R.get("yerler") or []
+    for i, y_ in enumerate(Yk[:3]):
+        spec_y = [(etiket(f"{tl(fs)} ile · {i + 1:02d}" if i == 0 else f"{i + 1:02d} · {sehir}", ALTIN), 0.0, 0), (blok(y_["ad"], baslik_f(96)), 0.05, 0)]
+        c = cumleler[i] if i < len(cumleler) and cumleler[i] else " ".join(str(y_.get("not", "")).split())
+        if c: spec_y.append((blok(str(c), metin_f(44), SOLUK), 0.25, 6))
+        S.append(Sahne(1.9, kaynak(f"yer{i}", f"yer{i}", 1 if i % 2 else -1, (1.04, 1.14)), alttan(spec_y)))
+    son_sahneler(S, kaynak, tarihler, yil)
     return S
 
 GECIS = 0.22
@@ -263,7 +319,8 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     plan = videolari_hazirla(V, gk) if not foto_klasoru else None
     if plan is None and (gk / "plan.json").exists(): plan = json.load(open(gk / "plan.json", encoding="utf-8"))
     fotolar = fotograflar(fk); golge = golge2()
-    S = sahneler(V, fotolar, plan, gk); toplam = sum(s.sure for s in S)
+    tarz = tarz_sec(kimlik, V)
+    S = sahneler(V, fotolar, plan, gk, tarz); toplam = sum(s.sure for s in S)
     if anlar:
         bas, hedef = 0, {}
         for sc in S:
@@ -292,10 +349,12 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     goruntu.unlink(missing_ok=True)
     if r.returncode: raise SystemExit("ffmpeg hatası (ses izi)")
     gecici.replace(klasor / "bilet_reel_pro.mp4")
-    json.dump({"muzik": parca.name if parca else None, "sure": round(toplam, 1)}, open(klasor / "bilet_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"Bilet reels (pro) -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
+    json.dump({"muzik": parca.name if parca else None, "sure": round(toplam, 1), "tarz": tarz}, open(klasor / "bilet_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Bilet reels (pro, {tarz}) -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne)")
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
+    if "--tarz" in a:   # deneme için: python bilet_pro.py <kimlik> --tarz fiyat --kare 0.5,2
+        _ts = a[a.index("--tarz") + 1]; tarz_sec = lambda k, V: _ts
     main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar)
