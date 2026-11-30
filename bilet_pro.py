@@ -193,8 +193,8 @@ def sahneler(V, fotolar, plan, gk, tarz="merak"):
     if ns > fs:
         og.append(Yaz(blok("Normalde", metin_f(40), SOLUK), SOL - 40, 420, 0.1))
         og.append(CizilenFiyat(tl(ns), SOL - 40, 470, 0.15, 0.7))
-    og.append(Yaz(blok("Şimdi", metin_f(40), SOLUK), SOL - 40, 640, 1.0))
-    og.append(Sayac2(SOL - 40, 690, 1.1, 0.9, ns if ns > fs else fs, fs, boy=190))
+    og.append(Yaz(blok("Şimdi" if ns > fs else "Bilet", metin_f(40), SOLUK), SOL - 40, 640, 1.0))
+    og.append(Sayac2(SOL - 40, 690, 1.1, 0.9, ns if ns > fs else fs, fs, boy=190 if fs < 10000 else 150))   # 5 haneli fiyat sığsın
     if ind: og.append(Yaz(blok(f"%{ind} daha ucuz", etiket_f(46), (20, 22, 30)), SOL - 40, 930, 2.1, kayma=12))
     if alt: og.append(Yaz(blok("  ·  ".join(alt), metin_f(42), SOLUK), SOL - 40, 1010, 2.3))
     if ind:   # yeşil hap zemini (yazının altına)
@@ -235,7 +235,7 @@ def fiyat_once(V, R, Yk, S, kaynak, fotolar, sehir, kalkis, fs, ns, ind, yon, al
     sonra 3 yer kesiti, tarihler, kapanış. Pano ve sayaç yok: fiyat zaten baştan ekranda."""
     og = [Yaz(etiket(f"{kalkis} — {sehir}  ·  {yon}", ALTIN), 0, 560, 0.0, sure=0.16, kayma=0),
           Yaz(blok(sehir, baslik_f(130 if len(sehir) <= 10 else 104), hiza="orta", gen=W - 80), 0, 620, 0.0, sure=0.16, kayma=0),
-          Yaz(blok(tl(fs), kalin_f(200), ALTIN, hiza="orta", gen=W - 60), 0, 800, 0.0, sure=0.16, kayma=0)]
+          Yaz(blok(tl(fs), kalin_f(200 if fs < 10000 else 160), ALTIN, hiza="orta", gen=W - 60), 0, 800, 0.0, sure=0.16, kayma=0)]
     for o in og: o.x = (W - o.img.width) // 2
     y = 1050
     if ns > fs:
