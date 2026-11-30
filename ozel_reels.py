@@ -22,7 +22,11 @@ def video_indir(vid, hedef, yavas=1.0):
     sec = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and 1080 <= min(v[k].get("width", 0), v[k].get("height", 0)) <= 2160), None) \
         or next((v[k] for k in ("medium", "large", "small") if v.get(k, {}).get("url")), None)
     ham = hedef.with_suffix(".ham.mp4")
-    urllib.request.urlretrieve(sec["url"], ham)
+    with urllib.request.urlopen(urllib.request.Request(sec["url"], headers=UA), timeout=120) as r, open(ham, "wb") as f:
+        while True:
+            c = r.read(1 << 20)
+            if not c: break
+            f.write(c)
     vf = f"setpts={yavas}*PTS," if yavas != 1 else ""
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-t", "16", "-an", "-vf",
                     f"{vf}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
