@@ -534,6 +534,9 @@ def bilet_sahnesi(V, fotolar, klasor, kutulu=True):
     normal_h = 60 if ns > fs else 0
     blok_h = (kanca.img.height - 48 + 26) + 74 + (rota.img.height - 48) + (meta.img.height - 48 + 18) + normal_h + int(pboy * 0.82) + 34 + izg_h
     y = (1620 if kutulu else 1560) - blok_h
+    # karartma yazı bloğunun başladığı yerden başlar: üstteki video/fotoğraf mümkün olduğunca açık kalsın
+    o = y / H
+    shade = dikey_golge([(0, .5), (.09, 0), (max(.12, o - .14), .06), (o + .02, .70), (min(.97, o + .16), .9), (1, .96)])
     # ilk kare boş olmasın: kanca ve fiyat sayacı 0. saniyeden ekranda, gerisi sırayla hareketli gelir
     og.append(KancaOge(kanca.img, SOL - 24, y - 24))
     y += kanca.img.height - 48 + 26
