@@ -1,11 +1,13 @@
 """Gezi Reels'i (otomatik) — @geziotatil'in kendi postları için (kampanya otelleri, sezon/tema postları).
 Yusuf 30.11: gezi Reels'i otomatiğe bağlanır ve @geziotatil'in kendi postlarıyla tetiklenir (bilet Reels'iyle çakışmaz).
-Sahneler: 1) kanca: postun teması (ör. "Yeni yılı bir otelde karşıla") + kısa alt satır
-2) her otel (en çok 5) ayrı sahne: bölge görüntüsü, otel adı, pansiyon · puan, fiyat (eski fiyat çizili, % indirim)
-   otel yoksa gezilecek yerler (ad + not)  3) kapanış: "Bunu birlikte gideceğin kişiye gönder." + WhatsApp + takip.
+Format (Yusuf 30.11, "en güzelini seç, neden orası"): 1) kanca: kampanyanın en etkileyici otelinin farkı, fiyatsız
+2) neden orası: 2–3 kısa sahne  3) fiyat (eski çizili, % indirim)  4) "Listede N otel daha" (hepsi postta)
+5) kapanış: "Bunu birlikte gideceğin kişiye gönder." + WhatsApp + takip.
 Yavaş, sakin akış; müzik kütüphanedeki sakin parçalardan. Medya: sablon/is fotoğrafları (postun kendi bölge fotoğrafları);
 veri.json "reels_gezi.videolar" {"kanca": id, "yer0": id, ...} verilirse o Pixabay videoları kullanılır.
-Metinler (isteğe bağlı) veri.json "reels_gezi": {"kanca", "kanca_alt", "notlar": [...]}.
+Kampanya avcısı veri.json'a "reels_gezi" yazar: {"yildiz": otel sırası (0'dan), "kanca", "kanca_alt", "sebepler": [2–3],
+"videolar": {"kanca": id, "sebep0": id, "sebep1": id, "sebep2": id, "fiyat": id, "kapanis": id}} (Pixabay video ID). Yoksa:
+en yüksek puanlı otel, postun başlığı ve otelin etiketleri; görüntü olarak bölge fotoğrafları.
 Çıktı: docs/<kimlik>/gezi_reel_pro.mp4 + gezi_reel_pro.json
 Kullanım: python otel_reels.py <kimlik> [--foto klasör] [--kare s1,s2]"""
 import sys, json, pathlib, subprocess
@@ -42,7 +44,20 @@ def ogeler(V):
                         "alt": notlar[i] if i < len(notlar) and notlar[i] else " ".join(str(y.get("not", "")).split()), "foto": f"yer{i}"})
     return out
 
+def yildiz_sec(V, O):
+    """Reels'in odaklanacağı otel: kampanya avcısı reels_gezi.yildiz ile seçer; yoksa en yüksek puanlı, eşitse en çok indirimli."""
+    R = V.get("reels_gezi") or {}
+    y = R.get("yildiz")
+    if isinstance(y, int) and 0 <= y < len(O): return y
+    ham = V.get("oteller") or []
+    def puan(i):
+        try: return float(str(ham[i].get("puan", "0")).replace(",", "."))
+        except (ValueError, IndexError): return 0.0
+    return max(range(len(O)), key=lambda i: (puan(i), say(O[i].get("indirim") or 0)))
+
 def sahneler(V, fotolar, plan, gk):
+    """Yusuf 30.11: listeyi saymak yerine kampanyanın EN GÜZEL otelini öne çıkaran, kancalı Reels.
+    1) kanca (fiyatsız, o otelin farkı)  2) neden orası: 2–3 kısa sahne  3) fiyat  4) "listede N otel daha"  5) kapanış."""
     P = {s["ad"]: s for s in (plan or {}).get("sahneler", [])}
     def kaynak(ad, foto, yon=1, z=(1.0, 1.10)):
         v = P.get(ad, {}).get("video")
@@ -50,36 +65,60 @@ def sahneler(V, fotolar, plan, gk):
         return ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
     R = V.get("reels_gezi") or {}
     O = ogeler(V); n = len(O)
+    yi = yildiz_sec(V, O); Y = O[yi]; ham = (V.get("oteller") or [{}] * n)[yi] if V.get("oteller") else {}
+    yer_kisa = str(ham.get("bolge") or Y["etiket"]).split(",")[0].strip()
     S = []
-    # 1) Kanca: temanın kendisi (ilk karede ekranda)
-    baslik = " ".join(str(R.get("kanca") or V.get("baslik") or V.get("etiket") or "").split())
-    fiyatlar = [o["fiyat"] for o in O if o.get("fiyat")]
-    alt = R.get("kanca_alt") or (f"{V.get('birim', '')}, {tl(min(fiyatlar))}'den başlayan fiyatlarla.".lstrip(", ") if fiyatlar else "")
-    spec = []
-    if V.get("ust"): spec.append((etiket(V["ust"], ALTIN), 0.0, 0))
-    spec.append((blok(baslik, baslik_f(104 if len(baslik) <= 28 else 88), satir_ara=1.1), 0.0, 6))
-    if alt: spec.append((blok(alt, metin_f(46), SOLUK), 0.7, 10))
-    og = alttan(spec)
-    for o in og[:2]: o.sure, o.kayma = 0.16, 10
-    S.append(Sahne(3.2, kaynak("kanca", O[0]["foto"] if O else "yer0", 1, (1.0, 1.14)), og))
-    # 2) Oteller / yerler: yavaş, her biri ayrı
-    for i, o in enumerate(O):
-        spec = [(etiket(f"{i + 1:02d} / {n:02d}  ·  {o['etiket']}", ALTIN), 0.05, 0), (blok(o["ad"], baslik_f(84), satir_ara=1.08), 0.15, 0)]
-        if o.get("alt"): spec.append((blok(o["alt"], metin_f(42), SOLUK), 0.45, 6))
-        og = alttan(spec, alt=1230 if o.get("fiyat") else 1470)
-        if o.get("fiyat"):
-            y = 1270; fy = blok(tl(o["fiyat"]), kalin_f(104), ALTIN); og.append(Yaz(fy, og[0].x, y, 0.7, kayma=14))
-            x2 = og[0].x + fy.width + 10; y2 = y + 4
-            if o.get("eski", 0) > o["fiyat"]:
-                c = CizilenFiyat(tl(o["eski"]), x2, y2, 0.9, 1.2)
-                c.img = blok(tl(o["eski"]), kalin_f(50), (205, 210, 222)); og.append(c); y2 += c.img.height - 6
-            if o.get("indirim"):   # eski fiyatın ALTINDA, üst üste binmez
-                hap = blok(f"%{o['indirim']} indirim", etiket_f(34), (20, 22, 30))
-                z = Image.new("RGBA", (hap.width - 24, 54), (0, 0, 0, 0))
-                ImageDraw.Draw(z).rounded_rectangle((0, 0, z.width - 1, 53), 27, fill=(120, 220, 160, 255))
-                og += [Yaz(z, x2 + 22, y2 + 16, 1.4, kayma=10), Yaz(hap, x2 + 14, y2, 1.4, kayma=10)]
-        S.append(Sahne(3.0, kaynak(f"yer{i}", o["foto"], -1 if i % 2 == 0 else 1, (1.03, 1.12)), og))
-    # 3) Kapanış
+    # 1) Kanca: fiyat YOK; o otelin farkı (avcı yazar), yoksa postun teması
+    k1 = " ".join(str(R.get("kanca") or V.get("baslik") or "").split())
+    k2 = " ".join(str(R.get("kanca_alt") or f"{Y['ad']} · {yer_kisa}").split())
+    spec = [(blok(k1, baslik_f(100 if len(k1) <= 30 else 84), hiza="orta", gen=W - 100, satir_ara=1.08), 0.0, 0)]
+    if k2: spec.append((blok(k2, metin_f(48), ALTIN, hiza="orta", gen=W - 120), 0.7, 10))
+    og = ortadan(spec, 700)
+    for o in og[:1]: o.sure, o.kayma = 0.16, 10
+    S.append(Sahne(3.0, kaynak("kanca", Y["foto"], 1, (1.0, 1.15)), og))
+    # 2) Neden orası (2–3 sahne)
+    seb = [str(s).strip() for s in (R.get("sebepler") or []) if str(s).strip()][:3]
+    if not seb:
+        seb = [x for x in list(ham.get("etiketler") or []) + [ham.get("pansiyon", ""), (f"Misafir puanı {ham['puan']}" if ham.get("puan") else "")] if x][:3]
+    for i, c in enumerate(seb):
+        spec = [(etiket(f"{Y['ad']}  ·  {yer_kisa}", ALTIN), 0.0, 0), (blok(c, baslik_f(80), satir_ara=1.1), 0.12, 4)]
+        S.append(Sahne(2.3, kaynak(f"sebep{i}", Y["foto"], -1 if i % 2 == 0 else 1, (1.04, 1.13)), alttan(spec)))
+    # 3) Fiyat
+    og = []
+    ust = blok(str(V.get("tarih") or V.get("birim") or ""), etiket_f(34), ALTIN); og.append(Yaz(ust, (W - ust.width) // 2, 520, 0.0))
+    ad = blok(Y["ad"], baslik_f(88), hiza="orta", gen=W - 100, satir_ara=1.06); og.append(Yaz(ad, (W - ad.width) // 2, 580, 0.1))
+    y = 600 + ad.height
+    if Y.get("fiyat"):
+        fy = blok(tl(Y["fiyat"]), kalin_f(180), ALTIN); og.append(Yaz(fy, (W - fy.width) // 2, y, 0.5, kayma=16)); y += fy.height - 20
+        if Y.get("eski", 0) > Y["fiyat"]:
+            e = blok("Normalde", metin_f(38), SOLUK); og.append(Yaz(e, (W - e.width) // 2, y, 0.9))
+            c = CizilenFiyat(tl(Y["eski"]), 0, y + 36, 0.9, 1.3); c.img = blok(tl(Y["eski"]), kalin_f(64), (205, 210, 222))
+            c.x = (W - c.img.width) // 2; og.append(c); y += 36 + c.img.height
+        if Y.get("indirim"):
+            hap = blok(f"%{Y['indirim']} indirim", etiket_f(44), (20, 22, 30))
+            z = Image.new("RGBA", (hap.width - 30, 72), (0, 0, 0, 0))
+            ImageDraw.Draw(z).rounded_rectangle((0, 0, z.width - 1, 71), 36, fill=(120, 220, 160, 255))
+            og += [Yaz(z, (W - z.width) // 2, y + 24, 1.6, kayma=10), Yaz(hap, (W - hap.width) // 2, y + 2, 1.6, kayma=10)]; y += 110
+    alt = " · ".join(x for x in [V.get("birim", ""), ham.get("pansiyon", "")] if x)
+    if alt: a = blok(alt, metin_f(40), SOLUK, hiza="orta", gen=W - 100); og.append(Yaz(a, (W - a.width) // 2, y + 10, 1.8))
+    S.append(Sahne(3.6, kaynak("fiyat", Y["foto"], 1, (1.06, 1.12)), og, karart=150, bulanik=True))
+    # 4) Listede N otel daha
+    digerleri = [o for j, o in enumerate(O) if j != yi]
+    if digerleri:
+        og = [Yaz(blok(f"Listede {len(digerleri)} otel daha", baslik_f(78), hiza="orta", gen=W - 100), 0, 470, 0.0)]
+        og[0].x = (W - og[0].img.width) // 2
+        y = 640
+        for j, o in enumerate(digerleri[:5]):
+            sat = blok(f"{o['ad']}", metin_f(42), hiza="sol", gen=W - 360)
+            yerl = blok(str(o["etiket"]).split(",")[0], metin_f(32), SOLUK)
+            og += [Yaz(sat, 110, y, 0.2 + j * 0.15, kayma=14), Yaz(yerl, 110, y + sat.height - 22, 0.25 + j * 0.15, kayma=14)]
+            if o.get("fiyat"):
+                f_ = blok(tl(o["fiyat"]), kalin_f(46), ALTIN); og.append(Yaz(f_, W - 110 - f_.width, y, 0.2 + j * 0.15, kayma=14))
+            y += sat.height + yerl.height - 10
+        son = blok("Hepsi postta · linkler WhatsApp kanalımızda", metin_f(36), SOLUK, hiza="orta", gen=W - 120)
+        og.append(Yaz(son, (W - son.width) // 2, y + 30, 1.2))
+        S.append(Sahne(3.4, kaynak("liste", "otel"), og, karart=175, bulanik=True))
+    # 5) Kapanış
     logo = Image.open(KOK / "sablon/logo/gezio_tatil_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
     og = [Yaz(logo, (W - logo.width) // 2, 400, 0.05)]
     og += ortadan([(blok("Bunu birlikte gideceğin kişiye gönder.", baslik_f(86), hiza="orta", gen=880, satir_ara=1.12), 0.2, 0),
