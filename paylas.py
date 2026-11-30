@@ -352,7 +352,11 @@ def main(yol):
     pro, pro_bilgi = KOK / "docs" / kimlik / "bilet_reel_pro.mp4", KOK / "docs" / kimlik / "bilet_reel_pro.json"
     try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
     except ValueError: pro_muzik = None
-    reel_ad = "bilet_reel_pro.mp4" if (pro.exists() and pro_muzik and V.get("reels", True) is not False) else \
+    if tatil:   # @geziotatil'in kendi postu: otel_reels.py'nin gezi Reels'i (Yusuf 30.11: gezi Reels'i otomatik, tatil postlarıyla)
+        pro, pro_bilgi = KOK / "docs" / kimlik / "gezi_reel_pro.mp4", KOK / "docs" / kimlik / "gezi_reel_pro.json"
+        try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
+        except ValueError: pro_muzik = None
+    reel_ad = pro.name if (pro.exists() and pro_muzik and V.get("reels", True) is not False) else \
               ("reel.mp4" if V.get("reels") is True and (KOK / "docs" / kimlik / "reel.mp4").exists() else None)
     if "instagram" in hedefler and reel_ad and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")

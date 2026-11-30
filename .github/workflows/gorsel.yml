@@ -33,6 +33,7 @@ jobs:
           K="$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")"
           python reels.py "$K" || echo "Reels üretilemedi (slaytlar hazır)"
           python bilet_pro.py "$K" || echo "Bilet Reels'i (kalkış panosu) üretilemedi"
+          python otel_reels.py "$K" || echo "Gezi Reels'i (@geziotatil) üretilemedi"
       - name: Kaydet
         run: |
           git config user.name "gezio-bot"
