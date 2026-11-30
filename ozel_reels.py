@@ -65,8 +65,10 @@ def sahneler(S, gk):
     out = []
     if tur == "tahmin":
         # alanlar: sehir, ulke, kanca, kanca_alt?, anlar[2] (2. ve 3. görüntü için kısa cümle, boş olabilir), soru, ipucu, videolar[4]
-        k = [(blok(S["kanca"], baslik_f(84), hiza="orta", gen=W - 140, satir_ara=1.15), 0.5, 0)]
-        if S.get("kanca_alt"): k.append((blok(S["kanca_alt"], metin_f(46), SOLUK, hiza="orta", gen=W - 160), 1.8, 14))
+        # kanca satır satır belirir ("Gözlerini kapat." → 1,3 sn sonra "Kar yağıyor…"): yavaş, içine çeken giriş
+        k = [(blok(c.strip(), baslik_f(84), hiza="orta", gen=W - 140, satir_ara=1.15), 0.5 + 1.3 * j, 10 if j else 0)
+             for j, c in enumerate(str(S["kanca"]).split("\n")) if c.strip()]
+        if S.get("kanca_alt"): k.append((blok(S["kanca_alt"], metin_f(46), SOLUK, hiza="orta", gen=W - 160), 0.5 + 1.3 * len(k), 14))
         og = ortadan(k, 760)
         for o in og: o.sure, o.kayma = 1.2, 8
         out.append(Sahne(4.6, V(0), og, karart=40, z=(1.0, 1.07)))
