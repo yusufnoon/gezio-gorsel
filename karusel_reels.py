@@ -411,27 +411,27 @@ class OgeKay(Oge):
         if x < 0: img = img.crop((-x, 0, img.width, img.height)); x = 0
         kare.alpha_composite(img, (x, self.y))
 
-def bilgi_kutusu(etiket, satirlar, gen, altin_son=False):
+def bilgi_kutusu(etiket, satirlar, gen, altin_son=False, boy=27):
     """Karuseldeki .chip: başlık (FİYATLAR, UÇUŞ, BAGAJ, VİZE) + 1–4 satır."""
-    ic = Image.new("RGBA", (gen - 44, 400), (0, 0, 0, 0)); d = ImageDraw.Draw(ic); y = 0
-    d.text((0, 0), etiket, font=F("M", 21), fill=(255, 255, 255, 180), spacing=0); y = 32
+    ic = Image.new("RGBA", (gen - 44, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(ic); y = 0
+    d.text((0, 0), etiket, font=F("M", int(boy * 0.78)), fill=(255, 255, 255, 180), spacing=0); y = int(boy * 1.2)
     for i, s_ in enumerate([x for x in satirlar if x][:4]):
         renk = ALTIN if (altin_son and i == len(satirlar) - 1) else BEYAZ
         parca = []
         for j, pc in enumerate(str(s_).split("→")):   # ok işareti Nunito'da yok: Inter ile
             if j: parca.append(("→", renk, "I"))
             if pc: parca.append((pc, renk))
-        m = Metin(parca or [("", renk)], "M", 27, gen=gen - 44, golge=False, en_az=22, satir=1.25).img
+        m = Metin(parca or [("", renk)], "M", boy, gen=gen - 44, golge=False, en_az=int(boy * 0.8), satir=1.25).img
         ic.alpha_composite(m.crop((24, 0, min(m.width, ic.width + 24), m.height)), (0, y - 24))
         y += m.height - 48 + 4
     return ic.crop((0, 0, ic.width, y + 4))
 
-def kutu_izgara(kutular, gen=W - 2 * SOL, ara=14):
-    """İki sütunlu bilgi kutuları; satırdaki kutular aynı boyda. Dönüş: [(img, x, y)], toplam yükseklik."""
-    kol = (gen - ara) // 2; out = []; y = 0
-    ic = [bilgi_kutusu(e, s_, kol, a) for e, s_, a in kutular]
-    for r in range(0, len(ic), 2):
-        cift = ic[r:r + 2]; tek = len(cift) == 1
+def kutu_izgara(kutular, gen=W - 2 * SOL, ara=14, sutun=2, boy=27):
+    """Bilgi kutuları (iki ya da tek sütun); satırdaki kutular aynı boyda. Dönüş: [(img, x, y)], toplam yükseklik."""
+    kol = (gen - ara) // 2 if sutun == 2 else gen; out = []; y = 0
+    ic = [bilgi_kutusu(e, s_, kol, a, boy) for e, s_, a in kutular]
+    for r in range(0, len(ic), sutun):
+        cift = ic[r:r + sutun]; tek = len(cift) == 1
         h = max(c.height for c in cift) + 32
         for j, c in enumerate(cift):
             w = gen if tek else kol
@@ -449,9 +449,57 @@ def kanca_metni(V, ind):
     if ind >= 15: return [(f"{ya} ", BEYAZ), (f"%{ind} daha ucuz.", ALTIN)]
     return [(f"{ya} {yon} ", BEYAZ), ("kaça?", ALTIN)]
 
-def bilet_sahnesi(V, fotolar, klasor):
+def bilgi_kutulari(V):
+    TL = [t for t in (V.get("tarihler") or []) if t.get("tarih")]
+    kutular = []
+    fy = [f"Skyscanner'da {V['sky']} TL" if V.get("sky") else "", f"Aviasales'te {V['avia']} TL" if V.get("avia") else ""]
+    if any(fy): kutular.append(("FİYATLAR", fy, False))
+    if len(TL) > 1:
+        ucus = [f"{t['tarih']} · {t.get('fiyat') or V.get('fiyat')} TL" for t in TL[:3]] + ([f"+{len(TL) - 3} tarih daha"] if len(TL) > 3 else [])
+        kutular.append(("UÇUŞ TARİHLERİ", ucus, False))
+    else:
+        u = [x_ for x_ in str(V.get("ucus", "")).split("\n") if x_][:2]
+        if V.get("donus"): u.append(f"Dönüş: {V['donus']}")
+        if u: kutular.append(("UÇUŞ", u, bool(V.get("donus"))))
+    if V.get("bagaj"): kutular.append(("BAGAJ", str(V["bagaj"]).split("\n")[:3], False))
+    if V.get("vize"): kutular.append(("VİZE", str(V["vize"]).split("\n")[:3], False))
+    return kutular
+
+def video_arka(V, fk, sure):
+    """İlk ekranın arkası için gerçek video (Yusuf 01.12): K JSON "reels_video" (Pixabay video ID). Kareler diske JPEG
+    olarak açılır (döngü sonu ve kapak 0. kareyi tekrar okuyabilsin). Yoksa/inemezse None → fotoğraf."""
+    import os
+    vid = V.get("reels_video") or ((V.get("reels_bilet") or {}).get("videolar") or {}).get("kanca")
+    key = os.environ.get("PIXABAY_KEY", "")
+    hedef = fk / "_vid"; hazir = sorted(hedef.glob("*.jpg")) if hedef.exists() else []
+    if hazir and (hedef / "id.txt").exists() and (hedef / "id.txt").read_text().strip() == str(vid): return hazir
+    if not vid or not key: return None
+    try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
+        v = (d.get("hits") or [{}])[0].get("videos", {})
+        sec = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k].get("height", 0) >= 1080), None) \
+            or next((v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url")), None)
+        if not sec: return None
+        ham = fk / "_vid_ham.mp4"
+        ham.write_bytes(urllib.request.urlopen(urllib.request.Request(sec["url"], headers=UA), timeout=120).read())
+        hedef.mkdir(parents=True, exist_ok=True)
+        for f_ in hedef.glob("*.jpg"): f_.unlink()
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.3", "-i", str(ham), "-t", f"{sure + 0.2:.2f}",
+                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}", "-q:v", "3",
+                        str(hedef / "%04d.jpg")], check=True)
+        ham.unlink(missing_ok=True); (hedef / "id.txt").write_text(str(vid))
+        k = sorted(hedef.glob("*.jpg")); print("ilk ekran videosu:", vid, len(k), "kare"); return k or None
+    except Exception as e:
+        print("video alınamadı:", vid, str(e)[:120]); return None
+
+def bilet_sahnesi(V, fotolar, klasor, kutulu=True):
     bf = kapla(fotolar["bilet"], W, H)
-    arka = lambda p: kenburns(bf, p, W, H, 1.0, 1.07)
+    sure_ = SURE["bilet"] if kutulu else 4.8
+    vk = video_arka(V, klasor, sure_ + 1.0)
+    if vk:
+        arka = lambda p, vk=vk: Image.open(vk[min(len(vk) - 1, int(p * sure_ * FPS))]).convert("RGB")
+    else:
+        arka = lambda p: kenburns(bf, p, W, H, 1.0, 1.07)
     shade = dikey_golge([(0, .55), (.11, 0), (.22, .12), (.36, .78), (.52, .94), (1, 1)])
     og = ust_bar("bilet", None, None)
     kick = hap(V.get("etiket") or "Fiyat düştü!", "N", 34, TURUNCU, px=28, py=10)
@@ -480,23 +528,12 @@ def bilet_sahnesi(V, fotolar, klasor):
     pboy = 180 if fs < 100000 else 156
     ek = Metin([("TL'den", BEYAZ)], "N", 50).img
     if len(TL) > 1: ek = Metin([("TL'den\n", BEYAZ), ("başlayan fiyatlarla", ALTIN)], "N", 32, satir=1.05).img
-    # bilgi kutuları (karuseldeki gibi): FİYATLAR · UÇUŞ · BAGAJ · VİZE
-    kutular = []
-    fy = [f"Skyscanner'da {V['sky']} TL" if V.get("sky") else "", f"Aviasales'te {V['avia']} TL" if V.get("avia") else ""]
-    if any(fy): kutular.append(("FİYATLAR", fy, False))
-    if len(TL) > 1:
-        ucus = [f"{t['tarih']} · {t.get('fiyat') or V.get('fiyat')} TL" for t in TL[:3]] + ([f"+{len(TL) - 3} tarih daha"] if len(TL) > 3 else [])
-        kutular.append(("UÇUŞ TARİHLERİ", ucus, False))
-    else:
-        u = [x_ for x_ in str(V.get("ucus", "")).split("\n") if x_][:2]
-        if V.get("donus"): u.append(f"Dönüş: {V['donus']}")
-        if u: kutular.append(("UÇUŞ", u, bool(V.get("donus"))))
-    if V.get("bagaj"): kutular.append(("BAGAJ", str(V["bagaj"]).split("\n")[:3], False))
-    if V.get("vize"): kutular.append(("VİZE", str(V["vize"]).split("\n")[:3], False))
+    # bilgi kutuları (karuseldeki gibi): FİYATLAR · UÇUŞ · BAGAJ · VİZE — "iki" düzeninde ikinci ekranda
+    kutular = bilgi_kutulari(V) if kutulu else []
     izgara, izg_h = kutu_izgara(kutular) if kutular else ([], 0)
     normal_h = 60 if ns > fs else 0
     blok_h = (kanca.img.height - 48 + 26) + 74 + (rota.img.height - 48) + (meta.img.height - 48 + 18) + normal_h + int(pboy * 0.82) + 34 + izg_h
-    y = 1620 - blok_h
+    y = (1620 if kutulu else 1560) - blok_h
     # ilk kare boş olmasın: kanca ve fiyat sayacı 0. saniyeden ekranda, gerisi sırayla hareketli gelir
     og.append(KancaOge(kanca.img, SOL - 24, y - 24))
     y += kanca.img.height - 48 + 26
@@ -520,7 +557,27 @@ def bilet_sahnesi(V, fotolar, klasor):
     y += int(pboy * 0.82) + 34
     for i, (img, dx, dy) in enumerate(izgara):
         og.append(Oge(img, SOL + dx, y + dy, 2.0 + i * 0.22, 0.5, 34))
-    return Sahne("bilet", SURE["bilet"], arka, [shade], og)
+    return Sahne("bilet", sure_, arka, [shade], og)
+
+def bilgi_sahnesi(V, fotolar):
+    """"iki" düzeni: uçuş bilgileri ikinci ekranda, büyük ve tek sütun (ilk ekran sadece kanca + rota + fiyat)."""
+    kutular = bilgi_kutulari(V)
+    if not kutular: return None
+    bul = kapla(fotolar["bilet"], W, H, 1.0).resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+    zemin = Image.blend(bul, Image.new("RGB", (W, H), LACI), 0.72)
+    og = ust_bar("bilet", "Uçuş bilgileri", TURUNCU, 0.0)
+    rota = Metin([(f"{V.get('kalkis', '')} ", BEYAZ), ("→ ", ALTIN, "I"), (V.get("varis", ""), BEYAZ)], "B", 80, satir=1.0)
+    og.append(OgeKay(rota.img, SOL - 24, 300 - 24, 0.1, 0.5, 60, -1))
+    izgara, h = kutu_izgara(kutular, sutun=1, boy=36, ara=18)
+    y0 = max(440, (440 + 1600 - h) // 2)
+    for i, (img, dx, dy) in enumerate(izgara):
+        og.append(Oge(img, SOL + dx, y0 + dy, 0.35 + i * 0.3, 0.5, 34))
+    return Sahne("bilgi", 4.6, lambda p: zemin.copy(), [], og)
+
+class DonguSahne(Sahne):
+    """Son sahne: ilk ekranın ilk karesine yumuşakça döner; Instagram videoyu başa sardığında dikiş görünmez (tekrar izlenme)."""
+    def __init__(self, ilk, sure=1.1): super().__init__("dongu", sure, None); self.ilk = ilk
+    def kare(self, t, T, efekt, cikis=0.0): return self.ilk.kare(0.0, T, efekt, cikis)
 
 class KancaOge(Oge):
     """Kanca: ilk karede tam görünür, 0,6 sn'de hafifçe küçülerek oturur (dikkat çeker, ilk kare boş kalmaz)."""
@@ -740,11 +797,16 @@ def fotograflar(fk, n_yer=7):
     return F_
 
 def sahneler(V, fotolar, klasor):
-    S = [bilet_sahnesi(V, fotolar, klasor)]
+    iki = str(V.get("reels_duzen") or "") == "iki"
+    S = [bilet_sahnesi(V, fotolar, klasor, kutulu=not iki)]
+    if iki:
+        b = bilgi_sahnesi(V, fotolar)
+        if b: S.append(b)
     S += yer_sahneleri(V, fotolar, int(V.get("reels_yer_adet") or 6))
     o = otel_sahnesi(V, fotolar, 5)
     if o: S.append(o)
     S.append(kapanis_sahnesi(V, fotolar))
+    if V.get("reels_dongu", True) is not False: S.append(DonguSahne(S[0]))
     return S
 
 def zaman_cizelgesi(S):

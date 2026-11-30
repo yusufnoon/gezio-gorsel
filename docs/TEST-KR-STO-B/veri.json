@@ -1,0 +1,150 @@
+{
+ "kimlik": "TEST-KR-STO-B",
+ "ulke": "İSVEÇ",
+ "bayrak": "se",
+ "kalkis": "Antalya",
+ "varis": "Stockholm",
+ "varisDa": "Stockholm'de",
+ "varisYa": "Stockholm'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.431",
+ "normal": "4.600",
+ "sky": "2.301",
+ "avia": "2.372",
+ "ucus": "12 Aralık · 15:55, direkt\nAntalya → Stockholm Arlanda",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "12 Ara",
+   "fiyat": "2.431"
+  },
+  {
+   "tarih": "14 Ara",
+   "fiyat": "2.431"
+  },
+  {
+   "tarih": "19 Ara",
+   "fiyat": "2.431"
+  }
+ ],
+ "bagaj": "Sadece küçük kabin çantası (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "NORRMALM · ŞEHİR MERKEZİ",
+  "tarihler": "7–8 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.408",
+  "liste": [
+   {
+    "ad": "Generator Stockholm",
+    "puan": "8,0",
+    "fiyat": "3.408",
+    "eski": "4.854",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "İade edilmez · Central'a yakın"
+   },
+   {
+    "ad": "Hotel With Urban Deli",
+    "puan": "8,1",
+    "fiyat": "5.899",
+    "eski": "8.427",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · penceresiz oda"
+   },
+   {
+    "ad": "Hotel Bema",
+    "puan": "8,2",
+    "fiyat": "6.012",
+    "eski": "7.423",
+    "kampanya": "",
+    "not": "İade edilmez · iptallisi 6.413 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gamla Stan",
+   "not": "Renkli sokaklar,\nNoel pazarı"
+  },
+  {
+   "ad": "Vasa Müzesi",
+   "not": "1628'den kalma\nsavaş gemisi"
+  },
+  {
+   "ad": "Skansen",
+   "not": "Açık hava müzesi,\nkışın Noel pazarı"
+  },
+  {
+   "ad": "Stadshuset",
+   "not": "Belediye kulesinden\nşehir manzarası"
+  },
+  {
+   "ad": "Fotografiska",
+   "not": "Su kenarında\nfotoğraf müzesi"
+  },
+  {
+   "ad": "Djurgården",
+   "not": "Ada parkı, kışın buz pateni"
+  },
+  {
+   "ad": "Södermalm",
+   "not": "Monteliusvägen'den şehir manzarası"
+  }
+ ],
+ "foto": {},
+ "seslendirme": {
+  "kanca": {
+   "metin": "Stockholm.",
+   "video": "stockholm city"
+  },
+  "bilet": {
+   "metin": "Bilet.",
+   "video": "airplane takeoff"
+  },
+  "yerler": [
+   {
+    "metin": "Gamla Stan.",
+    "video": "stockholm old town"
+   },
+   {
+    "metin": "Vasa Müzesi.",
+    "video": "stockholm palace"
+   },
+   {
+    "metin": "Skansen.",
+    "video": "stockholm winter"
+   },
+   {
+    "metin": "Stadshuset.",
+    "video": "stockholm night"
+   },
+   {
+    "metin": "Fotografiska.",
+    "video": "stockholm"
+   }
+  ],
+  "kolaj": {
+   "metin": "Kolaj."
+  },
+  "kapanis": {
+   "metin": "Kapanış.",
+   "video": "airplane window clouds"
+  }
+ },
+ "reels_bilet": {
+  "tarz": "merak",
+  "kanca": "Stockholm 14 adanın üzerine kurulu.",
+  "kanca_alt": "Aralık'ta hepsi ışıl ışıl.",
+  "yerler": [
+   "Noel pazarı 1915'ten beri burada",
+   "Batmış bir savaş gemisi, müze oldu",
+   "Dünyanın ilk açık hava müzesi"
+  ],
+  "aciklama": "Bunu birlikte gideceğin kişiye gönder.\n\nStockholm 14 adanın üzerine kurulu ve aralıkta her köşesi ışıl ışıl. Antalya'dan direkt uçuşla 2.431 TL'ye gidebiliyorsun.\n\n✈️ Antalya → Stockholm · tek yön\n📅 12, 14 ve 19 Aralık\n💸 2.431 TL (normalde ~4.600 TL)\n🛫 Pegasus · direkt · sadece küçük kabin çantası, valiz ücretli\n🛂 Schengen vizesi gerekir\n\nGamla Stan'ın Noel pazarı, Vasa Müzesi, Skansen… Hepsi bir hafta sonuna sığar.\n\nBilet linki WhatsApp kanalımızda, bağlantı profilde. Takip et, sıradaki fırsatı kaçırma.\n\n#ucuzuçakbileti #stockholm #antalya #yurtdışıtatil #uçakbileti"
+ },
+ "reels_video": 262218,
+ "reels_duzen": "iki"
+}

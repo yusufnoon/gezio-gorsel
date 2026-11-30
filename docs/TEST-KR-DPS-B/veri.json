@@ -1,0 +1,88 @@
+{
+ "kimlik": "TEST-KR-DPS-B",
+ "ulke": "ENDONEZYA",
+ "bayrak": "id",
+ "kalkis": "İstanbul",
+ "varis": "Bali",
+ "varisDa": "Bali'de",
+ "varisYa": "Bali'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AirAsia X + Batik Air",
+ "fiyat": "14.895",
+ "normal": "",
+ "sky": "14.895",
+ "avia": "15.888",
+ "ucus": "17 Ocak · 17:20, Kuala Lumpur aktarmalı\nSabiha Gökçen → Bali (Denpasar)",
+ "donus": "24 Ocak · 15.317 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Endonezya)",
+ "otel": {
+  "bolge": "SEMİNYAK · PLAJA YÜRÜME MESAFESİ",
+  "tarihler": "18–19 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "694",
+  "liste": [
+   {
+    "ad": "Adi Surya Guest House",
+    "puan": "8,8",
+    "fiyat": "694",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · merkeze 0,7 km"
+   },
+   {
+    "ad": "Happy Together by Kresna",
+    "puan": "8,7",
+    "fiyat": "1.377",
+    "eski": "3.443",
+    "kampanya": "Black Friday",
+    "not": "Havuz manzaralı · iade edilmez"
+   },
+   {
+    "ad": "Metland Seva Seminyak",
+    "puan": "8,7",
+    "fiyat": "1.649",
+    "eski": "3.054",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal · plaja 450 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kelingking Plajı",
+   "not": "Nusa Penida'nın\nT-Rex biçimli burnu",
+   "foto": "https://pixabay.com/get/g3d1c8d3956f2a98cc2ffcc12b4b580c5c48ef4ef0c7f31255bdbdabf02e71f06880c34814bfb95f79fa747aeeafac673e11f4444dceab3cefedd90282ae76fdb_1280.jpg"
+  },
+  {
+   "ad": "Nusa Penida kıyıları",
+   "not": "Denizin oyduğu\ndoğal kemer",
+   "foto": "https://pixabay.com/get/g1c37f5871f9fec5ab229a6cb93a016a2166145884a64fa9f9b873a57375ce8b1e928ed90db29731d814d49420811184b9873a0a14d9e43a90592080f680f1d13_1280.jpg"
+  },
+  {
+   "ad": "Tegallalang",
+   "not": "Ubud yakınında\npirinç terasları",
+   "foto": "https://pixabay.com/get/g338387d1cd61cf65d1ec9410600531b6b62428133eb9586e69f1abcf673af98c844972fcda0d3f49c9dd35f2a919f2b454d44335253f3d7b10f5e524c132b8f7_1280.jpg"
+  },
+  {
+   "ad": "Uluwatu Tapınağı",
+   "not": "Uçurumda gün batımı\nve Kecak dansı",
+   "foto": "https://pixabay.com/get/gbb1a33865c935a94ba7f042270857c68618678249146946dd8f93d7f80e5e1fd415bf936d6a1362a274c2e2c7dd4e548d7714b50d46a7a53cb8dc6a27cb681b1_1280.jpg"
+  },
+  {
+   "ad": "Ubud Maymun Ormanı",
+   "not": "Tapınaklar arasında\nyüzlerce maymun",
+   "foto": "https://pixabay.com/get/g2a1f6689c08c8a62efacc499b08112b61c90bd187041d1946ad045dfa19225092f3412d08637c95ec11dd6d97df720c7aedc9dbce961cd21a15cef65b1243d5a_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd88d7101ee8d87c0cd14d3344152dbce8cedc33b3df6a8dcf6327638345d33cc681afd79bcd1a7b989138418a0f78f2e66c4b5488ff5ce03f8a01db85d4f518c_1280.jpg",
+  "otel": "https://pixabay.com/get/g76e55f854edacf56d98d788277603f55cca7ff5b773244f8e990f2fe03d5870227cbca9cd190423ae876fbf232d5a38e0515bbd218d0a03c7d0a1542300657a9_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge7e8231305b7fd161fb6b471f77ed929b712d79ba644835af44f88f972d628849cbfd375dac455bdc5dc199c8fe41d35c1e9a2516903b9127fd2775b380cd71e_1280.jpg"
+ },
+ "reels_video": 41753,
+ "reels_duzen": "iki"
+}
