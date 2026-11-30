@@ -248,6 +248,35 @@ def sadece_threads_metni(V):
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not sonuc["linkler"]: sys.exit(1)
 
+def sadece_reels(V):
+    """Sadece Reels paylaşır (karusel, Facebook, Threads yok): sonradan yeniden üretilen ya da ayrı zamanlanan Reels için.
+    V: kimlik, ig (Reels açıklaması), dosya (varsayılan bilet_reel_pro.mp4), ortak (varsayılan geziotatil), kuru.
+    Aynı Reels iki kez gitmesin diye paylasim.json'da "reels" linki varsa paylaşmaz (tekrar=true ile zorlanır).
+    Sonuç kimliğin paylasim.json'una "reels" linki olarak eklenir (istatistikteki tarz eşleşmesi buradan okur)."""
+    kimlik = V["kimlik"]; dosya = V.get("dosya") or "bilet_reel_pro.mp4"
+    hedef = KOK / "docs" / kimlik / "paylasim.json"
+    try: onceki = json.load(open(hedef, encoding="utf-8"))
+    except (OSError, ValueError): onceki = {"kimlik": kimlik, "linkler": {}, "hatalar": {}}
+    onceki.setdefault("linkler", {}); onceki.setdefault("hatalar", {})
+    if onceki["linkler"].get("reels") and not V.get("tekrar"):
+        print("Bu kimliğin Reels'i zaten paylaşılmış:", onceki["linkler"]["reels"]); return
+    if not (KOK / "docs" / kimlik / dosya).exists(): raise SystemExit(f"docs/{kimlik}/{dosya} yok")
+    gonder = "Bunu birlikte gideceğin kişiye gönder."
+    metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
+    taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
+    url = f"{taban}/{kimlik}/{dosya}"
+    if V.get("kuru"):
+        print(json.dumps({"kuru_deneme": True, "video": url, "metin": metin, "ortak": V.get("ortak", "geziotatil")}, ensure_ascii=False, indent=1)); return
+    meta = os.environ.get("META_TOKEN", "")
+    try:
+        link = instagram_reel(sayfa_bilgisi(meta), url, metin, V.get("ortak", "geziotatil"))
+        onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
+        print("Reels:", link)
+    except Exception as e:
+        onceki["hatalar"]["reels"] = str(e); print("Reels hatası:", e)
+    json.dump(onceki, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not onceki["linkler"].get("reels"): sys.exit(1)
+
 def main(yol):
     V = json.load(open(yol, encoding="utf-8"))
     if V.get("kontrol"):
@@ -273,6 +302,8 @@ def main(yol):
         return
     if V.get("sadece_tatil"):
         return sadece_tatil(V["kimlik"], bool(V.get("tekrar")))
+    if V.get("sadece_reels"):
+        return sadece_reels(V)
     kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
     if kimlik.startswith("THR-") or kimlik.startswith("THRB-"):
         return sadece_threads_metni(V)
