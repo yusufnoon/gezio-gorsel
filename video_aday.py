@@ -5,7 +5,8 @@ import sys, os, json, io, urllib.request, urllib.parse, pathlib
 from PIL import Image, ImageDraw, ImageFont
 KEY = os.environ["PIXABAY_KEY"]
 UA = {"User-Agent": "Mozilla/5.0 (gezio-gorsel; +https://github.com/yusufnoon/gezio-gorsel)"}
-def ac(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30); OUT = pathlib.Path("/tmp/aday"); OUT.mkdir(exist_ok=True)
+def ac(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30)
+OUT = pathlib.Path("/tmp/aday"); OUT.mkdir(exist_ok=True)
 F = ImageFont.truetype("sablon/font/InterDisplay-Bold.otf", 26) if os.path.exists("sablon/font/InterDisplay-Bold.otf") else ImageFont.load_default()
 for arg in sys.argv[1:]:
     ad, q = arg.split("=", 1)
