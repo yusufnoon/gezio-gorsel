@@ -1,0 +1,106 @@
+{
+ "kimlik": "IST-BKK-2027-01-24",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Bangkok",
+ "varisDa": "Bangkok'ta",
+ "varisYa": "Bangkok'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "12.871",
+ "normal": "",
+ "sky": "12.871",
+ "avia": "13.072",
+ "ucus": "24 Ocak · 17:20, Kuala Lumpur aktarmalı\nSabiha Gökçen → Bangkok Don Mueang",
+ "donus": "3 Şubat · 17.168 TL",
+ "tarihler": [
+  {
+   "tarih": "24 Oca",
+   "fiyat": "12.871"
+  },
+  {
+   "tarih": "18 Oca",
+   "fiyat": "12.956"
+  }
+ ],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez",
+ "otel": {
+  "bolge": "SUKHUMVIT · BTS HATTINDA",
+  "tarihler": "25–26 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.948",
+  "liste": [
+   {
+    "ad": "THA City Loft",
+    "puan": "8,7",
+    "fiyat": "1.948",
+    "eski": "4.544",
+    "kampanya": "Black Friday",
+    "not": "Superior oda · iade edilmez"
+   },
+   {
+    "ad": "Asoka Hotel Asoke",
+    "puan": "8,8",
+    "fiyat": "2.387",
+    "eski": "3.410",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal · Asoke"
+   },
+   {
+    "ad": "Eleven Bangkok Sukhumvit 11",
+    "puan": "8,4",
+    "fiyat": "3.794",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Büyük Saray",
+   "not": "Altın kaplı saray ve\nZümrüt Buda",
+   "foto": "https://pixabay.com/get/g62f836b24e4c16861bb38c0d9a47941bb0c1b6fb314a9d596d1787071e1d1fe1206dc57ca3661499f3eab5644239cbd48666b36d148cb48a5cc866bbc4fb35f0_1280.jpg"
+  },
+  {
+   "ad": "Wat Arun",
+   "not": "Nehir kıyısında\nŞafak Tapınağı",
+   "foto": "https://pixabay.com/get/gfe9f2b044bd3adc960a7213a0e86b137384a658f5bf8516819c1597c7b20331a8c82856a7dca9d44d2e140e142c7bef407e79dc7d1e8aa5c96e0030121ec8648_1280.jpg"
+  },
+  {
+   "ad": "Wat Pho",
+   "not": "46 metrelik\nYatan Buda",
+   "foto": "https://pixabay.com/get/g717bf3084af14d4a2e0dd2c99fc6577879eb0d693c105d654dc721723567c9bee0d5c9d59c6735242eae4212a7ca1d6501d95d79bf16e6b86fe122725a904375_1280.jpg"
+  },
+  {
+   "ad": "Yaowarat",
+   "not": "Çin Mahallesi'nde\nsokak lezzetleri",
+   "foto": "https://pixabay.com/get/g113610540e47b6add3354e8ed51ce7b3bdac6a1fddb5a806faa21b45534774c84539d8a382737f6ff071e9e34a36dd262420da5b10e09dc38b49167b36f4bfad_1280.jpg"
+  },
+  {
+   "ad": "Khao San Yolu",
+   "not": "Gezginlerin\nbuluşma noktası",
+   "foto": "https://pixabay.com/get/g6081d9408ea3b9e2c1530f1ab64a91851b0e90f21e9950a8844601fdc486705f7ff298de08e7266918659af2909bcd9c29ef8e9219ac0fb0fe8455bb3b7093aa_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g15e7bfb40cb6d3facf3c7672c971f855bf1b67eb17aca26c0f9eed3bd02303cb59d031ac99c81b6ef4598f8ddadccd48d22498ceb4057365315e40e14b1f6f30_1280.jpg",
+  "otel": "https://pixabay.com/get/g514d5a3837db0d7399484e4026457805a66a7ae4c753613f63338aaab2b29cc23604ae76e0eed32a4d51fd20673501b3c5a385cfbe38bbfa3016e38ec0029fa4_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g174a1f4f356eb1fbf59a40f800a1883f0ebc121dacaa3f3fcfe46869c0c0e7d4ebab0a497152928a4a001253a07bdd710f24b2d4d461d7ad3b2db0a8328606d9_1280.jpg"
+ },
+ "reels_bilet": {
+  "kanca": "Bangkok'un gerçek adı 168 harf.",
+  "kanca_alt": "Dünyanın en uzun şehir adı.",
+  "yerler": [
+   "Altın kaplı Büyük Saray",
+   "Nehir kıyısında Şafak Tapınağı",
+   "46 metrelik Yatan Buda"
+  ],
+  "puan": 7,
+  "neden": "Çok istenen Bangkok, isim bilgisi şaşırtır; ama indirim küçük, Bali kadar çarpıcı değil."
+ }
+}
