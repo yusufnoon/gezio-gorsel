@@ -292,13 +292,15 @@ def videolari_hazirla(V, gk):
     plan = {"sahneler": []}
     for ad, vid in secim.items():
         try:
-            d = json.load(urllib.request.urlopen(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", timeout=30))
+            UA = {"User-Agent": "Mozilla/5.0 (gezio-gorsel)"}   # 30.11: Pixabay tarayıcı kimliği olmadan 403 veriyor
+            d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
             v = (d.get("hits") or [{}])[0].get("videos", {})
             sec = next((v[k] for k in ("medium", "large") if v.get(k, {}).get("url") and 1080 <= v[k].get("height", 0) <= 1440), None) \
                 or next((v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url")), None)
             if not sec: print("video yok:", ad, vid); continue
             ham, hedef = gk / f"_ham_{ad}.mp4", gk / f"v_{ad}.mp4"
-            urllib.request.urlretrieve(sec["url"], ham)
+            with urllib.request.urlopen(urllib.request.Request(sec["url"], headers=UA), timeout=120) as r_, open(ham, "wb") as f_:
+                f_.write(r_.read())
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.3", "-i", str(ham), "-t", "12", "-an",
                             "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(hedef)], check=True)
