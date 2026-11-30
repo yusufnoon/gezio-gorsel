@@ -1,0 +1,43 @@
+{
+ "tur": "kaydet",
+ "ust": "KAYDET · LAZIM OLACAK",
+ "baslik": "Kışın vizesiz gidebileceğin 5 şehir",
+ "alt": "Pasaportunu al, gerisi kolay.",
+ "maddeler": [
+  {
+   "ad": "Saraybosna",
+   "bilgi": "Bosna Hersek · 90 gün vizesiz",
+   "not": "Karlı Başçarşı'da bir Boşnak kahvesi"
+  },
+  {
+   "ad": "Tiflis",
+   "bilgi": "Gürcistan · kimlikle bile girilir",
+   "not": "Kükürtlü hamamlar ve eski şehir\n(seyahat sigortası zorunlu)"
+  },
+  {
+   "ad": "Belgrad",
+   "bilgi": "Sırbistan · kimlikle girilir",
+   "not": "İki nehrin buluştuğu şehir"
+  },
+  {
+   "ad": "Bakü",
+   "bilgi": "Azerbaycan · kimlikle girilir",
+   "not": "Hazar'a karşı bir bardak çay"
+  },
+  {
+   "ad": "Tokyo",
+   "bilgi": "Japonya · 90 gün vizesiz",
+   "not": "Kış ışıkları ve en net Fuji manzarası"
+  }
+ ],
+ "kapanis_soru": "Hangisine gidersin? Yoruma yaz.",
+ "videolar": [
+  256109,
+  219101,
+  29396,
+  239706,
+  363462,
+  211067
+ ],
+ "muzik": "s02-acoustic-guitar.mp3"
+}

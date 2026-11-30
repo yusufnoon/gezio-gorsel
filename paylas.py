@@ -255,7 +255,7 @@ def bugun_firsat_reels_var(haric=""):
     bugun = (_dt.datetime.utcnow() + _dt.timedelta(hours=3)).date()
     for pj in (KOK / "docs").glob("*/paylasim.json"):
         k = pj.parent.name
-        if k == haric or k.startswith(("TATIL-", "OZET", "THR", "TEST", "SABIT")): continue
+        if k == haric or k.startswith(("TATIL-", "OZET", "THR", "TEST", "SABIT", "REEL-")): continue
         try: d = json.load(open(pj, encoding="utf-8"))
         except (OSError, ValueError): continue
         if not (d.get("linkler") or {}).get("reels"): continue

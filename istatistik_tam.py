@@ -82,7 +82,7 @@ def reels_tarzlari():
     for pj in (KOK / "docs").glob("*/paylasim.json"):
         try:
             link = (json.load(open(pj, encoding="utf-8")).get("linkler") or {}).get("reels")
-            bj = pj.parent / ("gezi_reel_pro.json" if (pj.parent / "gezi_reel_pro.json").exists() else "bilet_reel_pro.json")
+            bj = next((pj.parent / f for f in ("ozel_reel.json", "gezi_reel_pro.json") if (pj.parent / f).exists()), pj.parent / "bilet_reel_pro.json")
             tarz = json.load(open(bj, encoding="utf-8")).get("tarz")
         except (OSError, ValueError): continue
         if link and tarz: harita[link.rstrip("/").split("/")[-1]] = (tarz, pj.parent.name)
