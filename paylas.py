@@ -398,7 +398,7 @@ def main(yol):
     if kuru:
         sonuc["kuru_deneme"] = True
         sonuc["gonderilecekti"] = hedefler
-        sonuc["ig_bicim"] = "reels" if (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and karusel_reels_hazir(kimlik)) else "karusel"
+        sonuc["ig_bicim"] = "reels" if (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and V.get("reels") is not False and karusel_reels_hazir(kimlik)) else "karusel"
         if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
             sonuc["tatil_alinti_metni"] = (tatil_metni(kimlik) or [None])[0]
         if "facebook" in hedefler and not tatil:
@@ -409,7 +409,8 @@ def main(yol):
     # Yusuf 01.12: takipçi artana kadar Instagram'da bilet fırsatları karusel yerine Reels olarak gider (karuselle aynı tasarım,
     # karusel_reels.py). Facebook karusel kalır, Threads'e aynı video gider. Özet ve @geziotatil postları değişmez.
     # V["ig_bicim"] = "karusel" ile tek post için eski düzen seçilir. Reels gönderilemezse IG'ye karusel atılır (post kaybolmaz).
-    ig_reels = (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and karusel_reels_hazir(kimlik))
+    ig_reels = (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and V.get("reels") is not False
+               and karusel_reels_hazir(kimlik))   # Ofis'te "Bu postu karusel at" → K'de "reels": false
     taban_ = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
     if "instagram" in hedefler and ig_reels and sayfa:
         gonder = "Bunu birlikte gideceğin kişiye gönder."
