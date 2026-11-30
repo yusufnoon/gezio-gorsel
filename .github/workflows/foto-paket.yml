@@ -1,0 +1,34 @@
+name: Foto paket
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Kimlik(ler), virgülle. Postun fotoğraflarını ve ilk ekran videosunun karelerini indirip artifact olarak verir (tasarım denemesi için)."
+        required: true
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Indir
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIKLER: ${{ github.event.inputs.kimlik }}
+        run: |
+          pip install -q pillow numpy
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p /tmp/paket
+          for K in $(echo "$KIMLIKLER" | tr ',' ' '); do
+            rm -rf sablon/is; mkdir -p sablon/is
+            python foto_indir.py "$K" || true
+            python -c "import json,pathlib,karusel_reels as k;V=json.load(open('docs/$K/veri.json'));k.video_arka(V,pathlib.Path('sablon/is'),3.0)" || true
+            mkdir -p /tmp/paket/$K; cp sablon/is/*.jpg /tmp/paket/$K/ 2>/dev/null; cp sablon/is/_vid/0001.jpg /tmp/paket/$K/vid0.jpg 2>/dev/null; cp sablon/is/_vid/0060.jpg /tmp/paket/$K/vid60.jpg 2>/dev/null; true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paket
+          path: /tmp/paket
+          retention-days: 3
