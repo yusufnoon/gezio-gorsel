@@ -69,15 +69,15 @@ def sahneler(V, fotolar, plan, gk):
         og = alttan(spec, alt=1230 if o.get("fiyat") else 1470)
         if o.get("fiyat"):
             y = 1270; fy = blok(tl(o["fiyat"]), kalin_f(104), ALTIN); og.append(Yaz(fy, og[0].x, y, 0.7, kayma=14))
-            x2 = og[0].x + fy.width + 10
+            x2 = og[0].x + fy.width + 10; y2 = y + 4
             if o.get("eski", 0) > o["fiyat"]:
-                c = CizilenFiyat(tl(o["eski"]), x2, y + 6, 0.9, 1.2)
-                c.img = blok(tl(o["eski"]), kalin_f(54), (205, 210, 222)); og.append(c)
-            if o.get("indirim"):
-                hap = blok(f"%{o['indirim']} indirim", etiket_f(36), (20, 22, 30))
-                z = Image.new("RGBA", (hap.width - 24, 58), (0, 0, 0, 0))
-                ImageDraw.Draw(z).rounded_rectangle((0, 0, z.width - 1, 57), 29, fill=(120, 220, 160, 255))
-                og += [Yaz(z, x2 + 10, y + 74, 1.4, kayma=10), Yaz(hap, x2 + 2, y + 56, 1.4, kayma=10)]
+                c = CizilenFiyat(tl(o["eski"]), x2, y2, 0.9, 1.2)
+                c.img = blok(tl(o["eski"]), kalin_f(50), (205, 210, 222)); og.append(c); y2 += c.img.height - 6
+            if o.get("indirim"):   # eski fiyatın ALTINDA, üst üste binmez
+                hap = blok(f"%{o['indirim']} indirim", etiket_f(34), (20, 22, 30))
+                z = Image.new("RGBA", (hap.width - 24, 54), (0, 0, 0, 0))
+                ImageDraw.Draw(z).rounded_rectangle((0, 0, z.width - 1, 53), 27, fill=(120, 220, 160, 255))
+                og += [Yaz(z, x2 + 22, y2 + 16, 1.4, kayma=10), Yaz(hap, x2 + 14, y2, 1.4, kayma=10)]
         S.append(Sahne(3.0, kaynak(f"yer{i}", o["foto"], -1 if i % 2 == 0 else 1, (1.03, 1.12)), og))
     # 3) Kapanış
     logo = Image.open(KOK / "sablon/logo/gezio_tatil_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
