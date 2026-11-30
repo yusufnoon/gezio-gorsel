@@ -1,0 +1,110 @@
+{
+ "kimlik": "AYT-BER-2026-12-25",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Berlin",
+ "varisDa": "Berlin'de",
+ "varisYa": "Berlin'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Freebird / Pegasus",
+ "fiyat": "1.448",
+ "normal": "3.700",
+ "sky": "1.448",
+ "avia": "1.495",
+ "ucus": "25 Aralık · 10:00, direkt\nAntalya → Berlin Brandenburg",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "25 Ara",
+   "fiyat": "1.448"
+  },
+  {
+   "tarih": "24 Ara",
+   "fiyat": "1.778"
+  },
+  {
+   "tarih": "21 Ara",
+   "fiyat": "1.838"
+  }
+ ],
+ "bagaj": "25 Ara Turna: 20 kg dahil\nPegasus: valiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MİTTE · ALEXANDERPLATZ",
+  "tarihler": "25–26 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.520",
+  "liste": [
+   {
+    "ad": "Steps-Hotel",
+    "puan": "8,0",
+    "fiyat": "2.520",
+    "eski": "3.600",
+    "kampanya": "Black Friday",
+    "not": "Ortak banyo · iade edilmez"
+   },
+   {
+    "ad": "Ocak Hotel",
+    "puan": "8,2",
+    "fiyat": "2.835",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Hotel Berlin Alexanderplatz",
+    "puan": "8,3",
+    "fiyat": "3.180",
+    "eski": "",
+    "kampanya": "",
+    "not": "Leonardo · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Brandenburg Kapısı",
+   "not": "Şehrin simgesi,\nakşam ışıklı",
+   "foto": "https://pixabay.com/get/g5153b200ba7a04dc1ffdb85fcb511c808786413fe40e33de44d052e5c810f051c7bbb440afe71a285027538d71c8bff94d1d6029d26a1e1a87a04d45e3213bf9_1280.jpg"
+  },
+  {
+   "ad": "East Side Gallery",
+   "not": "Duvarın en uzun\nayakta kalan kısmı",
+   "foto": "https://pixabay.com/get/g9dd50ddfd0697247d15358eafe09e58066e6ffa7ab9525b6b70616b9725d4b16c33872b0e1d033c40b1058e09d466778_1280.jpg"
+  },
+  {
+   "ad": "Müzeler Adası",
+   "not": "Beş müze\ntek adada",
+   "foto": "https://pixabay.com/get/g08f59f1d612d1b2e2d937446d095ad5d8df94237ca05df4e8a103fdb3961d1dac4db416e36ef630e7b1ec9b6c9ef33112a52757c2fe568d625469910ed7b84dd_1280.jpg"
+  },
+  {
+   "ad": "Reichstag kubbesi",
+   "not": "Ücretsiz, önceden\nkayıtla girilir",
+   "foto": "https://pixabay.com/get/g4361b956ddebe5b1086233fece8025c34186a0d357ab333a8b0339c14fb962d114b47e03687408e9585df92ac2113b45c8c2135d88c60c87a179354d56ddbafc_1280.jpg"
+  },
+  {
+   "ad": "Berlin TV Kulesi",
+   "not": "368 metreden\nBerlin manzarası",
+   "foto": "https://pixabay.com/get/gbf3db5d036ffcce7f20fe3ed192748bdd964eb86d3e3a2b49b16928a1cacab2a6cbe501d3373640158b8bbeafb3dfb3c922df3b6169de684b05f8590da81fa4d_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/ga467c6e3fbafaaf152a36200d61d563ed6ffb8e3646ea439a252b7df2634cca8e2e3c004a9381235ce325513e700606962c2e3d7968b4ca51423ede07c1e78bc_1280.jpg",
+  "otel": "https://pixabay.com/get/g501fd55cd346e9cabb022ac33fa63fb7e382ffc80629d68854f025ed06679019ee33583864e81b6271fdd6100e3f5e69577a7bfdc7251d73f54e6e88327d14e7_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g446ebac9ba48ff805707f27de8d37c4f2ebf67dfd7c9dc992a097b19f2c27067ebb0af074f5c6aa9f62d9d28215a4455bb82c063b503b302c89090fb508aa997_1280.jpg"
+ },
+ "reels_bilet": {
+  "kanca": "Berlin'in köprüsü Venedik'ten çok",
+  "kanca_alt": "Şehir nehir ve kanallarla örülü.",
+  "yerler": [
+   "Şehrin simgesi, akşam ışıklı",
+   "Duvarın ayakta kalan parçası",
+   "Beş müze tek adada"
+  ],
+  "puan": 6,
+  "neden": "%61 indirim çok güçlü, Noel'e denk; ama Berlin 4. grup ve video bulunamadı."
+ }
+}
