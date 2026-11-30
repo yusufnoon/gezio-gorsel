@@ -41,7 +41,7 @@ def tarz_sec(kimlik, V):
         try: t = json.load(open(j, encoding="utf-8")).get("tarz")
         except (OSError, ValueError): t = None
         if t: onceki.append((j.stat().st_mtime, t))
-    son = max(onceki)[1] if onceki else "fiyat"
+    son = max(onceki)[1] if onceki else "merak"   # ilk otomatik Reels "fiyat" (Stockholm elle "merak" atılıyor)
     return "fiyat" if son == "merak" else "merak"
 
 def say(x):
