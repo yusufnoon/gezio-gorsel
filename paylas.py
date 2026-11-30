@@ -78,11 +78,11 @@ def instagram(sayfa, resimler, metin, ortak):
     return link
 
 def instagram_reel(sayfa, video_url, metin, ortak):
-    """Aynı gönderinin Reels videosunu paylaşır. Akışa ikinci kez düşmesin diye share_to_feed=false:
-    Reels sekmesinde ve Keşfet'te görünür, profil ızgarasını kalabalıklaştırmaz."""
+    """Aynı gönderinin Reels videosunu paylaşır. share_to_feed=true (30.11): Reels hem ana ızgarada hem takipçilerin
+    akışında görünür; ızgaradan gizlemek takipçi erişimini ve profil ziyaretçisinin onu görmesini azaltıyor."""
     ig = (sayfa.get("instagram_business_account") or {}).get("id")
     tok = sayfa["access_token"]
-    veri = {"media_type": "REELS", "video_url": video_url, "caption": metin, "share_to_feed": "false", "access_token": tok}
+    veri = {"media_type": "REELS", "video_url": video_url, "caption": metin, "share_to_feed": "true", "access_token": tok}
     if ortak: veri["collaborators"] = json.dumps([ortak])
     try:
         k = istek(f"{G}/{ig}/media", veri)
