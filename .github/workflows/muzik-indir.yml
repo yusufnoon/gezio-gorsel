@@ -5,6 +5,10 @@ on:
       liste:
         description: "Satır başına: dosya_adı URL (Pixabay telifsiz, Content ID'siz parçalar)"
         required: true
+      klasor:
+        description: "Hedef klasör (sablon/muzik = bilet Reels'i, sablon/muzik_sakin = yavaş Reels)"
+        required: false
+        default: "sablon/muzik"
 permissions:
   contents: write
 jobs:
@@ -15,19 +19,21 @@ jobs:
       - name: Indir, ilk 60 sn, ses seviyesi esitle
         env:
           LISTE: ${{ github.event.inputs.liste }}
+          KLASOR: ${{ github.event.inputs.klasor || 'sablon/muzik' }}
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          mkdir -p sablon/muzik /tmp/ham
+          case "$KLASOR" in sablon/muzik|sablon/muzik_sakin) ;; *) echo "geçersiz klasör"; exit 1;; esac
+          mkdir -p "$KLASOR" /tmp/ham
           printf '%s\n' "$LISTE" | tr ';' '\n' | while read -r ad url; do
             [ -z "$ad" ] && continue
             curl -sSL -A "Mozilla/5.0" -e "https://pixabay.com/" -o "/tmp/ham/$ad.mp3" "$url" || { echo "indirilemedi: $ad"; continue; }
-            ffmpeg -v error -y -i "/tmp/ham/$ad.mp3" -t 60 -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 -b:a 160k "sablon/muzik/$ad.mp3" && echo "tamam: $ad $(du -h sablon/muzik/$ad.mp3 | cut -f1)"
+            ffmpeg -v error -y -i "/tmp/ham/$ad.mp3" -t 60 -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 44100 -b:a 160k "$KLASOR/$ad.mp3" && echo "tamam: $ad $(du -h $KLASOR/$ad.mp3 | cut -f1)"
           done
-          ls -la sablon/muzik
+          ls -la "$KLASOR"
       - name: Kaydet
         run: |
           git config user.name "gezio-bot"
           git config user.email "gezio-bot@users.noreply.github.com"
-          git add sablon/muzik
+          git add sablon/muzik sablon/muzik_sakin 2>/dev/null || git add sablon
           git commit -m "Müzik kütüphanesi (Pixabay, telifsiz)" || echo "degisiklik yok"
           git pull --rebase && git push
