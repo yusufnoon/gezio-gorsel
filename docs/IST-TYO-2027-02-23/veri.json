@@ -1,0 +1,97 @@
+{
+ "kimlik": "IST-TYO-2027-02-23",
+ "ulke": "JAPONYA",
+ "bayrak": "jp",
+ "kalkis": "İstanbul",
+ "varis": "Tokyo",
+ "varisDa": "Tokyo'da",
+ "varisYa": "Tokyo'ya",
+ "yon": "Tek yön",
+ "aktarma": "2 aktarmalı · ayrı bilet, Almatı ve Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AJet + AirAsia X",
+ "fiyat": "15.547",
+ "normal": "",
+ "sky": "15.547",
+ "avia": "",
+ "ucus": "23 Şubat · 20:50, 2 aktarma\nSabiha Gökçen → Tokyo Haneda",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez",
+ "otel": {
+  "bolge": "SHİNJUKU · TOKYO'NUN KALBİ",
+  "tarihler": "25–26 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.947",
+  "liste": [
+   {
+    "ad": "Premier Hotel Cabin Shinjuku",
+    "puan": "8,1",
+    "fiyat": "4.947",
+    "eski": "7.275",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal · küçük oda"
+   },
+   {
+    "ad": "APA Hotel Higashi Shinjuku",
+    "puan": "8,2",
+    "fiyat": "5.729",
+    "eski": "6.366",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Kabukicho"
+   },
+   {
+    "ad": "THE KNOT TOKYO Shinjuku",
+    "puan": "8,4",
+    "fiyat": "5.903",
+    "eski": "8.433",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya kavşağı",
+   "not": "Dünyanın en kalabalık\nyaya geçidi",
+   "foto": "https://pixabay.com/get/g9964945d1a1f73ea8efa69c3f1227a96c4fa78b99e2af3fc40abb3dc60faf67deac2344c729d8655785dcc1306d9eb288be67b9f4ab6ea7d87324279e94b3eed_1280.jpg"
+  },
+  {
+   "ad": "Senso-ji Tapınağı",
+   "not": "Asakusa'da Tokyo'nun\nen eski tapınağı",
+   "foto": "https://pixabay.com/get/g367c4071c54ac0863fa635581c42ee77b5de2ed917d58bc1c6cfacccfa98df9be15e907e6f40c507582643a2140ff10735030d11c530ca12869105d840b79179_1280.jpg"
+  },
+  {
+   "ad": "Shinjuku Gyoen",
+   "not": "Şubat sonu\nerik çiçekleri",
+   "foto": "https://pixabay.com/get/gb2d9fd2f01544db48368d4340979d8c9d9b7d9bbc699f381fcf4dd17ab171f58fd95eebd96b93effb32586b9ed98a1f6b41cc7088b3c1f5b3f7e06591498f7aa_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Skytree",
+   "not": "634 metreden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gaa10053855f3ffbe48357e7f5cc4aa8d05124033aa27fc0725383bbbdf23a4b3f5c7a7803befc33cfbcc2de1c82bd6bf4ab145ae532c05666d17702017f55b3c_1280.jpg"
+  },
+  {
+   "ad": "Meiji Jingu",
+   "not": "Şehrin ortasında\normanlık tapınak",
+   "foto": "https://pixabay.com/get/g2ddc33dd366639c74b831afa4a06f62d921f27b32942abfaff2dab009e326060604ff48bdc2627a4d1161b41a4c5979f5e08751351960776fc7607052f025e7b_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g4f2be7c48b45afa705a5268ddb1c2b610de0e84f8abad4b58e0a56e1e943b477753f43bcc19c9f92707538ebe74de25ce7bb38947c27fe10fc1707909e66a570_1280.jpg",
+  "otel": "https://pixabay.com/get/g094fff91bbb3f6187b0705329762151cb7507b3b6f18c1bd3a075854eae4015286b43e188ed9e7e83e0c1c40040c35501f88eb792595034ba07afdc23576959c_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge8bf454758bbcb48d83f1927c1ed11af7bea6316bceef3b7f2b7aeab8a5101a7b505dfd946ee7a21b453c366396d4cfecaed55421b9d3516294acc2a73bb35c0_1280.jpg"
+ },
+ "reels_bilet": {
+  "kanca": "Bu kavşakta tek yeşilde 3 bin kişi",
+  "kanca_alt": "Dünyanın en kalabalık geçidi.",
+  "yerler": [
+   "Shibuya'nın dev kalabalığı",
+   "Asakusa'da en eski tapınak",
+   "Şubat sonu erik çiçekleri"
+  ],
+  "puan": 6,
+  "neden": "Tokyo herkesin listesinde, Shibuya bilgisi merak uyandırır; ama 44 saat yol, video yok."
+ }
+}
