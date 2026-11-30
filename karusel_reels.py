@@ -1,0 +1,710 @@
+"""Karusel Reels'i (Yusuf 01.12): Ofis'e düşen her bilet fırsatı, karuselle aynı tasarımda 9:16 Reels'e dönüşür.
+Sıra: 1) bilet: rota + fiyat sayarak oturur (son hali Reels kapağı)  2) gezilecek yerler (6-7, her biri ayrı sahne)
+3) oteller (en fazla 5)  4) kapanış: WhatsApp kanalı + "Bunu birlikte gideceğin kişiye gönder".
+Kış bölgesinde arkada hafif kar yağar, sıcak/tatil bölgesinde güneş açar (veri "efekt": kar|gunes|yok ile elle seçilir).
+Geçişler yavaş, her sahne okunacak kadar uzun. Müzik varış bölgesine göre: sablon/muzik_bolge/<bölge>/ (yoksa sablon/muzik).
+Fotoğraflar: sablon/is/{bilet,otel,kapanis,yer0..6}.jpg (uret.py indirir) ya da --foto <klasör>.
+Çıktı: docs/<kimlik>/bilet_reel_pro.mp4 (+ .json, tarz "karusel") ve kapak.jpg (ilk ekranın son hali).
+Kullanım: python karusel_reels.py <kimlik> [--foto klasör] [--kare 0.5,3,...] [--efekt kar|gunes|yok]"""
+import sys, json, math, random, re, subprocess, pathlib, functools, urllib.request
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
+
+KOK = pathlib.Path(__file__).parent
+W, H, FPS = 1080, 1920, 30
+SOL = 64
+LACI = (2, 16, 40)
+TURUNCU, ALTIN, TEAL, YESIL, BEYAZ = (254, 140, 1), (255, 181, 77), (14, 110, 107), (25, 179, 107), (255, 255, 255)
+GECIS = 0.8                       # sahneler arası yumuşak geçiş (Yusuf: hızlı geçiş olmasın)
+SURE = {"bilet": 5.2, "yer": 3.4, "otel": 6.8, "kapanis": 5.4}
+UA = {"User-Agent": "Mozilla/5.0 (gezio-gorsel)"}
+FONT = KOK / "sablon" / "font"
+
+@functools.lru_cache(None)
+def F(tur, boy):
+    ad = {"B": "baloo-2-800.ttf", "M": "nunito-800.ttf", "N": "nunito-900-italic.ttf", "I": "InterDisplay-Bold.otf"}[tur]
+    return ImageFont.truetype(str(FONT / ad), boy)
+
+def ease(p): p = max(0.0, min(1.0, p)); return 1 - (1 - p) ** 3
+def buyuk(s): return str(s).replace("i", "İ").replace("ı", "I").upper()
+def say(x):
+    try: return float(str(x).replace(".", "").replace(",", "."))
+    except ValueError: return 0.0
+def tlf(v): return f"{v:,.0f}".replace(",", ".")
+
+# ---------------- metin çizimi ----------------
+def yazi(s, font, renk=BEYAZ, aralik=0, golge=True):
+    """Tek satır, sıkı kırpılmış RGBA metin (okunsun diye yumuşak gölgeli)."""
+    s = str(s); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    if aralik:
+        gen = sum(d0.textlength(c, font=font) + aralik for c in s) - aralik
+    else:
+        gen = d0.textlength(s, font=font)
+    asc, desc = font.getmetrics(); pad = 24
+    img = Image.new("RGBA", (int(gen) + 2 * pad, asc + desc + 2 * pad), (0, 0, 0, 0))
+    def ciz(d, renk_):
+        if aralik:
+            x = pad
+            for c in s: d.text((x, pad), c, font=font, fill=renk_); x += d.textlength(c, font=font) + aralik
+        else: d.text((pad, pad), s, font=font, fill=renk_)
+    if golge:
+        g = Image.new("RGBA", img.size, (0, 0, 0, 0)); ciz(ImageDraw.Draw(g), (0, 8, 24, 150))
+        img.alpha_composite(g.filter(ImageFilter.GaussianBlur(7)), (0, 3))
+    ciz(ImageDraw.Draw(img), renk)
+    return img, pad
+
+class Metin:
+    """Satır(lar) + parçalı renk: parcalar = [(metin, renk)]; gen aşılırsa kelime kaydırır, gerekirse küçülür."""
+    def __init__(self, parcalar, tur, boy, gen=W - 2 * SOL, satir=1.05, en_az=None, aralik=0, opak=255, golge=True, hiza="sol"):
+        if isinstance(parcalar, str): parcalar = [(parcalar, BEYAZ)]
+        en_az = en_az or int(boy * 0.72)
+        parcalar = [p if len(p) == 3 else (p[0], p[1], tur) for p in parcalar]
+        while True:
+            f = F(tur, boy); satirlar = self._sar(parcalar, boy, gen, aralik)
+            if len(satirlar) <= (3 if boy > 60 else 4) or boy <= en_az:
+                if all(self._gen(s, boy, aralik) <= gen for s in satirlar) or boy <= en_az: break
+            boy -= 4
+        asc, desc = f.getmetrics(); lh = int(boy * satir)
+        tgen = max(self._gen(s, boy, aralik) for s in satirlar)
+        self.img = Image.new("RGBA", (int(tgen) + 48, lh * (len(satirlar) - 1) + asc + desc + 48), (0, 0, 0, 0))
+        for i, s in enumerate(satirlar):
+            sg = self._gen(s, boy, aralik)
+            x = 24 + ((tgen - sg) / 2 if hiza == "orta" else 0)
+            for parca, renk, pt in s:
+                pf = self._pf(pt, boy)
+                im, pad = yazi(parca, pf, renk + ((opak,) if len(renk) == 3 else ()), aralik, golge)
+                bx, by = int(x) - pad, i * lh + 24 - pad + (int(boy * 0.08) if pt == "I" and tur != "I" else 0)
+                self._yapistir(im, bx, by)
+                x += ImageDraw.Draw(Image.new("L", (1, 1))).textlength(parca, font=pf) + (aralik * len(parca) if aralik else 0)
+        self.pad = 24; self.boy = boy
+    def _yapistir(self, im, x, y):
+        sx, sy = max(0, -x), max(0, -y)
+        im = im.crop((sx, sy, im.width, im.height)); x, y = max(0, x), max(0, y)
+        im = im.crop((0, 0, min(im.width, self.img.width - x), min(im.height, self.img.height - y)))
+        if im.width > 0 and im.height > 0: self.img.alpha_composite(im, (x, y))
+    @staticmethod
+    def _pf(pt, boy): return F(pt, int(boy * 0.8)) if pt == "I" else F(pt, boy)
+    @classmethod
+    def _gen(cls, satir, boy, aralik):
+        d = ImageDraw.Draw(Image.new("L", (1, 1)))
+        return sum(d.textlength(p, font=cls._pf(pt, boy)) + (aralik * len(p) if aralik else 0) for p, _, pt in satir)
+    @classmethod
+    def _sar(cls, parcalar, f, gen, aralik):
+        satirlar, cur = [], []
+        def ekle(kelime, renk, pt):
+            nonlocal cur
+            deneme = cur + [(kelime, renk, pt)]
+            if cur and cls._gen(cls._birles(deneme), f, aralik) > gen:
+                satirlar.append(cls._birles(cur)); cur = [(kelime.lstrip(), renk, pt)]
+            else: cur = deneme
+        for metin, renk, pt in parcalar:
+            for si, satir_ in enumerate(str(metin).split("\n")):
+                if si > 0: satirlar.append(cls._birles(cur)); cur = []
+                for wi, k in enumerate(re.split(r"(?<= )", satir_)):
+                    if k: ekle(k, renk, pt)
+        if cur: satirlar.append(cls._birles(cur))
+        return [s for s in satirlar if s] or [[("", BEYAZ, "M")]]
+    @staticmethod
+    def _birles(parcalar):
+        out = []
+        for m, r, pt in parcalar:
+            if out and out[-1][1] == r and out[-1][2] == pt: out[-1] = (out[-1][0] + m, r, pt)
+            else: out.append((m, r, pt))
+        return out
+
+def hap(metin, tur, boy, zemin, renk=BEYAZ, px=24, py=10, aralik=0, cerceve=None):
+    f = F(tur, boy); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    gen = d0.textlength(metin, font=f) + (aralik * len(metin) if aralik else 0)
+    l, u, r, a = d0.textbbox((0, 0), metin, font=f)
+    h = (a - u) + 2 * py + 4; w = int(gen) + 2 * px
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=zemin, outline=cerceve, width=2 if cerceve else 0)
+    x = px
+    if aralik:
+        for c in metin: d.text((x, py - u + 2), c, font=f, fill=renk); x += d.textlength(c, font=f) + aralik
+    else: d.text((px, py - u + 2), metin, font=f, fill=renk)
+    return img
+
+def kutu(w, h, r=28, dolgu=(255, 255, 255, 26), cerceve=(255, 255, 255, 46)):
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=dolgu, outline=cerceve, width=2)
+    return img
+
+def yuvarlat(img, r):
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, img.width - 1, img.height - 1), radius=r, fill=255)
+    out = img.convert("RGBA"); out.putalpha(m); return out
+
+def golgeli(img, r=30, bulanik=22, koyu=150, kay=14):
+    """Kartın altına yumuşak gölge (kart + gölge tek RGBA)."""
+    pad = bulanik * 2
+    g = Image.new("RGBA", (img.width + 2 * pad, img.height + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(g).rounded_rectangle((pad, pad + kay, pad + img.width, pad + img.height + kay), radius=r, fill=(0, 4, 14, koyu))
+    g = g.filter(ImageFilter.GaussianBlur(bulanik)); g.alpha_composite(img, (pad, pad)); return g, pad
+
+@functools.lru_cache(None)
+def logo(tur, gen=373):
+    im = Image.open(KOK / "sablon" / "logo" / f"gezio_{tur}_yatay_koyu_zemin.png").convert("RGBA")
+    im = im.resize((gen, int(im.height * gen / im.width)), Image.LANCZOS)
+    g = Image.new("RGBA", (im.width + 40, im.height + 40), (0, 0, 0, 0)); a = im.getchannel("A")
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 110)); sh.putalpha(a.point(lambda v: v * 110 // 255))
+    g.alpha_composite(sh, (20, 24)); g = g.filter(ImageFilter.GaussianBlur(7)); g.alpha_composite(im, (20, 20)); return g
+
+def bayrak(kod, gen=60, yuk=40, klasor=None):
+    if not kod: return None
+    yol = (klasor or KOK / "sablon" / "is") / f"_bayrak_{kod}.png"
+    try:
+        if not yol.exists():
+            yol.write_bytes(urllib.request.urlopen(urllib.request.Request(f"https://flagcdn.com/w160/{kod}.png", headers=UA), timeout=20).read())
+        im = Image.open(yol).convert("RGB")
+        r = max(gen / im.width, yuk / im.height); im = im.resize((int(im.width * r + 1), int(im.height * r + 1)), Image.LANCZOS)
+        im = im.crop(((im.width - gen) // 2, (im.height - yuk) // 2, (im.width - gen) // 2 + gen, (im.height - yuk) // 2 + yuk))
+        return yuvarlat(im, 6)
+    except Exception as e:
+        print("bayrak alınamadı:", kod, str(e)[:80]); return None
+
+# ---------------- canlandırılan öğeler ----------------
+class Oge:
+    def __init__(self, img, x, y, t0=None, sure=0.5, kayma=26):
+        self.img, self.x, self.y, self.t0, self.sure, self.kayma = img, int(x), int(y), t0, sure, kayma
+    def ciz(self, kare, t):
+        if self.t0 is None: kare.alpha_composite(self.img, (self.x, self.y)); return
+        p = ease((t - self.t0) / self.sure)
+        if p <= 0: return
+        img = self.img
+        if p < 1:
+            img = img.copy(); img.putalpha(img.getchannel("A").point(lambda v: int(v * p)))
+        y = self.y + int(self.kayma * (1 - p))
+        if y < 0 or self.x < 0:
+            sx, sy = max(0, -self.x), max(0, -y); img = img.crop((sx, sy, img.width, img.height))
+            kare.alpha_composite(img, (max(0, self.x), max(0, y)))
+        else: kare.alpha_composite(img, (self.x, y))
+
+class FiyatSayac:
+    """Fiyat sayarak oturur: normal fiyattan aşağı (indirim hissi) ya da normal yoksa 0'dan yukarı. Ekin (TL'den) yeri sayıyla kayar."""
+    def __init__(self, x, y, bas, son, t0, t1, boy, ek_img, ek_dy):
+        self.x, self.y, self.bas, self.son, self.t0, self.t1 = x, y, bas, son, t0, t1
+        self.boy, self.ek, self.ek_dy, self.on = boy, ek_img, ek_dy, {}
+    def deger(self, t):
+        p = ease((t - self.t0) / (self.t1 - self.t0)) if t > self.t0 else 0.0
+        v = self.bas + (self.son - self.bas) * p
+        return self.son if p >= 1 else round(v)
+    def metin_img(self, v):
+        s = tlf(v)
+        if s not in self.on: self.on[s] = yazi(s, F("B", self.boy), BEYAZ, aralik=-3)
+        return self.on[s]
+    def ciz(self, kare, t):
+        im, pad = self.metin_img(self.deger(t))
+        kare.alpha_composite(im, (self.x - pad, self.y - pad))
+        gen = im.width - 2 * pad
+        kare.alpha_composite(self.ek, (self.x + gen + 14, self.y + self.ek_dy))
+    def son_gen(self):
+        im, pad = self.metin_img(self.son); return im.width - 2 * pad
+
+class Cizgi:
+    """Normal fiyatın üstüne kırmızı çizgi çekilir."""
+    def __init__(self, x0, x1, y, t0, sure=0.35): self.x0, self.x1, self.y, self.t0, self.sure = x0, x1, y, t0, sure
+    def ciz(self, kare, t):
+        p = ease((t - self.t0) / self.sure)
+        if p > 0: ImageDraw.Draw(kare).line([(self.x0, self.y), (self.x0 + (self.x1 - self.x0) * p, self.y)], fill=(235, 87, 87, 255), width=6)
+
+# ---------------- iklim efektleri ----------------
+KAR_ULKE = {"FİNLANDİYA", "İSVEÇ", "NORVEÇ", "DANİMARKA", "İZLANDA", "ESTONYA", "LETONYA", "LİTVANYA", "POLONYA", "ALMANYA",
+            "AVUSTURYA", "İSVİÇRE", "ÇEKYA", "ÇEK CUMHURİYETİ", "SLOVAKYA", "MACARİSTAN", "HOLLANDA", "BELÇİKA", "LÜKSEMBURG",
+            "FRANSA", "İNGİLTERE", "BİRLEŞİK KRALLIK", "İRLANDA", "İSKOÇYA", "ROMANYA", "BULGARİSTAN", "SIRBİSTAN", "BOSNA-HERSEK",
+            "BOSNA HERSEK", "KOSOVA", "KARADAĞ", "KUZEY MAKEDONYA", "SLOVENYA", "HIRVATİSTAN", "GÜRCİSTAN", "AZERBAYCAN", "ERMENİSTAN",
+            "RUSYA", "UKRAYNA", "MOLDOVA", "BELARUS", "KANADA", "GÜNEY KORE", "ÇİN", "KAZAKİSTAN", "ÖZBEKİSTAN", "KIRGIZİSTAN", "MOĞOLİSTAN"}
+GUNES_ULKE = {"TAYLAND", "ENDONEZYA", "MALEZYA", "SİNGAPUR", "VİETNAM", "FİLİPİNLER", "MALDİVLER", "SRİ LANKA", "HİNDİSTAN",
+              "BAE", "BİRLEŞİK ARAP EMİRLİKLERİ", "KATAR", "UMMAN", "BAHREYN", "SUUDİ ARABİSTAN", "MISIR", "ÜRDÜN", "FAS", "TUNUS",
+              "MEKSİKA", "KÜBA", "DOMİNİK CUMHURİYETİ", "JAMAİKA", "TANZANYA", "KENYA", "MAURİTİUS", "SEYŞELLER", "BREZİLYA",
+              "KOLOMBİYA", "KOSTA RİKA", "PANAMA", "KAMBOÇYA", "LAOS", "MYANMAR", "BANGLADEŞ", "NEPAL", "ZANZİBAR", "CAPE VERDE",
+              "GÜNEY AFRİKA", "AVUSTRALYA", "YENİ ZELANDA", "ARJANTİN", "ŞİLİ", "PERU", "EKVADOR", "MADAGASKAR", "ETİYOPYA"}
+AKDENIZ = {"YUNANİSTAN", "İSPANYA", "İTALYA", "PORTEKİZ", "KIBRIS", "KKTC", "MALTA", "TÜRKİYE", "ARNAVUTLUK", "İSRAİL", "LÜBNAN", "HIRVATİSTAN", "KARADAĞ"}
+
+AY_ADLARI = ["oca", "şub", "mar", "nis", "may", "haz", "tem", "ağu", "eyl", "eki", "kas", "ara"]
+def ucus_ayi(V):
+    m = re.search(r"\d{4}-(\d{2})-\d{2}$", str(V.get("kimlik", "")))
+    if m: return int(m.group(1))
+    metin = " ".join([str(V.get("ucus", ""))] + [str(t.get("tarih", "")) for t in (V.get("tarihler") or [])]).lower()
+    m = re.search(r"\d{1,2}\s+(" + "|".join(AY_ADLARI) + ")", metin)
+    return AY_ADLARI.index(m.group(1)) + 1 if m else None
+
+def efekt_sec(V):
+    e = str(V.get("efekt") or "").lower()
+    if e in ("kar", "gunes", "güneş", "yok"): return {"güneş": "gunes"}.get(e, e)
+    ulke, ay = buyuk(V.get("ulke", "")).strip(), ucus_ayi(V)
+    kis = ay in (11, 12, 1, 2, 3) if ay else False
+    yaz = ay in (5, 6, 7, 8, 9, 10) if ay else False
+    if ulke in GUNES_ULKE: return "gunes"
+    if ulke in KAR_ULKE and kis: return "kar"
+    if (ulke in AKDENIZ or ulke in KAR_ULKE) and yaz: return "gunes"
+    return "yok"
+
+class Kar:
+    """Arkada hafif kar: üç derinlikte yumuşak taneler, hep aynı tohum (her render aynı)."""
+    def __init__(self):
+        r = random.Random(11); self.taneler = []
+        self.sprite = {}
+        for boy in range(2, 15):
+            s = boy * 4 + 6; im = Image.new("L", (s, s), 0)
+            ImageDraw.Draw(im).ellipse((s / 2 - boy, s / 2 - boy, s / 2 + boy, s / 2 + boy), fill=255)
+            self.sprite[boy] = im.filter(ImageFilter.GaussianBlur(max(1, boy * 0.45)))
+        for _ in range(95):
+            kat = r.choices([0, 1, 2], [55, 30, 10])[0]
+            boy = [r.randint(2, 4), r.randint(4, 7), r.randint(9, 14)][kat]
+            self.taneler.append(dict(x=r.uniform(0, W), y=r.uniform(0, H), boy=boy, hiz=[55, 95, 150][kat] * r.uniform(0.8, 1.2),
+                                     sal=r.uniform(12, 40), f=r.uniform(0.3, 0.8), faz=r.uniform(0, 6.28), a=[150, 200, 120][kat]))
+        self.beyaz = Image.new("RGB", (70, 70), (255, 255, 255))
+    def uygula(self, rgb, T, t_sahne):
+        for k in self.taneler:
+            y = (k["y"] + k["hiz"] * T) % (H + 80) - 40
+            x = (k["x"] + k["sal"] * math.sin(T * k["f"] + k["faz"])) % W
+            m = self.sprite[k["boy"]]
+            if k["a"] < 255: m = m.point(lambda v, a=k["a"]: v * a // 255)
+            rgb.paste(self.beyaz.crop((0, 0, m.width, m.height)), (int(x - m.width / 2), int(y - m.height / 2)), m)
+        return rgb
+
+class Gunes:
+    """Sıcak bölge: sağ üstten güneş ışığı açılır (her sahnenin başında hafifçe parlar), ışık hüzmeleri ve yükselen sıcak zerreler."""
+    def __init__(self):
+        import numpy as np
+        yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype("float32")
+        cx, cy = W * 0.86 / 4, H * 0.06 / 4
+        d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / (1250 / 4)
+        isik = np.clip(1 - d, 0, 1) ** 1.8
+        aci = np.arctan2(yy - cy, xx - cx)
+        def huzme(faz):
+            h = (0.5 + 0.5 * np.cos(aci * 9 + faz)) ** 6 * np.clip(1 - d * 0.9, 0, 1) ** 1.2
+            g = np.clip(isik * 0.85 + h * 0.35, 0, 1)
+            arr = np.stack([g * 255, g * 196, g * 118], -1).astype("uint8")
+            return Image.fromarray(arr, "RGB").resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
+        self.A, self.B = huzme(0.0), huzme(1.6)
+        self.siyah = Image.new("RGB", (W, H), (0, 0, 0))
+        r = random.Random(5)
+        self.zerre = [dict(x=r.uniform(0, W), y=r.uniform(0, H), boy=r.randint(2, 6), hiz=r.uniform(18, 45), f=r.uniform(0.2, 0.6),
+                           faz=r.uniform(0, 6.28)) for _ in range(28)]
+        self.sprite = {}
+        for boy in range(2, 7):
+            s = boy * 6; im = Image.new("L", (s, s), 0); ImageDraw.Draw(im).ellipse((s / 2 - boy, s / 2 - boy, s / 2 + boy, s / 2 + boy), fill=150)
+            self.sprite[boy] = im.filter(ImageFilter.GaussianBlur(boy * 0.7))
+        self.sicak = Image.new("RGB", (40, 40), (255, 214, 150))
+    def uygula(self, rgb, T, t_sahne):
+        acil = 0.45 + 0.55 * ease(t_sahne / 1.6)          # "güneş açar gibi": sahne başında ışık yükselir
+        s = max(0.0, min(1.0, acil * (0.62 + 0.06 * math.sin(T * 1.3))))
+        g = Image.blend(self.A, self.B, 0.5 + 0.5 * math.sin(T * 0.6))
+        rgb = ImageChops.screen(rgb, Image.blend(self.siyah, g, s))
+        for z in self.zerre:
+            y = (z["y"] - z["hiz"] * T) % (H + 40) - 20
+            x = (z["x"] + 18 * math.sin(T * z["f"] + z["faz"])) % W
+            m = self.sprite[z["boy"]]; rgb.paste(self.sicak.crop((0, 0, m.width, m.height)), (int(x), int(y)), m)
+        return rgb
+
+# ---------------- bölgeye göre müzik ----------------
+BOLGE = {
+    "asya": {"TAYLAND", "ENDONEZYA", "MALEZYA", "SİNGAPUR", "VİETNAM", "FİLİPİNLER", "JAPONYA", "GÜNEY KORE", "ÇİN", "TAYVAN",
+             "HİNDİSTAN", "SRİ LANKA", "MALDİVLER", "KAMBOÇYA", "NEPAL", "HONG KONG"},
+    "kuzey": {"FİNLANDİYA", "İSVEÇ", "NORVEÇ", "DANİMARKA", "İZLANDA", "ESTONYA", "LETONYA", "LİTVANYA"},
+    "orta_avrupa": {"ALMANYA", "AVUSTURYA", "İSVİÇRE", "ÇEKYA", "MACARİSTAN", "POLONYA", "HOLLANDA", "BELÇİKA", "İNGİLTERE",
+                    "BİRLEŞİK KRALLIK", "İRLANDA", "FRANSA", "LÜKSEMBURG", "SLOVAKYA", "SLOVENYA"},
+    "akdeniz": {"İTALYA", "İSPANYA", "PORTEKİZ", "YUNANİSTAN", "MALTA", "KIBRIS", "HIRVATİSTAN", "KARADAĞ", "ARNAVUTLUK"},
+    "orta_dogu": {"BAE", "BİRLEŞİK ARAP EMİRLİKLERİ", "KATAR", "UMMAN", "MISIR", "ÜRDÜN", "FAS", "TUNUS", "SUUDİ ARABİSTAN",
+                  "AZERBAYCAN", "ÖZBEKİSTAN", "LÜBNAN"},
+    "tropik": {"MEKSİKA", "KÜBA", "DOMİNİK CUMHURİYETİ", "BREZİLYA", "KOLOMBİYA", "TANZANYA", "KENYA", "MAURİTİUS", "SEYŞELLER",
+               "ZANZİBAR", "KOSTA RİKA", "JAMAİKA"},
+}
+def bolge_bul(V):
+    if V.get("muzik_bolge"): return V["muzik_bolge"]
+    u = buyuk(V.get("ulke", "")).strip()
+    return next((b for b, s in BOLGE.items() if u in s), "genel")
+
+# Bölge klasörü (sablon/muzik_bolge/<bölge>/) henüz boşsa mevcut kütüphaneden bölgeye en yakın parçalar
+YEDEK_MUZIK = {
+    "asya": ["muzik_sakin/s03-relaxing-ambient.mp3", "muzik_sakin/s05-ambient-lofi-cinematic.mp3", "muzik_sakin/s07-ambient-inspiration.mp3"],
+    "kuzey": ["muzik_sakin/s02-acoustic-guitar.mp3", "muzik_sakin/s08-morning-garden-acoustic.mp3", "muzik_sakin/s04-emotional-piano.mp3"],
+    "orta_avrupa": ["muzik_sakin/s08-morning-garden-acoustic.mp3", "muzik_sakin/s02-acoustic-guitar.mp3", "muzik/03-lofi-upbeat-clouds.mp3"],
+    "akdeniz": ["muzik/04-sunny-travel-diary.mp3", "muzik/05-upbeat-folk.mp3", "muzik/02-chill-upbeat-summer.mp3"],
+    "orta_dogu": ["muzik/06-atlasaudio-travel.mp3", "muzik/01-atlasaudio-travel-video.mp3"],
+    "tropik": ["muzik/02-chill-upbeat-summer.mp3", "muzik/07-happy-upbeat.mp3", "muzik/04-sunny-travel-diary.mp3"],
+}
+
+def muzik_sec(V, kimlik):
+    sec = V.get("muzik")
+    if sec:
+        for p in (KOK / "sablon").rglob(sec):
+            return p
+    b = bolge_bul(V)
+    yedek = [KOK / "sablon" / x for x in YEDEK_MUZIK.get(b, []) if (KOK / "sablon" / x).exists()]
+    if yedek and not any((KOK / "sablon" / "muzik_bolge" / b).glob("*.mp3")):
+        return yedek[sum(map(ord, kimlik)) % len(yedek)]
+    for klasor in ([KOK / "sablon" / "muzik_bolge" / b] if b != "genel" else []) + [KOK / "sablon" / "muzik"]:
+        parcalar = sorted(p for p in klasor.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav")) if klasor.exists() else []
+        if parcalar: return parcalar[sum(map(ord, kimlik)) % len(parcalar)]
+    return None
+
+# ---------------- arka planlar ----------------
+def kapla(foto, w, h, pay=1.10):
+    r = max(w * pay / foto.width, h * pay / foto.height)
+    return foto.resize((int(foto.width * r + 1), int(foto.height * r + 1)), Image.LANCZOS)
+
+def kenburns(bf, p, w, h, z0=1.0, z1=1.08, yon=1):
+    """bf: kapla() ile w×h'yi pay kadar aşan foto. p: 0..1. Yavaş yakınlaşma + hafif yana kayma."""
+    z = z0 + (z1 - z0) * p
+    kw, kh = bf.width / (1.10 * z), bf.height / (1.10 * z)
+    oran = w / h
+    if kw / kh > oran: kw = kh * oran
+    else: kh = kw / oran
+    sx, sy = bf.width - kw, bf.height - kh
+    x = sx * (0.5 + 0.4 * (p - 0.5) * yon); y = sy * 0.5
+    return bf.crop((int(x), int(y), int(x + kw), int(y + kh))).resize((w, h), Image.BILINEAR)
+
+def dikey_golge(duraklar, gen=W, yuk=H):
+    """duraklar: [(y_oran, alfa)] → lacivert karartma katmanı."""
+    g = Image.new("L", (1, yuk))
+    for y in range(yuk):
+        o = y / yuk
+        for (o0, a0), (o1, a1) in zip(duraklar, duraklar[1:]):
+            if o0 <= o <= o1:
+                a = a0 + (a1 - a0) * ((o - o0) / max(1e-6, o1 - o0)); g.putpixel((0, y), int(255 * a)); break
+    k = Image.new("RGBA", (gen, yuk), LACI + (0,)); k.putalpha(g.resize((gen, yuk))); return k
+
+# ---------------- sahneler ----------------
+class Sahne:
+    def __init__(self, ad, sure, arka, katmanlar=(), ogeler=(), efekt=True):
+        self.ad, self.sure, self.arka, self.katmanlar, self.ogeler, self.efekt = ad, sure, arka, list(katmanlar), list(ogeler), efekt
+    def kare(self, t, T, efekt, cikis=0.0):
+        rgb = self.arka(min(1.0, t / self.sure))
+        if efekt and self.efekt: rgb = efekt.uygula(rgb, T, t)
+        k = rgb.convert("RGBA")
+        for kat in self.katmanlar: k.alpha_composite(kat[0], kat[1]) if isinstance(kat, tuple) else k.alpha_composite(kat)
+        yazilar(k, self.ogeler, t, cikis)
+        return k.convert("RGB")
+
+def ust_bar(logo_tur, kick, kick_zemin, t0=None):
+    lg = logo(logo_tur); og = [Oge(lg, SOL - 20, 150 - 20, t0)]
+    if kick:
+        k = hap(kick, "N", 34, kick_zemin, px=28, py=10)
+        og.append(Oge(k, W - SOL - k.width, 150 + (lg.height - 40 - k.height) // 2, t0))
+    return og
+
+def bilet_sahnesi(V, fotolar, klasor):
+    bf = kapla(fotolar["bilet"], W, H)
+    arka = lambda p: kenburns(bf, p, W, H, 1.0, 1.06)
+    shade = dikey_golge([(0, .55), (.13, 0), (.30, .12), (.50, .80), (.68, .95), (1, 1)])
+    og = ust_bar("bilet", V.get("etiket") or "Fiyat düştü!", TURUNCU)
+    fs, ns = say(V.get("fiyat")), say(V.get("normal"))
+    ind = round((1 - fs / ns) * 100) if ns > fs > 0 else 0
+    TL = [t for t in (V.get("tarihler") or []) if t.get("tarih")][:4]
+    # Yerleşim aşağıdan yukarı: blok ~1600'de biter (Reels'in alt yazı/düğme alanının üstü)
+    vz = str(V.get("vize", "")).lower()
+    vizesiz = "KİMLİKLE" if "kimlik" in vz else (("VİZESİZ" if (V.get("vizesiz") is True or re.search(r"vizesiz|gerekmez|gerekmiyor|vize yok", vz))
+              else ("KAPIDA VİZE" if re.search(r"kapıda|varışta", vz) else ("E-VİZE" if re.search(r"e-vize|evize|elektronik", vz) else ""))) if V.get("vizesiz") is not False else "")
+    ulke = Image.new("RGBA", (W - 2 * SOL, 60), (0, 0, 0, 0)); x = 0
+    b = bayrak(V.get("bayrak"), klasor=klasor)
+    if b: ulke.alpha_composite(b, (0, 10)); x = 76
+    u_img, pad = yazi(buyuk(V.get("ulke", "")), F("M", 30), BEYAZ, aralik=6)
+    ulke.alpha_composite(u_img.crop((pad - 2, pad - 6, u_img.width - pad + 2, pad + 44)), (x, 12)); x += u_img.width - 2 * pad + 20
+    if vizesiz:
+        v = hap(vizesiz, "N", 28, YESIL, px=18, py=6); ulke.alpha_composite(v, (x, (60 - v.height) // 2))
+    rota_p = [(f"{V.get('kalkis', '')} ", BEYAZ), ("→ ", ALTIN, "I"), (V.get("varis", ""), BEYAZ)]
+    rota = Metin(rota_p, "B", 108, satir=1.0, gen=5000)
+    if rota.img.width - 48 > W - 2 * SOL:      # önce tek satıra sığdırmayı dene (küçülterek), olmazsa iki satır
+        boy = int(108 * (W - 2 * SOL) / (rota.img.width - 48))
+        rota = Metin(rota_p, "B", boy, satir=1.0, gen=5000) if boy >= 80 else Metin(rota_p, "B", 100, satir=1.0)
+    aktarma = str(V.get("aktarma", "")).split("·")[0].strip()
+    meta = Metin(" · ".join(x_ for x_ in [V.get("yon", ""), aktarma, V.get("havayolu", "")] if x_), "M", 34, opak=235)
+    pboy = 196 if fs < 100000 else 170
+    ek = Metin([("TL'den", BEYAZ)], "N", 52, golge=True).img
+    if len(TL) > 1: ek = Metin([("TL'den\n", BEYAZ), ("başlayan fiyatlarla", ALTIN)], "N", 34, satir=1.05).img
+    normal_h = 64 if ns > fs else 0
+    tarih_h = 70 if (TL or V.get("ucus")) else 0
+    blok_h = 60 + 14 + rota.img.height - 48 + meta.img.height - 48 + 22 + normal_h + int(pboy * 0.82) + 30 + tarih_h
+    y = 1610 - blok_h                       # blok ~1610'da biter (Reels'in alt yazı/düğme alanının üstü)
+    og.append(Oge(ulke, SOL, y, None)); y += 60 + 14
+    og.append(Oge(rota.img, SOL - 24, y - 24, None)); y += rota.img.height - 48
+    og.append(Oge(meta.img, SOL - 24, y - 24 + 4, None)); y += meta.img.height - 48 + 22
+    if ns > fs:   # "Normalde aynı rota ~4.600 TL" (çizilir) + indirim hapı: fiyat oturunca belirir
+        n1 = Metin("Normalde aynı rota", "M", 30, opak=225).img
+        n2 = Metin(f"~{tlf(ns)} TL", "B", 40, opak=225).img
+        x2 = SOL + n1.width - 48 + 14
+        og += [Oge(n1, SOL - 24, y - 24 + 8, 1.75, 0.4, 10), Oge(n2, x2 - 24, y - 24, 1.8, 0.4, 10),
+               Cizgi(x2 - 4, x2 + n2.width - 48 + 4, y + 26, 2.2)]
+        if ind >= 10:
+            hp = hap(f"%{ind} daha ucuz", "N", 30, TURUNCU, px=18, py=7)
+            og.append(Oge(hp, x2 + n2.width - 48 + 18, y - 2, 2.5, 0.4, 12))
+        y += normal_h
+    bas = ns if ns > fs else 0            # normal fiyat varsa ondan aşağı iner, yoksa 0'dan yukarı sayar
+    sayac = FiyatSayac(SOL, y - int(pboy * 0.18), bas, fs, 0.15, 1.75, pboy, ek, int(pboy * 0.40) - (10 if len(TL) > 1 else 0))
+    og.append(sayac)
+    y += int(pboy * 0.82) + 30
+    if TL:
+        x = SOL; satir = Image.new("RGBA", (W - 2 * SOL, 64), (0, 0, 0, 0)); xx = 0
+        etk = hap("TARİHLER", "M", 22, (255, 255, 255, 40), px=16, py=10, aralik=3)
+        satir.alpha_composite(etk, (0, (64 - etk.height) // 2)); xx = etk.width + 12
+        for t_ in TL:
+            p_ = hap(str(t_["tarih"]), "M", 30, (255, 255, 255, 34), px=20, py=10, cerceve=(255, 255, 255, 70))
+            if xx + p_.width > satir.width: break
+            satir.alpha_composite(p_, (xx, (64 - p_.height) // 2)); xx += p_.width + 10
+        og.append(Oge(satir, SOL, y, None))
+    elif V.get("ucus"):
+        ilk = str(V["ucus"]).split("\n")[0]
+        og.append(Oge(Metin([("UÇUŞ  ", ALTIN), (ilk, BEYAZ)], "M", 32, opak=235).img, SOL - 24, y - 24, None))
+    return Sahne("bilet", SURE["bilet"], arka, [shade], og)
+
+def yer_sahneleri(V, fotolar, adet):
+    Y = [y for y in (V.get("yerler") or []) if y.get("ad")][:adet]
+    Y = [(i, y) for i, y in enumerate(Y) if f"yer{i}" in fotolar]
+    if not Y: return []
+    S = []
+    varisDa = V.get("varisDa") or (V.get("varis", "") + "'da")
+    baslik = Metin([(f"{varisDa} ", BEYAZ), (f"{len(Y)} durak", ALTIN)], "B", 92, satir=1.0)
+    KX, KY, KW, KH = SOL, 440, W - 2 * SOL, 714
+    for n, (i, y) in enumerate(Y):
+        foto = fotolar[f"yer{i}"]
+        bul = kapla(foto, W, H, 1.0).resize((W // 10, H // 10), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR)
+        bul = Image.blend(bul, Image.new("RGB", (W, H), LACI), 0.55)
+        bf = kapla(foto, KW, KH)
+        yon = 1 if n % 2 else -1
+        maske = Image.new("L", (KW, KH), 0); ImageDraw.Draw(maske).rounded_rectangle((0, 0, KW - 1, KH - 1), radius=34, fill=255)
+        golge_, gp = golgeli(Image.new("RGBA", (KW, KH), (0, 0, 0, 0)), r=34, koyu=170)
+        def arka(p, bul=bul, bf=bf, yon=yon, maske=maske):
+            k = bul.copy()
+            return k
+        def kart(p, bf=bf, yon=yon, maske=maske):
+            return kenburns(bf, p, KW, KH, 1.0, 1.10, yon)
+        rozet = Image.new("RGBA", (96, 96), (0, 0, 0, 0)); d = ImageDraw.Draw(rozet)
+        d.ellipse((0, 0, 95, 95), fill=TURUNCU + (255,), outline=LACI + (255,), width=0)
+        f = F("N", 48); l, u, r, a = d.textbbox((0, 0), str(n + 1), font=f); d.text(((96 - (r - l)) / 2 - l, (96 - (a - u)) / 2 - u - 2), str(n + 1), font=f, fill=BEYAZ)
+        noktalar = Image.new("RGBA", (len(Y) * 34, 14), (0, 0, 0, 0)); d = ImageDraw.Draw(noktalar)
+        for j in range(len(Y)):
+            d.rounded_rectangle((j * 34, 0, j * 34 + (26 if j == n else 12), 13), 7, fill=(TURUNCU + (255,)) if j == n else (255, 255, 255, 110))
+        ad = Metin(y["ad"], "B", 92, satir=1.0)
+        not_ = Metin(" ".join(str(y.get("not", "")).split("\n")) if len(str(y.get("not", ""))) < 34 else str(y.get("not", "")), "M", 44, opak=232, satir=1.15)
+        og = ust_bar("tatil", "Gezilecek yerler", TEAL, None if n else 0.0)
+        og.append(Oge(baslik.img, SOL - 24, 268 - 24, None if n else 0.15))
+        sahne = KartSahne(f"yer{n}", SURE["yer"], arka, kart, (KX, KY), maske, (golge_, KX - gp, KY - gp), og_on=og,
+                          og_arka=[Oge(rozet, KX + 26, KY + 26, 0.3, 0.4, 0), Oge(noktalar, SOL + 4, KY + KH + 40, None),
+                                   Oge(ad.img, SOL - 24, KY + KH + 86 - 24, 0.35, 0.55, 30),
+                                   Oge(not_.img, SOL - 24, KY + KH + 86 + ad.img.height - 48 + 10 - 24, 0.55, 0.55, 30)])
+        S.append(sahne)
+    return S
+
+def yazilar(k, ogeler, t, cikis):
+    """Öğeleri çizer; geçişte giden sahnenin yazıları (cikis 0→1) önce söner, iki sahnenin yazısı üst üste binmez."""
+    if cikis <= 0:
+        for o in ogeler: o.ciz(k, t)
+        return
+    if cikis >= 1: return
+    kat = Image.new("RGBA", k.size, (0, 0, 0, 0))
+    for o in ogeler: o.ciz(kat, t)
+    kat.putalpha(kat.getchannel("A").point(lambda v: int(v * (1 - cikis))))
+    k.alpha_composite(kat)
+
+class KartSahne(Sahne):
+    """Bulanık arka + ortada yuvarlak köşeli, yavaş yakınlaşan fotoğraf kartı (efekt kartın arkasında kalır)."""
+    def __init__(self, ad, sure, arka, kart, xy, maske, golge, og_on, og_arka):
+        super().__init__(ad, sure, arka, [], og_on + og_arka)
+        self.kart, self.xy, self.maske, self.golge = kart, xy, maske, golge
+    def kare(self, t, T, efekt, cikis=0.0):
+        p = min(1.0, t / self.sure)
+        rgb = self.arka(p)
+        if efekt: rgb = efekt.uygula(rgb, T, t)
+        k = rgb.convert("RGBA")
+        k.alpha_composite(self.golge[0], (self.golge[1], self.golge[2]))
+        k.paste(self.kart(p), self.xy, self.maske)
+        yazilar(k, self.ogeler, t, cikis)
+        return k.convert("RGB")
+
+def otel_sahnesi(V, fotolar, adet=5):
+    O = V.get("otel") or {}
+    L = (O.get("liste") or [])[:adet]
+    if not L: return None
+    foto = fotolar.get("otel") or fotolar["bilet"]
+    bf = kapla(foto, W, 900)
+    shade = dikey_golge([(0, .5), (.08, 0), (.22, .25), (.40, 1), (1, 1)])
+    def arka(p):
+        k = Image.new("RGB", (W, H), LACI); k.paste(kenburns(bf, p, W, 900, 1.0, 1.06), (0, 0)); return k
+    og = ust_bar("tatil", "Nerede kalınır?", TEAL)
+    y = 560
+    if O.get("bolge"):
+        og.append(Oge(Metin(buyuk(O["bolge"]), "M", 28, aralik=5).img, SOL - 24, y - 24, 0.1)); y += 50
+    varisDa = V.get("varisDa") or (V.get("varis", "") + "'da")
+    bas = Metin([(f"{varisDa} ", BEYAZ), ("konaklama", ALTIN)], "B", 88, satir=1.0)
+    og.append(Oge(bas.img, SOL - 24, y - 24, 0.15)); y += bas.img.height - 48 + 6
+    meta_p = [(" · ".join(x for x in [O.get("tarihler", ""), f"{O.get('gece', 1)} gece", f"{O.get('kisi', 2)} kişi"] if x) + " · gecelik ", BEYAZ)]
+    if O.get("enUcuz"): meta_p.append((f"{O['enUcuz']} TL'den", ALTIN))
+    mt = Metin(meta_p, "M", 32, opak=235)
+    og.append(Oge(mt.img, SOL - 24, y - 24, 0.25)); y += mt.img.height - 48 + 30
+    satir_h = 150 if len(L) > 3 else 176; ara = 14
+    for i, x in enumerate(L):
+        kt = kutu(W - 2 * SOL, satir_h, 28)
+        fi = Metin(str(x.get("fiyat", "")), "B", 60, golge=False).img
+        ek = Metin("TL / gece", "N", 22, golge=False, opak=230).img
+        sag_w = max(fi.width, ek.width) - 48
+        if x.get("eski"):
+            es = Metin(str(x["eski"]), "M", 24, golge=False, opak=170).img
+            kt.alpha_composite(es, (kt.width - 26 - (es.width - 48) - 24, 16 - 24 + 6))
+            ImageDraw.Draw(kt).line([(kt.width - 26 - (es.width - 48), 16 + 22), (kt.width - 26, 16 + 22)], fill=(235, 87, 87, 255), width=4)
+        kt.alpha_composite(fi, (kt.width - 26 - (fi.width - 48) - 24, satir_h // 2 - 46 - 24 + 8))
+        kt.alpha_composite(ek, (kt.width - 26 - (ek.width - 48) - 24, satir_h // 2 + 22 - 24 + 4))
+        ad_w = kt.width - 60 - sag_w - 40
+        ad = Metin(x.get("ad", ""), "B", 44 if satir_h > 160 else 40, gen=ad_w, golge=False, en_az=30)
+        ad_img = ad.img
+        if ad_img.height - 48 > 60: ad = Metin(x.get("ad", ""), "B", 34, gen=ad_w, golge=False, en_az=26); ad_img = ad.img
+        etiketler = Image.new("RGBA", (ad_w, 40), (0, 0, 0, 0)); ex = 0
+        if x.get("puan"):
+            pp = hap(str(x["puan"]), "M", 22, (255, 255, 255, 255), LACI, px=12, py=6); etiketler.alpha_composite(pp, (0, 0)); ex = pp.width + 8
+        if x.get("kampanya"):
+            kp = hap(str(x["kampanya"]), "N", 22, TURUNCU, px=12, py=6)
+            if ex + kp.width <= ad_w: etiketler.alpha_composite(kp, (ex, 0))
+        not_ = Metin(str(x.get("not", "")), "M", 22, gen=ad_w, golge=False, opak=215, en_az=20).img
+        icerik_h = (ad_img.height - 48) + 8 + 36 + 6 + (not_.height - 48 if satir_h > 140 else 0)
+        yy = (satir_h - icerik_h) // 2
+        kt.alpha_composite(ad_img.crop((0, 0, min(ad_img.width, kt.width), ad_img.height)), (30 - 24, yy - 24 + 2)); yy += ad_img.height - 48 + 8
+        kt.alpha_composite(etiketler, (30, yy)); yy += 42
+        if satir_h > 140: kt.alpha_composite(not_.crop((0, 0, min(not_.width, ad_w + 48), not_.height)), (30 - 24, yy - 24))
+        og.append(Oge(kt, SOL, y, 0.55 + i * 0.38, 0.5, 30)); y += satir_h + ara
+    return Sahne("otel", SURE["otel"], arka, [shade], og)
+
+def whatsapp_kart(V):
+    w = W - 2 * SOL; TLk = [t for t in (V.get("tarihler") or []) if t.get("tarih")][:3]
+    if not TLk: TLk = [{"tarih": str(V.get("ucus", "")).split("\n")[0].split(",")[0].split("·")[0].strip(), "fiyat": V.get("fiyat")}]
+    satirlar = [(f"{t['tarih']} · {t.get('fiyat') or V.get('fiyat')} TL", "aviasales.tpo.mx/xk29fa") for t in TLk]
+    O = V.get("otel") or {}
+    if O.get("enUcuz"): satirlar.append((f"{len(O.get('liste') or []) or 3} otel · gecelik {O['enUcuz']} TL'den", "booking.com/hotel/7q"))
+    h = 150 + 70 + 56 * len(satirlar) + 40
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 34, fill=(11, 20, 26, 242))
+    d.ellipse((26, 22, 88, 84), fill=TURUNCU); f = F("B", 40); l, u, r, a = d.textbbox((0, 0), "G", font=f)
+    d.text((57 - (r - l) / 2 - l, 53 - (a - u) / 2 - u), "G", font=f, fill=BEYAZ)
+    d.text((106, 26), "Gezio Fırsatlar", font=F("M", 30), fill=(233, 237, 239)); d.text((106, 62), "WhatsApp kanalı", font=F("M", 22), fill=(134, 150, 160))
+    d.line([(26, 108), (w - 26, 108)], fill=(255, 255, 255, 22), width=1)
+    bx, by, bw = 26, 128, w - 52; bh = h - by - 26
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), 22, fill=(31, 44, 52, 255))
+    d.text((bx + 24, by + 18), buyuk(f"{V.get('varisYa') or V.get('varis', '')} {V.get('fiyat', '')} TL'DEN!"), font=F("M", 28), fill=(233, 237, 239))
+    d.text((bx + 24, by + 58), f"{V.get('kalkis', '')} – {V.get('varis', '')} · {V.get('yon', '')}", font=F("M", 22), fill=(134, 150, 160))
+    yy = by + 104
+    for sol, link in satirlar:
+        d.text((bx + 24, yy), sol, font=F("M", 26), fill=(233, 237, 239))
+        lk = Image.new("RGBA", (300, 40), (0, 0, 0, 0)); ImageDraw.Draw(lk).text((0, 4), link, font=F("M", 22), fill=(83, 189, 235))
+        lk = lk.filter(ImageFilter.GaussianBlur(4)); img.alpha_composite(lk, (bx + bw - 24 - 260, yy)); yy += 56
+    img = img.rotate(1.2, resample=Image.BICUBIC, expand=True)
+    g, pad = golgeli(img, r=34, bulanik=26, koyu=160, kay=24)
+    return g, pad
+
+def kapanis_sahnesi(V, fotolar):
+    bf = kapla(fotolar.get("kapanis") or fotolar["bilet"], W, H)
+    arka = lambda p: kenburns(bf, p, W, H, 1.04, 1.0, -1)
+    shade = dikey_golge([(0, .6), (.12, .25), (.30, .55), (.50, .85), (1, .97)])
+    og = ust_bar("bilet", None, None)
+    wa, pad = whatsapp_kart(V)
+    og.append(Oge(wa, SOL - pad, 300 - pad, 0.15, 0.6, 40))
+    y = 300 + wa.height - 2 * pad + 60
+    gon = Metin([("Bunu birlikte gideceğin kişiye ", BEYAZ), ("gönder.", ALTIN)], "B", 84, satir=1.0)
+    og.append(Oge(gon.img, SOL - 24, y - 24, 0.6, 0.6, 30)); y += gon.img.height - 48 + 18
+    alt = Metin("Bilet ve otel linkleri WhatsApp kanalımızda, bağlantı profilde.", "M", 34, opak=230, satir=1.2)
+    og.append(Oge(alt.img, SOL - 24, y - 24, 0.9, 0.5, 20)); y += alt.img.height - 48 + 30
+    tk = kutu(W - 2 * SOL, 110, 28, TURUNCU + (255,), None)
+    m = Metin("Daha fazla fırsat için takip et!", "B", 46, golge=False).img
+    tk.alpha_composite(m, (32 - 24, (110 - (m.height - 48)) // 2 - 24 - 2))
+    og.append(Oge(tk, SOL, y, 1.2, 0.5, 20)); y += 110 + 20
+    gw = (W - 2 * SOL - 16) // 2
+    for j, (h_, zem) in enumerate([("@geziobilet", (255, 255, 255, 34)), ("@geziotatil", TEAL + (150,))]):
+        c = kutu(gw, 86, 24, zem); m = Metin(h_, "B", 40, golge=False).img
+        c.alpha_composite(m, ((gw - (m.width - 48)) // 2 - 24, (86 - (m.height - 48)) // 2 - 24 - 2))
+        og.append(Oge(c, SOL + j * (gw + 16), y, 1.45 + j * 0.1, 0.5, 16))
+    return Sahne("kapanis", SURE["kapanis"], arka, [shade], og)
+
+# ---------------- akış ----------------
+def fotograflar(fk, n_yer=7):
+    F_ = {}
+    for ad in ["bilet", "otel", "kapanis"] + [f"yer{i}" for i in range(n_yer)]:
+        p = fk / f"{ad}.jpg"
+        if p.exists():
+            try: F_[ad] = Image.open(p).convert("RGB")
+            except Exception: pass
+    goruldu = {}
+    for ad in [f"yer{i}" for i in range(n_yer)]:   # aynı fotoğraf iki yere konduysa (Bali 30.11) ikincisi atılır
+        if ad in F_:
+            iz = F_[ad].resize((16, 16)).tobytes()
+            if iz in goruldu: print("aynı fotoğraf:", goruldu[iz], ad, "→", ad, "atlandı"); F_.pop(ad)
+            else: goruldu[iz] = ad
+    if "bilet" not in F_:
+        y = next((F_[k] for k in sorted(F_) if k.startswith("yer")), None)
+        if y is None: raise SystemExit("Fotoğraf yok, Reels üretilmedi")
+        F_["bilet"] = y
+    return F_
+
+def sahneler(V, fotolar, klasor):
+    S = [bilet_sahnesi(V, fotolar, klasor)]
+    S += yer_sahneleri(V, fotolar, int(V.get("reels_yer_adet") or 7))
+    o = otel_sahnesi(V, fotolar, 5)
+    if o: S.append(o)
+    S.append(kapanis_sahnesi(V, fotolar))
+    return S
+
+def zaman_cizelgesi(S):
+    bas, t = [], 0.0
+    for i, s in enumerate(S):
+        bas.append(t); t += s.sure - (GECIS if i < len(S) - 1 else 0)
+    return bas, t
+
+def kareler(S, efekt):
+    bas, toplam = zaman_cizelgesi(S)
+    n = int(round(toplam * FPS))
+    for fi in range(n):
+        T = fi / FPS
+        aktif = [i for i, b in enumerate(bas) if b <= T < b + S[i].sure]
+        if not aktif: aktif = [len(S) - 1]
+        i = aktif[-1]
+        img = S[i].kare(T - bas[i], T, efekt)
+        if len(aktif) > 1:
+            a = (T - bas[i]) / GECIS
+            j = aktif[0]; once = S[j].kare(T - bas[j], T, efekt, min(1.0, a / 0.45))
+            img = Image.blend(once, img, a * a * (3 - 2 * a))
+        yield T, img
+
+def main(kimlik, foto_klasoru=None, anlar=None, efekt_zorla=None):
+    klasor = KOK / "docs" / kimlik
+    V = json.load(open(klasor / "veri.json", encoding="utf-8"))
+    if V.get("tip") in ("ozet", "kampanya") or not V.get("fiyat") or not V.get("varis"):
+        print("Özet/kampanya ya da eksik veri: karusel Reels'i üretilmedi"); return
+    fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
+    fotolar = fotograflar(fk)
+    S = sahneler(V, fotolar, fk)
+    ef_ad = efekt_zorla or efekt_sec(V)
+    efekt = Kar() if ef_ad == "kar" else (Gunes() if ef_ad == "gunes" else None)
+    bas, toplam = zaman_cizelgesi(S)
+    print(f"{len(S)} sahne, {toplam:.1f} sn, efekt: {ef_ad}, bölge: {bolge_bul(V)}")
+    # Kapak: ilk ekranın oturmuş hali (fiyat yerinde)
+    kapak = S[0].kare(S[0].sure - 0.05, 0.0, efekt)
+    if anlar:
+        hedef = {int(round(a * FPS)): a for a in anlar}
+        for T, img in kareler(S, efekt):
+            a = hedef.get(int(round(T * FPS)))
+            if a is not None: img.save(klasor / f"_kare_{a:05.2f}.jpg", quality=88)
+        kapak.save(klasor / "_kapak_deneme.jpg", quality=90); print("kareler hazır"); return
+    goruntu, gecici = klasor / "_kr_v.mp4", klasor / "_kr_tmp.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(goruntu)], stdin=subprocess.PIPE)
+    for _, img in kareler(S, efekt): ff.stdin.write(img.tobytes())
+    ff.stdin.close(); ff.wait()
+    if ff.returncode: raise SystemExit("ffmpeg hatası")
+    parca = muzik_sec(V, kimlik)
+    if parca:
+        filtre = f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st={max(0, toplam - 2):.2f}:d=2,volume=0.9[a]"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca),
+                            "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+    else:
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", str(gecici)])
+    goruntu.unlink(missing_ok=True)
+    if r.returncode: raise SystemExit("ffmpeg hatası (ses)")
+    gecici.replace(klasor / "bilet_reel_pro.mp4")
+    kapak.save(klasor / "kapak.jpg", quality=92)
+    json.dump({"muzik": parca.name if parca else None, "sure": round(toplam, 1), "tarz": "karusel", "efekt": ef_ad,
+               "bolge": bolge_bul(V), "sahne": len(S)}, open(klasor / "bilet_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Karusel Reels -> docs/{kimlik}/bilet_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne, müzik {parca.name if parca else '-'})")
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
+    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar, a[a.index("--efekt") + 1] if "--efekt" in a else None)

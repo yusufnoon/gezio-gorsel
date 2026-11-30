@@ -1,0 +1,38 @@
+name: Karusel reel
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Bilet postu kimliği (virgülle birden fazla). Fotoğraflar yeniden indirilir, sadece Reels + kapak üretilir; slaytlara dokunmaz."
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: gorsel
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reels uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIKLER: ${{ github.event.inputs.kimlik }}
+        run: |
+          pip install -q pillow numpy
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          for K in $(echo "$KIMLIKLER" | tr ',' ' '); do
+            echo "== $K"; rm -rf sablon/is; mkdir -p sablon/is
+            python foto_indir.py "$K" && python karusel_reels.py "$K" || echo "üretilemedi: $K"
+          done
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Karusel Reels: ${{ github.event.inputs.kimlik }}" || echo "degisiklik yok"
+          git pull --rebase --autostash && git push

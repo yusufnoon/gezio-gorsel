@@ -38,7 +38,7 @@ def main(yol):
     sorgu = V.get("foto", {})
     istek = {"bilet": (sorgu.get("bilet"), 0), "otel": (sorgu.get("otel") or sorgu.get("bilet"), 1),
              "kapanis": (sorgu.get("kapanis") or sorgu.get("bilet"), 2)}
-    for i, y in enumerate(V.get("yerler", [])[:6]):
+    for i, y in enumerate(V.get("yerler", [])[:7]):   # Reels 7 yere kadar gösterir (karusel ilk 5)
         istek[f"yer{i}"] = (y.get("foto") or f"{y['ad']} {V['varis']}", 0)
     fotolar, kullanilan = {}, set()
     for ad, (q, sira) in istek.items():

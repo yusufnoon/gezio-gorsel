@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Kurulum
         run: |
-          pip install playwright==1.48.0 pillow
+          pip install playwright==1.48.0 pillow numpy
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python -m playwright install --with-deps chromium
       - name: Slaytlari uret
@@ -31,8 +31,8 @@ jobs:
           printf '%s' "$VERI" > /tmp/veri.json
           python uret.py /tmp/veri.json
           K="$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")"
-          python reels.py "$K" || echo "Reels üretilemedi (slaytlar hazır)"
-          python bilet_pro.py "$K" || echo "Bilet Reels'i (kalkış panosu) üretilemedi"
+          # Yusuf 01.12: her bilet fırsatı karuselle aynı tasarımda Reels'e dönüşür (IG'de karusel yerine Reels gider)
+          python karusel_reels.py "$K" || echo "Karusel Reels'i üretilemedi (slaytlar hazır, IG karusel atılır)"
           python otel_reels.py "$K" || echo "Gezi Reels'i (@geziotatil) üretilemedi"
       - name: Kaydet
         run: |

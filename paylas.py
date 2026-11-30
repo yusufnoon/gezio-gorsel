@@ -24,7 +24,7 @@ def istek(url, veri=None, yontem=None):
 
 def gorseller(kimlik):
     klasor = KOK / "docs" / kimlik
-    adet = len(sorted(klasor.glob("*.jpg")))
+    adet = len([f for f in klasor.glob("*.jpg") if f.stem.isdigit()])   # kapak.jpg slayt sayılmaz
     if adet < 4: raise RuntimeError(f"docs/{kimlik} altında 4 slayt yok ({adet} var)")
     taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
     return [f"{taban}/{kimlik}/{i}.jpg" for i in range(1, adet + 1)]
@@ -177,8 +177,10 @@ def threads_alinti(token, alinan_id, metin, resim_url):
 
 def _imza(metin):
     """Gönderiyi tanımak için metnin ilk satırı (boşluk ve emojiden arındırılmış)."""
-    ilk = (metin or "").strip().split("\n")[0]
-    return "".join(ch for ch in ilk.lower() if ch.isalnum())[:60]
+    satirlar = [x for x in (metin or "").strip().split("\n") if x.strip()]
+    norm = lambda x: "".join(ch for ch in x.lower() if ch.isalnum())
+    if satirlar and norm(satirlar[0]).startswith("bunubirliktegidece"): satirlar = satirlar[1:]   # Reels'lerin ortak ilk satırı
+    return norm(satirlar[0])[:60] if satirlar else ""
 
 def zaten_yayinda(platform, sayfa, threads_token, metin):
     """Son gönderilerde aynı ilk satırla başlayan gönderi var mı? (link, None) ya da hata fırlatır.
@@ -251,6 +253,25 @@ def sadece_threads_metni(V):
     if V.get("kuru"): return
     json.dump(sonuc, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not sonuc["linkler"]: sys.exit(1)
+
+def threads_video(token, video_url, metin):
+    """Threads'e video gönderisi (Yusuf 01.12: Instagram'daki Reels'in aynısı Threads'te de; yazı kısa)."""
+    c = istek(f"{T}/me/threads", {"media_type": "VIDEO", "video_url": video_url, "text": metin[:500], "access_token": token})
+    for _ in range(40):
+        time.sleep(6)
+        d = istek(f"{T}/{c['id']}?" + urllib.parse.urlencode({"fields": "status,error_message", "access_token": token}))
+        if d.get("status") == "FINISHED": break
+        if d.get("status") in ("ERROR", "EXPIRED"): raise RuntimeError(f"Threads video: {d}")
+    y = istek(f"{T}/me/threads_publish", {"creation_id": c["id"], "access_token": token})
+    link = istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
+    return link, y["id"]
+
+def karusel_reels_hazir(kimlik):
+    """Postun karusel tasarımlı Reels'i (karusel_reels.py) müzikli hazır mı? Hazırsa IG'de karusel yerine bu Reels gider."""
+    b = KOK / "docs" / kimlik / "bilet_reel_pro.json"
+    try: j = json.load(open(b, encoding="utf-8"))
+    except (OSError, ValueError): return False
+    return j.get("tarz") == "karusel" and bool(j.get("muzik")) and (KOK / "docs" / kimlik / "bilet_reel_pro.mp4").exists()
 
 def bugun_firsat_reels_var(haric=""):
     """Bugün (İstanbul saati) bir bilet fırsatının Reels'i paylaşıldı mı? Günde 1 fırsat Reels'i kuralı için (Yusuf 30.11).
@@ -377,6 +398,7 @@ def main(yol):
     if kuru:
         sonuc["kuru_deneme"] = True
         sonuc["gonderilecekti"] = hedefler
+        sonuc["ig_bicim"] = "reels" if (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and karusel_reels_hazir(kimlik)) else "karusel"
         if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
             sonuc["tatil_alinti_metni"] = (tatil_metni(kimlik) or [None])[0]
         if "facebook" in hedefler and not tatil:
@@ -384,7 +406,22 @@ def main(yol):
             sonuc["facebook_tatil_metni"] = fb_tatil_metni(tm[0]) if tm else None
         print(json.dumps(sonuc, ensure_ascii=False, indent=1))
         return
-    if "instagram" in hedefler:
+    # Yusuf 01.12: takipçi artana kadar Instagram'da bilet fırsatları karusel yerine Reels olarak gider (karuselle aynı tasarım,
+    # karusel_reels.py). Facebook karusel kalır, Threads'e aynı video gider. Özet ve @geziotatil postları değişmez.
+    # V["ig_bicim"] = "karusel" ile tek post için eski düzen seçilir. Reels gönderilemezse IG'ye karusel atılır (post kaybolmaz).
+    ig_reels = (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and karusel_reels_hazir(kimlik))
+    taban_ = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
+    if "instagram" in hedefler and ig_reels and sayfa:
+        gonder = "Bunu birlikte gideceğin kişiye gönder."
+        reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
+        try:
+            kp = f"{taban_}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
+            l = instagram_reel(sayfa, f"{taban_}/{kimlik}/bilet_reel_pro.mp4", reel_metin, ortak, kp)
+            sonuc["linkler"]["reels"] = sonuc["linkler"]["instagram"] = l; sonuc["ig_bicim"] = "reels"
+            sonuc["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
+        except Exception as e:
+            sonuc["hatalar"]["reels"] = str(e); print("Reels gönderilemedi, IG'ye karusel atılıyor:", e)
+    if "instagram" in hedefler and not sonuc["linkler"].get("instagram"):
         try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], ortak) if sayfa else None
         except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
     # Reels: müzikli kalkış panosu Reels'i (bilet_reel_pro.mp4) varsa Paylaş ile birlikte otomatik gider ("reels": false ile kapatılır).
@@ -397,8 +434,9 @@ def main(yol):
         try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
         except ValueError: pro_muzik = None
     if tatil: gitsin, neden = V.get("reels", True) is not False, ""
+    elif ig_reels: gitsin, neden = False, "IG'ye ana post olarak Reels gitti"
     else: gitsin, neden = gunun_reelsi_mi(V, kimlik)
-    if not gitsin: sonuc["reels_notu"] = "Reels gönderilmedi: " + neden
+    if not gitsin and not ig_reels: sonuc["reels_notu"] = "Reels gönderilmedi: " + neden
     reel_ad = pro.name if (pro.exists() and pro_muzik and gitsin) else None
     if "instagram" in hedefler and reel_ad and sayfa:
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
@@ -423,7 +461,10 @@ def main(yol):
     if "threads" in hedefler:
         if tt:
             threads_id = None
-            try: sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
+            try:
+                if ig_reels:   # Threads'e de aynı video (yazı kısa: hazırlık "threads" alanını kısa yazar)
+                    sonuc["linkler"]["threads"], threads_id = threads_video(tt, f"{taban_}/{kimlik}/bilet_reel_pro.mp4", V.get("threads") or V["ig"])
+                else: sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
             except Exception as e: sonuc["hatalar"]["threads"] = str(e)
             ttt = "" if tatil else os.environ.get("THREADS_TATIL_TOKEN", "")
             if threads_id and ttt:

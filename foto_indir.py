@@ -1,4 +1,4 @@
-"""Bir gönderinin fotoğraflarını sablon/is/ altına indirir (Reels için): bilet, otel, kapanis, yer0..4.
+"""Bir gönderinin fotoğraflarını sablon/is/ altına indirir (Reels için): bilet, otel, kapanis, yer0..6.
 Önce veri.json'daki linkler denenir; link bayatsa PIXABAY_KEY ile yeniden aranır.
 Kullanım: python foto_indir.py <kimlik>"""
 import json, sys, pathlib
@@ -10,7 +10,7 @@ def main(kimlik):
     f = V.get("foto") or {}
     istek = {"bilet": [f.get("bilet"), f"{V.get('varis', '')} city"], "otel": [f.get("otel"), f"{V.get('varis', '')} hotel"],
              "kapanis": [f.get("kapanis"), f"{V.get('varis', '')} travel"]}
-    for i, y in enumerate((V.get("yerler") or [])[:5]):
+    for i, y in enumerate((V.get("yerler") or [])[:7]):
         istek[f"yer{i}"] = [y.get("foto"), f"{y.get('ad', '')} {V.get('varis', '')}"]
     for ad, (link, sorgu) in istek.items():
         for kaynak in (link, "ara"):
