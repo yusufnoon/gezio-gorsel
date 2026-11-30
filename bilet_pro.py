@@ -316,6 +316,10 @@ def main(kimlik, foto_klasoru=None, anlar=None):
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
     if V.get("tip") == "ozet" or not V.get("fiyat") or not V.get("varis"):
         print("Özet ya da eksik veri: bilet Reels'i üretilmedi"); return
+    # Yusuf 30.11: her fırsata Reels üretme (emek ve kota israfı). Sadece günün Reels'i seçilen (hazırlık "reels_uret": true
+    # yazar ya da Yusuf Ofis'te "Bunun Reels'ini hazırla"/"Günün Reels'i yap" der) postun Reels'i üretilir.
+    if not (V.get("reels_uret") or V.get("reels") is True or (V.get("reels_bilet") or {}).get("tarz") or "--zorla" in sys.argv):
+        print("Günün Reels'i seçilmedi: bilet Reels'i üretilmedi (puan ve kanca Ofis'te öneri olarak durur)"); return
     fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
     gk = fk / "gezi"
     plan = videolari_hazirla(V, gk) if not foto_klasoru else None
