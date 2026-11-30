@@ -574,7 +574,8 @@ def tarih_satiri(V):
         return " · ".join(TL[:4])
     ilk = str(V.get("ucus", "")).split("\n")[0].split("·")[0].split(",")[0].strip()
     if not ilk and TL: ilk = TL[0]
-    d = str(V.get("donus", "")).split("·")[0].strip()
+    # tek yön biletin önerilen dönüşü ilk ekranda yazılmaz (TEK YÖN hapıyla çelişmesin); ikinci ekrandaki UÇUŞ kutusunda var
+    d = str(V.get("donus", "")).split("·")[0].strip() if "dönüş" in str(V.get("yon", "")).lower() else ""
     return ilk + (f"  ·  dönüş {d}" if d else "")
 
 def bilet_sahnesi_b(V, fotolar, klasor):
