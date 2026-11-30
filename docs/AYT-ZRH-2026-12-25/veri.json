@@ -1,0 +1,106 @@
+{
+ "kimlik": "AYT-ZRH-2026-12-25",
+ "ulke": "İSVİÇRE",
+ "bayrak": "ch",
+ "kalkis": "Antalya",
+ "varis": "Zürih",
+ "varisDa": "Zürih'te",
+ "varisYa": "Zürih'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "1.505",
+ "normal": "2.800",
+ "sky": "1.505",
+ "avia": "1.547",
+ "ucus": "25 Aralık · 07:45, direkt\nAntalya Havalimanı → Zürih",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "25 Ara",
+   "fiyat": "1.505"
+  },
+  {
+   "tarih": "18 Ara",
+   "fiyat": "1.547"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (40x30x15 cm)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ŞEHİR MERKEZİ · ESKİ ŞEHİR",
+  "tarihler": "25–26 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "8.261",
+  "liste": [
+   {
+    "ad": "Hotel Neufeld",
+    "puan": "8,1",
+    "fiyat": "8.261",
+    "eski": "9.230",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Wiedikon"
+   },
+   {
+    "ad": "Motel One Zürich",
+    "puan": "8,4",
+    "fiyat": "10.141",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 700 m"
+   },
+   {
+    "ad": "Hotel Alexander Zurich Old Town",
+    "puan": "8,4",
+    "fiyat": "12.539",
+    "eski": "17.731",
+    "kampanya": "Black Friday",
+    "not": "Kahvaltı dahil · iade edilmez · Eski Şehir"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Grossmünster",
+   "not": "İkiz kulelerden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gfffa681463a53426f73747834e62da59a44befc06d21cf38f76fc9ef049eb716006af2f5082ad55625753ab56f09a7c9ec9dcb1915a59f4c21e7a7477915f09c_1280.jpg"
+  },
+  {
+   "ad": "Niederdorf",
+   "not": "Taş sokaklarda\nNoel ışıkları",
+   "foto": "https://pixabay.com/get/g49fb52519152169100961790a470ac689631c5c9ff0658651247853f913b5add12949ad3c21e1e8f4bb7049201c0000548e71d230f32dda1024a9b37075c4edc_1280.jpg"
+  },
+  {
+   "ad": "Zürih Gölü",
+   "not": "Göl kıyısında\nkış yürüyüşü",
+   "foto": "https://pixabay.com/get/g7f7e3d92d8eadfcd28455da2430960036d7a82ecde3355a58b6830d7c1d0fc504ae090bf53119db81d11c47563868a3aa910363abd5a950f9bb7807b59e1df6b_1280.jpg"
+  },
+  {
+   "ad": "Lindenhof",
+   "not": "Eski şehre\nen güzel bakış",
+   "foto": "https://pixabay.com/get/g167eb1490c971cd2b1d46342b90898b5862c2c06b2238438c7c27d2e6b046e64905477a9668d687f26ecdc43f8bcefbd1c27c3e5191b8405a528575c512e7447_1280.jpg"
+  },
+  {
+   "ad": "Bahnhofstrasse",
+   "not": "Aralık'ta\nışıl ışıl cadde",
+   "foto": "https://pixabay.com/get/gff0301bc22a3b6cf52039ef5af7795874c635076b4de8b8a5050a76beb4f8f212c2d07abb9b4e577998605f9a3abda34b81a755a77dfd82de1f7a3d661b754eb_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g8e7f2b2e56d97f36f5540052c4865b089e8cb81314f16b5a08ea88166d7e99416940b108b0e3fc5a2943fe3979c1cca1d117b874bbe3cd143cfc070b38292ce5_1280.jpg",
+  "otel": "https://pixabay.com/get/g5ecc0e78186f46148da481df73bb540d92e46e4b5a4ee5253270d40bfadcede05c54a93a6786faed419ff9acdd89e726765823498e55ac9652d56e90f3018ace_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g88ac10f612256ffc121a98ec7fc155df62b131d4cefc524bd56617e05a10b83e88f663fe883006fb0df94af1fea08d3be5abdd41c239dccf03a7c86d27767d86_1280.jpg"
+ },
+ "reels_bilet": {
+  "kanca": "Zürih'te Noel ağacı şarkı söyler.",
+  "kanca_alt": "Peki nasıl? Cevap sonda.",
+  "yerler": [
+   "Niederdorf'un taş sokakları",
+   "Bahnhofstrasse ışıl ışıl",
+   "Grossmünster'in ikiz kuleleri"
+  ],
+  "puan": 7,
+  "neden": "Noel'de İsviçre ve şarkı söyleyen ağaç merak uyandırır; rota 4. grup, indirim güçlü."
+ }
+}
