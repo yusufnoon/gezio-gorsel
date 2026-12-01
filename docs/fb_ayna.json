@@ -7,6 +7,20 @@
   "18099915596143946": {
    "ig": "https://www.instagram.com/reel/DgaKeOFONaY/",
    "neden": "paylas.py Facebook'a doğrudan gönderdi"
+  },
+  "18117114659618390": {
+   "hesap": "geziobilet",
+   "tarih": "2026-11-30T18:15",
+   "ig": "https://www.instagram.com/reel/DgYBj6ABrDR/",
+   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
+   "hedefler": [
+    "Gezio Bilet",
+    "Gezio Tatil"
+   ],
+   "fb": {
+    "Gezio Bilet": "https://www.facebook.com/reel/1458625475808084/",
+    "Gezio Tatil": "https://www.facebook.com/reel/1148314594268296/"
+   }
   }
  },
  "atlanan": {
@@ -34,20 +48,6 @@
   }
  },
  "hatali": {
-  "18117114659618390": {
-   "hesap": "geziobilet",
-   "tarih": "2026-11-30T18:15",
-   "ig": "https://www.instagram.com/reel/DgYBj6ABrDR/",
-   "baslik": "Bunu birlikte gideceğin kişiye gönder.",
-   "hedefler": [
-    "Gezio Bilet",
-    "Gezio Tatil"
-   ],
-   "fb": {
-    "Gezio Bilet": "HATA: yükleme 422: {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Blocked by fwdproxy destination filter\"}}",
-    "Gezio Tatil": "HATA: yükleme 422: {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Blocked by fwdproxy destination filter\"}}"
-   }
-  },
   "18095666813700397": {
    "hesap": "geziobilet",
    "tarih": "2026-11-30T15:40",
