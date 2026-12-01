@@ -527,7 +527,8 @@ def ses_cizik():
 def ses_oturma():
     n = int(SR * 0.35); t = np.arange(n) / SR
     x = 0.55 * np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.08) + 0.25 * np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05)
-    return x + ses_tik(5)[:n] if n >= len(ses_tik(5)) else x
+    tk = ses_tik(5); x[:len(tk)] += tk
+    return x
 def ses_perde(tohum=3):
     n = int(SR * 0.34); x = _alcak(_gurultu(n, tohum), 0.25); t = np.linspace(0, 1, n)
     x = x * np.sin(np.pi * t) ** 0.8 * 0.5
