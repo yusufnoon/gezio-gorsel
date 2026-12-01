@@ -1,0 +1,126 @@
+"""Özel Reels, cam marka dili (Yusuf 01.12: "hooklu, birbirine atacak tarzda, amatör durmasın").
+ozel.json "duzen": "cam" olunca ozel_reels.py sahneleri buradan alır.
+Sahne türleri (ozel.json "sahneler" listesi, sırayla):
+  {"tip": "kanca", "video": i, "ust": "KAYDET · 2027 TAKVİMİ", "satirlar": ["Patronuna", "şimdiden söyle:"], "vurgu": "20–21 Mayıs.", "hap": "KURBAN + 2 GÜN İZİN = 9 GÜN"}
+      ilk karede yazı hazır (0. sn), vurgu 0,35 sn'de gelir.
+  {"tip": "takvim", "video": i, "baslik": "MAYIS 2027", "gunler": [{"no": 15, "gun": "CMT", "tur": "arife|bayram|izin|hafta"}],
+   "alt": "2 gün izin = 9 gün tatil.", "alt2": "Uzakdoğu için tam süre."}   günler sırayla yanar.
+  {"tip": "kart", "video": i, "sira": "01 / 03", "ad": "Hong Kong", "satir": "İstanbul ⇄ Hong Kong · 15–21 Mayıs",
+   "fiyat": "33.568", "fiyat_not": "TL'den · gidiş-dönüş", "haplar": [["1 AKTARMA", "cerceve"], ["VİZESİZ", "yesil"]]}
+  {"tip": "kapanis", "video": i, "buyuk": "Kaydet.", "satir": "Tatil arkadaşına at, izinleri birlikte alın.", "not": "Fiyatlar 1 Aralık itibarıyla…"}
+Her sahnede isteğe bağlı "sure" (sn) ve "karart" (0–255)."""
+from PIL import Image, ImageDraw
+import karusel_reels as K
+from cam_bilet import f, olc, yaz, cam_kart, BEYAZ, ALTIN, YESIL
+from gezi_yazili import Yaz, blok, baslik_f, metin_f, etiket_f, etiket
+from reels import W, H
+
+TURUNCU = (254, 140, 1)
+SOLUK = (226, 230, 238)
+
+def kes(ciz):
+    """Tam ekran saydam katmana çiz → kırp → (img, x, y)."""
+    k = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ciz(k); bb = k.getbbox()
+    return (k.crop(bb), bb[0], bb[1]) if bb else (None, 0, 0)
+
+def oge(ciz, t0, sure=0.5, kayma=14):
+    img, x, y = kes(ciz)
+    return Yaz(img, x, y, t0, sure=sure, kayma=kayma) if img else None
+
+def ortala(img, y, t0, sure=0.5, kayma=14):
+    return Yaz(img, (W - img.width) // 2, y, t0, sure=sure, kayma=kayma)
+
+def hap_img(metin, tur, boy=30):
+    if tur == "yesil": return K.hap(metin, "N", boy, YESIL, px=18, py=7)
+    if tur == "altin": return K.hap(metin, "N", boy, ALTIN + (255,), renk=(20, 20, 30), px=18, py=7)
+    return K.hap(metin, "N", boy, (255, 255, 255, 28), px=18, py=7, cerceve=(255, 255, 255, 235))
+
+# ---------------- sahneler ----------------
+def kanca(s):
+    og = []
+    if s.get("ust"): og.append(ortala(etiket(s["ust"], ALTIN, 32), 430, -1, 0.3))
+    y = 520
+    for j, sat in enumerate(s.get("satirlar", [])):
+        b = blok(sat, baslik_f(96), hiza="orta", gen=W - 160, satir_ara=1.05)
+        og.append(ortala(b, y, -1 + 0.0 * j, 0.3)); y += b.height - 34      # 0. sn'de hazır
+    fn = f("k7", 230)
+    og.append(oge(lambda k: yaz(k, (W / 2, y + 10), s["vurgu"], fn, hiza="orta"), 0.35, 0.45, 26))
+    y += 290
+    if s.get("hap"):
+        h = hap_img(s["hap"], "altin", 34)
+        og.append(ortala(h, y + 20, 1.1, 0.45, 10))
+    return [o for o in og if o]
+
+RENK = {"arife": (255, 255, 255, 40), "bayram": ALTIN + (255,), "izin": TURUNCU + (255,), "hafta": (255, 255, 255, 70)}
+ETIKET = {"arife": "ARİFE", "bayram": "BAYRAM", "izin": "İZİN", "hafta": "H.SONU"}
+
+def takvim(s):
+    G = s["gunler"]; n = len(G)
+    x0, y0, w, h = 70, 560, 940, 470
+    og = [oge(lambda k: cam_kart(k, x0, y0, w, h), -1, 0.3)]
+    og.append(oge(lambda k: yaz(k, (W / 2, y0 + 44), s.get("baslik", ""), f("k6", 44), ALTIN, ar=6, hiza="orta"), 0.1, 0.4, 6))
+    hucre, ara = 92, 8; gx = (W - (n * hucre + (n - 1) * ara)) // 2; gy = y0 + 140
+    for i, g in enumerate(G):
+        x = gx + i * (hucre + ara); tur = g.get("tur", "hafta")
+        def ciz(k, x=x, g=g, tur=tur):
+            d = ImageDraw.Draw(k)
+            dolu = tur in ("bayram", "izin")
+            d.rounded_rectangle((x, gy, x + hucre, gy + 200), 22, fill=RENK[tur] if dolu else (255, 255, 255, 24),
+                                outline=(255, 255, 255, 230) if not dolu else None, width=2)
+            yr = (20, 20, 30) if tur == "bayram" else BEYAZ
+            yaz(k, (x + hucre / 2, gy + 16), g["gun"], f("k6", 27), yr, ar=2, hiza="orta", golge=False)
+            yaz(k, (x + hucre / 2, gy + 56), str(g["no"]), f("k7", 74), yr, hiza="orta", golge=not dolu)
+            yaz(k, (x + hucre / 2, gy + 152), ETIKET[tur], f("k6", 21 if tur != "bayram" else 19), yr, ar=1, hiza="orta", golge=False)
+        og.append(oge(ciz, 0.35 + i * 0.17, 0.35, 18))
+    t_son = 0.35 + n * 0.17
+    # 9 gün çizgisi
+    def kol(k):
+        d = ImageDraw.Draw(k); yy = gy + 240
+        d.line([(gx + 10, yy), (gx + n * hucre + (n - 1) * ara - 10, yy)], fill=(255, 255, 255, 200), width=3)
+        for xx in (gx + 10, gx + n * hucre + (n - 1) * ara - 10): d.ellipse((xx - 7, yy - 7, xx + 7, yy + 7), fill=BEYAZ + (255,))
+        yaz(k, (W / 2, yy + 22), f"{n} GÜN", f("k7", 40), BEYAZ, ar=4, hiza="orta")
+    og.append(oge(kol, t_son + 0.05, 0.4, 0))
+    if s.get("alt"):
+        b = blok(s["alt"], baslik_f(80), hiza="orta", gen=W - 140); og.append(ortala(b, y0 + h + 60, t_son + 0.4, 0.5, 12))
+        if s.get("alt2"):
+            og.append(ortala(blok(s["alt2"], metin_f(44), SOLUK, hiza="orta", gen=W - 180), y0 + h + 60 + b.height - 10, t_son + 0.9, 0.5, 10))
+    return [o for o in og if o]
+
+def kart(s):
+    x0, y0, w, h = 70, 860, 860, 600
+    og = [oge(lambda k: cam_kart(k, x0, y0, w, h, kesikler=(330,)), -1, 0.25, 0)]
+    px = x0 + 56
+    og.append(oge(lambda k: yaz(k, (px, y0 + 44), s.get("sira", ""), f("k6", 34), ALTIN, ar=5), 0.0, 0.3, 6))
+    ad = K.buyuk(s["ad"]) if hasattr(K, "buyuk") else s["ad"].upper()
+    fn_ad = f("k7", 128)
+    while olc(ImageDraw.Draw(Image.new("L", (1, 1))), ad, fn_ad, 2) > w - 112 and fn_ad.size > 70: fn_ad = f("k7", fn_ad.size - 6)
+    og.append(oge(lambda k: yaz(k, (px, y0 + 90), ad, fn_ad, BEYAZ, ar=2), 0.08, 0.4, 16))
+    og.append(oge(lambda k: yaz(k, (px, y0 + 250), s.get("satir", ""), f("b6", 36), SOLUK), 0.3, 0.4, 8))
+    def fiyat(k):
+        g = yaz(k, (px, y0 + 360), s["fiyat"], f("k7", 120), BEYAZ)
+        yaz(k, (px + g + 18, y0 + 428), s.get("fiyat_not", "TL'den"), f("b6", 34), ALTIN)
+    og.append(oge(fiyat, 0.5, 0.45, 18))
+    x = px
+    for j, (m, tur) in enumerate(s.get("haplar", [])):
+        hp = hap_img(m, tur, 28); og.append(Yaz(hp, x, y0 + 505, 0.85 + 0.12 * j, sure=0.35, kayma=8)); x += hp.width + 14
+    return [o for o in og if o]
+
+def kapanis(s):
+    og = []
+    lg = K.logo("bilet", 300); og.append(ortala(lg, 470, 0.0, 0.4, 0))
+    og.append(ortala(blok(s.get("buyuk", "Kaydet."), baslik_f(120), hiza="orta", gen=W - 140), 640, 0.15, 0.45, 12))
+    og.append(ortala(blok(s.get("satir", ""), metin_f(50), ALTIN, hiza="orta", gen=W - 200), 820, 0.5, 0.45, 10))
+    og.append(ortala(blok("Ucuz bilet çıkınca ilk biz paylaşırız: takip et.", metin_f(40), BEYAZ, hiza="orta", gen=W - 200), 1010, 0.9, 0.45, 8))
+    og.append(ortala(blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1150, 1.1, 0.4, 6))
+    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1290, 1.3, 0.4, 4))
+    return og
+
+TIP = {"kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170)}
+
+def sahneler(S, gk, Sahne):
+    out = []
+    for s in S["sahneler"]:
+        fn, sure, kar = TIP[s["tip"]]
+        v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
+        out.append(Sahne(s.get("sure", sure), v, fn(s), karart=s.get("karart", kar), z=(1.0, 1.07)))
+    return out

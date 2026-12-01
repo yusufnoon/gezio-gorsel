@@ -61,6 +61,9 @@ def ortada(img, y, t0, sure=1.0, kayma=10):
     return Yaz(img, (W - img.width) // 2, y, t0, sure=sure, kayma=kayma)
 
 def sahneler(S, gk):
+    if S.get("duzen") == "cam":
+        import ozel_cam
+        return ozel_cam.sahneler(S, gk, Sahne)
     tur = S["tur"]; V = lambda i: gk / f"v_{S['videolar'][i]}.mp4"
     out = []
     if tur == "tahmin":
@@ -165,7 +168,7 @@ def main(kimlik, anlar=None):
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hatası")
     m = S.get("muzik"); parca = None
-    for kl in ("sablon/muzik_sakin", "sablon/muzik"):
+    for kl in ("sablon/muzik_sakin", "sablon/muzik", *sorted(str(p.relative_to(KOK)) for p in (KOK / "sablon/muzik_bolge").glob("*"))):
         if m and (KOK / kl / m).exists(): parca = KOK / kl / m; break
     if not parca: raise SystemExit(f"müzik bulunamadı: {m}")
     giris = 1.5 if S["tur"] == "tahmin" else 0.4
