@@ -170,13 +170,16 @@ def golgele(arka, x, y, w, h):
     cx, cy = x + w / 2, y + h / 2
     dx = np.maximum(0, np.abs(xx - cx) - w / 2 + 60) / 260; dy = np.maximum(0, np.abs(yy - cy) - h / 2 + 60) / 260
     maske = np.clip(1 - np.sqrt(dx ** 2 + dy ** 2), 0, 1); maske = maske * maske * (3 - 2 * maske)   # kartın arkası 1, dışa doğru söner
+    alt = np.clip((yy - (y + 470)) / 160, 0, 1); alt = alt * alt * (3 - 2 * alt) * maske   # yazıların yoğun olduğu alt yarı
     def f_(p):
         img = arka(p)
-        isik = sum(img.crop((x, y, x + w, y + h)).resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
-        a = max(0.0, min(0.45, (isik - 0.28) * 0.9))
-        if a < 0.02: return img
-        arr = np.asarray(img, dtype="float32") * (1 - a * maske)[..., None]
-        return Image.fromarray(arr.astype("uint8"), "RGB")
+        k = img.crop((x, y, x + w, y + h)).resize((24, 40)).convert("L")
+        isik = sum(k.getdata()) / (24 * 40 * 255)
+        parlak = sorted(k.crop((0, 18, 24, 40)).getdata())[-60] / 255          # alt yarıdaki parlak lekeler (beyaz tekne, kar)
+        a = max(0.18, min(0.42, 0.22 + (isik - 0.35) * 0.8))
+        a2 = max(0.0, min(0.22, (parlak - 0.55) * 0.6))
+        arr = np.asarray(img, dtype="float32") * (1 - a * maske - a2 * alt)[..., None]
+        return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
     return f_
 
 def rozet_etiket(V):
