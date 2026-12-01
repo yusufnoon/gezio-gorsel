@@ -44,8 +44,8 @@
     "Gezio Tatil"
    ],
    "fb": {
-    "Gezio Bilet": "HATA: HTTP Error 422: -",
-    "Gezio Tatil": "HATA: HTTP Error 422: -"
+    "Gezio Bilet": "HATA: yükleme 422: {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Blocked by fwdproxy destination filter\"}}",
+    "Gezio Tatil": "HATA: yükleme 422: {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Blocked by fwdproxy destination filter\"}}"
    }
   },
   "18095666813700397": {
