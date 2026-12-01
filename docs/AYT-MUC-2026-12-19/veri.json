@@ -1,0 +1,105 @@
+{
+ "kimlik": "AYT-MUC-2026-12-19",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Münih",
+ "varisDa": "Münih'te",
+ "varisYa": "Münih'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Freebird Airlines",
+ "fiyat": "2.004",
+ "normal": "3.300",
+ "sky": "2.004",
+ "avia": "2.086",
+ "ucus": "19 Aralık · 10:00, direkt\nAntalya Havalimanı → Münih",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "20 kg bagaj + kişisel eşya\ndahil",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ŞEHİR MERKEZİ",
+  "tarihler": "19–20 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "7.915",
+  "liste": [
+   {
+    "ad": "Hotel Der Tannenbaum",
+    "puan": "8,1",
+    "fiyat": "7.915",
+    "eski": "9.894",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Superior Hotel Präsident",
+    "puan": "8,2",
+    "fiyat": "10.161",
+    "eski": "11.290",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "relexa hotel München",
+    "puan": "8,6",
+    "fiyat": "10.665",
+    "eski": "16.466",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Bob W Munich City Centre",
+    "puan": "8,1",
+    "fiyat": "10.868",
+    "eski": "16.780",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · şehir merkezi"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Marienplatz",
+   "not": "Noel pazarı ve\nRathaus kulesi",
+   "foto": "Marienplatz Munich aerial view"
+  },
+  {
+   "ad": "Frauenkirche",
+   "not": "İkiz kubbeli\nşehir simgesi",
+   "foto": "Frauenkirche Munich skyline panorama"
+  },
+  {
+   "ad": "Olympiapark",
+   "not": "Kuleden Alpler'e\nuzanan manzara",
+   "foto": "Olympiapark Munich aerial view"
+  },
+  {
+   "ad": "Nymphenburg Sarayı",
+   "not": "Kışın karlı\nbarok bahçeler",
+   "foto": "Nymphenburg Palace Munich aerial view"
+  },
+  {
+   "ad": "Englischer Garten",
+   "not": "Şehrin içinde\ndev park",
+   "foto": "English Garden Munich aerial view"
+  },
+  {
+   "ad": "Viktualienmarkt",
+   "not": "Yerel lezzetler\nve sıcak şarap",
+   "foto": "Viktualienmarkt Munich aerial view"
+  },
+  {
+   "ad": "Residenz",
+   "not": "Bavyera krallarının\nsarayı",
+   "foto": "Munich Residenz palace aerial view"
+  }
+ ],
+ "foto": {
+  "bilet": "Munich Frauenkirche Marienplatz",
+  "otel": "Munich city skyline aerial",
+  "kapanis": "Munich night"
+ },
+ "reels_video": 361362
+}
