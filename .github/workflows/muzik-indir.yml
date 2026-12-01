@@ -22,7 +22,7 @@ jobs:
           KLASOR: ${{ github.event.inputs.klasor || 'sablon/muzik' }}
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          case "$KLASOR" in sablon/muzik|sablon/muzik_sakin) ;; *) echo "geçersiz klasör"; exit 1;; esac
+          case "$KLASOR" in sablon/muzik|sablon/muzik_sakin|sablon/muzik_bolge/asya|sablon/muzik_bolge/kuzey|sablon/muzik_bolge/orta_avrupa|sablon/muzik_bolge/akdeniz|sablon/muzik_bolge/orta_dogu|sablon/muzik_bolge/tropik) ;; *) echo "geçersiz klasör"; exit 1;; esac
           mkdir -p "$KLASOR" /tmp/ham
           printf '%s\n' "$LISTE" | tr ';' '\n' | while read -r ad url; do
             [ -z "$ad" ] && continue
