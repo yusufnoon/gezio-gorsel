@@ -109,6 +109,28 @@ def facebook(sayfa, resimler, metin):
     g = istek(f"{G}/{pid}/feed", veri)
     return f"https://www.facebook.com/{g['id']}"
 
+def facebook_reel(sayfa, video_url, metin):
+    """Facebook sayfasına Reels (Yusuf 01.12: fırsat videosu Instagram, Facebook ve Threads'in hepsinde).
+    Akış: video_reels start → rupload'a file_url ile yükleme → finish (PUBLISHED). Döner: reel linki."""
+    tok, pid = sayfa["access_token"], sayfa["id"]
+    bas = istek(f"{G}/{pid}/video_reels", {"upload_phase": "start", "access_token": tok})
+    vid = bas["video_id"]
+    req = urllib.request.Request(bas.get("upload_url") or f"https://rupload.facebook.com/video-upload/v23.0/{vid}", method="POST",
+                                 headers={"Authorization": f"OAuth {tok}", "file_url": video_url})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r: json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"FB reel yükleme {e.code} {e.read().decode(errors='replace')[:400]}") from None
+    istek(f"{G}/{pid}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                      "description": metin, "access_token": tok})
+    for _ in range(40):   # yayına çıkana kadar bekle (hata varsa bildir)
+        time.sleep(6)
+        d = istek(f"{G}/{vid}?" + urllib.parse.urlencode({"fields": "status", "access_token": tok})).get("status", {})
+        vs = d.get("video_status")
+        if vs == "ready" or (d.get("publishing_phase") or {}).get("status") == "complete": break
+        if vs == "error" or (d.get("processing_phase") or {}).get("status") == "error": raise RuntimeError(f"FB reel işlenemedi: {d}")
+    return f"https://www.facebook.com/reel/{vid}"
+
 def threads(token, resimler, metin):
     cocuklar = []
     for u in resimler:
@@ -167,11 +189,11 @@ def facebook_tatil(meta, kimlik, resimler):
     gorsel = [resimler[0], resimler[min(tm[1], len(resimler) - 1)]]
     return facebook(sayfa_t, gorsel, fb_tatil_metni(tm[0]))
 
-def threads_alinti(token, alinan_id, metin, resim_url):
-    """@geziotatil hesabından, @geziobilet'in Threads gönderisini alıntılayan tek görselli gönderi."""
-    c = istek(f"{T}/me/threads", {"media_type": "IMAGE", "image_url": resim_url, "text": metin,
-                                  "quote_post_id": alinan_id, "access_token": token})
-    bekle_hazir(f"{T}/{c['id']}", token, alan="status")
+def threads_alinti(token, alinan_id, metin, resim_url, video_url=None):
+    """@geziotatil hesabından, @geziobilet'in Threads gönderisini alıntılayan gönderi (görselli; Reels varsa videolu)."""
+    veri = {"media_type": "VIDEO", "video_url": video_url} if video_url else {"media_type": "IMAGE", "image_url": resim_url}
+    c = istek(f"{T}/me/threads", {**veri, "text": metin, "quote_post_id": alinan_id, "access_token": token})
+    bekle_hazir(f"{T}/{c['id']}", token, alan="status", deneme=60 if video_url else 30)
     y = istek(f"{T}/me/threads_publish", {"creation_id": c["id"], "access_token": token})
     return istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
 
@@ -449,13 +471,24 @@ def main(yol):
             sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak, kp)
             if not tatil: sonuc["reels_notu"] = "Günün Reels'i: " + neden
         except Exception as e: sonuc["hatalar"]["reels"] = str(e)
+    video_url = f"{taban_}/{kimlik}/bilet_reel_pro.mp4" if ig_reels else None
     if "facebook" in hedefler:
-        try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
-        except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
+        # Yusuf 01.12: Facebook'a da aynı Reels gider; olmazsa eski usul karusel (post kaybolmaz)
+        if video_url and sayfa:
+            try: sonuc["linkler"]["facebook"] = facebook_reel(sayfa, video_url, V.get("fb") or V["ig"]); sonuc["fb_bicim"] = "reels"
+            except Exception as e: sonuc["hatalar"]["facebook_reel"] = str(e); print("FB Reels olmadı, karusel atılıyor:", e)
+        if not sonuc["linkler"].get("facebook"):
+            try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
+            except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
         if not tatil and meta and sonuc["linkler"].get("facebook"):
             # @geziotatil'de yapılan Gezio Tatil Facebook'ta da olsun (Yusuf 29.11). Hata ana paylaşımı etkilemez.
             try:
-                l = facebook_tatil(meta, kimlik, resimler)
+                l = None
+                tm_ = tatil_metni(kimlik) if video_url else None
+                if tm_:   # Reels varsa Gezio Tatil sayfasına da aynı video, tatil metniyle
+                    try: l = facebook_reel(sayfa_bilgisi(meta, "Gezio Tatil", kesin=True), video_url, fb_tatil_metni(tm_[0]))
+                    except Exception as e: print("Gezio Tatil FB Reels olmadı, görselli post:", e)
+                l = l or facebook_tatil(meta, kimlik, resimler)
                 if l: sonuc["linkler"]["facebook_tatil"] = l
                 else: sonuc["hatalar"]["facebook_tatil"] = "gezilecek yerler yok, atılmadı"
             except Exception as e: sonuc["hatalar"]["facebook_tatil"] = str(e)
@@ -473,7 +506,7 @@ def main(yol):
                 try:
                     tm = tatil_metni(kimlik)  # (metin, gezilecek yerler slaytının sırası)
                     if tm:
-                        sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, threads_id, tm[0], resimler[min(tm[1], len(resimler) - 1)])
+                        sonuc["linkler"]["threads_tatil"] = threads_alinti(ttt, threads_id, tm[0], resimler[min(tm[1], len(resimler) - 1)], video_url)
                     else:
                         sonuc["hatalar"]["threads_tatil"] = "gezilecek yerler yok, alıntı atılmadı"
                 except Exception as e: sonuc["hatalar"]["threads_tatil"] = str(e)
