@@ -1,0 +1,107 @@
+{
+ "kimlik": "IST-KUL-2027-02-10",
+ "ulke": "MALEZYA",
+ "bayrak": "my",
+ "kalkis": "İstanbul",
+ "varis": "Kuala Lumpur",
+ "varisDa": "Kuala Lumpur'da",
+ "varisYa": "Kuala Lumpur'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "AirAsia X",
+ "fiyat": "11.149",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Şubat ayının en uygun fiyatlarından",
+ "sky": "11.559",
+ "avia": "11.149",
+ "ucus": "10 Şubat · 17:20, direkt\nSabiha Gökçen → Kuala Lumpur",
+ "donus": "17 Şubat · 11.016 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel çanta\nValiz ücretli",
+ "vize": "Vize gerekmez\n(90 güne kadar)",
+ "otel": {
+  "bolge": "BUKIT BINTANG · ŞEHRİN KALBİ",
+  "tarihler": "11–12 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "684",
+  "liste": [
+   {
+    "ad": "OA The Factory at Bukit Bintang",
+    "puan": "8,0",
+    "fiyat": "684",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · 3 kişilik ekonomik oda"
+   },
+   {
+    "ad": "Travelogue Guest House",
+    "puan": "8,7",
+    "fiyat": "1.219",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · ortak banyolu oda"
+   },
+   {
+    "ad": "Axon Residence Executive Apartment KL",
+    "puan": "8,9",
+    "fiyat": "1.841",
+    "eski": "3.681",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal · şehir manzaralı"
+   },
+   {
+    "ad": "Capri by Fraser, Bukit Bintang",
+    "puan": "8,9",
+    "fiyat": "5.773",
+    "eski": "",
+    "kampanya": "",
+    "not": "Deluxe iki yataklı stüdyo"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Petronas İkiz Kuleleri",
+   "not": "Gece ışıklarıyla\nbüyüleyici",
+   "foto": "https://pixabay.com/get/g08c220989932145f00283572305aa9d3844eb8bf0dd77c1c2ad968170c71e6f8a2167f55b8c0a02131f7dbd2304299ac85cf2827c1369f2f2ccbef4883b591e8_1280.jpg"
+  },
+  {
+   "ad": "Batu Mağaraları",
+   "not": "272 renkli basamak\nve dev heykel",
+   "foto": "https://pixabay.com/get/g2dbf71509ce86ea360e5f2fdfda257491cd4657518a5e8c9c0fdfaea2890db0666d3c65383a65cf7c97d2057c5a8863a96f010d670b0f2a22a0297f2858f1d86_1280.jpg"
+  },
+  {
+   "ad": "Menara KL Kulesi",
+   "not": "Şehre 360°\ntepeden bak",
+   "foto": "https://pixabay.com/get/g3cf19041dbea0646e0e74376d7f1099285c546d545ff39c6998b0678a7ad8d842cdb0ce96c7b13f95cf6b66b6faa28e5053dd4fd2b181306b34d7f9909c255ce_1280.jpg"
+  },
+  {
+   "ad": "Merdeka Meydanı",
+   "not": "Tarihi binalar,\nbayrak direği",
+   "foto": "https://pixabay.com/get/g0fca7b429ee2f6aca07af62a643e4b49d5faf5a5c7112dd60f81d74bfa1e3b10ca36c2bf0940c8d246b1c4e15455cad7a91ae6ff3b8d1d898c222628e582d036_1280.jpg"
+  },
+  {
+   "ad": "Putra Camii, Putrajaya",
+   "not": "Göl kıyısında\npembe kubbe",
+   "foto": "https://pixabay.com/get/gfc02d8d4d9f453a6b0381a66eaf3334963ded50c7fdf8783723563441b4e0d714a4d9e9b6433d40aff57c296604a8cdf745b1a9981f6928d490ee608199d2b9b_1280.jpg"
+  },
+  {
+   "ad": "Jalan Alor",
+   "not": "Gece sokak\nlezzetleri",
+   "foto": "https://pixabay.com/get/gd4342cd5552602b5c6d435d15b52e9c34710fa7b82231d9ffb14bd485649954dbf2e9e6e7b02e0902603d6c3c0c62e99dff48f504505392a996463abae9e4d5b_1280.jpg"
+  },
+  {
+   "ad": "KLCC Parkı",
+   "not": "Kulelerin dibinde\nyeşil mola",
+   "foto": "https://pixabay.com/get/g70495f7c94f5f24c4fc937733503cbbda3b77361d39ce133d422679e393d9ce55b60578aea18bb5538240535f48b00de57a632781762d75398b72ec78d00b8c6_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g0bf359b3c8dba817dbd5de882860cc31a8aca5d3b6a540fa7443531fdbe7a85099ed359fed43bad7c56dc4e76ee5a1bf0225d0d936b74ad5e7bd8cdd3e5e7e18_1280.jpg",
+  "otel": "https://pixabay.com/get/g2fa9ab08aebaae3d51a4dbcbdf7cd93843baadb333705b9aca2d7401a469194e28dd0b7dada83cf8d58201288a76661a1b753ac884cbb09c7d9fe8be1587d411_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gb7a155a73a5c66c80dd8be8072eecec0dd553195daf8d131d19a946a314ed862d673af0114f2f9c7a971c22704a0f5c18a2e36206d9499846c851bc3e5e7de3a_1280.jpg"
+ },
+ "reels_video": 114731
+}
