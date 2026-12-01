@@ -525,7 +525,7 @@ def bilet_sahnesi(V, fotolar, klasor, kutulu=True):
         arka = lambda p: kenburns(bf, p, W, H, 1.0, 1.07)
     shade = dikey_golge([(0, .55), (.11, 0), (.22, .12), (.36, .78), (.52, .94), (1, 1)])
     og = ust_bar("bilet", None, None)
-    kick = hap(V.get("etiket") or "Fiyat düştü!", "N", 34, TURUNCU, px=28, py=10)
+    kick = hap(buyuk(str(V.get("rozet") or "FIRSAT")), "N", 34, TURUNCU, px=28, py=10)
     lgh = logo("bilet").height - 40
     og.append(OgePop(kick, W - SOL - kick.width, 150 + (lgh - kick.height) // 2, 0.5, 0.55))
     fs, ns = say(V.get("fiyat")), say(V.get("normal"))
@@ -609,7 +609,7 @@ def bilet_sahnesi_b(V, fotolar, klasor):
     vk = video_arka(V, klasor, sure_ + 1.0)
     arka = (lambda p, vk=vk: Image.open(vk[min(len(vk) - 1, int(p * sure_ * FPS))]).convert("RGB")) if vk else (lambda p: kenburns(bf, p, W, H, 1.0, 1.07))
     og = ust_bar("bilet", None, None)
-    kick = hap(V.get("etiket") or "Fiyat düştü!", "N", 34, TURUNCU, px=28, py=10)
+    kick = hap(buyuk(str(V.get("rozet") or "FIRSAT")), "N", 34, TURUNCU, px=28, py=10)
     lgh = logo("bilet").height - 40
     og.append(OgePop(kick, W - SOL - kick.width, 150 + (lgh - kick.height) // 2, 0.5, 0.55))
     fs, ns = say(V.get("fiyat")), say(V.get("normal"))
@@ -950,6 +950,7 @@ def kareler(S, efekt):
 def main(kimlik, foto_klasoru=None, anlar=None, efekt_zorla=None):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
+    V["normal"] = ""   # Yusuf 01.12 18:52: eski fiyat ve indirim yüzdesi hiçbir yerde yok (rozet + etiket)
     if V.get("tip") in ("ozet", "kampanya") or not V.get("fiyat") or not V.get("varis"):
         print("Özet/kampanya ya da eksik veri: karusel Reels'i üretilmedi"); return
     fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"

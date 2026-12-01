@@ -162,11 +162,31 @@ def video_ya_da_foto(V, fotolar, klasor, sure, ad="bilet"):
     return lambda p: K.kenburns(bf, p, W, H, 1.0, 1.07)
 
 # ---------------- 1) ilk ekran: cam bilet ----------------
+def buzlu(arka, x, y, w, h, r=46):
+    """Yusuf 01.12: açık (beyazımsı) videoda kart yazıları okunmuyordu → kartın arkası bulanıklaşır ve
+    arka planın parlaklığına göre koyulaşır (açık görüntüde daha koyu). Gerçek buzlu cam görünümü."""
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255)
+    lacivert = Image.new("RGB", (w, h), (4, 12, 30))
+    def f_(p):
+        img = arka(p).copy(); b = img.crop((x, y, x + w, y + h))
+        isik = sum(b.resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
+        a = max(0.30, min(0.62, 0.30 + (isik - 0.35) * 0.9))
+        b = Image.blend(b.resize((w // 4, h // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)).resize((w, h), Image.BILINEAR), lacivert, a)
+        img.paste(b, (x, y), m); return img
+    return f_
+
+def rozet_etiket(V):
+    """Yusuf 01.12 18:52: eski fiyat ve yüzde yok. Rozet: FIRSAT (yedekte UYGUN FİYAT); etiket: "Önümüzdeki 3 ayın en uygun fiyatı" vb."""
+    rz = str(V.get("rozet") or ("UYGUN FİYAT" if str(V.get("yedek", "")).lower() in ("1", "true", "evet") else "FIRSAT"))
+    et = str(V.get("etiket") or "").strip()
+    if et.lower() in ("fiyat düştü!", "fiyat düştü", "fırsat", "firsat"): et = ""   # eski kanca etiketleri
+    return K.buyuk(rz), et
+
 def bilet_cam(V, fotolar, klasor):
     B = bilgiler(V); sure = 5.0
-    arka = video_ya_da_foto(V, fotolar, klasor, sure)
+    x, y, w, h = 170, 340, 740, 1262          # profil ızgarasının 3:4 alanı: y 240–1680
+    arka = buzlu(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h)
     shade = K.dikey_golge([(0, .6), (.14, .2), (.42, 0), (.72, .12), (1, .8)])
-    x, y, w, h = 170, 370, 740, 1220          # profil ızgarasının 3:4 alanı: y 240–1680
     og = []
     lg = logo_img(250); og.append(Sabit((lg, W // 2 - lg.width // 2, 232)))
     cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cam_kart(cam, x, y, w, h, kesikler=(150, 760)); bb = cam.getbbox()
@@ -188,7 +208,7 @@ def bilet_cam(V, fotolar, klasor):
         ayrac(k, x + 56, x + w - 56, y + 760, kesik=True)
         yaz(k, (x + w / 2, y + 786), "TARİH", f("b6", 22), SOLUK, ar=4, hiza="orta")
         tk = tarih_kisa(V); yaz(k, (x + w / 2, y + 814), tk, sigdir(tk, "k7", 82, w - 90, 1), BEYAZ, ar=1, hiza="orta")
-        yaz(k, (x + w / 2, y + h - 52), f"FIRSAT NO. {B['no']:03d}", f("b6", 20), (255, 255, 255, 170), ar=5, hiza="orta", golge=False)
+        yaz(k, (x + w / 2, y + h - 40), f"FIRSAT NO. {B['no']:03d}", f("b6", 20), (255, 255, 255, 170), ar=5, hiza="orta", golge=False)
     B["no"] = firsat_no(V.get("kimlik", ""), kaydet=not str(V.get("kimlik", "")).startswith("TEST"))
     og.append(Sabit(katman(ust)))
     og.append(Ucak(x + w / 2 - 110, x + w / 2 + 110, y + 172 + 92, 0.15, 1.0))
@@ -200,15 +220,18 @@ def bilet_cam(V, fotolar, klasor):
         vz = katman(lambda k: cerceveli(k, x + w / 2, y + 578 + 72, B["vize"], f("b6", 28), BEYAZ, px=20, py=8, kalin=0,
                                          dolgu=(YESIL + (235,)) if yesil else (255, 255, 255, 46)))
         og.append(Pop(vz, 1.05, 0.5))
-    fs, ns = K.say(B["fiyat"]), K.say(B["normal"])
-    py = y + 920
-    if ns > fs:
-        s_ = f"~{B['normal']} TL"
-        nk = katman(lambda k: yaz(k, (x + w / 2 - olc(ImageDraw.Draw(k), s_, f("k6", 46)) / 2, py), s_, f("k6", 46), (255, 255, 255, 205)))
-        og.append(Sabit(nk, 0.25, 0.35))
-        cz = katman(lambda k: ImageDraw.Draw(k).line([(nk[1] - 6, nk[2] + nk[0].height // 2 + 2), (nk[1] + nk[0].width + 6, nk[2] + nk[0].height // 2 + 2)], fill=KIRMIZI + (255,), width=5))
-        og.append(Silme(cz, 1.25, 0.4)); py += 58
-    og.append(Sayac(x + w / 2, py, ns if ns > fs else 0, fs, 0.3, 1.75, 140, 58))
+    fs = K.say(B["fiyat"])
+    rz, et = rozet_etiket(V)
+    # rozet (FIRSAT) fiyatın üstünde, fiyat büyük, etiket altında (eski fiyat / yüzde yok)
+    rk = K.hap(rz, "N", 40, K.TURUNCU, px=30, py=9)
+    og.append(Pop((rk, int(x + w / 2 - rk.width / 2), y + 914), 1.6, 0.45))
+    d0 = ImageDraw.Draw(Image.new("L", (1, 1))); s0 = K.tlf(fs)
+    boy = 200
+    while boy > 120 and olc(d0, s0, f("k7", boy)) + olc(d0, "TL", f("k7", int(boy * 0.36))) + 14 > w - 70: boy -= 4
+    og.append(Sayac(x + w / 2, y + 975, 0, fs, 0.3, 1.55, boy, int(boy * 0.36)))
+    if et:
+        ef = sigdir(et, "k7", 40, w - 70)
+        og.append(Sabit(katman(lambda k: yaz(k, (x + w / 2, y + 975 + int(boy * 0.86)), et, ef, ALTIN, hiza="orta")), 1.85, 0.4))
     og.append(Parilti(maske, (x, y), 1.85, 0.85))
     def gon(k):   # fiyattan sonra: gönderilme Instagram'ın en güçlü sinyali
         s1, s2 = "Kiminle gidersin?  ", "Gönder ➤"
@@ -221,8 +244,8 @@ def bilet_cam(V, fotolar, klasor):
     og.append(Sabit(katman(gon), 2.15, 0.4))
     sahne = K.Sahne("bilet", sure, arka, [shade], og)
     sahne.olaylar = [(0.0, "ding"), (0.08, "yazi"), (0.3, "yazi"), (0.15, "vuus"), (0.5, "yazi"), (0.62, "tik"), (0.85, "yazi"),
-                     (1.05, "tik"), (1.25, "cizik"), (1.75, "oturma"), (2.15, "tik")]
-    sahne.muzik_giris = 1.75
+                     (1.05, "tik"), (1.55, "oturma"), (1.6, "tik"), (2.15, "tik")]
+    sahne.muzik_giris = 1.6
     return sahne
 
 # ---------------- 2) bilgiler: önem sırasıyla ----------------

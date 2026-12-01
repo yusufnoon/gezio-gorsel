@@ -28,7 +28,7 @@ def yaz(k, xy, s, fn, renk=BEYAZ, ar=0, hiza="sol", golge=True):
             for c in s: d.text((xx, y), c, font=fn, fill=r); xx += d.textlength(c, font=fn) + ar
         else: d.text((x, y), s, font=fn, fill=r)
     if golge:
-        sh = Image.new("RGBA", k.size, (0, 0, 0, 0)); ciz(ImageDraw.Draw(sh), (0, 8, 24, 140))
+        sh = Image.new("RGBA", k.size, (0, 0, 0, 0)); ciz(ImageDraw.Draw(sh), (0, 8, 24, 190))   # 01.12: açık videoda okunurluk
         k.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)), (0, 2))
     ciz(ImageDraw.Draw(k), renk + ((255,) if len(renk) == 3 else ()))
     return g
