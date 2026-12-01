@@ -6,7 +6,7 @@ Geçişler yavaş, her sahne okunacak kadar uzun. Müzik varış bölgesine gör
 Fotoğraflar: sablon/is/{bilet,otel,kapanis,yer0..6}.jpg (uret.py indirir) ya da --foto <klasör>.
 Çıktı: docs/<kimlik>/bilet_reel_pro.mp4 (+ .json, tarz "karusel") ve kapak.jpg (ilk ekranın son hali).
 Kullanım: python karusel_reels.py <kimlik> [--foto klasör] [--kare 0.5,3,...] [--efekt kar|gunes|yok]"""
-import sys, json, math, random, re, subprocess, pathlib, functools, urllib.request
+import sys, json, math, random, re, subprocess, pathlib, functools, urllib.request, wave
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
 
 KOK = pathlib.Path(__file__).parent
@@ -316,13 +316,13 @@ def bolge_bul(V):
     return next((b for b, s in BOLGE.items() if u in s), "genel")
 
 # Bölge klasörü (sablon/muzik_bolge/<bölge>/) henüz boşsa mevcut kütüphaneden bölgeye en yakın parçalar
-YEDEK_MUZIK = {
-    "asya": ["muzik_sakin/s03-relaxing-ambient.mp3", "muzik_sakin/s05-ambient-lofi-cinematic.mp3", "muzik_sakin/s07-ambient-inspiration.mp3"],
-    "kuzey": ["muzik_sakin/s02-acoustic-guitar.mp3", "muzik_sakin/s08-morning-garden-acoustic.mp3", "muzik_sakin/s04-emotional-piano.mp3"],
-    "orta_avrupa": ["muzik_sakin/s08-morning-garden-acoustic.mp3", "muzik_sakin/s02-acoustic-guitar.mp3", "muzik/03-lofi-upbeat-clouds.mp3"],
-    "akdeniz": ["muzik/04-sunny-travel-diary.mp3", "muzik/05-upbeat-folk.mp3", "muzik/02-chill-upbeat-summer.mp3"],
+YEDEK_MUZIK = {   # 01.12: Yusuf "hafif hareketli, heyecan veren" istedi; bölgesel parçalar gelene kadar en yakın hareketliler
+    "asya": ["muzik/02-chill-upbeat-summer.mp3", "muzik/03-lofi-upbeat-clouds.mp3"],
+    "kuzey": ["muzik/05-upbeat-folk.mp3", "muzik/08-upbeat-indie-rock.mp3"],
+    "orta_avrupa": ["muzik/05-upbeat-folk.mp3", "muzik/04-sunny-travel-diary.mp3"],
+    "akdeniz": ["muzik/04-sunny-travel-diary.mp3", "muzik/07-happy-upbeat.mp3"],
     "orta_dogu": ["muzik/06-atlasaudio-travel.mp3", "muzik/01-atlasaudio-travel-video.mp3"],
-    "tropik": ["muzik/02-chill-upbeat-summer.mp3", "muzik/07-happy-upbeat.mp3", "muzik/04-sunny-travel-diary.mp3"],
+    "tropik": ["muzik/02-chill-upbeat-summer.mp3", "muzik/07-happy-upbeat.mp3"],
 }
 
 def muzik_sec(V, kimlik):
@@ -884,11 +884,10 @@ def sahneler(V, fotolar, klasor):
     if str(V.get("reels_ilk") or "cam") == "cam":   # Yusuf 01.12 02:19: cam bilet ilk ekranı + önem sıralı bilgiler + göz kırpan yerler
         import cam_reels as C
         fotolar = {k_: C.renk_tonu(v_) for k_, v_ in fotolar.items()}
-        S = [C.bilet_cam(V, fotolar, klasor), C.bilgi_cam(V, fotolar, klasor)]
-        g = C.GozSahne(V, fotolar, int(V.get("reels_yer_adet") or 6))
+        S = [C.bilet_cam(V, fotolar, klasor)]
+        g = C.UcakCamiSahne(V, fotolar, int(V.get("reels_yer_adet") or 6))   # 01.12 10:55: uçak camı (bilgiler ikonlarda)
         if g.Y: S.append(g)
-        o = otel_sahnesi(V, fotolar, 5)
-        if o: S.append(o)
+        if (V.get("otel") or {}).get("liste"): S.append(C.OtelCamSahne(V, fotolar, 5))
         S.append(kapanis_sahnesi(V, fotolar))
         if V.get("reels_dongu", True) is not False: S.append(DonguSahne(S[0]))
         return S
@@ -957,7 +956,23 @@ def main(kimlik, foto_klasoru=None, anlar=None, efekt_zorla=None):
         try:
             import cam_reels as C; ding = C.ses_logosu()
         except Exception as e: print("ses logosu yok:", e)
-    if parca and ding:   # Gezio ses logosu başta, müzik altından yükselerek girer
+    olaylar = []
+    for s_, b_ in zip(S, bas):
+        for t_, tur in getattr(s_, "olaylar", []): olaylar.append((b_ + t_, tur))
+    if parca and ding and olaylar:   # ses tasarımı: ding + daktilo + uçak; müzik fiyat oturunca hareketli yerinden girer
+        import cam_reels as C, numpy as np
+        iz = C.ses_izi(olaylar, toplam); sfx = klasor / "_sfx.wav"
+        with wave.open(str(sfx), "wb") as w_:
+            w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(C.SR); w_.writeframes((iz * 30000).astype("<i2").tobytes())
+        giris = getattr(S[0], "muzik_giris", 1.75); ofs = C.muzik_baslangici(parca)
+        filtre = (f"[1:a]atrim={ofs:.2f}:{ofs + toplam:.2f},asetpts=PTS-STARTPTS,volume=0.8,afade=t=in:d=0.12,"
+                  f"adelay={int(giris * 1000)}|{int(giris * 1000)},afade=t=out:st={max(0, toplam - 1.8):.2f}:d=1.8[m];"
+                  f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[d];[m][d]amix=inputs=2:duration=longest:normalize=0[a]")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca), "-i", str(sfx),
+                            "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+        sfx.unlink(missing_ok=True)
+    elif parca and ding:   # Gezio ses logosu başta, müzik altından yükselerek girer
         filtre = (f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,volume=0.85,afade=t=in:st=0.4:d=1.2,afade=t=out:st={max(0, toplam - 2):.2f}:d=2[m];"
                   f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[d];[m][d]amix=inputs=2:duration=first:normalize=0[a]")
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca), "-i", str(ding),
