@@ -65,6 +65,8 @@ def main():
             yas = (simdi - calendar.timegm(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))) / 3600  # IG zamanı UTC
             hedef_adlar = [ESLEME[iba["username"]]] + [ESLEME[o] for o in ortaklar(mid, tok) if o in ESLEME and ESLEME[o] != ESLEME[iba["username"]]]
             kayit = {"hesap": iba["username"], "tarih": m["timestamp"][:16], "ig": m.get("permalink"), "baslik": (m.get("caption") or "").split("\n")[0][:80], "hedefler": hedef_adlar}
+            if not sadece and yas < 1.0:
+                continue  # 01.12: yeni Reels'e 1 saat dokunma; paylas.py ile gidenler bu sürede fb_ayna.json'a işlenir
             if baslangic or (not sadece and yas > YAS_SINIRI_SAAT):
                 kayit["neden"] = "başlangıç" if baslangic else f"{int(yas)} saatlik, sınırdan eski"
                 rapor.append(("ATLANDI", kayit))

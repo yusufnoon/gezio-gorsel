@@ -96,7 +96,20 @@ def instagram_reel(sayfa, video_url, metin, ortak, kapak_url=None):
         veri.pop("collaborators"); k = istek(f"{G}/{ig}/media", veri)
     bekle_hazir(f"{G}/{k['id']}", tok, deneme=60)
     yayin = istek(f"{G}/{ig}/media_publish", {"creation_id": k["id"], "access_token": tok})
-    return istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
+    link = istek(f"{G}/{yayin['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": tok})).get("permalink")
+    fb_ayna_isaretle(yayin["id"], link)
+    return link
+
+def fb_ayna_isaretle(mid, link):
+    """01.12: Bu Reels Facebook'a paylas.py ile zaten doğrudan gidiyor; FB Ayna'nın aynı Reels'i ikinci kez
+    Facebook'a aktarmaması için docs/fb_ayna.json'da 'aktarilan' olarak işaretlenir."""
+    try:
+        yol = pathlib.Path(__file__).parent / "docs" / "fb_ayna.json"
+        d = json.load(open(yol, encoding="utf-8")) if yol.exists() else {"aktarilan": {}, "atlanan": {}}
+        d.setdefault("aktarilan", {})[str(mid)] = {"ig": link, "neden": "paylas.py Facebook'a doğrudan gönderdi"}
+        json.dump(d, open(yol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("fb_ayna işareti yazılamadı:", e)
 
 def facebook(sayfa, resimler, metin):
     tok, pid = sayfa["access_token"], sayfa["id"]
