@@ -8,7 +8,7 @@
  "kapak_alt": "5 yer, hepsi Türkiye'de",
  "videolar": [
   314357,
-  121942,
+  377137,
   219469,
   366840,
   235241
@@ -21,15 +21,17 @@
    "sira": "01 / 05",
    "degil": "Bu bir filtre değil.",
    "ad": "Tuz Gölü",
-   "il": "Aksaray · Konya · Ankara"
+   "il": "Aksaray · Konya · Ankara",
+   "karart": 0
   },
   {
    "tip": "yer",
    "video": 1,
    "sira": "02 / 05",
-   "degil": "İsviçre değil.",
-   "ad": "Uzungöl",
-   "il": "Trabzon"
+   "degil": "Monako değil.",
+   "ad": "Marmaris",
+   "il": "Muğla",
+   "karart": 15
   },
   {
    "tip": "yer",
@@ -37,7 +39,8 @@
    "sira": "03 / 05",
    "degil": "Tibet değil.",
    "ad": "Sümela Manastırı",
-   "il": "Maçka, Trabzon"
+   "il": "Maçka, Trabzon",
+   "karart": 15
   },
   {
    "tip": "yer",
@@ -45,7 +48,8 @@
    "sira": "04 / 05",
    "degil": "Venedik değil.",
    "ad": "Gölyazı",
-   "il": "Nilüfer, Bursa"
+   "il": "Nilüfer, Bursa",
+   "karart": 15
   },
   {
    "tip": "yer",
@@ -53,7 +57,8 @@
    "sira": "05 / 05",
    "degil": "Rüya değil.",
    "ad": "Kapadokya",
-   "il": "Nevşehir"
+   "il": "Nevşehir",
+   "karart": 15
   },
   {
    "tip": "kapanis",
@@ -65,8 +70,5 @@
    "sure": 3.4
   }
  ],
- "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Uzungöl, Trabzon\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #uzungöl #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet",
- "kirp": {
-  "121942": 0.38
- }
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Marmaris, Muğla\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #marmaris #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet"
 }
