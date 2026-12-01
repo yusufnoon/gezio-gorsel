@@ -215,7 +215,7 @@ def bilet_cam(V, fotolar, klasor):
         d = ImageDraw.Draw(k); f1, f2 = f("k6", 42), f("k7", 42); g1 = olc(d, s1, f1); g2 = olc(d, "Gönder", f2) + 46
         x0 = W / 2 - (g1 + g2) / 2; yy = y + h + 26
         yaz(k, (x0, yy), s1, f1, BEYAZ)
-        kat = Image.new("RGBA", k.size, (0, 0, 0, 0)); ImageDraw.Draw(kat).rounded_rectangle((x0 + g1 - 12, yy - 4, x0 + g1 + g2 + 6, yy + 56), 30, fill=K.TURUNCU + (255,)); k.alpha_composite(kat)
+        kat = Image.new("RGBA", k.size, (0, 0, 0, 0)); ImageDraw.Draw(kat).rounded_rectangle((x0 + g1 - 12, yy - 4, x0 + g1 + g2 + 6, yy + 56), 30, outline=(255, 255, 255, 230), width=2); k.alpha_composite(kat)
         yaz(k, (x0 + g1 + 8, yy), "Gönder", f2, BEYAZ, golge=False)
         u = ucak_beyaz(30); k.alpha_composite(u.rotate(30, expand=True), (int(x0 + g1 + g2 - 40), yy + 8))
     og.append(Sabit(katman(gon), 2.15, 0.4))
@@ -333,24 +333,24 @@ def _rr_maske(w, h, r, kutu):
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle(kutu, r, fill=255); return m
 
 # ---- uçak camı çizimi (bir kez) ----
-OX, OY, OW, OH, OR = 270, 440, 540, 740, 230         # camın iç açıklığı
+OX, OY, OW, OH, OR = 190, 360, 700, 930, 280         # camın iç açıklığı (01.12 11:15: büyük cam, ince çerçeve)
 def ucak_cami_katmanlari():
     """Döner: duvar (RGB), çerçeve (RGBA, ortası boş), açıklık maskesi (L, tam kare), cam yansıması (RGBA)."""
     duvar = _dikey(W, H, (58, 78, 102), (16, 28, 48)).convert("RGBA")
-    hale = Image.new("L", (W, H), 0); ImageDraw.Draw(hale).rounded_rectangle((OX - 170, OY - 170, OX + OW + 170, OY + OH + 170), OR + 140, fill=110)
+    hale = Image.new("L", (W, H), 0); ImageDraw.Draw(hale).rounded_rectangle((OX - 120, OY - 120, OX + OW + 120, OY + OH + 120), OR + 100, fill=100)
     hale = hale.filter(ImageFilter.GaussianBlur(70)); duvar.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (W, H), (235, 242, 250)).split(), hale)))
     duvar = duvar.convert("RGB")
     cer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    for pay, r_ek, ust, alt in [(118, 110, (214, 222, 232), (120, 136, 155)),   # dış kasa
-                                (82, 76, (150, 164, 182), (236, 241, 246)),     # iç sırt (ışık alttan)
-                                (40, 36, (238, 242, 246), (168, 182, 198)),     # iç dudak
-                                (14, 12, (96, 112, 132), (60, 74, 94))]:        # açıklığın gölgeli kenarı
+    for pay, r_ek, ust, alt in [(64, 60, (214, 222, 232), (120, 136, 155)),     # dış kasa (ince)
+                                (44, 40, (150, 164, 182), (236, 241, 246)),     # iç sırt (ışık alttan)
+                                (22, 20, (238, 242, 246), (168, 182, 198)),     # iç dudak
+                                (8, 7, (96, 112, 132), (60, 74, 94))]:          # açıklığın gölgeli kenarı
         m = _rr_maske(W, H, OR + r_ek, (OX - pay, OY - pay, OX + OW + pay, OY + OH + pay)).filter(ImageFilter.GaussianBlur(2.2))
         g = _dikey(W, H, ust, alt).convert("RGBA"); g.putalpha(m); cer.alpha_composite(g)
     acik = _rr_maske(W, H, OR, (OX, OY, OX + OW, OY + OH))
     cer.putalpha(ImageChops.subtract(cer.getchannel("A"), acik))
     # kasa gölgesi duvara
-    sh = _rr_maske(W, H, OR + 110, (OX - 118, OY - 100, OX + OW + 118, OY + OH + 140)).filter(ImageFilter.GaussianBlur(30))
+    sh = _rr_maske(W, H, OR + 60, (OX - 64, OY - 50, OX + OW + 64, OY + OH + 90)).filter(ImageFilter.GaussianBlur(26))
     golge = Image.new("RGBA", (W, H), (4, 10, 22, 0)); golge.putalpha(sh.point(lambda v: v * 120 // 255))
     alt_kat = Image.new("RGBA", (W, H), (0, 0, 0, 0)); alt_kat.alpha_composite(golge); alt_kat.alpha_composite(cer)
     yans = Image.new("L", (OW, OH), 0); d = ImageDraw.Draw(yans)
@@ -369,8 +369,8 @@ def perde(b):
 
 # ---- ikonlar (zeminin tersi renkte, ince çizgi) ----
 KREM_IK = (240, 236, 226)
-def ikon(tur, s=58, r=KREM_IK):
-    im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = 4; c = r + (255,)
+def ikon(tur, boyut=58, r=KREM_IK):
+    s = 58; im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = 4; c = r + (255,)
     if tur == "takvim":
         d.rounded_rectangle((5, 10, s - 5, s - 5), 8, outline=c, width=w); d.line([(5, 22), (s - 5, 22)], fill=c, width=w)
         d.line([(18, 4), (18, 15)], fill=c, width=w); d.line([(s - 18, 4), (s - 18, 15)], fill=c, width=w)
@@ -384,7 +384,7 @@ def ikon(tur, s=58, r=KREM_IK):
         d.line([(s / 2 - 11, 26), (s / 2 + 11, 26)], fill=c, width=2); d.line([(20, s - 14), (s - 20, s - 14)], fill=c, width=w)
     elif tur == "saat":
         d.ellipse((5, 5, s - 5, s - 5), outline=c, width=w); d.line([(s / 2, s / 2), (s / 2, 15)], fill=c, width=w); d.line([(s / 2, s / 2), (s / 2 + 12, s / 2 + 6)], fill=c, width=w)
-    return im
+    return im if boyut == s else im.resize((boyut, boyut), Image.LANCZOS)
 
 def bagaj_kisa(V):
     b = str(V.get("bagaj", "")).lower(); kg = re.findall(r"(\d+)\s*kg", b)
@@ -402,7 +402,7 @@ def tr_baslik(s):
     k = str(s).replace("I", "ı").replace("İ", "i").lower()
     return " ".join((w[0].replace("i", "İ").replace("ı", "I").upper() + w[1:]) if w else w for w in k.split(" "))
 
-def ikon_satiri(V, B, y=1494):
+def ikon_satiri(V, B, y=1556):
     vz = tr_baslik(B["vize"]) if B["vize"] else "–"
     ogeler = [("takvim", "TARİH", tr_baslik(tarih_kisa(V))), ("bavul", "BAGAJ", bagaj_kisa(V)),
               ("pasaport", "VİZE", vz), ("saat", "UÇUŞ", ucus_kisa(V, B))]
@@ -410,10 +410,10 @@ def ikon_satiri(V, B, y=1494):
         kol = (W - 120) / 4
         for i, (ik, et, de) in enumerate(ogeler):
             cx = 60 + kol * i + kol / 2
-            im = ikon(ik); k.alpha_composite(im, (int(cx - im.width / 2), y))
-            yaz(k, (cx, y + 70), et, f("b6", 20), (240, 236, 226, 190), ar=4, hiza="orta", golge=False)
-            yaz(k, (cx, y + 98), de, sigdir(de, "k7", 34, kol - 16), KREM_IK, hiza="orta", golge=False)
-        ImageDraw.Draw(k).line([(90, y - 28), (W - 90, y - 28)], fill=(240, 236, 226, 60), width=2)
+            im = ikon(ik, 40); k.alpha_composite(im, (int(cx - im.width / 2), y))
+            yaz(k, (cx, y + 48), et, f("b6", 16), (240, 236, 226, 170), ar=3, hiza="orta", golge=False)
+            yaz(k, (cx, y + 70), de, sigdir(de, "k6", 26, kol - 20), KREM_IK, hiza="orta", golge=False)
+        ImageDraw.Draw(k).line([(120, y - 22), (W - 120, y - 22)], fill=(240, 236, 226, 50), width=2)
     return katman(c)
 
 class UcakCamiSahne(K.Sahne):
@@ -430,8 +430,8 @@ class UcakCamiSahne(K.Sahne):
         self.adlar = []
         for n, (i, y) in enumerate(self.Y):
             def c(k, n=n, y=y):
-                yaz(k, (W / 2, OY + OH + 140), f"{n + 1:02d} / {len(self.Y):02d}", f("b6", 26), ALTIN, ar=5, hiza="orta")
-                ad = K.buyuk(y["ad"]); yaz(k, (W / 2, OY + OH + 172), ad, sigdir(ad, "k7", 76, W - 140, 1), BEYAZ, ar=1, hiza="orta")
+                yaz(k, (W / 2, OY + OH + 100), f"{n + 1:02d} / {len(self.Y):02d}", f("b6", 26), ALTIN, ar=5, hiza="orta")
+                ad = K.buyuk(y["ad"]); yaz(k, (W / 2, OY + OH + 130), ad, sigdir(ad, "k7", 72, W - 140, 1), BEYAZ, ar=1, hiza="orta")
             self.adlar.append(katman(c))
         self.olaylar = []
         for n in range(len(self.Y)):
@@ -493,7 +493,19 @@ class OtelCamSahne(K.Sahne):
                 yaz(k, (W - 120, y + 70), "gecelik", f("b5", 22), SOLUK, hiza="sag")
             self.satirlar.append(katman(c))
         self.dip = katman(lambda k: yaz(k, (W / 2, self.kart_y + kh - 50), "Otel linkleri WhatsApp kanalımızda", f("b6", 24), SOLUK, ar=2, hiza="orta"))
-        self.olaylar = [(0.45 + i * 0.32, "tik") for i in range(len(self.L))]
+        ty = self.kart_y + kh + 60   # sayfanın alt yarısı: takip çağrısı (Yusuf 01.12)
+        def tk(k):
+            cam_kart(k, 80, ty, W - 160, 330, r=36)
+            yaz(k, (W / 2, ty + 40), "TAKİP ETMEYİ UNUTMA", f("k7", 64), BEYAZ, ar=2, hiza="orta")
+            yaz(k, (W / 2, ty + 120), "Uygun biletleri ve otelleri ilk sen gör", f("b6", 30), SOLUK, ar=1, hiza="orta")
+            gw = 330
+            for j, h_ in enumerate(["@geziobilet", "@geziotatil"]):
+                x0 = W / 2 - gw - 10 + j * (gw + 20); kat = Image.new("RGBA", k.size, (0, 0, 0, 0))
+                ImageDraw.Draw(kat).rounded_rectangle((x0, ty + 196, x0 + gw, ty + 274), 39, outline=(255, 255, 255, 230), width=2); k.alpha_composite(kat)
+                yaz(k, (x0 + gw / 2, ty + 210), h_, f("k7", 42), ALTIN if j == 0 else BEYAZ, hiza="orta", golge=False)
+        self.takip = katman(tk); self.takip_t = 0.9 + len(self.L) * 0.32
+        self.sure = max(self.sure, self.takip_t + 2.2)
+        self.olaylar = [(0.45 + i * 0.32, "tik") for i in range(len(self.L))] + [(self.takip_t, "yazi")]
     def kare(self, t, T, efekt, cikis=0.0):
         img = K.kenburns(self.bf, min(1, t / self.sure), W, H, 1.0, 1.06)
         if efekt: img = efekt.uygula(img, T, t)
@@ -506,6 +518,10 @@ class OtelCamSahne(K.Sahne):
         koy(*self.kart, K.ease(t / 0.35) * a)
         for i, (im, x, y) in enumerate(self.satirlar): koy(im, x, y, K.ease((t - 0.45 - i * 0.32) / 0.3) * a)
         koy(*self.dip, K.ease((t - 0.6 - len(self.L) * 0.32) / 0.4) * a)
+        im, x, y = self.takip; al = K.ease((t - self.takip_t) / 0.45) * a
+        if al > 0:
+            if al < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
+            k.alpha_composite(im, (x, y + int(30 * (1 - al))))
         return k.convert("RGB")
 
 # ---------------- ses tasarımı ----------------

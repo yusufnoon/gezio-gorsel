@@ -965,12 +965,23 @@ def main(kimlik, foto_klasoru=None, anlar=None, efekt_zorla=None):
         with wave.open(str(sfx), "wb") as w_:
             w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(C.SR); w_.writeframes((iz * 30000).astype("<i2").tobytes())
         giris = getattr(S[0], "muzik_giris", 1.75); ofs = C.muzik_baslangici(parca)
-        filtre = (f"[1:a]atrim={ofs:.2f}:{ofs + toplam:.2f},asetpts=PTS-STARTPTS,volume=0.8,afade=t=in:d=0.12,"
-                  f"adelay={int(giris * 1000)}|{int(giris * 1000)},afade=t=out:st={max(0, toplam - 1.8):.2f}:d=1.8[m];"
-                  f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.0[d];[m][d]amix=inputs=2:duration=longest:normalize=0[a]")
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca), "-i", str(sfx),
-                            "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                            "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
+        # sesi numpy'da kur (ffmpeg adelay/loop zaman damgası bozuyordu → 01.12 sessiz video): müzik + efektler → tek wav
+        uz = toplam - giris + 0.5
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-ss", f"{ofs:.2f}", "-i", str(parca), "-t", f"{uz:.2f}",
+                              "-ac", "1", "-ar", str(C.SR), "-f", "s16le", "-"], capture_output=True).stdout
+        mz = np.frombuffer(raw, dtype="<i2").astype(float) / 32768 * 0.8
+        n = int(C.SR * toplam); ses = np.zeros(n); a0 = int(C.SR * giris)
+        mz = mz[:max(0, n - a0)]
+        if len(mz):
+            fi = min(len(mz), int(C.SR * 0.12)); mz[:fi] *= np.linspace(0, 1, fi)
+            fo = min(len(mz), int(C.SR * 1.8)); mz[-fo:] *= np.linspace(1, 0, fo)
+            ses[a0:a0 + len(mz)] += mz
+        ses[:len(iz)] += iz[:n]
+        ses = np.clip(ses, -1, 1)
+        with wave.open(str(sfx), "wb") as w_:
+            w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(C.SR); w_.writeframes((ses * 30000).astype("<i2").tobytes())
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-i", str(sfx), "-map", "0:v", "-map", "1:a",
+                            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-shortest", "-movflags", "+faststart", str(gecici)])
         sfx.unlink(missing_ok=True)
     elif parca and ding:   # Gezio ses logosu başta, müzik altından yükselerek girer
         filtre = (f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,volume=0.85,afade=t=in:st=0.4:d=1.2,afade=t=out:st={max(0, toplam - 2):.2f}:d=2[m];"
