@@ -348,7 +348,8 @@ def gunun_reelsi_mi(V, kimlik):
 
 def sadece_reels(V):
     """Sadece Reels paylaşır (karusel, Facebook, Threads yok): sonradan yeniden üretilen ya da ayrı zamanlanan Reels için.
-    V: kimlik, ig (Reels açıklaması), dosya (varsayılan bilet_reel_pro.mp4), ortak (varsayılan geziotatil), kuru.
+    V: kimlik, ig (Reels açıklaması), dosya (varsayılan bilet_reel_pro.mp4), ortak (varsayılan geziotatil), kuru,
+       hesap ("tatil" → @geziotatil'den, Gezio Tatil sayfası; ortak varsayılanı geziobilet).
     Aynı Reels iki kez gitmesin diye paylasim.json'da "reels" linki varsa paylaşmaz (tekrar=true ile zorlanır).
     Sonuç kimliğin paylasim.json'una "reels" linki olarak eklenir (istatistikteki tarz eşleşmesi buradan okur)."""
     kimlik = V["kimlik"]; dosya = V.get("dosya") or "bilet_reel_pro.mp4"
@@ -369,7 +370,9 @@ def sadece_reels(V):
     meta = os.environ.get("META_TOKEN", "")
     try:
         kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() and V.get("kapak", True) is not False else None
-        link = instagram_reel(sayfa_bilgisi(meta), url, metin, V.get("ortak", "geziotatil"), kp)
+        tatil = V.get("hesap") == "tatil"   # @geziotatil'in kendi Reels'i: Gezio Tatil sayfasından, ortak @geziobilet
+        sayfa = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True) if tatil else sayfa_bilgisi(meta)
+        link = instagram_reel(sayfa, url, metin, V.get("ortak", "geziobilet" if tatil else "geziotatil"), kp)
         onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
         print("Reels:", link)
     except Exception as e:
