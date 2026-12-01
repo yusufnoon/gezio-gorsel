@@ -5,7 +5,7 @@ Postlar (carousel) zaten paylas.py ile Facebook'a gidiyor; burada sadece Reels a
 Durum: docs/fb_ayna.json (aktarılan / atlanan medya). Aynı Reels ikinci kez gönderilmez.
 Girdi (ortam): KURU=1 hiçbir şey paylaşmaz; BASLANGIC=1 mevcut Reels'leri paylaşmadan "görüldü" sayar;
 SADECE=<medya id,...> sadece bunları aktarır. Gizli ayar: META_TOKEN."""
-import calendar, json, os, time, urllib.parse, urllib.request, pathlib
+import calendar, json, os, time, urllib.parse, urllib.request, urllib.error, pathlib
 from paylas import G, istek
 
 KOK = pathlib.Path(__file__).parent
@@ -22,7 +22,10 @@ def reels_aktar(sayfa, video_url, aciklama):
     vid = bas["video_id"]
     req = urllib.request.Request(bas.get("upload_url") or f"https://rupload.facebook.com/video-upload/v23.0/{vid}",
                                  data=b"", method="POST", headers={"Authorization": f"OAuth {tok}", "file_url": video_url})
-    with urllib.request.urlopen(req, timeout=300) as r: json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r: json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"yükleme {e.code}: {e.read().decode(errors='replace')[:400]}") from None
     istek(f"{G}/{pid}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
                                      "description": aciklama, "access_token": tok})
     for _ in range(40):  # işlenmesini bekle (en fazla ~6-7 dk)
@@ -33,6 +36,19 @@ def reels_aktar(sayfa, video_url, aciklama):
         if st.get("video_status") == "error": raise RuntimeError(f"FB video hatası: {st}")
         time.sleep(10)
     return f"https://www.facebook.com/reel/{vid}"
+
+def kendi_video(permalink):
+    """Bu Reels paylas.py ile atıldıysa docs/<kimlik>/reel.mp4'nin Pages adresi (IG CDN adresi geçici ve FB reddedebiliyor)."""
+    kod = (permalink or "").rstrip("/").rsplit("/", 1)[-1]
+    if not kod: return None
+    taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
+    for f in (KOK / "docs").glob("*/paylasim.json"):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+            if kod in str((d.get("linkler") or {}).get("reels") or "") and (f.parent / "reel.mp4").exists():
+                return f"{taban}/{f.parent.name}/reel.mp4"
+        except Exception: pass
+    return None
 
 def ortaklar(mid, tok):
     try:
@@ -60,6 +76,7 @@ def main():
             if m.get("media_product_type") != "REELS": continue
             mid = m["id"]
             if mid in durum["aktarilan"]: continue
+            yeniden = mid in durum.get("hatali", {})
             if sadece and mid not in sadece: continue
             if mid in durum["atlanan"] and mid not in sadece: continue  # elle istenirse atlanan da aktarılır
             yas = (simdi - calendar.timegm(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))) / 3600  # IG zamanı UTC
@@ -67,13 +84,15 @@ def main():
             kayit = {"hesap": iba["username"], "tarih": m["timestamp"][:16], "ig": m.get("permalink"), "baslik": (m.get("caption") or "").split("\n")[0][:80], "hedefler": hedef_adlar}
             if not sadece and yas < 1.0:
                 continue  # 01.12: yeni Reels'e 1 saat dokunma; paylas.py ile gidenler bu sürede fb_ayna.json'a işlenir
-            if baslangic or (not sadece and yas > YAS_SINIRI_SAAT):
+            if baslangic or (not sadece and not yeniden and yas > YAS_SINIRI_SAAT):
                 kayit["neden"] = "başlangıç" if baslangic else f"{int(yas)} saatlik, sınırdan eski"
                 rapor.append(("ATLANDI", kayit))
                 if not kuru: durum["atlanan"][mid] = kayit
                 continue
             if kuru:
                 rapor.append(("AKTARILACAKTI", kayit)); continue
+            kendi = kendi_video(m.get("permalink", ""))
+            if kendi: m["media_url"] = kendi  # paylas.py ile atılmış Reels: kalıcı GitHub Pages videosu
             if not m.get("media_url"):
                 # Instagram, telifli (trend) müzik eklenmiş Reels'in videosunu API'ye vermiyor → aktarılamaz.
                 kayit["neden"] = "telifli müzik: Instagram videoyu vermiyor (IG uygulamasında 'Facebook'ta paylaş' açık olmalı)"
