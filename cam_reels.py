@@ -559,15 +559,30 @@ def ses_perde(tohum=3):
 def ses_izi(olaylar, toplam):
     """olaylar: [(saniye, tür)] → mono numpy dizi. Ding ses_logosu()'ndan okunur."""
     n = int(SR * (toplam + 1)); iz = np.zeros(n)
-    with wave.open(str(ses_logosu())) as w: ding = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
+    def wav(ad):
+        p = KOK / "sablon" / "ses" / ad
+        if not p.exists(): return None
+        with wave.open(str(p)) as w: return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
+    ding = wav("px_ding.wav")
+    if ding is None: ding = wav(ses_logosu().name)
+    tikler = [x for x in (wav(f"px_tik{i}.wav") for i in range(8)) if x is not None]
+    gercek = {"vuus": wav("px_vuus.wav"), "perde": wav("px_perde.wav"), "kasa": wav("px_kasa.wav")}
+    tik = lambda k: tikler[k % len(tikler)] * 0.8 if tikler else ses_tik(k)
     tohum = 0
     for t0, tur in olaylar:
         tohum += 1
-        s = {"ding": ding * 0.9, "tik": ses_tik(tohum), "vuus": ses_vuus(1.0, tohum), "cizik": ses_cizik(), "oturma": ses_oturma(),
-             "perde": ses_perde(tohum)}.get(tur)
+        if tur == "oturma":   # fiyat oturunca: tok vuruş + kasa zili
+            s = ses_oturma() * 0.7
+            if gercek["kasa"] is not None:
+                a = int(SR * t0); k = gercek["kasa"] * 0.55; iz[a:a + len(k)] += k[:max(0, n - a)]
+        else:
+            s = {"ding": ding * 0.9, "tik": tik(tohum),
+                 "vuus": gercek["vuus"] * 0.6 if gercek["vuus"] is not None else ses_vuus(1.0, tohum),
+                 "cizik": ses_cizik(),
+                 "perde": gercek["perde"] * 0.7 if gercek["perde"] is not None else ses_perde(tohum)}.get(tur)
         if tur == "yazi":   # daktilo: satır gelirken 3–4 hızlı tık
             for j in range(4):
-                s_ = ses_tik(tohum * 7 + j); a = int(SR * (t0 + j * 0.055)); iz[a:a + len(s_)] += s_[:max(0, n - a)]
+                s_ = tik(tohum * 7 + j); a = int(SR * (t0 + j * 0.065)); iz[a:a + len(s_)] += s_[:max(0, n - a)]
             continue
         if s is None: continue
         a = int(SR * t0); iz[a:a + len(s)] += s[:max(0, n - a)]

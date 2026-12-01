@@ -336,8 +336,20 @@ def muzik_sec(V, kimlik):
         return yedek[sum(map(ord, kimlik)) % len(yedek)]
     for klasor in ([KOK / "sablon" / "muzik_bolge" / b] if b != "genel" else []) + [KOK / "sablon" / "muzik"]:
         parcalar = sorted(p for p in klasor.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav")) if klasor.exists() else []
-        if parcalar: return parcalar[sum(map(ord, kimlik)) % len(parcalar)]
+        if parcalar:
+            # ülke adı dosya adında geçiyorsa (ör. japonya-koto) onu tercih et; başka ülkeye ait parçaları ele
+            ulke = _ascii(V.get("ulke") or "")
+            uyan = [p for p in parcalar if ulke and ulke in p.stem]
+            ULKELER = ("endonezya", "japonya", "yunanistan", "italya", "ispanya", "tayland", "fas", "misir")
+            genel = [p for p in parcalar if not any(u in p.stem for u in ULKELER)]
+            havuz = uyan or genel or parcalar
+            return havuz[sum(map(ord, kimlik)) % len(havuz)]
     return None
+
+def _ascii(t):
+    t = str(t).lower()
+    for a, b in zip("çğıöşüâî", "cgiosuai"): t = t.replace(a, b)
+    return re.sub(r"[^a-z]", "", t)
 
 # ---------------- arka planlar ----------------
 def kapla(foto, w, h, pay=1.10):
