@@ -1,0 +1,105 @@
+{
+ "kimlik": "IST-TYO-2027-02-04",
+ "ulke": "JAPONYA",
+ "bayrak": "jp",
+ "kalkis": "İstanbul",
+ "varis": "Tokyo",
+ "varisDa": "Tokyo'da",
+ "varisYa": "Tokyo'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air Astana",
+ "fiyat": "31.408",
+ "normal": "",
+ "sky": "32.381",
+ "avia": "31.408",
+ "ucus": "4 Şubat 12:20 gidiş\n12 Şubat 10:55 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "23 kg bagaj + 8 kg kabin\ndahil",
+ "vize": "Vize gerekmez\n(90 gün)",
+ "otel": {
+  "bolge": "SHİNJUKU",
+  "tarihler": "5–12 Şubat",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "4.909",
+  "liste": [
+   {
+    "ad": "APA Hotel & Resort Nishishinjuku Gochome Eki Tower",
+    "puan": "8,3",
+    "fiyat": "4.909",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kısmen iade edilebilir · Nishi-Shinjuku"
+   },
+   {
+    "ad": "Premier Hotel Cabin Shinjuku",
+    "puan": "8,1",
+    "fiyat": "4.963",
+    "eski": "",
+    "kampanya": "Black Friday",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "APA Hotel Higashi Shinjuku Kabukicho Tower",
+    "puan": "8,2",
+    "fiyat": "5.241",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Kabukicho"
+   },
+   {
+    "ad": "Super Hotel Shinjuku Kabukicho",
+    "puan": "8,3",
+    "fiyat": "5.947",
+    "eski": "6.996",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya Kavşağı",
+   "not": "Dünyanın en\nkalabalık geçidi",
+   "foto": "Shibuya crossing aerial view"
+  },
+  {
+   "ad": "Senso-ji",
+   "not": "Tokyo'nun en\neski tapınağı",
+   "foto": "Sensoji temple Asakusa aerial view"
+  },
+  {
+   "ad": "Tokyo Kulesi",
+   "not": "Gece ışıklarıyla\nşehrin simgesi",
+   "foto": "Tokyo Tower skyline view"
+  },
+  {
+   "ad": "Fuji Dağı",
+   "not": "Kışın en net manzara,\ngünübirlik gidilir",
+   "foto": "Mount Fuji winter panorama"
+  },
+  {
+   "ad": "Shinjuku Gyoen",
+   "not": "Şubat'ta erik\nçiçekleri açar",
+   "foto": "Shinjuku Gyoen park skyline view"
+  },
+  {
+   "ad": "Meiji Jingu",
+   "not": "Ormanın içinde\nhuzurlu tapınak",
+   "foto": "Meiji Jingu shrine forest aerial view"
+  },
+  {
+   "ad": "Odaiba",
+   "not": "Rainbow Bridge ve\nkörfez manzarası",
+   "foto": "Odaiba Rainbow Bridge panorama"
+  }
+ ],
+ "foto": {
+  "bilet": "Tokyo skyline Mount Fuji",
+  "otel": "Shinjuku Tokyo skyline aerial",
+  "kapanis": "Tokyo night skyline"
+ },
+ "reels_video": 241403
+}
