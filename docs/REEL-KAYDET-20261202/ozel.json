@@ -2,21 +2,150 @@
  "tur": "kaydet",
  "duzen": "cam",
  "baslik": "Kurban'da 2 gün izinle 9 gün",
- "kapak_ust": "Kaydet · 2027 takvimi",
+ "kapak_ust": "",
  "kapak_baslik": "20–21 Mayıs",
  "kapak_alt": "2 gün izinle 9 gün tatil",
- "videolar": [332784, 169442, 267743, 174992, 336755, 332778],
+ "videolar": [
+  332784,
+  169442,
+  267743,
+  174992,
+  336755,
+  332778
+ ],
  "muzik": "t01-tropical-house.mp3",
  "sahneler": [
-  {"tip": "kanca", "video": 0, "ust": "KAYDET · 2027 TAKVİMİ", "satirlar": ["Patronuna", "şimdiden söyle:"], "vurgu": "20–21 MAYIS", "hap": "KURBAN + 2 GÜN İZİN = 9 GÜN"},
-  {"tip": "takvim", "video": 1, "baslik": "MAYIS 2027", "alt": "2 gün izin = 9 gün tatil.", "alt2": "Uzakdoğu'ya gitmek için tam süre.",
-   "gunler": [{"no": 15, "gun": "CMT", "tur": "arife"}, {"no": 16, "gun": "PAZ", "tur": "bayram"}, {"no": 17, "gun": "PZT", "tur": "bayram"},
-              {"no": 18, "gun": "SAL", "tur": "bayram"}, {"no": 19, "gun": "ÇAR", "tur": "bayram"}, {"no": 20, "gun": "PER", "tur": "izin"},
-              {"no": 21, "gun": "CUM", "tur": "izin"}, {"no": 22, "gun": "CMT", "tur": "hafta"}, {"no": 23, "gun": "PAZ", "tur": "hafta"}]},
-  {"tip": "kart", "video": 2, "sira": "01 / 03", "ad": "Hong Kong", "satir": "İstanbul – Hong Kong · 15–21 Mayıs", "fiyat": "33.568", "fiyat_not": "TL'den · gidiş-dönüş", "haplar": [["1 AKTARMA", "cerceve"], ["VİZESİZ", "yesil"]]},
-  {"tip": "kart", "video": 3, "sira": "02 / 03", "ad": "Phuket", "satir": "İstanbul – Phuket · 15–22 Mayıs", "fiyat": "34.263", "fiyat_not": "TL'den · gidiş-dönüş", "haplar": [["1 AKTARMA", "cerceve"], ["VİZESİZ", "yesil"]]},
-  {"tip": "kart", "video": 4, "sira": "03 / 03", "ad": "Seul", "satir": "İstanbul – Seul · 15–22 Mayıs", "fiyat": "44.154", "fiyat_not": "TL'den · gidiş-dönüş", "haplar": [["1 AKTARMA", "cerceve"], ["VİZESİZ", "yesil"], ["K-ETA GEREKLİ", "cerceve"]]},
-  {"tip": "kapanis", "video": 5, "buyuk": "Kaydet.", "satir": "Tatil arkadaşına at, izinleri birlikte alın."}
+  {
+   "tip": "kanca",
+   "video": 0,
+   "satirlar": [
+    "Patronuna",
+    "şimdiden söyle:"
+   ],
+   "vurgu": "20–21 MAYIS",
+   "hap": "KURBAN + 2 GÜN İZİN = 9 GÜN"
+  },
+  {
+   "tip": "takvim",
+   "video": 1,
+   "baslik": "MAYIS 2027",
+   "alt": "2 gün izin = 9 gün tatil.",
+   "alt2": "Uzakdoğu'ya gitmek için tam süre.",
+   "gunler": [
+    {
+     "no": 15,
+     "gun": "CMT",
+     "tur": "arife"
+    },
+    {
+     "no": 16,
+     "gun": "PAZ",
+     "tur": "bayram"
+    },
+    {
+     "no": 17,
+     "gun": "PZT",
+     "tur": "bayram"
+    },
+    {
+     "no": 18,
+     "gun": "SAL",
+     "tur": "bayram"
+    },
+    {
+     "no": 19,
+     "gun": "ÇAR",
+     "tur": "bayram"
+    },
+    {
+     "no": 20,
+     "gun": "PER",
+     "tur": "izin"
+    },
+    {
+     "no": 21,
+     "gun": "CUM",
+     "tur": "izin"
+    },
+    {
+     "no": 22,
+     "gun": "CMT",
+     "tur": "hafta"
+    },
+    {
+     "no": 23,
+     "gun": "PAZ",
+     "tur": "hafta"
+    }
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 2,
+   "sira": "01 / 03",
+   "ad": "Hong Kong",
+   "satir": "İstanbul – Hong Kong · 15–21 Mayıs",
+   "fiyat": "33.568",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "1 AKTARMA",
+     "cerceve"
+    ],
+    [
+     "VİZESİZ",
+     "yesil"
+    ]
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 3,
+   "sira": "02 / 03",
+   "ad": "Phuket",
+   "satir": "İstanbul – Phuket · 15–22 Mayıs",
+   "fiyat": "34.263",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "1 AKTARMA",
+     "cerceve"
+    ],
+    [
+     "VİZESİZ",
+     "yesil"
+    ]
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 4,
+   "sira": "03 / 03",
+   "ad": "Seul",
+   "satir": "İstanbul – Seul · 15–22 Mayıs",
+   "fiyat": "44.154",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "1 AKTARMA",
+     "cerceve"
+    ],
+    [
+     "VİZESİZ",
+     "yesil"
+    ],
+    [
+     "K-ETA GEREKLİ",
+     "cerceve"
+    ]
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "video": 5,
+   "buyuk": "Kaydet.",
+   "satir": "Tatil arkadaşına at, izinleri birlikte alın."
+  }
  ],
  "aciklama": "Bunu tatil arkadaşına gönder: 2027 Kurban Bayramı 2 gün izinle 9 gün 🗓️\n\nArife 15 Mayıs Cumartesi, bayram 16–19 Mayıs. 20–21 Mayıs'ı izin al, 23 Mayıs Pazar'a kadar tatil.\n\n✈️ İstanbul – Hong Kong · 15–21 Mayıs · 33.568 TL'den\n✈️ İstanbul – Phuket · 15–22 Mayıs · 34.263 TL'den\n✈️ İstanbul – Seul · 15–22 Mayıs · 44.154 TL'den (K-ETA gerekli)\n\nKişi başı gidiş-dönüş, 1 aktarmalı. Fiyatlar 1 Aralık itibarıyla, değişebilir. Bu rotalarda fırsat çıkınca ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#kurbanbayramı #9güntatil #2027tatil #hongkong #phuket #seul #ucuzuçakbileti #gezio"
 }
