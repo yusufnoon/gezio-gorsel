@@ -1,0 +1,112 @@
+{
+ "kimlik": "AYT-DUS-2026-12-19",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Düsseldorf",
+ "varisDa": "Düsseldorf'ta",
+ "varisYa": "Düsseldorf'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Freebird Airlines",
+ "fiyat": "1.558",
+ "normal": "2.500",
+ "sky": "1.701",
+ "avia": "1.558",
+ "ucus": "19 Aralık · 09:00, direkt\nAntalya Havalimanı → Düsseldorf",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "20 kg bagaj + kişisel eşya\ndahil",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ŞEHİR MERKEZİ · ALTSTADT",
+  "tarihler": "19–20 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.815",
+  "liste": [
+   {
+    "ad": "Holiday Inn – the niu, Hub Düsseldorf Messe",
+    "puan": "8,1",
+    "fiyat": "5.815",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 4,3 km"
+   },
+   {
+    "ad": "Radisson Blu Conference Hotel Düsseldorf",
+    "puan": "8,3",
+    "fiyat": "7.247",
+    "eski": "8.015",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · Altstadt'a 2,3 km"
+   },
+   {
+    "ad": "NH Düsseldorf City",
+    "puan": "8,0",
+    "fiyat": "7.744",
+    "eski": "8.568",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · Altstadt'a 2,3 km"
+   },
+   {
+    "ad": "THE RED – Living Suites by the Rhine",
+    "puan": "9,0",
+    "fiyat": "14.015",
+    "eski": "16.803",
+    "kampanya": "",
+    "not": "İade edilmez · Altstadt'a 1,1 km"
+   },
+   {
+    "ad": "Ruby Luna Hotel Düsseldorf",
+    "puan": "8,5",
+    "fiyat": "16.748",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Altstadt'a 500 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Altstadt Noel Pazarı",
+   "not": "Aralık'ta ışıl ışıl\nNoel pazarları",
+   "foto": "https://pixabay.com/get/gbe4f418cec5622e0c8e9a6e3dfb7a00f4c42bdc21ba88df348eb90adb2f5ec1049221f009c30b97f2ea710a2ed45c51abc66310038ba7031173c2c8d6bccfcf6_1280.jpg"
+  },
+  {
+   "ad": "Ren Kıyısı",
+   "not": "Ren boyunca\nuzun yürüyüş",
+   "foto": "https://pixabay.com/get/gd1d780f2dbd94e6e36cd7242fbb5fb3492f22bdb002c14b21141d8011fbde41cef6fef68af84b08fbe8952b376cabfb20577b1bb4a4e6ab4cf7a02cdc9c33a30_1280.jpg"
+  },
+  {
+   "ad": "MedienHafen",
+   "not": "Gehry'nin eğri\nbinaları",
+   "foto": "https://pixabay.com/get/gda280e9db3b4849308cff4c1f87a568592c943f3106152240a906340ff8908c8842d142c6fc1c6789e61a74306ce8dcdf9716327ee34cf6d67ac813609f8d746_1280.jpg"
+  },
+  {
+   "ad": "Rheinturm",
+   "not": "240 metreden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g05c2241cf30f4ae37e1af9fb3e1c607c741927b844cdb59ae4c1eb7348f02e87e1b5dcc6f62584a51942d8ad6a9357e77bd7c6e2f3b837f56bce89ea86f148e9_1280.jpg"
+  },
+  {
+   "ad": "Königsallee",
+   "not": "Kanal kenarında\nşık cadde",
+   "foto": "https://pixabay.com/get/g05cdaf7a792145901beb3978e7b9310f7a76a72af94c7071b2e3e3d1b85efcf5e2bcbbb7c75ebef6cb045867a8d68488eb068e88ba52db412351c1db4ade1453_1280.jpg"
+  },
+  {
+   "ad": "Benrath Sarayı",
+   "not": "Pembe barok saray\nve dev park",
+   "foto": "https://pixabay.com/get/g0a55a702545962ac3ecf54b4ff77421a95bd8ee6a5d7e89974f827b9b01a57fbc979a821b8be5fb2a1b6f7fc0c41851ce9e1feaa24c65b2d67fc3f965ba142ae_1280.jpg"
+  },
+  {
+   "ad": "Burgplatz",
+   "not": "Eski şehrin kalbi,\nRen'e açılan meydan",
+   "foto": "https://pixabay.com/get/gade875fa107fe46bf866603b5c5d207db42162c53c9561488674cecf188d4aca80060f6d11bb4336c638241d61b39babb76806ba070872676418b369e8e53b44_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gc0fe392eea69374886f8395365e7835035a84331611703e8138dad17ac1d9470ad4f5b535cb97a8c1429982523f5e78118acffdca5573f429cbfc128a90baa07_1280.jpg",
+  "otel": "https://pixabay.com/get/gd0ea641a4acab45335b2bea86196d37dc88dc55bdf82e3db19def2949d94b768694d60186997441245e0968ac27ae27e386e77afdaf3d2983d1222e6d131acd1_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g5b26e32c62cf34d6fea1b737af804ea8565c6129f012e8a3254a76a37102d8946ac64458e8bf5a90dab188cd719027b1492d610ba90218df0d7862e6d8d3a7cc_1280.jpg"
+ }
+}
