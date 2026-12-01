@@ -13,8 +13,9 @@ LACI = (2, 10, 26)
 UA = {"User-Agent": "Mozilla/5.0 (gezio-gorsel)"}
 GECIS = {"tahmin": 0.9, "kaydet": 0.35}
 
-def video_indir(vid, hedef, yavas=1.0):
-    """Pixabay video ID → 1080x1920, 30 fps, 16 sn (yavas > 1 ise ağır çekim)."""
+def video_indir(vid, hedef, yavas=1.0, kx=None):
+    """Pixabay video ID → 1080x1920, 30 fps, 16 sn (yavas > 1 ise ağır çekim).
+    kx: yatay videoda dikey kesitin yeri (0 = sol, 0,5 = orta, 1 = sağ); ozel.json "kirp": {"<id>": 0.35}."""
     if hedef.exists(): return hedef
     key = os.environ["PIXABAY_KEY"]
     d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
@@ -29,7 +30,7 @@ def video_indir(vid, hedef, yavas=1.0):
             f.write(c)
     vf = f"setpts={yavas}*PTS," if yavas != 1 else ""
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-t", "16", "-an", "-vf",
-                    f"{vf}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                    f"{vf}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}" + (f":(iw-{W})*{float(kx):.3f}:0" if kx is not None else "") + f",fps={FPS}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(hedef)], check=True)
     ham.unlink(missing_ok=True)
     return hedef
@@ -151,7 +152,7 @@ def main(kimlik, anlar=None):
     S = json.load(open(klasor / "ozel.json", encoding="utf-8"))
     gk = pathlib.Path("/tmp/ozel_v"); gk.mkdir(exist_ok=True)
     yavas = 1.35 if S["tur"] == "tahmin" else 1.0
-    for vid in dict.fromkeys(S["videolar"]): video_indir(vid, gk / f"v_{vid}.mp4", yavas)
+    for vid in dict.fromkeys(S["videolar"]): video_indir(vid, gk / f"v_{vid}.mp4", yavas, (S.get("kirp") or {}).get(str(vid)))
     kapak_yap(S, gk, klasor)
     if anlar == "kapak": print("kapak hazır"); return
     sc = sahneler(S, gk); X = GECIS[S["tur"]]; golge = golge2()

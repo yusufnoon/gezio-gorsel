@@ -6,15 +6,67 @@
  "kapak_ust": "",
  "kapak_baslik": "Bu bir filtre değil.",
  "kapak_alt": "5 yer, hepsi Türkiye'de",
- "videolar": [314360, 121942, 219469, 366840, 235241],
+ "videolar": [
+  314357,
+  121942,
+  219469,
+  366840,
+  235241
+ ],
  "muzik": "02-chill-upbeat-summer.mp3",
  "sahneler": [
-  {"tip": "yer", "video": 0, "sira": "01 / 05", "degil": "Bu bir filtre değil.", "ad": "Tuz Gölü", "il": "Aksaray · Konya · Ankara"},
-  {"tip": "yer", "video": 1, "sira": "02 / 05", "degil": "İsviçre değil.", "ad": "Uzungöl", "il": "Trabzon"},
-  {"tip": "yer", "video": 2, "sira": "03 / 05", "degil": "Tibet değil.", "ad": "Sümela Manastırı", "il": "Maçka, Trabzon"},
-  {"tip": "yer", "video": 3, "sira": "04 / 05", "degil": "Venedik değil.", "ad": "Gölyazı", "il": "Nilüfer, Bursa"},
-  {"tip": "yer", "video": 4, "sira": "05 / 05", "degil": "Rüya değil.", "ad": "Kapadokya", "il": "Nevşehir"},
-  {"tip": "kapanis", "video": 0, "hesap": "tatil", "buyuk": "Hangisini biliyordun?", "satir": "Numarasını yorumlara yaz.", "alt": "Bunu birlikte gideceğin kişiye gönder.", "sure": 3.4}
+  {
+   "tip": "yer",
+   "video": 0,
+   "sira": "01 / 05",
+   "degil": "Bu bir filtre değil.",
+   "ad": "Tuz Gölü",
+   "il": "Aksaray · Konya · Ankara"
+  },
+  {
+   "tip": "yer",
+   "video": 1,
+   "sira": "02 / 05",
+   "degil": "İsviçre değil.",
+   "ad": "Uzungöl",
+   "il": "Trabzon"
+  },
+  {
+   "tip": "yer",
+   "video": 2,
+   "sira": "03 / 05",
+   "degil": "Tibet değil.",
+   "ad": "Sümela Manastırı",
+   "il": "Maçka, Trabzon"
+  },
+  {
+   "tip": "yer",
+   "video": 3,
+   "sira": "04 / 05",
+   "degil": "Venedik değil.",
+   "ad": "Gölyazı",
+   "il": "Nilüfer, Bursa"
+  },
+  {
+   "tip": "yer",
+   "video": 4,
+   "sira": "05 / 05",
+   "degil": "Rüya değil.",
+   "ad": "Kapadokya",
+   "il": "Nevşehir"
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "hesap": "tatil",
+   "buyuk": "Hangisini biliyordun?",
+   "satir": "Numarasını yorumlara yaz.",
+   "alt": "Bunu birlikte gideceğin kişiye gönder.",
+   "sure": 3.4
+  }
  ],
- "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Uzungöl, Trabzon\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #uzungöl #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet"
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Uzungöl, Trabzon\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #uzungöl #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet",
+ "kirp": {
+  "121942": 0.38
+ }
 }
