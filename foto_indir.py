@@ -13,9 +13,11 @@ def main(kimlik):
     for i, y in enumerate((V.get("yerler") or [])[:7]):
         istek[f"yer{i}"] = [y.get("foto"), f"{y.get('ad', '')} {V.get('varis', '')}"]
     for ad, (link, sorgu) in istek.items():
-        for kaynak in (link, "ara"):
+        # yerler uçak camından görünüyor: link bayatsa önce uzaktan/geniş açı çekim ara (Yusuf 01.12)
+        sirali = (link, "genis", "ara") if ad.startswith("yer") else (link, "ara")
+        for kaynak in sirali:
             try:
-                url = link if kaynak != "ara" else pixabay(sorgu)
+                url = link if kaynak not in ("ara", "genis") else pixabay(sorgu + (" aerial view" if kaynak == "genis" else ""))
                 if not url: continue
                 indir(url, is_ / f"{ad}.jpg"); print(ad, "ok", "(arama)" if kaynak == "ara" else ""); break
             except Exception as e:
