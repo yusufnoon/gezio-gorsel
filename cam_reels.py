@@ -395,11 +395,16 @@ def bagaj_kisa(V):
 def ucus_kisa(V, B):
     m = re.search(r"\b(\d{1,2}:\d{2})\b", str(V.get("ucus", "")))
     if m: return f"Kalkış {m.group(1)}"
-    return "Direkt" if B["direkt"] else B["akt"].title()
+    return "Direkt" if B["direkt"] else tr_baslik(B["akt"])
+
+def tr_baslik(s):
+    """Türkçe büyük/küçük harf: KAPIDA VİZE → Kapıda Vize, ARALIK → Aralık."""
+    k = str(s).replace("I", "ı").replace("İ", "i").lower()
+    return " ".join((w[0].replace("i", "İ").replace("ı", "I").upper() + w[1:]) if w else w for w in k.split(" "))
 
 def ikon_satiri(V, B, y=1494):
-    vz = B["vize"].title().replace("İ", "İ") if B["vize"] else "–"
-    ogeler = [("takvim", "TARİH", tarih_kisa(V).title()), ("bavul", "BAGAJ", bagaj_kisa(V)),
+    vz = tr_baslik(B["vize"]) if B["vize"] else "–"
+    ogeler = [("takvim", "TARİH", tr_baslik(tarih_kisa(V))), ("bavul", "BAGAJ", bagaj_kisa(V)),
               ("pasaport", "VİZE", vz), ("saat", "UÇUŞ", ucus_kisa(V, B))]
     def c(k):
         kol = (W - 120) / 4
