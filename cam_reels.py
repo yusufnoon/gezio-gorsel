@@ -162,17 +162,21 @@ def video_ya_da_foto(V, fotolar, klasor, sure, ad="bilet"):
     return lambda p: K.kenburns(bf, p, W, H, 1.0, 1.07)
 
 # ---------------- 1) ilk ekran: cam bilet ----------------
-def buzlu(arka, x, y, w, h, r=46):
-    """Yusuf 01.12: açık (beyazımsı) videoda kart yazıları okunmuyordu → kartın arkası bulanıklaşır ve
-    arka planın parlaklığına göre koyulaşır (açık görüntüde daha koyu). Gerçek buzlu cam görünümü."""
-    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255)
-    lacivert = Image.new("RGB", (w, h), (4, 12, 30))
+def golgele(arka, x, y, w, h):
+    """Yusuf 01.12 19:42: cam çerçeveye dokunma; sadece arkadaki videoyu, kartın arkasında yumuşak bir gölgeyle
+    hafifçe karart. Görüntü ne kadar açıksa o kadar (en fazla ~%45), koyu görüntüde neredeyse hiç. Bulanıklık yok."""
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype("float32")
+    cx, cy = x + w / 2, y + h / 2
+    dx = np.maximum(0, np.abs(xx - cx) - w / 2 + 60) / 260; dy = np.maximum(0, np.abs(yy - cy) - h / 2 + 60) / 260
+    maske = np.clip(1 - np.sqrt(dx ** 2 + dy ** 2), 0, 1); maske = maske * maske * (3 - 2 * maske)   # kartın arkası 1, dışa doğru söner
     def f_(p):
-        img = arka(p).copy(); b = img.crop((x, y, x + w, y + h))
-        isik = sum(b.resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
-        a = max(0.30, min(0.62, 0.30 + (isik - 0.35) * 0.9))
-        b = Image.blend(b.resize((w // 4, h // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)).resize((w, h), Image.BILINEAR), lacivert, a)
-        img.paste(b, (x, y), m); return img
+        img = arka(p)
+        isik = sum(img.crop((x, y, x + w, y + h)).resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
+        a = max(0.0, min(0.45, (isik - 0.28) * 0.9))
+        if a < 0.02: return img
+        arr = np.asarray(img, dtype="float32") * (1 - a * maske)[..., None]
+        return Image.fromarray(arr.astype("uint8"), "RGB")
     return f_
 
 def rozet_etiket(V):
@@ -185,7 +189,7 @@ def rozet_etiket(V):
 def bilet_cam(V, fotolar, klasor):
     B = bilgiler(V); sure = 5.0
     x, y, w, h = 170, 340, 740, 1262          # profil ızgarasının 3:4 alanı: y 240–1680
-    arka = buzlu(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h)
+    arka = golgele(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h)
     shade = K.dikey_golge([(0, .6), (.14, .2), (.42, 0), (.72, .12), (1, .8)])
     og = []
     lg = logo_img(250); og.append(Sabit((lg, W // 2 - lg.width // 2, 232)))
