@@ -144,7 +144,7 @@ def kapak_yap(S, gk, klasor):
     if S["tur"] == "tahmin":
         kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"))
     else:
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""))
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""), logo=S.get("hesap", "bilet"))
 
 def main(kimlik, anlar=None):
     klasor = KOK / "docs" / kimlik

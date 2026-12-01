@@ -107,15 +107,35 @@ def kart(s):
         hp = hap_img(m, tur, 28); og.append(Yaz(hp, x, y0 + 505, 0.85 + 0.12 * j, sure=0.35, kayma=8)); x += hp.width + 14
     return [o for o in og if o]
 
+def yer(s):
+    """Tatil "Burası Türkiye" sahnesi: 0. sn'de "<X> değil." (büyük), 0,8 sn'de cam şeritte yerin adı + il.
+    {"tip": "yer", "video": i, "sira": "01 / 05", "degil": "Maldivler değil.", "ad": "Salda Gölü", "il": "Burdur"}"""
+    og = []
+    if s.get("sira"): og.append(oge(lambda k: yaz(k, (W / 2, 640), s["sira"], f("k6", 34), ALTIN, ar=5, hiza="orta"), -1, 0.3, 0))
+    b = blok(s["degil"], baslik_f(112), hiza="orta", gen=W - 120, satir_ara=1.02)
+    og.append(ortala(b, 710, -1, 0.3, 0))                                   # ilk karede hazır
+    y0 = 710 + b.height + 40; x0, w, h = 110, W - 220, 250
+    og.append(oge(lambda k: cam_kart(k, x0, y0, w, h), 0.75, 0.3, 0))
+    ad = s["ad"].upper() if not hasattr(K, "buyuk") else K.buyuk(s["ad"])
+    fn = f("k7", 96)
+    while olc(ImageDraw.Draw(Image.new("L", (1, 1))), ad, fn, 2) > w - 80 and fn.size > 56: fn = f("k7", fn.size - 4)
+    og.append(oge(lambda k: yaz(k, (W / 2, y0 + 40), ad, fn, BEYAZ, ar=2, hiza="orta"), 0.85, 0.35, 14))
+    og.append(oge(lambda k: yaz(k, (W / 2, y0 + 168), s.get("il", ""), f("b6", 40), ALTIN, hiza="orta"), 1.05, 0.35, 8))
+    return [o for o in og if o]
+
 def kapanis(s):
     og = []
-    lg = K.logo("bilet", 300); og.append(ortala(lg, 470, 0.0, 0.4, 0))
-    og.append(ortala(blok(s.get("buyuk", "Kaydet."), baslik_f(120), hiza="orta", gen=W - 140), 640, 0.15, 0.45, 12))
-    og.append(ortala(blok(s.get("satir", ""), metin_f(50), ALTIN, hiza="orta", gen=W - 200), 820, 0.5, 0.45, 10))
-    og.append(ortala(blok(s.get("satir2", "Ucuz bilet çıkınca ilk biz paylaşırız: takip et."), metin_f(40), BEYAZ, hiza="orta", gen=W - 200), 1010, 0.9, 0.45, 8))
-    og.append(ortala(blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1150, 1.1, 0.4, 6))
-    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1290, 1.3, 0.4, 4))
+    tatil = s.get("hesap") == "tatil"
+    lg = K.logo("tatil" if tatil else "bilet", 300); og.append(ortala(lg, 470, 0.0, 0.4, 0))
+    y = 640
+    b = blok(s.get("buyuk", "Kaydet."), baslik_f(112), hiza="orta", gen=W - 140, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.45, 12)); y += b.height + 30
+    b = blok(s.get("satir", ""), metin_f(50), ALTIN, hiza="orta", gen=W - 200); og.append(ortala(b, y, 0.5, 0.45, 10)); y += b.height + 70
+    alt = s.get("alt") or s.get("satir2") or ("Türkiye'nin en güzel yerleri ve kampanyalı oteller: takip et." if tatil else "Ucuz bilet çıkınca ilk biz paylaşırız: takip et.")
+    b = blok(alt, metin_f(40), BEYAZ, hiza="orta", gen=W - 200); og.append(ortala(b, y, 0.9, 0.45, 8)); y += b.height + 40
+    og.append(ortala(blok("@geziotatil   ·   @geziobilet" if tatil else "@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), y, 1.1, 0.4, 6)); y += 110
+    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), y, 1.3, 0.4, 4))
     return og
+
 
 def an(s):
     """Tahmin: yavaş, içine çeken görüntü + tek kısa cümle (alt-orta)."""
@@ -134,7 +154,7 @@ def soru(s):
         og.append(ortala(blok(s["alt"], metin_f(44), SOLUK, hiza="orta", gen=W - 200), y, 2.3, 0.6, 8))
     return og
 
-TIP = {"an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170)}
+TIP = {"an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170), "yer": (yer, 2.7, 45)}
 
 def sahneler(S, gk, Sahne):
     out = []
