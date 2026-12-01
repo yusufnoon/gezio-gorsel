@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gezio</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1d33;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:0 24px}a{color:#ffb547}</style>
+</head><body><p id="m">Bu sayfa bulunamadı.<br><br><a href="https://instagram.com/geziobilet">Güncel fırsatlar: @geziobilet</a></p>
+<script>
+// Kısa link (/l/<kod>) yeni eklendiyse sayfası birkaç saniye içinde yayına girer: bekleyip yeniden dene.
+(function () {
+  if (!/\/l\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
+  var n = 0;
+  try { n = +(sessionStorage.getItem('gz_dene') || 0); if (n >= 12) { sessionStorage.removeItem('gz_dene'); return; } sessionStorage.setItem('gz_dene', n + 1); } catch (e) {}
+  document.getElementById('m').innerHTML = 'Link hazırlanıyor, birkaç saniye bekle…';
+  setTimeout(function () { location.reload(); }, 10000);
+})();
+</script></body></html>

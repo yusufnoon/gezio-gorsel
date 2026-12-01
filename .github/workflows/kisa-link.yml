@@ -1,0 +1,38 @@
+name: Kisa link
+# Yusuf 01.12: kanal mesajlarındaki uzun linkler yusufnoon.github.io/gezio-gorsel/l/<kod> olur.
+# Apps Script (kisaLinkler) kodları dağıtır ve bu iş akışını {"linkler": {kod: url}} ile çağırır.
+on:
+  workflow_dispatch:
+    inputs:
+      veri:
+        description: "Kısa linkler (JSON: {\"linkler\": {\"dus1\": \"https://...\"}})"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: kisa-link
+  cancel-in-progress: false
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sayfalari yaz
+        env:
+          VERI: ${{ github.event.inputs.veri }}
+        run: |
+          printf '%s' "$VERI" > /tmp/veri.json
+          python3 kisa_link.py /tmp/veri.json
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs/l
+          git commit -m "Kisa link: $(python3 -c "import json;print(', '.join(json.load(open('/tmp/veri.json')).get('linkler',{})))")" || { echo "degisiklik yok"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "Gönderilemedi (6 deneme)"; exit 1
