@@ -7,8 +7,11 @@ on:
         required: true
 permissions:
   contents: write
+# 01.12: tek "gorsel" grubu, aynı anda onaylanan 3+ fırsatta sıradakileri iptal ediyordu
+# (GitHub bir grupta sadece 1 bekleyen çalıştırma tutar). Artık her çalıştırma ayrı;
+# aynı anda biten işler "Kaydet" adımında sırayla, çakışma çözülerek gönderilir.
 concurrency:
-  group: gorsel
+  group: gorsel-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   uret:
@@ -40,5 +43,29 @@ jobs:
           git config user.email "gezio-bot@users.noreply.github.com"
           git add docs
           git commit -m "Gorsel: $(python -c "import json;print(json.load(open('/tmp/veri.json'))['kimlik'])")" || echo "degisiklik yok"
-          git pull --rebase --autostash
-          git push
+          git stash -u || true
+          # 01.12: paralel işler docs/firsat_no.json'da çakışıyordu; çakışırsa uzaktaki sürüm + bu işin kimliği birleştirilir
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              if [ "$(git diff --name-only --diff-filter=U)" = "docs/firsat_no.json" ]; then
+                python - <<'PY'
+          import json, subprocess
+          def oku(ref):
+              try: return json.loads(subprocess.check_output(["git", "show", ref + ":docs/firsat_no.json"]))
+              except Exception: return {}
+          uzak, bizim = oku("origin/main"), oku("REBASE_HEAD")
+          for k in bizim:
+              if k not in uzak: uzak[k] = max(uzak.values(), default=0) + 1
+          json.dump(uzak, open("docs/firsat_no.json", "w"), ensure_ascii=False, indent=1)
+          PY
+                git add docs/firsat_no.json
+                if GIT_EDITOR=true git rebase --continue && git push origin HEAD:main; then exit 0; fi
+              fi
+              git rebase --abort || true
+            fi
+            sleep $((i * 7))
+          done
+          echo "Gönderilemedi (6 deneme)"; exit 1
