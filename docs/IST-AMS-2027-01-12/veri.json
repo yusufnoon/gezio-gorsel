@@ -1,0 +1,105 @@
+{
+ "kimlik": "IST-AMS-2027-01-12",
+ "ulke": "HOLLANDA",
+ "bayrak": "nl",
+ "kalkis": "İstanbul",
+ "varis": "Amsterdam",
+ "varisDa": "Amsterdam'da",
+ "varisYa": "Amsterdam'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "3.577",
+ "normal": "",
+ "sky": "3.577",
+ "avia": "3.588",
+ "ucus": "12 Ocak · 12:55, direkt\nSabiha Gökçen → Amsterdam",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MERKEZ · KANAL KUŞAĞI",
+  "tarihler": "12–13 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.600",
+  "liste": [
+   {
+    "ad": "Mozart Hotel",
+    "puan": "8,0",
+    "fiyat": "4.600",
+    "eski": "6.341",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Krisotel",
+    "puan": "8,5",
+    "fiyat": "4.692",
+    "eski": "6.468",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Singel Hotel Amsterdam",
+    "puan": "8,3",
+    "fiyat": "5.345",
+    "eski": "6.265",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez · Singel kanalı"
+   },
+   {
+    "ad": "Boutique Hotel Notting Hill",
+    "puan": "8,8",
+    "fiyat": "5.995",
+    "eski": "8.264",
+    "kampanya": "Black Friday",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kanal Kuşağı",
+   "not": "Tekne turuyla\nkanalları gez",
+   "foto": "Amsterdam canals aerial view"
+  },
+  {
+   "ad": "Rijksmuseum",
+   "not": "Rembrandt ve\nVermeer burada",
+   "foto": "Rijksmuseum Amsterdam aerial view"
+  },
+  {
+   "ad": "Dam Meydanı",
+   "not": "Kraliyet Sarayı ve\nşehrin kalbi",
+   "foto": "Dam Square Amsterdam aerial view"
+  },
+  {
+   "ad": "Jordaan",
+   "not": "Dar sokaklar,\nşirin kafeler",
+   "foto": "Jordaan Amsterdam canal aerial view"
+  },
+  {
+   "ad": "A'DAM Lookout",
+   "not": "Şehre tepeden\nbakan teras",
+   "foto": "Amsterdam skyline IJ river panorama"
+  },
+  {
+   "ad": "Vondelpark",
+   "not": "Şehrin en\nsevilen parkı",
+   "foto": "Vondelpark Amsterdam aerial view"
+  },
+  {
+   "ad": "Zaanse Schans",
+   "not": "Yel değirmenleri,\n20 dk uzakta",
+   "foto": "Zaanse Schans windmills panorama"
+  }
+ ],
+ "foto": {
+  "bilet": "Amsterdam canal houses",
+  "otel": "Amsterdam city skyline aerial",
+  "kapanis": "Amsterdam canal night"
+ },
+ "reels_video": 213096
+}
