@@ -142,7 +142,7 @@ def kapak_yap(S, gk, klasor):
     from kapak import kapak_ciz
     v = gk / f"v_{S['videolar'][0]}.mp4"
     if S["tur"] == "tahmin":
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"))
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"))
     else:
         kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""))
 

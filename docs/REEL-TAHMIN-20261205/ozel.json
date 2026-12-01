@@ -1,0 +1,59 @@
+{
+ "tur": "tahmin",
+ "duzen": "cam",
+ "sehir": "Tromsø",
+ "kapak_ust": "",
+ "kapak_baslik": "Gökyüzü yeşil.",
+ "kapak_alt": "Buraya bilet kaç TL?",
+ "videolar": [
+  166292,
+  36085,
+  131004,
+  36084
+ ],
+ "muzik": "s07-ambient-inspiration.mp3",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 760,
+   "boy": 104,
+   "satirlar": [
+    "Gece 22:00.",
+    "Gökyüzü yeşil."
+   ],
+   "satir_t": [
+    -1,
+    1.3
+   ],
+   "sure": 4.2
+  },
+  {
+   "tip": "an",
+   "video": 1,
+   "metin": "Kutup Dairesi'nin 350 km kuzeyi."
+  },
+  {
+   "tip": "an",
+   "video": 2,
+   "metin": "Eylül'den Nisan'a, açık gecelerde."
+  },
+  {
+   "tip": "soru",
+   "video": 3,
+   "soru": "Buraya bilet kaç TL sence?",
+   "boy": 96,
+   "ipucu": "İSTANBUL'DAN · TEK YÖN · ARALIK",
+   "alt": "Tahminini yoruma yaz."
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "buyuk": "Tahminini yaz.",
+   "satir": "Cevap sabit yorumda.",
+   "satir2": "Bunu birlikte gideceğin kişiye gönder."
+  }
+ ],
+ "sabit_yorum": "Cevap: Tromsø, Norveç 🇳🇴 İstanbul'dan 16 Aralık tek yön 7.957 TL'den (2 aktarma, 1 Aralık itibarıyla). Schengen vizesi gerekir. Linkler WhatsApp kanalımızda.",
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder.\n\nGece 22:00, gökyüzü yeşil 💚 Kuzey ışıkları burada Eylül'den Nisan'a, açık gecelerde görülüyor.\n\nİstanbul'dan buraya tek yön bilet kaç TL sence? Tahminini yoruma yaz, cevap sabit yorumda 👇\n\n@geziobilet'i takip et, ucuz bilet çıkınca ilk biz paylaşırız.\n\n#kuzeyışıkları #aurora #tahminet #norveç #kış #seyahat #ucuzuçakbileti #gezio"
+}

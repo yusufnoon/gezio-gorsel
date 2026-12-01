@@ -39,13 +39,15 @@ def hap_img(metin, tur, boy=30):
 def kanca(s):
     og = []
     if s.get("ust"): og.append(ortala(etiket(s["ust"], ALTIN, 32), 430, -1, 0.3))
-    y = 520
+    y = s.get("y", 520); zam = s.get("satir_t") or [-1] * 9
     for j, sat in enumerate(s.get("satirlar", [])):
-        b = blok(sat, baslik_f(96), hiza="orta", gen=W - 160, satir_ara=1.05)
-        og.append(ortala(b, y, -1 + 0.0 * j, 0.3)); y += b.height - 34      # 0. sn'de hazır
-    fn = f("k7", 230)
-    og.append(oge(lambda k: yaz(k, (W / 2, y + 10), s["vurgu"], fn, hiza="orta"), 0.35, 0.45, 26))
-    y += 290
+        b = blok(sat, baslik_f(s.get("boy", 96)), hiza="orta", gen=W - 160, satir_ara=1.05)
+        t0 = zam[j] if j < len(zam) else -1
+        og.append(ortala(b, y, t0, 0.3 if t0 < 0 else 0.9, 0 if t0 < 0 else 10)); y += b.height - 34      # -1: 0. sn'de hazır
+    if s.get("vurgu"):
+        fn = f("k7", 230)
+        og.append(oge(lambda k: yaz(k, (W / 2, y + 10), s["vurgu"], fn, hiza="orta"), 0.35, 0.45, 26))
+        y += 290
     if s.get("hap"):
         h = hap_img(s["hap"], "altin", 34)
         og.append(ortala(h, y + 20, 1.1, 0.45, 10))
@@ -110,12 +112,29 @@ def kapanis(s):
     lg = K.logo("bilet", 300); og.append(ortala(lg, 470, 0.0, 0.4, 0))
     og.append(ortala(blok(s.get("buyuk", "Kaydet."), baslik_f(120), hiza="orta", gen=W - 140), 640, 0.15, 0.45, 12))
     og.append(ortala(blok(s.get("satir", ""), metin_f(50), ALTIN, hiza="orta", gen=W - 200), 820, 0.5, 0.45, 10))
-    og.append(ortala(blok("Ucuz bilet çıkınca ilk biz paylaşırız: takip et.", metin_f(40), BEYAZ, hiza="orta", gen=W - 200), 1010, 0.9, 0.45, 8))
+    og.append(ortala(blok(s.get("satir2", "Ucuz bilet çıkınca ilk biz paylaşırız: takip et."), metin_f(40), BEYAZ, hiza="orta", gen=W - 200), 1010, 0.9, 0.45, 8))
     og.append(ortala(blok("@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), 1150, 1.1, 0.4, 6))
     if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1290, 1.3, 0.4, 4))
     return og
 
-TIP = {"kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170)}
+def an(s):
+    """Tahmin: yavaş, içine çeken görüntü + tek kısa cümle (alt-orta)."""
+    og = []
+    if s.get("metin"):
+        og.append(ortala(blok(s["metin"], baslik_f(s.get("boy", 74)), hiza="orta", gen=W - 180, satir_ara=1.08), s.get("y", 1080), s.get("t0", 0.6), 0.9, 10))
+    return og
+
+def soru(s):
+    b = blok(s["soru"], baslik_f(s.get("boy", 112)), hiza="orta", gen=W - 140, satir_ara=1.05)
+    og = [ortala(b, 640, 0.4, 0.8, 10)]
+    y = 640 + b.height + 10
+    if s.get("ipucu"):
+        og.append(ortala(hap_img(s["ipucu"], "cerceve", 32), y, 1.6, 0.6, 8)); y += 90
+    if s.get("alt"):
+        og.append(ortala(blok(s["alt"], metin_f(44), SOLUK, hiza="orta", gen=W - 200), y, 2.3, 0.6, 8))
+    return og
+
+TIP = {"an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170)}
 
 def sahneler(S, gk, Sahne):
     out = []

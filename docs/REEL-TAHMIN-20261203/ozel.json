@@ -1,0 +1,58 @@
+{
+ "tur": "tahmin",
+ "duzen": "cam",
+ "sehir": "Zhangjiajie",
+ "kapak_ust": "",
+ "kapak_baslik": "Burası gerçek.",
+ "kapak_alt": "Neresi? Tahmin et.",
+ "videolar": [
+  385520,
+  267749,
+  363502,
+  363498
+ ],
+ "muzik": "s05-ambient-lofi-cinematic.mp3",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 760,
+   "boy": 104,
+   "satirlar": [
+    "Yapay zekâ değil.",
+    "Burası gerçek."
+   ],
+   "satir_t": [
+    -1,
+    1.3
+   ],
+   "sure": 4.2
+  },
+  {
+   "tip": "an",
+   "video": 1,
+   "metin": "3.000'den fazla taş kule."
+  },
+  {
+   "tip": "an",
+   "video": 2,
+   "metin": "Sabahları bulutlar aşağıda kalıyor."
+  },
+  {
+   "tip": "soru",
+   "video": 3,
+   "soru": "Neresi burası?",
+   "ipucu": "İPUCU: İSTANBUL'DAN 1 AKTARMA",
+   "alt": "Tahminini yoruma yaz."
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "buyuk": "Tahminini yaz.",
+   "satir": "Cevap sabit yorumda.",
+   "satir2": "Bunu birlikte gideceğin kişiye gönder."
+  }
+ ],
+ "sabit_yorum": "Cevap: Zhangjiajie, Çin 🇨🇳 (Hunan, Wulingyuan). İstanbul'dan 1 aktarmayla gidiliyor; Türk vatandaşları için vize gerekli. Ucuz bilet çıkınca ilk biz paylaşırız, linkler WhatsApp kanalımızda.",
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder.\n\nYapay zekâ değil, burası gerçek 🏔️ Bulutların arasından yükselen binlerce taş kule.\n\nNeresi burası? Tahminini yoruma yaz, cevap sabit yorumda 👇\n\n@geziobilet'i takip et, ucuz bilet çıkınca ilk biz paylaşırız.\n\n#tahminet #gerçekmi #seyahat #gezi #uzakdoğu #doğa #ucuzuçakbileti #gezio"
+}
