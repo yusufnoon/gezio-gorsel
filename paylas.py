@@ -143,36 +143,40 @@ def threads(token, resimler, metin):
     link = istek(f"{T}/{y['id']}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token})).get("permalink")
     return link, y["id"]
 
-def tatil_metni(kimlik):
-    """@geziotatil alıntı postu: (metin, slayt_sirasi). Gezilecek yerler slaytı ve ona göre samimi, az emojili metin.
-    Metin gönderinin kendi verisinden (docs/<kimlik>/veri.json) kurulur; yerler yoksa (ör. haftalık özet) None döner."""
+def tatil_metni(kimlik, uzun=False):
+    """@geziotatil metni (Yusuf 01.12 13:38): uçuş bilgisi YOK; oteller + gezilecek yerler, bilet postuyla aynı düzen.
+    uzun=True → Facebook Gezio Tatil (yer notlarıyla); False → Threads alıntısı (500 karakter sınırı).
+    Döner: (metin, gezilecek yerler slaytının sırası) ya da yerler yoksa None."""
     try:
         V = json.load(open(KOK / "docs" / kimlik / "veri.json", encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    yerler = [y for y in V.get("yerler", []) if y.get("ad")][:5]
+    yerler = [y for y in V.get("yerler", []) if y.get("ad")][:6]
     if not yerler or not V.get("varisYa") or not V.get("varisDa"):
         return None
-    # slayt sırası şablondaki gibi: bilet, (otel varsa) otel, (yerler varsa) yerler, kapanış
     sira = 1 + (1 if (V.get("otel") or {}).get("liste") else 0)
-    yon = (V.get("yon") or "").lower()
-    fiyat = f"{yon} {V['fiyat']} TL" if V.get("fiyat") else ""
-    girisler = [
-        f"{V['varisYa']} gitmek isteyen var mı? Bilet {fiyat}'ye inmiş, alıntıda 👇",
-        f"{V['varisYa']} bilet {fiyat} olmuş. Gidersen diye kısa bir liste hazırladık 👇",
-        f"Bir süredir {V['varisYa']} gitmeyi düşünüyorsan tam sırası. Bilet {fiyat}, detaylar alıntıda 👇",
-    ]
-    if not fiyat:
-        girisler = [f"{V['varisYa']} yolun düşerse diye kısa bir liste hazırladık 👇"]
-    giris = girisler[sum(map(ord, kimlik)) % len(girisler)]  # her gönderide aynı kalıp olmasın
-    satirlar = [giris, "", f"{V['varisDa']} şunları atlama:"]
+    O = V.get("otel") or {}; L = (O.get("liste") or [])[:5]
+    bayrak = "".join(chr(0x1F1E6 + ord(c) - 97) for c in str(V.get("bayrak", "")).lower()[:2]) if V.get("bayrak") else ""
+    S = [f"{V['varisYa']} birlikte gitmek istediğin kişiye gönder! {bayrak}❤️", ""]
+    if O.get("enUcuz"): S += [f"{V['varisDa']} gecelik {O['enUcuz']} TL'den oteller, gezilecek yerler aşağıda 👇", ""]
+    if L:
+        ust = " · ".join(x for x in [O.get("tarihler", ""), f"{O.get('gece', 1)} gece", f"{O.get('kisi', 2)} kişi"] if x)
+        S.append(f"🏨 Oteller · {ust}")
+        for o in L:
+            parca = [o.get("ad", ""), o.get("puan", ""), f"{o.get('fiyat', '')} TL" if o.get("fiyat") else ""]
+            if uzun and o.get("kampanya"): parca.append(o["kampanya"])
+            S.append("• " + " · ".join(x for x in parca if x))
+        S.append("")
+    S.append("🗺️ Gezilecek yerler")
     for y in yerler:
         not_ = " ".join((y.get("not") or "").split())
-        satirlar.append(f"- {y['ad']}" + (f": {not_}" if not_ else ""))
-    kapanis = ["", "Kaydet, gidince lazım olur. Uygun oteller WhatsApp kanalımızda: whatsapp.com/channel/0029Vb9pbYo4Y9lvQ5vsdn3Q"]
-    while len("\n".join(satirlar + kapanis)) > 500 and len(satirlar) > 4:
-        satirlar.pop()  # Threads sınırı 500: link kesilmesin diye sondaki yeri at
-    return "\n".join(satirlar + kapanis)[:500], sira
+        S.append(f"• {y['ad']}" + (f": {not_}" if (not_ and uzun) else ""))
+    son = ["", "🎬 Hepsi videoda", "🔗 Otel linkleri WhatsApp kanalımızda. Link biyoda.", "",
+           "📌 Kaydet, gidince lazım olur!", "🔔 Her gün yeni fırsat: @geziotatil · @geziobilet"]
+    if not uzun:
+        son = ["", "🔗 Otel linkleri: whatsapp.com/channel/0029Vb9pbYo4Y9lvQ5vsdn3Q"]
+        while len("\n".join(S + son)) > 500 and len(S) > 4: S.pop()   # Threads 500 sınırı: sondan yer at
+    return "\n".join(S + son)[:(5000 if uzun else 500)], sira
 
 def fb_tatil_metni(metin):
     """Threads alıntı metnini Facebook'a uyarlar: FB'de alıntı yok, 'alıntıda 👇' yerine bilet sayfasına yönlendirir."""
@@ -183,7 +187,7 @@ def fb_tatil_metni(metin):
 def facebook_tatil(meta, kimlik, resimler):
     """Bilet postunun @geziotatil karşılığı: Gezio Tatil Facebook sayfasına bilet slaytı + gezilecek yerler slaytı
     ve tatil metni. Ana paylaşımın sonucunu etkilemez. (link) döner; yerler yoksa None."""
-    tm = tatil_metni(kimlik)
+    tm = tatil_metni(kimlik, uzun=True)
     if not tm: return None
     sayfa_t = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True)
     gorsel = [resimler[0], resimler[min(tm[1], len(resimler) - 1)]]
@@ -436,7 +440,7 @@ def main(yol):
     taban_ = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
     if "instagram" in hedefler and ig_reels and sayfa:
         gonder = "Bunu birlikte gideceğin kişiye gönder."
-        reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
+        reel_metin = V["ig"] if ("gönder" in V["ig"].lstrip().split("\n")[0].lower()) else f"{gonder}\n\n{V['ig']}"
         try:
             kp = f"{taban_}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
             l = instagram_reel(sayfa, f"{taban_}/{kimlik}/bilet_reel_pro.mp4", reel_metin, ortak, kp)
@@ -465,7 +469,7 @@ def main(yol):
         taban = os.environ.get("PAGES_URL", "https://yusufnoon.github.io/gezio-gorsel")
         # Açıklamanın ilk satırı gönderme çağrısı (Yusuf 30.11): Instagram'ın yeni kişilere dağıtmada en çok baktığı sinyal DM ile gönderilme.
         gonder = "Bunu birlikte gideceğin kişiye gönder."
-        reel_metin = V["ig"] if V["ig"].lstrip().startswith(gonder) else f"{gonder}\n\n{V['ig']}"
+        reel_metin = V["ig"] if ("gönder" in V["ig"].lstrip().split("\n")[0].lower()) else f"{gonder}\n\n{V['ig']}"
         try:
             kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() else None
             sonuc["linkler"]["reels"] = instagram_reel(sayfa, f"{taban}/{kimlik}/{reel_ad}", reel_metin, ortak, kp)
@@ -484,7 +488,7 @@ def main(yol):
             # @geziotatil'de yapılan Gezio Tatil Facebook'ta da olsun (Yusuf 29.11). Hata ana paylaşımı etkilemez.
             try:
                 l = None
-                tm_ = tatil_metni(kimlik) if video_url else None
+                tm_ = tatil_metni(kimlik, uzun=True) if video_url else None
                 if tm_:   # Reels varsa Gezio Tatil sayfasına da aynı video, tatil metniyle
                     try: l = facebook_reel(sayfa_bilgisi(meta, "Gezio Tatil", kesin=True), video_url, fb_tatil_metni(tm_[0]))
                     except Exception as e: print("Gezio Tatil FB Reels olmadı, görselli post:", e)
