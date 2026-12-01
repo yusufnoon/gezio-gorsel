@@ -20,8 +20,11 @@ def reels_aktar(sayfa, video_url, aciklama):
     tok, pid = sayfa["access_token"], sayfa["id"]
     bas = istek(f"{G}/{pid}/video_reels", {"upload_phase": "start", "access_token": tok})
     vid = bas["video_id"]
+    # Facebook bazı adreslerden (IG CDN) dosyayı kendisi çekemiyor → videoyu indirip baytları doğrudan yükle.
+    with urllib.request.urlopen(video_url, timeout=300) as r: veri = r.read()
     req = urllib.request.Request(bas.get("upload_url") or f"https://rupload.facebook.com/video-upload/v23.0/{vid}",
-                                 data=b"", method="POST", headers={"Authorization": f"OAuth {tok}", "file_url": video_url})
+                                 data=veri, method="POST",
+                                 headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(veri))})
     try:
         with urllib.request.urlopen(req, timeout=300) as r: json.load(r)
     except urllib.error.HTTPError as e:
