@@ -476,7 +476,18 @@ def video_arka(V, fk, sure, ton=None):
     if not vid or not key: return None
     try:
         d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
-        v = (d.get("hits") or [{}])[0].get("videos", {})
+        hit = (d.get("hits") or [{}])[0]; v = hit.get("videos", {})
+        # Yusuf 01.12: "asla yanlış şehir seçilmemeli" → videonun etiketlerinde/adresinde varış şehri geçmeli, yoksa fotoğraf kullanılır
+        katla = lambda x: str(x).lower().translate(str.maketrans("çğıöşüâîû", "cgiosuaiu"))
+        genel = {"city", "skyline", "night", "aerial", "view", "old", "town", "beach", "sunset", "drone", "travel", "winter", "summer",
+                 "the", "of", "and", "street", "landmark", "panorama", "cityscape", "downtown", "center", "harbor", "harbour"}
+        anahtar = {katla(V.get("varis", ""))} | {w for w in re.findall(r"[a-z]+", katla(V.get("video_sehir") or (V.get("foto") or {}).get("bilet", ""))) if w not in genel and len(w) > 2}
+        anahtar |= {katla(x) for x in (V.get("video_anahtar") or [])}
+        metin = katla(hit.get("tags", "")) + " " + katla(hit.get("pageURL", ""))
+        if not any(a_ and a_ in metin for a_ in anahtar):
+            print("video şehirle eşleşmedi, fotoğraf kullanılacak:", vid, hit.get("tags"), "| aranan:", anahtar); return None
+        if max(v.get("large", {}).get("height", 0), v.get("medium", {}).get("height", 0)) < 1080:
+            print("video HD değil, fotoğraf kullanılacak:", vid); return None
         sec = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k].get("height", 0) >= 1080), None) \
             or next((v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url")), None)
         if not sec: return None
