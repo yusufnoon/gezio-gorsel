@@ -1,0 +1,128 @@
+{
+ "kimlik": "IST-MNL-2027-04-05",
+ "ulke": "FİLİPİNLER",
+ "bayrak": "ph",
+ "kalkis": "İstanbul",
+ "varis": "Manila",
+ "varisDa": "Manila'da",
+ "varisYa": "Manila'ya",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "11.511",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Nisan ayının en uygun fiyatı",
+ "sky": "11.511",
+ "avia": "11.757",
+ "ucus": "5 Nisan · 17:15, 1 aktarma (Kuala Lumpur)\nSabiha Gökçen → Manila",
+ "donus": "15 Nis · 14.550 TL",
+ "tarihler": [
+  {
+   "tarih": "5 Nis",
+   "fiyat": "11.511"
+  },
+  {
+   "tarih": "9 Nis",
+   "fiyat": "11.757"
+  },
+  {
+   "tarih": "2 Nis",
+   "fiyat": "11.825"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya\nValiz ücretli",
+ "vize": "Vize gerekmez\n30 güne kadar",
+ "otel": {
+  "bolge": "MAKATI · ŞEHRİN KALBİ",
+  "tarihler": "6–7 Nisan",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.461",
+  "liste": [
+   {
+    "ad": "Hop Inn Hotel Makati Avenue",
+    "puan": "8,2",
+    "fiyat": "1.461",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Makati Avenue"
+   },
+   {
+    "ad": "Red Planet Makati Amorsolo",
+    "puan": "8,3",
+    "fiyat": "1.707",
+    "eski": "1.915",
+    "kampanya": "",
+    "not": "İade edilmez · geç çıkış dahil"
+   },
+   {
+    "ad": "City Garden Hotel Makati",
+    "puan": "8,1",
+    "fiyat": "2.656",
+    "eski": "4.808",
+    "kampanya": "",
+    "not": "İade edilmez · %45 indirimli"
+   },
+   {
+    "ad": "City Garden Grand Hotel",
+    "puan": "8,8",
+    "fiyat": "3.954",
+    "eski": "5.673",
+    "kampanya": "",
+    "not": "İade edilmez · 4.700 yorum"
+   },
+   {
+    "ad": "Dusit Thani Manila",
+    "puan": "8,6",
+    "fiyat": "6.015",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · 5 yıldızlı"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Intramuros",
+   "not": "Surlarla çevrili\neski İspanyol şehri",
+   "foto": "https://pixabay.com/get/g5d9075c50ce031cb75c79de3d2afd4de956fbaaa9f9147d99b821780863bca4b7449ea10c80d84f4ede95c78ae2060f645ae70768cc22c52f4d5f388691c6699_1280.jpg"
+  },
+  {
+   "ad": "Manila Körfezi",
+   "not": "Gün batımını\nkaçırma",
+   "foto": "https://pixabay.com/get/g2fcfe945a0b34b6a16a8d394d50e0115dd46b0059ce7af1471c93a1577cea5d0c5eb3f36163b1a80006176ab08b5cce2804eec2ee1c07064d8979bfaa2de868b_1280.jpg"
+  },
+  {
+   "ad": "Rizal Parkı",
+   "not": "Şehrin en büyük\nyeşil alanı",
+   "foto": "https://pixabay.com/get/g29cfec1f75f3b22eab526f19547f88239832c6de1eda6b821d42145db654b7b3a3f6ed93bbc0092e8c4353c04b87e4818544c4debe444ff40549250c8e07cf5c_1280.jpg"
+  },
+  {
+   "ad": "San Agustin Kilisesi",
+   "not": "UNESCO listesinde,\n400 yıllık",
+   "foto": "https://pixabay.com/get/ge4ff91d923154c0a772315625971334430f6e90e5481fac80e97d932571defd5cdccd74524fb7cb25b7f3527eb6655a0526f0f44796efec4aa074ebb70ff1f06_1280.jpg"
+  },
+  {
+   "ad": "Binondo",
+   "not": "Dünyanın en eski\nÇin mahallesi",
+   "foto": "https://pixabay.com/get/gacae72018c663cb0b2878496c222cd367384b6d6dbbc7b89bfcb425095faf64c54b2d254df1c48cca2ce11e49687e3b66e5485319c675b4d814265b97adb8fd2_1280.jpg"
+  },
+  {
+   "ad": "Bonifacio Global City",
+   "not": "Modern Manila,\nkafeler ve parklar",
+   "foto": "https://pixabay.com/get/ga9ae035971acf479353b8d7a1c2e26a61ddc7e6a8eb3106d5147b60f256522fdfa91c3865b51d7687f9988f56ded2d769f01aeefa361a379f20854c98686ca36_1280.jpg"
+  },
+  {
+   "ad": "Fort Santiago",
+   "not": "Pasig kıyısında\ntarihi kale",
+   "foto": "https://pixabay.com/get/gdfd86b8aeaeced9e924ae9ef2651ca7a8969efbda35c112ef277a2e7a5bc78334b002313002831fff16c8b4835096b83e4e61e33b9a53c52532928732d1d46ad_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd0065a4b44803e9597fdbb72db5143b69506dca57ce5f3b7fb1d9dd1e232499aba28a6f4ad4a2a0083532fbc3206d0258251c48e43a3373573cd88002c0f3202_1280.jpg",
+  "otel": "https://pixabay.com/get/g8b6c232dbe628cbdbbc1285f869ef9a1738fd67e70b3bc1c48304bc5490dbaaa44d087a7f59ee1cfa94258569b5971810efda9916e2f53e67db183a620955ae6_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g6598724a111c70f85106b1c9700032b0922b25cc5e07b13df753ef03372478d927846f89c022e1321ee2f2e71592df43be69f58e81ab097f9511cc34e5160cdd_1280.jpg"
+ },
+ "reels_video": 278802
+}
