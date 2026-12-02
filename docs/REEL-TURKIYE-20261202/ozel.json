@@ -11,7 +11,7 @@
   314358,
   28488,
   366840,
-  31660,
+  323917,
   377137
  ],
  "muzik": "02-chill-upbeat-summer.mp3",
@@ -83,7 +83,7 @@
    "buyuk": "Sence hangisi daha güzel?",
    "satir": "Türkiye mi, ikizi mi?",
    "sure": 3.6,
-   "karart": 110
+   "karart": 150
   }
  ],
  "aciklama": "Bunu birlikte gideceğin kişiye gönder 🇹🇷\n\nBolivya'nın tuz çölü → Tuz Gölü, Aksaray–Konya–Ankara arası\nVenedik → Gölyazı, Bursa\nMonako → Marmaris, Muğla\n\nSence hangisi daha güzel: Türkiye mi, ikizi mi? Yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #gölyazı #marmaris #bolivya #venedik #monako #tatil #yurtiçitatil #keşfet",
@@ -162,5 +162,6 @@
   "kapak_alt": "5 yer, hepsi Türkiye'de",
   "yavas": 1.8,
   "gecis": 0.7
- }
+ },
+ "alt_golge": false
 }

@@ -165,7 +165,8 @@ def main(kimlik, anlar=None):
     for vid in dict.fromkeys(S["videolar"]): video_indir(vid, gk / f"v_{vid}.mp4", yavas, (S.get("kirp") or {}).get(str(vid)))
     kapak_yap(S, gk, klasor)
     if anlar == "kapak": print("kapak hazır"); return
-    sc = sahneler(S, gk); X = S.get("gecis", GECIS[S["tur"]]); golge = golge2()
+    sc = sahneler(S, gk); X = S.get("gecis", GECIS[S["tur"]])
+    golge = golge2() if S.get("alt_golge", True) else Image.new("RGBA", (W, H), (0, 0, 0, 0))   # 03.12: yazı üstteyse alt karartma kapatılabilir
     toplam = toplam_sure(sc, X)
     if anlar:
         for T, kare in kareler(sc, golge, X):
