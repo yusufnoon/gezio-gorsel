@@ -5,10 +5,13 @@ Profil ızgarası Reels kapağını 3:4 kırpar (1080x1920'de y ≈ 240–1680);
 Fırsat Reels'i (cam_reels.bilet_cam), özel/tatil Reels kapakları (kapak.kapak_ciz) bu sabitleri kullanır; değiştirmek
 gerekirse sadece burası değişir."""
 W, H = 1080, 1920
-LOGO_GEN = 220
-LOGO_Y = 248
-KART = (170, 380, 740, 1210)          # x, y, genişlik, yükseklik → kart y 380–1590
-GON_DY = 26                           # kartın altından "Gönder" hapına boşluk (hap y ≈ 1616–1672)
+# Yusuf 02.12 22:18: ızgarada logo ve alttaki "Kiminle gidersin?" kenara sıkışıyordu → üstte ve altta ~50 px nefes payı.
+# 3:4 kırpım y 240–1680: logo görünür ≈ 290–352 · 34 boşluk · kart 386–1548 · hap ≈ 1570–1630 · alt pay 50.
+LOGO_GEN = 190
+LOGO_Y = 273
+KART = (170, 386, 740, 1162)          # x, y, genişlik, yükseklik → kart y 386–1548
+GON_DY = 26                           # kartın altından "Gönder" hapına boşluk (hap y ≈ 1570–1630)
+KARARTMA = "duz"                      # tüm sayfaya katman: "duz" | "vinyet" | "sis" (veri.json "karartma" ile değişir)
 
 
 def logo(hesap="bilet"):
@@ -33,3 +36,32 @@ def gon_ciz(k, yy=None, s1="Kiminle gidersin?  ", s2="Gönder"):
     k.alpha_composite(kat)
     yaz(k, (x0 + g1 + 8, yy), s2, f2, BEYAZ, golge=False)
     u = ucak_beyaz(30); k.alpha_composite(u.rotate(30, expand=True), (int(x0 + g1 + g2 - 40), yy + 8))
+
+
+def karartma(img, mod=None, isik=None):
+    """Yusuf 02.12 22:18: kartın altına gölge DEĞİL, bütün sayfaya genel bir katman. Görüntünün parlaklığına göre
+    %22–45 lacivert örtü; üst ve alt kenar logo ve "Gönder" okunsun diye biraz daha koyu.
+    mod "vinyet": köşeler ek koyu; "sis": kartın çevresinde yumuşak açık bir sis halesi. numpy'siz (kapak.py da kullanır)."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+    mod = mod or KARARTMA
+    img = img.convert("RGB")
+    if isik is None: isik = sum(img.resize((27, 48)).convert("L").getdata()) / (27 * 48 * 255)
+    a = max(0.22, min(0.45, 0.24 + (isik - 0.35) * 0.8))
+    if mod == "vinyet": a = max(0.16, a - 0.06)
+    m = Image.new("L", (W, H), int(255 * a))
+    kenar = Image.new("L", (1, H))
+    for yy in range(H): kenar.putpixel((0, yy), int(255 * min(1.0, a + 0.30 * max(0.0, 1 - min(yy, H - yy) / 520))))
+    m = ImageChops.lighter(m, kenar.resize((W, H)))
+    if mod == "vinyet":
+        r = Image.radial_gradient("L").resize((W, int(H * 1.05))).crop((0, int(H * 0.025), W, int(H * 0.025) + H))
+        m = ImageChops.lighter(m, r.point(lambda v: int(min(255, max(0, v - 70) * 1.25))))
+    lac = Image.new("RGB", (W, H), (2, 8, 20))
+    out = Image.composite(lac, img, m)
+    if mod == "sis":
+        x, y, w, h = KART
+        hm = Image.new("L", (W // 4, H // 4), 0); d = ImageDraw.Draw(hm)
+        d.rounded_rectangle(((x - 90) // 4, (y - 90) // 4, (x + w + 90) // 4, (y + h + 90) // 4), 34, fill=105)
+        d.rounded_rectangle((x // 4, y // 4, (x + w) // 4, (y + h) // 4), 12, fill=0)
+        hm = hm.filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BILINEAR)
+        out = Image.composite(Image.new("RGB", (W, H), (214, 226, 240)), out, hm)
+    return out

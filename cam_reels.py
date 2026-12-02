@@ -162,24 +162,15 @@ def video_ya_da_foto(V, fotolar, klasor, sure, ad="bilet"):
     return lambda p: K.kenburns(bf, p, W, H, 1.0, 1.07)
 
 # ---------------- 1) ilk ekran: cam bilet ----------------
-def golgele(arka, x, y, w, h):
-    """Yusuf 01.12 19:42: cam çerçeveye dokunma; sadece arkadaki videoyu, kartın arkasında yumuşak bir gölgeyle
-    hafifçe karart. Görüntü ne kadar açıksa o kadar (en fazla ~%45), koyu görüntüde neredeyse hiç. Bulanıklık yok."""
-    import numpy as np
-    yy, xx = np.mgrid[0:H, 0:W].astype("float32")
-    cx, cy = x + w / 2, y + h / 2
-    dx = np.maximum(0, np.abs(xx - cx) - w / 2 + 60) / 260; dy = np.maximum(0, np.abs(yy - cy) - h / 2 + 60) / 260
-    maske = np.clip(1 - np.sqrt(dx ** 2 + dy ** 2), 0, 1); maske = maske * maske * (3 - 2 * maske)   # kartın arkası 1, dışa doğru söner
-    alt = np.clip((yy - (y + 470)) / 160, 0, 1); alt = alt * alt * (3 - 2 * alt) * maske   # yazıların yoğun olduğu alt yarı
+def golgele(arka, x, y, w, h, mod=None):
+    """Yusuf 02.12 22:18: kartın arkasına gölge değil, BÜTÜN SAYFAYA genel karartma katmanı (marka.karartma).
+    Parlaklık ilk kareden bir kez ölçülür (video akarken titreme olmasın)."""
+    import marka
+    isik = [None]
     def f_(p):
         img = arka(p)
-        k = img.crop((x, y, x + w, y + h)).resize((24, 40)).convert("L")
-        isik = sum(k.getdata()) / (24 * 40 * 255)
-        parlak = sorted(k.crop((0, 18, 24, 40)).getdata())[-60] / 255          # alt yarıdaki parlak lekeler (beyaz tekne, kar)
-        a = max(0.18, min(0.42, 0.22 + (isik - 0.35) * 0.8))
-        a2 = max(0.0, min(0.22, (parlak - 0.55) * 0.6))
-        arr = np.asarray(img, dtype="float32") * (1 - a * maske - a2 * alt)[..., None]
-        return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
+        if isik[0] is None: isik[0] = sum(img.convert("RGB").resize((27, 48)).convert("L").getdata()) / (27 * 48 * 255)
+        return marka.karartma(img, mod, isik[0])
     return f_
 
 def rozet_etiket(V):
@@ -194,8 +185,8 @@ def bilet_cam(V, fotolar, klasor):
     import marka
     x, y, w, h = marka.KART                   # tek ölçü: marka.py (bütün kapaklar aynı)
     S_ = h / 1262; Y = lambda v: int(round(v * S_))   # iç düzen 1262 yüksekliğe göre çizildi, orantılı sığar
-    arka = golgele(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h)
-    shade = K.dikey_golge([(0, .6), (.14, .2), (.42, 0), (.72, .12), (1, .8)])
+    arka = golgele(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h, V.get("karartma"))
+    shade = K.dikey_golge([(0, .25), (.12, .06), (.42, 0), (.8, .04), (1, .35)])   # genel katman zaten var; kenarlarda hafif
     og = []
     lg = marka.logo("bilet"); og.append(Sabit((lg, *marka.logo_xy(lg))))
     cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cam_kart(cam, x, y, w, h, kesikler=(Y(150), Y(760))); bb = cam.getbbox()
@@ -237,7 +228,7 @@ def bilet_cam(V, fotolar, klasor):
     d0 = ImageDraw.Draw(Image.new("L", (1, 1))); s0 = K.tlf(fs)
     boy = 200
     while boy > 120 and olc(d0, s0, f("k7", boy)) + olc(d0, "TL", f("k7", int(boy * 0.36))) + 14 > w - 70: boy -= 4
-    og.append(Sayac(x + w / 2, y + Y(975), 0, fs, 0.3, 1.55, boy, int(boy * 0.36)))
+    og.append(Sayac(x + w / 2, y + Y(975), fs, fs, 0.3, 1.55, boy, int(boy * 0.36)))   # Yusuf 02.12: ilk karede "0 TL" olmasın; fiyat baştan görünür
     if et:
         ef = sigdir(et, "k7", 40, w - 70)
         og.append(Sabit(katman(lambda k: yaz(k, (x + w / 2, y + Y(975) + int(boy * 0.86)), et, ef, ALTIN, hiza="orta")), 1.85, 0.4))
