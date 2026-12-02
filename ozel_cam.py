@@ -123,6 +123,36 @@ def yer(s):
     og.append(oge(lambda k: yaz(k, (W / 2, y0 + 168), s.get("il", ""), f("b6", 40), ALTIN, hiza="orta"), 1.05, 0.35, 8))
     return [o for o in og if o]
 
+def el_f(boy):
+    """El yazısı (Yusuf 03.12: "yazılar yapay zekâ kokuyor, yukarıda yatay olmayan fontla"). Caveat Brush, Türkçe karakterli."""
+    from PIL import ImageFont
+    from reels import KOK
+    return ImageFont.truetype(str(KOK / "sablon/font/CaveatBrush-Regular.ttf"), boy)
+
+def el_blok(metin, boy, renk=BEYAZ, gen=W - 150, aci=4):
+    """Elle yazılmış not gibi: beyaz, yumuşak gölge, hafif eğik (aci derece, + = sağa doğru yükselir)."""
+    b = blok(metin, el_f(boy), renk, hiza="orta", gen=gen, satir_ara=1.0)
+    return b.rotate(aci, Image.BICUBIC, expand=True) if aci else b
+
+def elyazi(s):
+    """İkiz yer sahnesi (Burası Türkiye #2 düzeni): ekranın ÜSTÜNDE eğik el yazısı, 0. sn'de hazır; isteğe bağlı alt satır
+    (alt_t sn'de). "pop": true → büyük satır sticker gibi hafif büyüyerek oturur (Türkiye'yi gösterdiğimiz an).
+    {"tip": "elyazi", "video": i, "satir": "Burası Bolivya.", "alt": "Bir de Türkiye'dekine bak.", "alt_t": 0.7, "alt_renk": "altin", "gecis": 0.12}"""
+    og = []; aci = s.get("aci", 4)
+    if s.get("ust_golge", 120):   # beyaz el yazısı açık renkli görüntüde (tuz gölü, kar) de okunsun: üstte yumuşak karartma
+        g = Image.new("L", (1, 760)); a0 = s.get("ust_golge", 120)
+        g.putdata([int(a0 * (1 - (y / 759)) ** 1.6) for y in range(760)])
+        gi = Image.new("RGBA", (W, 760), (2, 10, 26, 0)); gi.putalpha(g.resize((W, 760)))
+        og.append(Yaz(gi, 0, 0, -1, 0.3, 0))
+    b = el_blok(s["satir"], s.get("boy", 150), aci=aci)
+    y = s.get("y", 250)
+    if s.get("pop"): og.append(Pop(b, W / 2, y + b.height / 2, 0.0, aci=0, patlama=False))
+    else: og.append(ortala(b, y, -1, 0.3, 0))
+    if s.get("alt"):
+        a = el_blok(s["alt"], s.get("alt_boy", 82), ALTIN if s.get("alt_renk") == "altin" else BEYAZ, aci=aci)
+        og.append(ortala(a, y + b.height - 70, s.get("alt_t", 0.6), 0.4, 10))
+    return og
+
 class Pop:
     """Sticker gibi beliren öğe: 0,6 → 1,08 → 1 ölçek, hafif eğik; isteğe bağlı kısa patlama çizgileri."""
     def __init__(self, img, cx, cy, t0, aci=-2.5, patlama=True):
@@ -188,9 +218,15 @@ def kapanis(s):
     tatil = s.get("hesap") == "tatil"
     lg = K.logo("tatil" if tatil else "bilet", 360); og.append(ortala(lg, 300, 0.0, 0.5, 0))
     y = 720
-    b = blok(s.get("buyuk", "Kaydet."), baslik_f(118), hiza="orta", gen=W - 160, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height + 20
-    if s.get("satir"):
-        b = blok(s["satir"], metin_f(48), ALTIN, hiza="orta", gen=W - 220); og.append(ortala(b, y, 0.45, 0.5, 10))
+    if s.get("el"):   # 03.12: el yazısı kapanış (yapay zekâ kokmasın)
+        y = 600
+        b = el_blok(s.get("buyuk", "Kaydet."), 140, gen=W - 160, aci=s.get("aci", 4)); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height - 50
+        if s.get("satir"):
+            b = el_blok(s["satir"], 72, ALTIN, gen=W - 160, aci=s.get("aci", 4)); og.append(ortala(b, y, 0.45, 0.5, 10))
+    else:
+        b = blok(s.get("buyuk", "Kaydet."), baslik_f(118), hiza="orta", gen=W - 160, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height + 20
+        if s.get("satir"):
+            b = blok(s["satir"], metin_f(48), ALTIN, hiza="orta", gen=W - 220); og.append(ortala(b, y, 0.45, 0.5, 10))
     og.append(Pop(eylem_hapi(s.get("hap_sol", "Arkadaşına gönder"), s.get("hap_sag", "Yorumlara yaz")), W / 2, 1360, s.get("hap_t", 0.85)))
     og.append(ortala(blok("@geziotatil   ·   @geziobilet" if tatil else "@geziobilet   ·   @geziotatil", etiket_f(34), SOLUK, aralik=2), 1640, 1.2, 0.5, 6))
     if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1730, 1.3, 0.4, 4))
@@ -274,12 +310,14 @@ def ikitarih(s):
         og.append(Yaz(*kes(lambda k: yaz(k, (W - 60, H - 120), s["temsili"], f("b6", 26), (230, 232, 238), hiza="sag")), -1, sure=0.3, kayma=0))
     return [o for o in og if o]
 
-TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45)}
+TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45), "elyazi": (elyazi, 2.5, 30)}
 
 def sahneler(S, gk, Sahne):
     out = []
     for s in S["sahneler"]:
         fn, sure, kar = TIP[s["tip"]]
         v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
-        out.append(Sahne(s.get("sure", sure), v, fn(s), karart=s.get("karart", kar), z=(1.0, 1.07)))
+        sc = Sahne(s.get("sure", sure), v, fn(s), karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
+        sc.gecis = s.get("gecis")   # bu sahneye geçiş süresi (sn); 0,1 civarı = sert kesme (ortaya çıkış anı)
+        out.append(sc)
     return out

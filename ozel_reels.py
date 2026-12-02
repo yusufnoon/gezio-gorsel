@@ -119,10 +119,18 @@ def sahneler(S, gk):
         out.append(Sahne(4.0, V(n), og, karart=165, z=(1.05, 1.08)))
     return out
 
+def gx(s, X):
+    """Bir sahneye giriş geçişi: sahnenin kendi "gecis" değeri varsa o, yoksa genel X."""
+    g = getattr(s, "gecis", None)
+    return X if g is None else float(g)
+
+def toplam_sure(sc_list, X):
+    return sum(s.sure for s in sc_list) - sum(gx(s, X) for s in sc_list[1:])
+
 def kareler(sc_list, golge, X):
-    """Sahneler X sn üst üste biner (yumuşak geçiş). Her karede etkin 1–2 sahne çizilip karıştırılır."""
+    """Sahneler geçiş süresi kadar üst üste biner (yumuşak geçiş; sahneye özel "gecis" ile sert kesme). Her karede etkin 1–2 sahne çizilip karıştırılır."""
     bas, t = [], 0.0
-    for i, s in enumerate(sc_list): bas.append(t); t += s.sure - (X if i < len(sc_list) - 1 else 0)
+    for i, s in enumerate(sc_list): bas.append(t); t += s.sure - (gx(sc_list[i + 1], X) if i < len(sc_list) - 1 else 0)
     toplam = t; kay = {}
     for fi in range(int(round(toplam * FPS))):
         T = fi / FPS; katman = []
@@ -132,7 +140,8 @@ def kareler(sc_list, golge, X):
                 lt = T - bas[i]; im = kay[i].kare(lt).convert("RGBA"); im.alpha_composite(golge)
                 if s.karart: im.alpha_composite(Image.new("RGBA", (W, H), LACI + (s.karart,)))
                 for o in s.ogeler: o.ciz(im, lt)
-                a = 1.0 if i == 0 or lt >= X else ease(lt / X)
+                Xi = gx(s, X)
+                a = 1.0 if i == 0 or Xi <= 0 or lt >= Xi else ease(lt / Xi)
                 katman.append((im.convert("RGB"), a))
             elif i in kay and T >= bas[i] + s.sure: kay.pop(i).kapat()
         kare = katman[0][0]
@@ -157,7 +166,7 @@ def main(kimlik, anlar=None):
     kapak_yap(S, gk, klasor)
     if anlar == "kapak": print("kapak hazır"); return
     sc = sahneler(S, gk); X = S.get("gecis", GECIS[S["tur"]]); golge = golge2()
-    toplam = sum(s.sure for s in sc) - X * (len(sc) - 1)
+    toplam = toplam_sure(sc, X)
     if anlar:
         for T, kare in kareler(sc, golge, X):
             for a in anlar:

@@ -4,78 +4,163 @@
  "hesap": "tatil",
  "baslik": "Burası Türkiye",
  "kapak_ust": "",
- "kapak_baslik": "Bu bir filtre değil.",
- "kapak_alt": "5 yer, hepsi Türkiye'de",
+ "kapak_baslik": "Bolivya mı, Türkiye mi?",
+ "kapak_alt": "3 yer, 3 ikiz",
  "videolar": [
-  314357,
-  377137,
-  219469,
+  128114,
+  314358,
+  28488,
   366840,
-  235241
+  31660,
+  377137
  ],
  "muzik": "02-chill-upbeat-summer.mp3",
  "sahneler": [
   {
-   "tip": "yer",
+   "tip": "elyazi",
    "video": 0,
-   "sira": "01 / 05",
-   "degil": "Bu bir filtre değil.",
-   "ad": "Tuz Gölü",
-   "il": "Aksaray · Konya · Ankara",
-   "karart": 0,
-   "sure": 4.6
+   "satir": "Burası Bolivya.",
+   "alt": "Bir de Türkiye'dekine bak.",
+   "alt_t": 0.7,
+   "sure": 2.7,
+   "karart": 10
   },
   {
-   "tip": "yer",
+   "tip": "elyazi",
    "video": 1,
-   "sira": "02 / 05",
-   "degil": "Monako değil.",
-   "ad": "Marmaris",
-   "il": "Muğla",
-   "karart": 15,
-   "sure": 4.6
+   "satir": "Burası Türkiye.",
+   "alt": "Tuz Gölü · Aksaray",
+   "alt_t": 0.35,
+   "alt_renk": "altin",
+   "pop": true,
+   "gecis": 0.12,
+   "sure": 2.5,
+   "karart": 10
   },
   {
-   "tip": "yer",
+   "tip": "elyazi",
    "video": 2,
-   "sira": "03 / 05",
-   "degil": "Tibet değil.",
-   "ad": "Sümela Manastırı",
-   "il": "Maçka, Trabzon",
-   "karart": 15,
-   "sure": 4.6
+   "satir": "Burası Venedik.",
+   "sure": 2.6,
+   "karart": 20
   },
   {
-   "tip": "yer",
+   "tip": "elyazi",
    "video": 3,
-   "sira": "04 / 05",
-   "degil": "Venedik değil.",
-   "ad": "Gölyazı",
-   "il": "Nilüfer, Bursa",
-   "karart": 15,
-   "sure": 4.6
+   "satir": "Burası Türkiye.",
+   "alt": "Gölyazı · Bursa",
+   "alt_t": 0.35,
+   "alt_renk": "altin",
+   "pop": true,
+   "gecis": 0.12,
+   "sure": 2.5,
+   "karart": 10
   },
   {
-   "tip": "yer",
+   "tip": "elyazi",
    "video": 4,
-   "sira": "05 / 05",
-   "degil": "Rüya değil.",
-   "ad": "Kapadokya",
-   "il": "Nevşehir",
-   "karart": 15,
-   "sure": 4.6
+   "satir": "Burası Monako.",
+   "sure": 2.6,
+   "karart": 20
+  },
+  {
+   "tip": "elyazi",
+   "video": 5,
+   "satir": "Burası Türkiye.",
+   "alt": "Marmaris · Muğla",
+   "alt_t": 0.35,
+   "alt_renk": "altin",
+   "pop": true,
+   "gecis": 0.12,
+   "sure": 2.5,
+   "karart": 10
   },
   {
    "tip": "kapanis",
    "video": 0,
    "hesap": "tatil",
-   "buyuk": "Hangisini biliyordun?",
-   "satir": "01'den 05'e, numarasını yaz.",
-   "sure": 4.6,
-   "karart": 95
+   "el": true,
+   "buyuk": "Sence hangisi daha güzel?",
+   "satir": "Türkiye mi, ikizi mi?",
+   "sure": 3.6,
+   "karart": 110
   }
  ],
- "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Marmaris, Muğla\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #marmaris #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet",
- "yavas": 1.8,
- "gecis": 0.7
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder 🇹🇷\n\nBolivya'nın tuz çölü → Tuz Gölü, Aksaray–Konya–Ankara arası\nVenedik → Gölyazı, Bursa\nMonako → Marmaris, Muğla\n\nSence hangisi daha güzel: Türkiye mi, ikizi mi? Yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #gölyazı #marmaris #bolivya #venedik #monako #tatil #yurtiçitatil #keşfet",
+ "yavas": 1.5,
+ "gecis": 0.35,
+ "eski_v1": {
+  "videolar": [
+   314357,
+   377137,
+   219469,
+   366840,
+   235241
+  ],
+  "sahneler": [
+   {
+    "tip": "yer",
+    "video": 0,
+    "sira": "01 / 05",
+    "degil": "Bu bir filtre değil.",
+    "ad": "Tuz Gölü",
+    "il": "Aksaray · Konya · Ankara",
+    "karart": 0,
+    "sure": 4.6
+   },
+   {
+    "tip": "yer",
+    "video": 1,
+    "sira": "02 / 05",
+    "degil": "Monako değil.",
+    "ad": "Marmaris",
+    "il": "Muğla",
+    "karart": 15,
+    "sure": 4.6
+   },
+   {
+    "tip": "yer",
+    "video": 2,
+    "sira": "03 / 05",
+    "degil": "Tibet değil.",
+    "ad": "Sümela Manastırı",
+    "il": "Maçka, Trabzon",
+    "karart": 15,
+    "sure": 4.6
+   },
+   {
+    "tip": "yer",
+    "video": 3,
+    "sira": "04 / 05",
+    "degil": "Venedik değil.",
+    "ad": "Gölyazı",
+    "il": "Nilüfer, Bursa",
+    "karart": 15,
+    "sure": 4.6
+   },
+   {
+    "tip": "yer",
+    "video": 4,
+    "sira": "05 / 05",
+    "degil": "Rüya değil.",
+    "ad": "Kapadokya",
+    "il": "Nevşehir",
+    "karart": 15,
+    "sure": 4.6
+   },
+   {
+    "tip": "kapanis",
+    "video": 0,
+    "hesap": "tatil",
+    "buyuk": "Hangisini biliyordun?",
+    "satir": "01'den 05'e, numarasını yaz.",
+    "sure": 4.6,
+    "karart": 95
+   }
+  ],
+  "kapak_baslik": "Bu bir filtre değil.",
+  "kapak_alt": "5 yer, hepsi Türkiye'de",
+  "yavas": 1.8,
+  "gecis": 0.7
+ }
 }
