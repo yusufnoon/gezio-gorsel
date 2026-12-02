@@ -1,0 +1,33 @@
+name: Story Paylas
+on:
+  workflow_dispatch:
+    inputs:
+      hesap:
+        description: "bilet / tatil"
+        default: "bilet"
+      gorseller:
+        description: "Virgülle docs/ yolları"
+        required: true
+permissions:
+  contents: write
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Story
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          HESAP: ${{ github.event.inputs.hesap }}
+          GORSELLER: ${{ github.event.inputs.gorseller }}
+        run: python story_paylas.py
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs/story_sonuc.json
+          git commit -m "Story sonucu" || echo "degisiklik yok"
+          git pull --rebase && git push
