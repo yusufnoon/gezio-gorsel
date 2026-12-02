@@ -1,0 +1,114 @@
+{
+ "kimlik": "AYT-SSH-2027-02-07",
+ "ulke": "MISIR",
+ "bayrak": "eg",
+ "kalkis": "Antalya",
+ "varis": "Şarm El-Şeyh",
+ "varisDa": "Şarm El-Şeyh'te",
+ "varisYa": "Şarm El-Şeyh'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "1.723",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "1.723",
+ "avia": "1.761",
+ "ucus": "7 Şubat · 23:55, direkt\nAntalya Havalimanı → Şarm El-Şeyh",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (3 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Mısır)",
+ "otel": {
+  "bolge": "NAAMA KOYU · ŞARM'IN KALBİ",
+  "tarihler": "7–8 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.514",
+  "liste": [
+   {
+    "ad": "Naama Bay Promenade Beach Resort",
+    "puan": "8,0",
+    "fiyat": "4.514",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · sadece oda"
+   },
+   {
+    "ad": "JAZ Neo Naama Bay",
+    "puan": "9,0",
+    "fiyat": "5.052",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · yarım pansiyon"
+   },
+   {
+    "ad": "Xperience Kiroseiz Parkland",
+    "puan": "9,0",
+    "fiyat": "6.222",
+    "eski": "6.759",
+    "kampanya": "%10 indirim",
+    "not": "Her şey dahil · iade edilmez"
+   },
+   {
+    "ad": "Hotel Novotel Sharm El-Sheikh",
+    "puan": "9,1",
+    "fiyat": "6.512",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · konum 9,6"
+   },
+   {
+    "ad": "Mövenpick Resort Sharm El Sheikh",
+    "puan": "8,9",
+    "fiyat": "7.353",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Ras Muhammed",
+   "not": "Ünlü mercan\nresifleri, dalış",
+   "foto": "https://pixabay.com/get/gcb8292d77cde88f50b1912bf93a9c57e423ddeadf526e238e29ddc0a08b595fec58d9e937fda31f49f0757372587e5beb57b682d1195669f54404c356387a187_1280.jpg"
+  },
+  {
+   "ad": "Tiran Adası",
+   "not": "Tekneyle şnorkel,\nturkuaz sular",
+   "foto": "https://pixabay.com/get/g37a6a5130202d9a936ef17b9fecb04c3ae951d4fdd9246746884952a65a312f60a4ece6ad6aef28b76575af38cfa0bb818d109a684ea142ce70b5e3e9a1e45f1_1280.jpg"
+  },
+  {
+   "ad": "Sina Dağı",
+   "not": "Gece tırman,\ngün doğumunu izle",
+   "foto": "https://pixabay.com/get/g8868459b20223c2d7985d7d115a79784ee7f65cb01954b09410775b2c5cf6a8678367fc49ca3b1393fe4382d249bb3f9679087ca3089c0bd3007c5e008811f26_1280.jpg"
+  },
+  {
+   "ad": "Naama Koyu",
+   "not": "Plaj, kafeler\nve gece hayatı",
+   "foto": "https://pixabay.com/get/g370e61bf0d7f9b1fedf16485fe0137fb4731d8b39e6cafc5f2bd153b3a91d18c6454e91d6b9557c51defbea9a454008f90c8e52fee8add2a7dc39d060a71c0df_1280.jpg"
+  },
+  {
+   "ad": "Al Sahaba Camii",
+   "not": "Eski Pazar'ın\nbeyaz simgesi",
+   "foto": "https://pixabay.com/get/g7d0cce81300d12d5af8bb0c9a587ff5407e764c6a29fb8b4961979e7bb93398af6b59ff700f59875b4bdfada0fe11c5b21cc15ece26cb04de5521a6ab85841e9_1280.jpg"
+  },
+  {
+   "ad": "Soho Meydanı",
+   "not": "Işıklı çeşmeler,\nakşam yürüyüşü",
+   "foto": "https://pixabay.com/get/gfba6f7ea77ee0ddf23fc1d67d09e1ab71567eabd56a5a85d005fce65f47c20a237a4144a74424540cd073898ab153f660b489e4e7aced93c5c38e6653aac15f8_1280.jpg"
+  },
+  {
+   "ad": "Eski Pazar",
+   "not": "Baharat ve\nyerel lezzetler",
+   "foto": "https://pixabay.com/get/g2bcbeeb683cc4314d7e0c392fcba6ed0876f80e25e987ebd3904ed3c34e611a0c1fd1b7bdb0436d48d9fa829895ad5099e3dd08b1ec2ea78913ee8ad29490a99_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gc416947c1d66c051b945bc015ea14365d92dc84a1b0f8d92ac87edc970c62f0d4303e4e738c7e1c397eb2d4b15a2f19483ef01655bccdfa41330474dbccd12ba_1280.jpg",
+  "otel": "https://pixabay.com/get/g470b529147f5b7d3bf80b65fee601eca43512e23340d7c5fb71bed47efc784016db2a3edf001fb228f6f9235a88bb4447fc363954ee9ebe414af5f0c37e929d6_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g28bd93f1502cc761f7031a405c9da475d620a68a3e98a118998ac50ac0ee92c1c8b14180c016c4a0174a7e269feee41706720d3453d255e8ed3fe8d574ed3c0c_1280.jpg"
+ }
+}
