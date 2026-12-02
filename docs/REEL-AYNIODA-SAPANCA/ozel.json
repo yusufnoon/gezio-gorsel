@@ -7,24 +7,100 @@
  "kapak_ust": "",
  "kapak_baslik": "Aynı bungalov.",
  "kapak_alt": "Cuma 10.000 TL · Pazar ?",
- "videolar": [3158, 11066, 238823],
+ "videolar": [
+  3158,
+  11066,
+  238823
+ ],
  "muzik": "03-lofi-upbeat-clouds.mp3",
  "sahneler": [
-  {"tip": "ikitarih", "video": 0, "sure": 3.2, "karart": 120, "baslik": "Aynı bungalov",
-   "satirlar": [{"gun": "Cuma", "fiyat": "10.000 TL"}, {"gun": "Pazar", "fiyat": "8.000 TL", "gizli": true}],
-   "temsili": "Temsili görüntü"},
-  {"tip": "ikitarih", "video": 1, "sure": 3.2, "karart": 120, "baslik": "Aynı bungalov",
-   "satirlar": [{"gun": "Cuma", "fiyat": "10.000 TL"}, {"gun": "Pazar", "fiyat": "8.000 TL", "gizli": true}],
-   "ozellik": "Isıtmalı özel havuz · 2 kişi · kahvaltı dahil", "ozellik_t": 0.25,
-   "temsili": "Temsili görüntü"},
-  {"tip": "ikitarih", "video": 2, "sure": 2.8, "karart": 120, "baslik": "Aynı bungalov",
-   "satirlar": [{"gun": "Cuma", "fiyat": "10.000 TL"}, {"gun": "Pazar", "fiyat": "8.000 TL", "gizli": true, "acilis": 0.45}],
-   "ozellik": "Isıtmalı özel havuz · 2 kişi · kahvaltı dahil", "ozellik_t": -1,
-   "temsili": "Temsili görüntü"},
-  {"tip": "ikitarih", "video": 0, "sure": 5.6, "karart": 150, "baslik": "Aynı bungalov", "tarih_goster": true,
-   "satirlar": [{"gun": "Cuma", "tarih": "15 Ocak giriş", "fiyat": "10.000 TL"}, {"gun": "Pazar", "tarih": "17 Ocak giriş", "fiyat": "8.000 TL"}],
-   "kosul": "2 kişi · 1 gece · vergiler dahil", "alt": "Pazar girelim mi? Gönder.", "alt_t": 0.6, "hesap": "tatil",
-   "kaynak": "Etstur · 02.12'de görüldü · fiyatlar değişebilir", "temsili": "Temsili görüntü"}
+  {
+   "tip": "ikitarih",
+   "video": 0,
+   "sure": 3.2,
+   "karart": 85,
+   "baslik": "Aynı bungalov",
+   "satirlar": [
+    {
+     "gun": "Cuma",
+     "fiyat": "10.000 TL"
+    },
+    {
+     "gun": "Pazar",
+     "fiyat": "8.000 TL",
+     "gizli": true
+    }
+   ],
+   "temsili": "Temsili görüntü"
+  },
+  {
+   "tip": "ikitarih",
+   "video": 1,
+   "sure": 3.2,
+   "karart": 85,
+   "baslik": "Aynı bungalov",
+   "satirlar": [
+    {
+     "gun": "Cuma",
+     "fiyat": "10.000 TL"
+    },
+    {
+     "gun": "Pazar",
+     "fiyat": "8.000 TL",
+     "gizli": true
+    }
+   ],
+   "ozellik": "Isıtmalı özel havuz · 2 kişi · kahvaltı dahil",
+   "ozellik_t": 0.25,
+   "temsili": "Temsili görüntü"
+  },
+  {
+   "tip": "ikitarih",
+   "video": 2,
+   "sure": 2.8,
+   "karart": 85,
+   "baslik": "Aynı bungalov",
+   "satirlar": [
+    {
+     "gun": "Cuma",
+     "fiyat": "10.000 TL"
+    },
+    {
+     "gun": "Pazar",
+     "fiyat": "8.000 TL",
+     "gizli": true,
+     "acilis": 0.45
+    }
+   ],
+   "ozellik": "Isıtmalı özel havuz · 2 kişi · kahvaltı dahil",
+   "ozellik_t": -1,
+   "temsili": "Temsili görüntü"
+  },
+  {
+   "tip": "ikitarih",
+   "video": 0,
+   "sure": 5.6,
+   "karart": 125,
+   "baslik": "Aynı bungalov",
+   "tarih_goster": true,
+   "satirlar": [
+    {
+     "gun": "Cuma",
+     "tarih": "15 Ocak giriş",
+     "fiyat": "10.000 TL"
+    },
+    {
+     "gun": "Pazar",
+     "tarih": "17 Ocak giriş",
+     "fiyat": "8.000 TL"
+    }
+   ],
+   "kosul": "2 kişi · 1 gece · vergiler dahil",
+   "alt": "Pazar girelim mi? Gönder.",
+   "alt_t": 0.6,
+   "kaynak": "Etstur · 02.12'de görüldü · fiyatlar değişebilir",
+   "temsili": "Temsili görüntü"
+  }
  ],
  "aciklama": "Pazar girelim mi? Bunu birlikte gideceğin kişiye gönder.\n\nAynı otel, aynı bungalov, iki giriş tarihi:\n15 Ocak Cuma giriş · 10.000 TL\n17 Ocak Pazar giriş · 8.000 TL\n\nChill Sapanca · Bungalow, bahçe manzaralı, ısıtmalı özel havuzlu · 2 kişi · 1 gece · kahvaltı dahil · vergiler dahil.\nFiyatlar Etstur'da 02.12'de görüldü, değişebilir. Ücretsiz iptal: Cuma girişi için 18 Aralık, Pazar girişi için 20 Aralık 17:59'a kadar.\nVideodaki görüntüler temsilidir, otele ait değildir.\n\nRezervasyondan önce giriş gününü değiştirip bir kez daha bak.\nKampanyalı oteller için @geziotatil'i takip et.\n\n#sapanca #bungalov #haftasonu #tatil #yurtiçitatil #geziotatil"
 }
