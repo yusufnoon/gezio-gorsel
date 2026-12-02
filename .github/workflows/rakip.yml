@@ -1,0 +1,29 @@
+name: Rakip Analizi
+on:
+  workflow_dispatch:
+    inputs:
+      hesaplar:
+        description: "Virgülle Instagram kullanıcı adları"
+        required: true
+permissions:
+  contents: write
+jobs:
+  rakip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rakip verisi
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          HESAPLAR: ${{ github.event.inputs.hesaplar }}
+        run: python rakip.py
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs/rakip
+          git commit -m "Rakip analizi" || echo "degisiklik yok"
+          git pull --rebase && git push
