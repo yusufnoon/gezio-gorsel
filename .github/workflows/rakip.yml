@@ -5,6 +5,12 @@ on:
       hesaplar:
         description: "Virgülle Instagram kullanıcı adları"
         required: true
+      adet:
+        description: "Hesap başına gönderi (50, 100, 150)"
+        default: "50"
+      cikti:
+        description: "Çıktı dosya adı (docs/rakip/<ad>.json)"
+        default: "rakip"
 permissions:
   contents: write
 jobs:
@@ -19,6 +25,8 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           HESAPLAR: ${{ github.event.inputs.hesaplar }}
+          ADET: ${{ github.event.inputs.adet }}
+          CIKTI: ${{ github.event.inputs.cikti }}
         run: python rakip.py
       - name: Kaydet
         run: |
