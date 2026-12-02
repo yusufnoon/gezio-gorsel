@@ -1,0 +1,134 @@
+{
+ "tip": "kampanya",
+ "kimlik": "TATIL-TERMAL-20261202",
+ "etiket": "Termal kampanyası",
+ "ust": "HAFTA SONU TERMAL · 6 OTEL",
+ "baslik": "Kışın en sıcak\nhafta sonu",
+ "birim": "2 kişi · 1 gece",
+ "tarih": "4–5 Aralık · 1 gece · 2 kişi",
+ "kaynak": "Etstur, Jolly",
+ "wa_baslik": "Hafta sonu kampanyalı termal oteller",
+ "oteller": [
+  {
+   "ad": "Marigold Thermal & Spa Hotel",
+   "yer": "Osmangazi, Bursa",
+   "bolge": "Bursa",
+   "pansiyon": "Sadece oda",
+   "puan": "9,2",
+   "fiyat": "5.640",
+   "etiketler": [
+    "Özel fırsat",
+    "Sessiz termal alan"
+   ]
+  },
+  {
+   "ad": "Vital Thermal Hotel & Spa",
+   "yer": "Termal, Yalova",
+   "bolge": "Yalova",
+   "pansiyon": "Kahvaltı dahil",
+   "puan": "8,9",
+   "fiyat": "6.701",
+   "etiketler": [
+    "Özel fırsat",
+    "Odada termal su"
+   ]
+  },
+  {
+   "ad": "Aforia Thermal Residences",
+   "yer": "Merkez, Afyonkarahisar",
+   "bolge": "Afyon",
+   "pansiyon": "Sadece oda",
+   "puan": "9,4",
+   "fiyat": "6.935",
+   "etiketler": [
+    "Özel fırsat",
+    "Havuzlu oda seçeneği"
+   ]
+  },
+  {
+   "ad": "Lycus River Thermal Hotel",
+   "yer": "Pamukkale, Denizli",
+   "bolge": "Pamukkale",
+   "pansiyon": "Yarım pansiyon",
+   "puan": "8,3",
+   "fiyat": "7.080",
+   "etiketler": [
+    "Özel fırsat",
+    "Travertenlere 2 km"
+   ]
+  },
+  {
+   "ad": "Black Bird Thermal Hotel & Spa",
+   "yer": "Termal, Yalova",
+   "bolge": "Yalova",
+   "pansiyon": "Kahvaltı dahil",
+   "puan": "8,8",
+   "fiyat": "8.373",
+   "etiketler": [
+    "Özel fırsat",
+    "Odada termal su"
+   ]
+  },
+  {
+   "ad": "Korel Thermal Resort",
+   "yer": "Merkez, Afyonkarahisar",
+   "bolge": "Afyon",
+   "pansiyon": "Yarım pansiyon",
+   "puan": "9,6",
+   "fiyat": "14.450",
+   "etiketler": [
+    "Özel fırsat",
+    "Isıtmalı açık havuz"
+   ]
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g72a56cdf5f4637374996e864754ca1cef7cc05f1d91ae5fd5de44d95dd5855da630e945035e55138d20d69c6bd7dd295f18a42ab697cdfd02eef500b4fd90f7a_1280.jpg",
+  "otel": "https://pixabay.com/get/gd4b33d988cfb83de45bbbf183422a39d156a1baa616a1dd2df5ede6daa3fe6939518aa80ad323bbe5b39d1861066b36a4b650cdf59691275972dd614a029986f_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g354e791670589c6eb153ee6f630c65e25fc789c63e05ccba5aca985e1c80cde792f08227f755c15db428b627eef97677b2e13d876b28d63d195cd803a8f19cba_1280.jpg"
+ },
+ "yerler": [
+  {
+   "ad": "Bursa",
+   "foto": "https://pixabay.com/get/ga561314f4d178cbbca8c36d9d2e478a501e5302acecef5d23fb5ca30819d60cc1a3ec539c4b5cbf3a066e71d42e0e4a494d39a4dbfa97f03f32919a3996cc69b_1280.jpg"
+  },
+  {
+   "ad": "Yalova",
+   "foto": "https://pixabay.com/get/ga0b9e57500286fb723433e0dc78a07cf3b8af200ac10f4f3842dd84a2525a870c5ca7b5e622c5a337bc31354bb20bb33fd2a775dc40d48983d473d4c659d528a_1280.jpg"
+  },
+  {
+   "ad": "Afyon",
+   "foto": "https://pixabay.com/get/gde70196288d3465e0bd13cb145de97edf84b2ce155de64805dbad129141920873a3b1fd0be58d1b450418cbc5d8d6247b1ea938c0d14d191b39f50458a567f67_1280.jpg"
+  },
+  {
+   "ad": "Pamukkale",
+   "foto": "https://pixabay.com/get/g6481ae93d43569eb864ce0cf3be06b76c529285eae1f2c89a5140f397ba223f8d2bd9f12a91e2f1394ec4b3dfdbfaba7_1280.jpg"
+  },
+  {
+   "ad": "Yalova",
+   "foto": "https://pixabay.com/get/gaa67b2903ba214ade48cef1e90e4ad60b5290cb9e5fce1a1e773b9a38252befd4e4b0f4fb3e70c5c3628adb5f63497548a7da9f0740281691adaa0c7c3e64359_1280.jpg"
+  },
+  {
+   "ad": "Afyon",
+   "foto": "https://pixabay.com/get/g8f206b619d3f99ed1ff39b5b43ed0b3b6080a684e428f3fbd7f87704d9330831b757c139c0b82f41d181578fb9f9ae68be96f7264419fbcdb91b27ab3977b92e_1280.jpg"
+  }
+ ],
+ "reels_gezi": {
+  "yildiz": 2,
+  "kanca": "Kışın en sıcak hafta sonu nerede geçer?",
+  "kanca_alt": "Afyonkarahisar, termal suyun şehri",
+  "sebepler": [
+   "Havuzlu oda seçeneği var",
+   "Hamam mimarisinde termal havuzlar",
+   "Misafir puanı 9,4"
+  ],
+  "videolar": {
+   "kanca": 204278,
+   "sebep0": 38316,
+   "sebep1": 6297,
+   "sebep2": 204214,
+   "fiyat": 135165,
+   "kapanis": 238463
+  }
+ }
+}
