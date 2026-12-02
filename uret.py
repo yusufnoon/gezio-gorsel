@@ -15,6 +15,16 @@ def pixabay(sorgu, sira=0, yatay=True):
     if not hits: return None
     return hits[min(sira, len(hits) - 1)]["largeImageURL"]
 
+def video_kare(spec, hedef):
+    """"video:<pixabay video id>[@sn]" → o videodan tek kare (Yusuf 02.12: bölge fotoğrafı yanlış çıkınca gerçek bölge videosundan kare)."""
+    vid, _, sn = spec[6:].partition("@")
+    d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={os.environ['PIXABAY_KEY']}&id={int(vid)}", headers=UA), timeout=30))
+    v = d["hits"][0]["videos"]; u = next(v[k]["url"] for k in ("medium", "large", "small") if v.get(k, {}).get("url"))
+    ham = hedef.with_suffix(".mp4"); indir(u, ham)
+    import subprocess
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", sn or "2", "-i", str(ham), "-frames:v", "1", "-q:v", "2", str(hedef)], check=True)
+    ham.unlink(missing_ok=True)
+
 def indir(url, hedef):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r, open(hedef, "wb") as f:
         shutil.copyfileobj(r, f)
@@ -45,6 +55,8 @@ def main(yol):
         if not q: continue
         try:
             url = None
+            if str(q).startswith("video:"):
+                dosya = is_ / f"{ad}.jpg"; video_kare(str(q), dosya); fotolar[ad] = f"is/{ad}.jpg"; continue
             if str(q).startswith("http"):
                 url = q
             for s in ([] if url else range(sira, sira + 5)):

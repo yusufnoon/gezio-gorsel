@@ -63,9 +63,11 @@ def instagram(sayfa, resimler, metin, ortak):
     tok = sayfa["access_token"]
     cocuklar = []
     for u in resimler:
-        c = istek(f"{G}/{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})
+        # 02.12: karuselde video öğe (tatil kampanyası hareketli + müzikli kapak, kapak_video.mp4)
+        oge = {"media_type": "VIDEO", "video_url": u} if u.endswith(".mp4") else {"image_url": u}
+        c = istek(f"{G}/{ig}/media", {**oge, "is_carousel_item": "true", "access_token": tok})
         cocuklar.append(c["id"])
-    for c in cocuklar: bekle_hazir(f"{G}/{c}", tok)
+    for c in cocuklar: bekle_hazir(f"{G}/{c}", tok, deneme=60)
     veri = {"media_type": "CAROUSEL", "children": ",".join(cocuklar), "caption": metin, "access_token": tok}
     if ortak: veri["collaborators"] = json.dumps([ortak])
     try:
@@ -147,9 +149,10 @@ def facebook_reel(sayfa, video_url, metin):
 def threads(token, resimler, metin):
     cocuklar = []
     for u in resimler:
-        c = istek(f"{T}/me/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true", "access_token": token})
+        oge = {"media_type": "VIDEO", "video_url": u} if u.endswith(".mp4") else {"media_type": "IMAGE", "image_url": u}
+        c = istek(f"{T}/me/threads", {**oge, "is_carousel_item": "true", "access_token": token})
         cocuklar.append(c["id"])
-    time.sleep(10)
+    time.sleep(40 if any(u.endswith(".mp4") for u in resimler) else 10)
     ust = istek(f"{T}/me/threads", {"media_type": "CAROUSEL", "children": ",".join(cocuklar), "text": metin[:500], "access_token": token})
     time.sleep(10)
     y = istek(f"{T}/me/threads_publish", {"creation_id": ust["id"], "access_token": token})
@@ -412,6 +415,10 @@ def main(yol):
         return sadece_threads_metni(V)
     tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
     resimler = gorseller(kimlik)
+    # Yusuf 02.12: tatil kampanyası IG ve Threads'te karusel, 1. öğe hareketli + müzikli kapak (kampanya_kapak.py).
+    # Facebook görselli kalır (1.jpg aynı tasarımın ilk karesi). Kapak videosu varken ayrı gezi Reels'i gitmez ("reels": true ile gider).
+    kapak_video = tatil and (KOK / "docs" / kimlik / "kapak_video.mp4").exists() and V.get("kapak_video", True) is not False
+    ogeler = ([f"{os.environ.get('PAGES_URL', 'https://yusufnoon.github.io/gezio-gorsel')}/{kimlik}/kapak_video.mp4"] + resimler[1:]) if kapak_video else resimler
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""),
              "linkler": {}, "hatalar": {}, "zaten_yayindaydi": []}
     kuru = bool(V.get("kuru"))          # kuru deneme: hiçbir şey paylaşmaz, sadece ne yapılacağını yazar
@@ -440,6 +447,7 @@ def main(yol):
     if kuru:
         sonuc["kuru_deneme"] = True
         sonuc["gonderilecekti"] = hedefler
+        sonuc["ig_ogeler"] = ogeler
         sonuc["ig_bicim"] = "reels" if (not tatil and V.get("tip") != "ozet" and V.get("ig_bicim") != "karusel" and V.get("reels") is not False and karusel_reels_hazir(kimlik)) else "karusel"
         if "threads" in hedefler and os.environ.get("THREADS_TATIL_TOKEN"):
             sonuc["tatil_alinti_metni"] = (tatil_metni(kimlik) or [None])[0]
@@ -465,8 +473,13 @@ def main(yol):
         except Exception as e:
             sonuc["hatalar"]["reels"] = str(e); print("Reels gönderilemedi, IG'ye karusel atılıyor:", e)
     if "instagram" in hedefler and not sonuc["linkler"].get("instagram"):
-        try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], ortak) if sayfa else None
-        except Exception as e: sonuc["hatalar"]["instagram"] = str(e)
+        try: sonuc["linkler"]["instagram"] = instagram(sayfa, ogeler, V["ig"], ortak) if sayfa else None
+        except Exception as e:
+            if not kapak_video: sonuc["hatalar"]["instagram"] = str(e)
+            else:   # video öğe olmazsa post kaybolmasın: görsel karusel
+                print("Videolu karusel olmadı, görsellerle deneniyor:", e); sonuc["hatalar"]["instagram_video"] = str(e)
+                try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, V["ig"], ortak)
+                except Exception as e2: sonuc["hatalar"]["instagram"] = str(e2)
     # Reels: müzikli kalkış panosu Reels'i (bilet_reel_pro.mp4) varsa Paylaş ile birlikte otomatik gider ("reels": false ile kapatılır).
     # Müziksizse otomatik gitmez (Yusuf telefondan trend müzikle elle atar). Eski reel.mp4 sadece "reels": true ile.
     pro, pro_bilgi = KOK / "docs" / kimlik / "bilet_reel_pro.mp4", KOK / "docs" / kimlik / "bilet_reel_pro.json"
@@ -476,7 +489,7 @@ def main(yol):
         pro, pro_bilgi = KOK / "docs" / kimlik / "gezi_reel_pro.mp4", KOK / "docs" / kimlik / "gezi_reel_pro.json"
         try: pro_muzik = json.load(open(pro_bilgi, encoding="utf-8")).get("muzik") if pro_bilgi.exists() else None
         except ValueError: pro_muzik = None
-    if tatil: gitsin, neden = V.get("reels", True) is not False, ""
+    if tatil: gitsin, neden = (V.get("reels") is True) if kapak_video else (V.get("reels", True) is not False), ""
     elif ig_reels: gitsin, neden = False, "IG'ye ana post olarak Reels gitti"
     else: gitsin, neden = gunun_reelsi_mi(V, kimlik)
     if not gitsin and not ig_reels: sonuc["reels_notu"] = "Reels gönderilmedi: " + neden
@@ -518,7 +531,12 @@ def main(yol):
             try:
                 if ig_reels:   # Threads'e de aynı video (yazı kısa: hazırlık "threads" alanını kısa yazar)
                     sonuc["linkler"]["threads"], threads_id = threads_video(tt, f"{taban_}/{kimlik}/bilet_reel_pro.mp4", V.get("threads") or V["ig"])
-                else: sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
+                else:
+                    try: sonuc["linkler"]["threads"], threads_id = threads(tt, ogeler, V.get("threads") or V["ig"])
+                    except Exception as e:
+                        if not kapak_video: raise
+                        print("Threads videolu karusel olmadı, görsellerle:", e)
+                        sonuc["linkler"]["threads"], threads_id = threads(tt, resimler, V.get("threads") or V["ig"])
             except Exception as e: sonuc["hatalar"]["threads"] = str(e)
             ttt = "" if tatil else os.environ.get("THREADS_TATIL_TOKEN", "")
             if threads_id and ttt:
