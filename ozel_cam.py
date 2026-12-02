@@ -154,7 +154,67 @@ def soru(s):
         og.append(ortala(blok(s["alt"], metin_f(44), SOLUK, hiza="orta", gen=W - 200), y, 2.3, 0.6, 8))
     return og
 
-TIP = {"an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170), "yer": (yer, 2.7, 45)}
+def ikitarih(s):
+    """"Aynı oda, iki tarih" (Yusuf + ChatGPT 02.12): başlık + cam kartta iki satır (gün · tarih → fiyat).
+    {"tip": "ikitarih", "video": i, "baslik": "Aynı bungalov",
+     "satirlar": [{"gun": "Cuma", "tarih": "15 Ocak", "fiyat": "10.000 TL"},
+                  {"gun": "Pazar", "tarih": "17 Ocak", "fiyat": "8.000 TL", "gizli": true, "acilis": 0.5}],
+     "tarih_goster": false, "ozellik": "Isıtmalı özel havuz · 2 kişi · kahvaltı dahil", "ozellik_t": 0.3,
+     "kosul": "2 kişi · 1 gece · vergiler dahil", "alt": "Pazar girelim mi? Gönder.", "kaynak": "Etstur · 02.12'de görüldü",
+     "temsili": "Temsili görüntü"}
+    gizli: fiyat yerinde "?" kutusu; acilis verilirse o anda kutu söner, fiyat belirir (acilis yoksa hep gizli).
+    Kart ve başlık ilk karede hazır (sahneler arası geçişte yerinde durur)."""
+    og = []
+    tg = s.get("tarih_goster", False)
+    y = s.get("y", 500)
+    if s.get("baslik"):
+        b = blok(s["baslik"], baslik_f(s.get("boy", 104)), hiza="orta", gen=W - 140, satir_ara=1.02)
+        og.append(ortala(b, y, -1, 0.3, 0)); y += b.height + 30
+    S = s["satirlar"]; satir_h = 230 if tg else 200
+    x0, w = 80, W - 160; h = 70 + satir_h * len(S); y0 = y
+    og.append(Yaz(*kes(lambda k: cam_kart(k, x0, y0, w, h)), -1, sure=0.3, kayma=0))
+    px, sx = x0 + 60, x0 + w - 60
+    for j, r in enumerate(S):
+        ry = y0 + 45 + j * satir_h
+        if j:
+            og.append(Yaz(*kes(lambda k, ry=ry: ImageDraw.Draw(k).line([(px, ry - 12), (sx, ry - 12)], fill=(255, 255, 255, 90), width=2)), -1, sure=0.3, kayma=0))
+        def sol(k, r=r, ry=ry):
+            yaz(k, (px, ry + 18), r["gun"].upper(), f("k7", 70), ALTIN if j == 0 else BEYAZ, ar=2)
+            if tg and r.get("tarih"): yaz(k, (px, ry + 112), r["tarih"], f("b6", 40), SOLUK)
+        og.append(Yaz(*kes(sol), -1, sure=0.3, kayma=0))
+        fiyat_y = ry + (12 if not tg else 30)
+        if r.get("gizli"):
+            def kutu(k, ry=fiyat_y):
+                d = ImageDraw.Draw(k); bx1 = sx; bx0 = sx - 330
+                d.rounded_rectangle((bx0, ry, bx1, ry + 120), 26, fill=(255, 255, 255, 30), outline=(255, 255, 255, 235), width=3)
+                yaz(k, ((bx0 + bx1) / 2, ry + 4), "?", f("k7", 104), BEYAZ, hiza="orta")
+            t1 = r.get("acilis")
+            img, x, yy = kes(kutu); og.append(Yaz(img, x, yy, -1, sure=0.3, kayma=0, t1=t1))
+            if t1 is not None:
+                img, x, yy = kes(lambda k, r=r, ry=fiyat_y: yaz(k, (sx, ry), r["fiyat"], f("k7", 116), BEYAZ, hiza="sag"))
+                og.append(Yaz(img, x, yy, t1 + 0.2, sure=0.45, kayma=18))
+        else:
+            img, x, yy = kes(lambda k, r=r, ry=fiyat_y: yaz(k, (sx, ry), r["fiyat"], f("k7", 116), BEYAZ, hiza="sag"))
+            og.append(Yaz(img, x, yy, -1, sure=0.3, kayma=0))
+    y = y0 + h + 50
+    if s.get("ozellik"):
+        b = blok(s["ozellik"], metin_f(46), BEYAZ, hiza="orta", gen=W - 160)
+        og.append(ortala(b, y, s.get("ozellik_t", 0.3), 0.5, 10)); y += b.height + 10
+    if s.get("kosul"):
+        b = blok(s["kosul"], etiket_f(44), ALTIN, hiza="orta", gen=W - 160)
+        og.append(ortala(b, y, s.get("kosul_t", -1), 0.4, 0)); y += b.height + 40
+    if s.get("alt"):
+        b = blok(s["alt"], baslik_f(70), hiza="orta", gen=W - 160)
+        og.append(ortala(b, y, s.get("alt_t", 0.6), 0.5, 10)); y += b.height + 30
+    if s.get("hesap"):
+        og.append(ortala(blok("@geziotatil   ·   @geziobilet" if s["hesap"] == "tatil" else "@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), y, s.get("alt_t", 0.6) + 0.3, 0.4, 6))
+    if s.get("kaynak"):
+        og.append(ortala(blok(s["kaynak"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), H - 210, -1, 0.3, 0))
+    if s.get("temsili"):
+        og.append(Yaz(*kes(lambda k: yaz(k, (W - 60, H - 120), s["temsili"], f("b6", 26), (230, 232, 238), hiza="sag")), -1, sure=0.3, kayma=0))
+    return [o for o in og if o]
+
+TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170), "yer": (yer, 2.7, 45)}
 
 def sahneler(S, gk, Sahne):
     out = []
