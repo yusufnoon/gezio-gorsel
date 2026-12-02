@@ -27,32 +27,41 @@ def kare_al(kaynak, oran=0.4):
     return im.crop((x, y, x + W, y + H))
 
 def kapak_ciz(arka, cikti, ust, baslik, alt="", logo="bilet"):
+    """Yusuf 02.12: bütün kapaklar profil ızgarasında aynı görünsün → fırsat Reels'iyle AYNI çerçeve (marka.py):
+    üstte aynı logo, aynı boyda cam kart, altında aynı "Gönder" hapı. Kartın içinde: altın etiket, Lora italik başlık,
+    ince çizgi, alt satır. Arka plan Reels'in kendi görüntüsü; sadece kartın arkası ölçülü gölgelenir (görüntü canlı kalır)."""
+    import numpy as np
+    import marka
+    from cam_bilet import cam_kart
     if isinstance(arka, Image.Image):
         a = arka.convert("RGB"); s = max(W / a.width, H / a.height)
         a = a.resize((int(a.width * s + 1), int(a.height * s + 1)), Image.LANCZOS)
         x, y = (a.width - W) // 2, (a.height - H) // 2; arka = a.crop((x, y, x + W, y + H))
-    im = (arka if isinstance(arka, Image.Image) else kare_al(arka)).convert("RGBA")
-    # karartma: ortada (yazı bandı) daha koyu, kenarlar hafif → görüntü belli, yazı rahat okunur
-    g = Image.new("L", (1, H))
-    for y in range(H):
-        d = abs(y - 960) / 960
-        g.putpixel((0, y), int(70 + 95 * max(0, 1 - d * 1.6)))
-    kat = Image.new("RGBA", (W, H), LACI + (0,)); kat.putalpha(g.resize((W, H))); im.alpha_composite(kat)
+    im = (arka if isinstance(arka, Image.Image) else kare_al(arka)).convert("RGB")
+    x0, y0, w, h = marka.KART
+    # ölçülü gölge: kartın arkası, görüntünün parlaklığına göre (%18–42), dışa doğru yumuşakça söner
+    isik = sum(im.crop((x0, y0, x0 + w, y0 + h)).resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
+    a_ = max(0.18, min(0.42, 0.22 + (isik - 0.35) * 0.8))
+    yy, xx = np.mgrid[0:H, 0:W].astype("float32")
+    dx = np.maximum(0, np.abs(xx - (x0 + w / 2)) - w / 2 + 60) / 260; dy = np.maximum(0, np.abs(yy - (y0 + h / 2)) - h / 2 + 60) / 260
+    m = np.clip(1 - np.sqrt(dx ** 2 + dy ** 2), 0, 1); m = m * m * (3 - 2 * m)
+    ust_alt = np.clip(1 - np.minimum(yy, H - yy) / 420, 0, 1) * 0.35      # logo ve hap okunsun diye üst/alt kenar hafif koyu
+    im = Image.fromarray(np.clip(np.asarray(im, dtype="float32") * (1 - np.maximum(a_ * m, ust_alt))[..., None], 0, 255).astype("uint8"), "RGB").convert("RGBA")
+    cam_kart(im, x0, y0, w, h)
     parca = []
-    if ust: parca.append(etiket(ust, ALTIN, 32))
-    b = blok(baslik, baslik_f(128 if len(baslik) <= 12 else 104 if len(baslik) <= 22 else 88), hiza="orta", gen=W - 140, satir_ara=1.06)
+    if ust: parca.append(etiket(ust, ALTIN, 30))
+    b = blok(baslik, baslik_f(118 if len(baslik) <= 12 else 96 if len(baslik) <= 22 else 80), hiza="orta", gen=w - 110, satir_ara=1.06)
     parca.append(b)
-    cz = Image.new("RGBA", (90, 5), ALTIN + (255,))
-    parca.append(cz)
-    if alt: parca.append(blok(alt, metin_f(46), (236, 238, 244), hiza="orta", gen=W - 180))
-    bosluk = [0, 14, 34, 30]
+    parca.append(Image.new("RGBA", (90, 5), ALTIN + (255,)))
+    if alt: parca.append(blok(alt, metin_f(44), (236, 238, 244), hiza="orta", gen=w - 130))
+    bosluk = [0, 22, 38, 32]
     toplam = sum(p.height for p in parca) + sum(bosluk[1:len(parca)])
-    y = 960 - toplam // 2
+    y = y0 + h // 2 - toplam // 2
     for i, p in enumerate(parca):
         if i: y += bosluk[i]
         im.alpha_composite(p, ((W - p.width) // 2, y)); y += p.height
-    lg = Image.open(KOK / f"sablon/logo/gezio_{logo}_yatay_koyu_zemin.png").convert("RGBA"); lg.thumbnail((250, 130))
-    im.alpha_composite(lg, ((W - lg.width) // 2, 1500))
+    lg = marka.logo(logo); im.alpha_composite(lg, marka.logo_xy(lg))
+    marka.gon_ciz(im)
     im.convert("RGB").save(cikti, quality=90)
     return cikti
 

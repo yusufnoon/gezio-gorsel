@@ -191,63 +191,58 @@ def rozet_etiket(V):
 
 def bilet_cam(V, fotolar, klasor):
     B = bilgiler(V); sure = 5.0
-    x, y, w, h = 170, 340, 740, 1262          # profil ızgarasının 3:4 alanı: y 240–1680
+    import marka
+    x, y, w, h = marka.KART                   # tek ölçü: marka.py (bütün kapaklar aynı)
+    S_ = h / 1262; Y = lambda v: int(round(v * S_))   # iç düzen 1262 yüksekliğe göre çizildi, orantılı sığar
     arka = golgele(video_ya_da_foto(V, fotolar, klasor, sure), x, y, w, h)
     shade = K.dikey_golge([(0, .6), (.14, .2), (.42, 0), (.72, .12), (1, .8)])
     og = []
-    lg = logo_img(250); og.append(Sabit((lg, W // 2 - lg.width // 2, 232)))
-    cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cam_kart(cam, x, y, w, h, kesikler=(150, 760)); bb = cam.getbbox()
+    lg = marka.logo("bilet"); og.append(Sabit((lg, *marka.logo_xy(lg))))
+    cam = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cam_kart(cam, x, y, w, h, kesikler=(Y(150), Y(760))); bb = cam.getbbox()
     og.append(Sabit((cam.crop(bb), bb[0], bb[1])))
     maske = Image.new("L", (w, h), 0); ImageDraw.Draw(maske).rounded_rectangle((0, 0, w - 1, h - 1), 46, fill=255)
     def ust(k):
         bd = bayrak_daire(B["bayrak"], 74); sf = sigdir(K.buyuk(B["varis"]), "k7", 72, w - 220, 2)
         g = olc(ImageDraw.Draw(k), K.buyuk(B["varis"]), sf, 2); tx = x + (w - g - ((bd.width + 22) if bd else 0)) / 2
-        if bd: k.alpha_composite(bd, (int(tx), y + 36)); tx += bd.width + 22
-        yaz(k, (tx, y + 40), K.buyuk(B["varis"]), sf, BEYAZ, ar=2)
-        ayrac(k, x + 40, x + w - 40, y + 150)
-        ry = y + 172
+        if bd: k.alpha_composite(bd, (int(tx), y + Y(36))); tx += bd.width + 22
+        yaz(k, (tx, y + Y(40)), K.buyuk(B["varis"]), sf, BEYAZ, ar=2)
+        ayrac(k, x + 40, x + w - 40, y + Y(150))
+        ry = y + Y(172)
         yaz(k, (x + 46, ry), "NEREDEN", f("b6", 22), SOLUK, ar=3); yaz(k, (x + w - 46, ry), "NEREYE", f("b6", 22), SOLUK, ar=3, hiza="sag")
         kf = f("k7", 124); yaz(k, (x + 42, ry + 22), B["k1"], kf, BEYAZ); yaz(k, (x + w - 42, ry + 22), B["k2"], kf, BEYAZ, hiza="sag")
         yaz(k, (x + 46, ry + 168), K.buyuk(B["kalkis"]), sigdir(K.buyuk(B["kalkis"]), "b6", 26, 220, 3), SOLUK, ar=3)
         yaz(k, (x + w - 46, ry + 168), K.buyuk(B["varis"]), sigdir(K.buyuk(B["varis"]), "b6", 26, 220, 3), SOLUK, ar=3, hiza="sag")
-        ayrac(k, x + 40, x + w - 40, y + 400)
-        yaz(k, (x + w / 2, y + 418), B["yon"], sigdir(B["yon"], "k7", 136, w - 100), BEYAZ, hiza="orta")
-        ayrac(k, x + 56, x + w - 56, y + 760, kesik=True)
-        yaz(k, (x + w / 2, y + 786), "TARİH", f("b6", 22), SOLUK, ar=4, hiza="orta")
-        tk = tarih_kisa(V); yaz(k, (x + w / 2, y + 814), tk, sigdir(tk, "k7", 82, w - 90, 1), BEYAZ, ar=1, hiza="orta")
+        ayrac(k, x + 40, x + w - 40, y + Y(400))
+        yaz(k, (x + w / 2, y + Y(418)), B["yon"], sigdir(B["yon"], "k7", 136, w - 100), BEYAZ, hiza="orta")
+        ayrac(k, x + 56, x + w - 56, y + Y(760), kesik=True)
+        yaz(k, (x + w / 2, y + Y(786)), "TARİH", f("b6", 22), SOLUK, ar=4, hiza="orta")
+        tk = tarih_kisa(V); yaz(k, (x + w / 2, y + Y(814)), tk, sigdir(tk, "k7", 82, w - 90, 1), BEYAZ, ar=1, hiza="orta")
         yaz(k, (x + w / 2, y + h - 40), f"FIRSAT NO. {B['no']:03d}", f("b6", 20), (255, 255, 255, 170), ar=5, hiza="orta", golge=False)
     B["no"] = firsat_no(V.get("kimlik", ""), kaydet=not str(V.get("kimlik", "")).startswith("TEST"))
     og.append(Sabit(katman(ust)))
-    og.append(Ucak(x + w / 2 - 110, x + w / 2 + 110, y + 172 + 92, 0.15, 1.0))
+    og.append(Ucak(x + w / 2 - 110, x + w / 2 + 110, y + Y(172) + 92, 0.15, 1.0))
     akt = "DİREKT UÇUŞ" if B["direkt"] else B["akt"]
-    ak = katman(lambda k: cerceveli(k, x + w / 2, y + 578, akt, f("k6", 48), (150, 240, 185) if B["direkt"] else BEYAZ))
+    ak = katman(lambda k: cerceveli(k, x + w / 2, y + Y(578), akt, f("k6", 48), (150, 240, 185) if B["direkt"] else BEYAZ))
     og.append(Silme(ak, 0.55, 0.5))
     if B["vize"]:
         yesil = B["vize"] in ("VİZESİZ", "KİMLİKLE", "KAPIDA VİZE")
-        vz = katman(lambda k: cerceveli(k, x + w / 2, y + 578 + 72, B["vize"], f("b6", 28), BEYAZ, px=20, py=8, kalin=0,
+        vz = katman(lambda k: cerceveli(k, x + w / 2, y + Y(578) + 72, B["vize"], f("b6", 28), BEYAZ, px=20, py=8, kalin=0,
                                          dolgu=(YESIL + (235,)) if yesil else (255, 255, 255, 46)))
         og.append(Pop(vz, 1.05, 0.5))
     fs = K.say(B["fiyat"])
     rz, et = rozet_etiket(V)
     # rozet (FIRSAT) fiyatın üstünde, fiyat büyük, etiket altında (eski fiyat / yüzde yok)
     rk = K.hap(rz, "N", 40, K.TURUNCU, px=30, py=9)
-    og.append(Pop((rk, int(x + w / 2 - rk.width / 2), y + 914), 1.6, 0.45))
+    og.append(Pop((rk, int(x + w / 2 - rk.width / 2), y + Y(914)), 1.6, 0.45))
     d0 = ImageDraw.Draw(Image.new("L", (1, 1))); s0 = K.tlf(fs)
     boy = 200
     while boy > 120 and olc(d0, s0, f("k7", boy)) + olc(d0, "TL", f("k7", int(boy * 0.36))) + 14 > w - 70: boy -= 4
-    og.append(Sayac(x + w / 2, y + 975, 0, fs, 0.3, 1.55, boy, int(boy * 0.36)))
+    og.append(Sayac(x + w / 2, y + Y(975), 0, fs, 0.3, 1.55, boy, int(boy * 0.36)))
     if et:
         ef = sigdir(et, "k7", 40, w - 70)
-        og.append(Sabit(katman(lambda k: yaz(k, (x + w / 2, y + 975 + int(boy * 0.86)), et, ef, ALTIN, hiza="orta")), 1.85, 0.4))
+        og.append(Sabit(katman(lambda k: yaz(k, (x + w / 2, y + Y(975) + int(boy * 0.86)), et, ef, ALTIN, hiza="orta")), 1.85, 0.4))
     og.append(Parilti(maske, (x, y), 1.85, 0.85))
-    def gon(k):   # fiyattan sonra: gönderilme Instagram'ın en güçlü sinyali
-        s1, s2 = "Kiminle gidersin?  ", "Gönder ➤"
-        d = ImageDraw.Draw(k); f1, f2 = f("k6", 42), f("k7", 42); g1 = olc(d, s1, f1); g2 = olc(d, "Gönder", f2) + 46
-        x0 = W / 2 - (g1 + g2) / 2; yy = y + h + 26
-        yaz(k, (x0, yy), s1, f1, BEYAZ)
-        kat = Image.new("RGBA", k.size, (0, 0, 0, 0)); ImageDraw.Draw(kat).rounded_rectangle((x0 + g1 - 12, yy - 4, x0 + g1 + g2 + 6, yy + 56), 30, outline=(255, 255, 255, 230), width=2); k.alpha_composite(kat)
-        yaz(k, (x0 + g1 + 8, yy), "Gönder", f2, BEYAZ, golge=False)
-        u = ucak_beyaz(30); k.alpha_composite(u.rotate(30, expand=True), (int(x0 + g1 + g2 - 40), yy + 8))
+    def gon(k): marka.gon_ciz(k, y + h + marka.GON_DY)   # gönderilme Instagram'ın en güçlü sinyali
     og.append(Sabit(katman(gon), 2.15, 0.4))
     sahne = K.Sahne("bilet", sure, arka, [shade], og)
     sahne.olaylar = [(0.0, "ding"), (0.08, "yazi"), (0.3, "yazi"), (0.15, "vuus"), (0.5, "yazi"), (0.62, "tik"), (0.85, "yazi"),
@@ -276,7 +271,8 @@ def bilgi_cam(V, fotolar, klasor=None):
     bf = kaynak.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BILINEAR)
     zemin = Image.blend(bf, Image.new("RGB", (W, H), K.LACI), 0.55)
     og = []
-    lg = logo_img(250); og.append(Sabit((lg, W // 2 - lg.width // 2, 232)))
+    import marka
+    lg = marka.logo("bilet"); og.append(Sabit((lg, *marka.logo_xy(lg))))
     og.append(Sabit(katman(lambda k: yaz(k, (W / 2, 360), "UÇUŞ BİLGİLERİ", f("k7", 76), BEYAZ, ar=3, hiza="orta")), 0.05, 0.4))
     rota = f"{B['k1']}  —  {B['k2']}   ·   {B['yon']}   ·   {'DİREKT' if B['direkt'] else B['akt']}"
     og.append(Sabit(katman(lambda k: yaz(k, (W / 2, 450), rota, sigdir(rota, "b6", 30, 900, 3), SOLUK, ar=3, hiza="orta")), 0.15, 0.4))
@@ -299,7 +295,8 @@ class GozSahne(K.Sahne):
         super().__init__("yerler", max(1, len(Y)) * kalis + 0.2, None)
         self.bf = [K.kapla(fotolar[f"yer{i}"], W, H) for i, _ in Y]
         varisDa = V.get("varisDa") or (V.get("varis", "") + "'da")
-        self.logo = logo_img(250)
+        import marka
+        self.logo = marka.logo("bilet")
         self.ust = katman(lambda k: yaz(k, (W / 2, 346), f"{K.buyuk(varisDa)} GEZİLECEK YERLER", sigdir(f"{K.buyuk(varisDa)} GEZİLECEK YERLER", "b6", 30, 900, 5), BEYAZ, ar=5, hiza="orta"))
         self.yazilar = []
         for n, (i, y) in enumerate(Y):
@@ -326,7 +323,7 @@ class GozSahne(K.Sahne):
         a = K.ease((tl - 0.18) / 0.35) if n > 0 else K.ease((tl - 0.3) / 0.4)
         a = min(a, kap)
         if cikis: a *= max(0, 1 - cikis)
-        k.alpha_composite(self.logo, (W // 2 - self.logo.width // 2, 232))
+        k.alpha_composite(self.logo, (W // 2 - self.logo.width // 2, 248))
         im, x, y = self.ust; k.alpha_composite(im, (x, y))
         if a > 0:
             im, x, y = self.yazilar[n]
