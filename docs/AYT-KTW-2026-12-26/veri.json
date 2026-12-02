@@ -1,0 +1,114 @@
+{
+ "kimlik": "AYT-KTW-2026-12-26",
+ "ulke": "POLONYA",
+ "bayrak": "pl",
+ "kalkis": "Antalya",
+ "varis": "Katoviçe",
+ "varisDa": "Katoviçe'de",
+ "varisYa": "Katoviçe'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Corendon Airlines",
+ "fiyat": "5.583",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "5.583",
+ "avia": "5.613",
+ "ucus": "26 Aralık 14:15 gidiş\n2 Ocak 18:25 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece küçük kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ŞEHİR MERKEZİ · SPODEK ÇEVRESİ",
+  "tarihler": "26 Aralık–2 Ocak",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "2.678",
+  "liste": [
+   {
+    "ad": "ibis budget Katowice Centrum",
+    "puan": "8,0",
+    "fiyat": "2.678",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 900 m"
+   },
+   {
+    "ad": "HostLoop Aparthotel Chopina 6",
+    "puan": "8,8",
+    "fiyat": "3.610",
+    "eski": "5.014",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "İade edilmez · mutfaklı stüdyo, merkeze 300 m"
+   },
+   {
+    "ad": "Hotel Diament Spodek",
+    "puan": "8,6",
+    "fiyat": "3.677",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Spodek'e yürüme mesafesi"
+   },
+   {
+    "ad": "Hotel Diament Plaza Katowice",
+    "puan": "9,3",
+    "fiyat": "4.752",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 250 m"
+   },
+   {
+    "ad": "Qubus Hotel Katowice",
+    "puan": "9,2",
+    "fiyat": "6.420",
+    "eski": "7.134",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Spodek",
+   "not": "UFO biçimli efsane\nkonser salonu",
+   "foto": "https://pixabay.com/get/g04743557f10d012d42f650ffc3b3445bb2e8fc02a5543f4dbfa0bdf9cfd57bfed01578686a16f9bb21fa110b05c4bc400ad027f35f9ca9d5e2e289c7fa9ccd30_1280.jpg"
+  },
+  {
+   "ad": "Kraków Eski Şehir",
+   "not": "Trenle ~1 saat,\nmasalsı eski şehir",
+   "foto": "https://pixabay.com/get/ga75e9cd567b002fb13d5680a2bbb7b0dd8fdedd484611e2a24eec9de4eccc9ae3fb3edfde10f9894eab7d8093857dcdd9e2323b271ac492870e812306eed3aa7_1280.jpg"
+  },
+  {
+   "ad": "Nikiszowiec",
+   "not": "Kırmızı tuğlalı\nmadenci mahallesi",
+   "foto": "https://pixabay.com/get/g8cac47a72f5ad81ab6ea172f36b8d5b42b01b685634febb9557384e7523ea8f4c6966b6bf01b0a789b56999ea1a0b99d1979d29100db9a6dfc93c89575819cff_1280.jpg"
+  },
+  {
+   "ad": "Wieliczka Tuz Madeni",
+   "not": "Yer altında\ntuzdan şapeller",
+   "foto": "https://pixabay.com/get/g767cf11d39da82bdcf294b2c221f26ad0b3deb0c10e843b3e85e5ddb9d40556462945c9e88b931d20082dd57040c313c8c14ce9ad89b9e82bdeb105cb3ac1534_1280.jpg"
+  },
+  {
+   "ad": "Silezya Müzesi",
+   "not": "Eski maden ocağında\nmodern müze",
+   "foto": "https://pixabay.com/get/g5f2c4c2d4bc329182575162c64097f90d81c51cb89311f64ad4d6070a7d9b917b57e8686fc06aa70993cf258bf30053b18eb146d8c268acf64f85ded23d22ca2_1280.jpg"
+  },
+  {
+   "ad": "Mariacka Sokağı",
+   "not": "Kafe ve barların\nkalbi",
+   "foto": "https://pixabay.com/get/g2e500e2e260b64c7578b5060035655c91635ac164b8bdcd4676cd35ccda93018141786acf1037f182b58a83531e94fd238370d9e2b1580a15ad6d38ba3306cd0_1280.jpg"
+  },
+  {
+   "ad": "Silezya Parkı",
+   "not": "Dev şehir parkı\nve hayvanat bahçesi",
+   "foto": "https://pixabay.com/get/g21afae0e5f70ef201bd1725bd3dc23bf07a9a17fc0f3fc9cb3827c13f860e1fe9ef2b643af76e6f4f7be6381f58a0163835d6d926090e9b746f559edd2eb22fd_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g6f2483a536e9b88c190ef8b532afe74582e8da5ba8296af84a8abe7aa88a9397687940f10710bab7653cb67cc829ee577836f33b36b8b5d935c1608fe7a3d147_1280.jpg",
+  "otel": "https://pixabay.com/get/g8eed2e99084045e399e2788b387c658b93c6bb810dc4ba3e96e163f708ed4f0f5dfb510553d668707c7d58825f24cd619a67a035c945405bdc2342b570a53ebf_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gd4a97fae9c60720a10bb00f21ba4a773519303432f2d6a9ae804eb127f196cb1278e91249494135a592b4a4c29f9f7df470c30ef910c15a97341b1f32cbe36c0_1280.jpg"
+ }
+}
