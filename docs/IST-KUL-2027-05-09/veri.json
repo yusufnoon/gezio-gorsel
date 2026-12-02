@@ -1,0 +1,116 @@
+{
+ "kimlik": "IST-KUL-2027-05-09",
+ "ulke": "MALEZYA",
+ "bayrak": "my",
+ "kalkis": "İstanbul",
+ "varis": "Kuala Lumpur",
+ "varisDa": "Kuala Lumpur'da",
+ "varisYa": "Kuala Lumpur'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "AirAsia X",
+ "fiyat": "11.513",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "11.513",
+ "avia": "11.547",
+ "ucus": "9 Mayıs · 17:15, direkt\nSabiha Gökçen → Kuala Lumpur",
+ "donus": "12 May · 11.305 TL",
+ "tarihler": [
+  {
+   "tarih": "9 May",
+   "fiyat": "11.513"
+  },
+  {
+   "tarih": "10 May",
+   "fiyat": "11.513"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya\nKabin bavulu ve valiz ücretli",
+ "vize": "Vize gerekmez\n(90 güne kadar)",
+ "otel": {
+  "bolge": "BUKIT BINTANG · CHINATOWN",
+  "tarihler": "10–11 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "596",
+  "liste": [
+   {
+    "ad": "OA The Factory at Bukit Bintang",
+    "puan": "8,0",
+    "fiyat": "596",
+    "eski": "684",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Bukit Bintang"
+   },
+   {
+    "ad": "Brivon Hotel Bukit Bintang",
+    "puan": "8,9",
+    "fiyat": "1.214",
+    "eski": "2.012",
+    "kampanya": "%40 indirim",
+    "not": "İade edilmez · Bukit Bintang"
+   },
+   {
+    "ad": "lyf Chinatown Kuala Lumpur",
+    "puan": "8,3",
+    "fiyat": "2.862",
+    "eski": "3.180",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   },
+   {
+    "ad": "citizenM Kuala Lumpur",
+    "puan": "8,9",
+    "fiyat": "3.383",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Bukit Bintang"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Petronas İkiz Kuleleri",
+   "not": "Gece ışıklarıyla büyüleyici",
+   "foto": "https://pixabay.com/get/g5e3826603fe914c9a6bc6851b03f39990920fc1eb80ecf352b96ec317ccd7ee01e9c6c764b398af58840ae1ad50f870c9618ce751ca5cc8f96be885ed762802e_1280.jpg"
+  },
+  {
+   "ad": "Batu Mağaraları",
+   "not": "272 renkli basamak, dev heykel",
+   "foto": "https://pixabay.com/get/ga0020e09b9f01e5f6f87728747fe16561d457128f2bd36ec5fdb1f973b74ec2d112f92c5b6fdfe55736ddc9bcb3a83fc98552f08ecc18cb667f0cd32826494b1_1280.jpg"
+  },
+  {
+   "ad": "Merdeka Meydanı",
+   "not": "Sömürge mimarisi ve tarih",
+   "foto": "https://pixabay.com/get/ge2495ca67c64e14c2d865a4601ad125115c8280de42c40c0ad8b79835f19005bff4149dd145a23913d64e4a31012225d4c279a16c5209b16ba4c992cefdfe8a9_1280.jpg"
+  },
+  {
+   "ad": "KL Kulesi",
+   "not": "Şehre 360° tepeden bak",
+   "foto": "https://pixabay.com/get/g424eb048e7dffce2c1ab51e4d69b670f83065f5899528df5ee75533478ec212b7d1310cec1fb7ad3588eb66ea6fcc5f0fe33d9c46c65c2196ab687709d267e64_1280.jpg"
+  },
+  {
+   "ad": "Putra Camii",
+   "not": "Göl kıyısında pembe cami",
+   "foto": "https://pixabay.com/get/g154aa5f64cd2ed98462ee5b7cb2a8d2d76f851f975d9f9a8db4d28c9da89af8c3b1cbc4ef5e5a2d94f94381c9270330dd8f8cca82cc376d3099b01d0698e3de2_1280.jpg"
+  },
+  {
+   "ad": "KLCC Parkı",
+   "not": "Kulelerin dibinde yeşil mola",
+   "foto": "https://pixabay.com/get/gadb43511e5f443662edb5bb4fcae941148b334fa4e2d02898cd796b9b8d9146bbf0f59322a031a182cf878fa7eaacee048183152480136d413bc47cc314f4494_1280.jpg"
+  },
+  {
+   "ad": "Jalan Alor",
+   "not": "Gece sokak lezzetleri",
+   "foto": "https://pixabay.com/get/g89cd45fc6ee66ea51ead4d2555d194f4a88e9840faa0506ba1c3a810f4e6ca1d9a1bb156eda90036c3ac1e436929e0712241da13da27b909c8de717a152f0860_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd53064f7f4e8e99ef9d92ac6e5e8682341979d01e605fa4e985c2588500d4c7663c090508d802bee2493abd2ff5bf87a8e33f31aa104c5982221549a89c80325_1280.jpg",
+  "otel": "https://pixabay.com/get/g6d7806573f4e0658f319706a9bb88df31a50eb5c2616e12cba1aaa33d2e151cf85f562da1089d8804cebc14ac49dc658eb2e90d2b576f241f11107e87cb349e7_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g009ac9df7a94b133c43d284c504e41e0b29c5208080b4d609fbdda4b1ca72a5c84835ae49d2d390fbba9b2abf49c42b83f05e698c6373544bf7b24a47307a4b4_1280.jpg"
+ },
+ "reels_video": 279955
+}
