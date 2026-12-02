@@ -1,0 +1,123 @@
+{
+ "kimlik": "AYT-NUE-2026-12-22",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Nürnberg",
+ "varisDa": "Nürnberg'de",
+ "varisYa": "Nürnberg'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "1.493",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatlarından",
+ "sky": "1.493",
+ "avia": "1.560",
+ "ucus": "22 ve 25 Aralık · 23:10, direkt\nAntalya → Nürnberg (varış 00:35)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "22 Ara",
+   "fiyat": "1.493"
+  },
+  {
+   "tarih": "25 Ara",
+   "fiyat": "1.501"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MİTTE · ESKİ ŞEHRE YAKIN",
+  "tarihler": "22–23 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.450",
+  "liste": [
+   {
+    "ad": "Eco Smart Apartments Premium City",
+    "puan": "8,1",
+    "fiyat": "3.450",
+    "eski": "5.750",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "Stüdyo daire, mutfaklı · İade edilmez"
+   },
+   {
+    "ad": "Motel One Nürnberg-Plärrer",
+    "puan": "8,4",
+    "fiyat": "3.925",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · tesiste ödeme"
+   },
+   {
+    "ad": "ibis Nürnberg City am Plärrer",
+    "puan": "8,3",
+    "fiyat": "3.981",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Seminaris Sunday Hotel Nürnberg",
+    "puan": "8,1",
+    "fiyat": "4.005",
+    "eski": "6.040",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "Kahvaltı dahil · İade edilmez · merkeze 4,5 km"
+   },
+   {
+    "ad": "The Cloud One Nürnberg",
+    "puan": "8,7",
+    "fiyat": "4.644",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · konum 9,5"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kaiserburg",
+   "not": "Şehre surların\ntepesinden bak",
+   "foto": "https://pixabay.com/get/g52ae20c0142c3808863925547f9e0f8f2b3eb5765fa4a40eb890768f5613b49b18bf28938e1e32a839f53571c910b176d6b480fa6247b777fbcfaea574662585_1280.jpg"
+  },
+  {
+   "ad": "Christkindlesmarkt",
+   "not": "Ünlü Noel pazarı,\n24 Aralık'a kadar",
+   "foto": "https://pixabay.com/get/g14929941461a63342614597a502ed26af9cd68593f0fc68ab21294192e964d32c23d27cdf8bfea8f8ff019b3f25fcd5a40e726deeb905d56aa9b54e2e0b0590a_1280.jpg"
+  },
+  {
+   "ad": "Henkersteg",
+   "not": "Nehir üstünde\nmasal köprüsü",
+   "foto": "https://pixabay.com/get/g83dfe096a0ebc02db26c9295985955d94ebd518c40701675a2498143fdde0745376d05455e6c91ade6c4af6b6b2497f84cc71e5f636c819c9647a9259b0ce43e_1280.jpg"
+  },
+  {
+   "ad": "St. Lorenz Kilisesi",
+   "not": "Gotik ikiz kuleler",
+   "foto": "https://pixabay.com/get/g6b7a40dbc039ba19ca062f92827bab82e213338c079629d0170c3c4babd1f2257a8c5141fd8e17fa2b6ec859976503b0f690de44662d9a82cf125557c1b92b52_1280.jpg"
+  },
+  {
+   "ad": "Weißgerbergasse",
+   "not": "Renkli yarı ahşap\nevler sokağı",
+   "foto": "https://pixabay.com/get/ga0bfcc4c1e4b07a4500559cb226ca02d2938e4d84806eb930cb2e50d5310ea6a330fdea2e64d90d52d01a3c0559cfcd5579c2c9d39c0f8c2e6d0260cce00ddde_1280.jpg"
+  },
+  {
+   "ad": "Schöner Brunnen",
+   "not": "Altın çeşmede\nhalkayı çevir",
+   "foto": "https://pixabay.com/get/g7525dbf0fd0e3a31b6db27a96baaeb00495f1fe31a2733bad5703359008176ce16f3ea794803c34bb9b2c73e9650df8b34ff859ba3f210b6556f0c02709e8a65_1280.jpg"
+  },
+  {
+   "ad": "Albrecht Dürer Evi",
+   "not": "Ünlü ressamın\n500 yıllık evi",
+   "foto": "https://pixabay.com/get/g955a1d05c82abffdaa9e82e6aa8e9defb44012b6296ccad71f845f90bfde1eaad0bdd3fd38047be7d44fec081327f3f370b1dc70dab4e4abf651b6c1662cb53f_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g33a5ebe78d3020bcd17cf82fd3dd618fad5ae7304ef6f3c97b2d9e78c2b66e43780e0eda1e348a804d2c05514a6df1d34bb7ccd7cfdadaa332ada48aa8943471_1280.jpg",
+  "otel": "https://pixabay.com/get/g863b6c95e5668be154e552b6dff0e89387ecd0dc4e21fba27e1d140b50230a0d759613124a7ed971860777100281cb626f22d2846678c3b4a0cf64f29696edb5_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gaaf03a7164a6ae52bee77d8e406b879ca3a9ebe7603c4e3f7d16251b428ebc3936f62de734ebd7d008b0c9a065d2cd71b0ff99e9218a7a2c53b67b08fd1c4079_1280.jpg"
+ }
+}
