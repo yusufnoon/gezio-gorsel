@@ -22,7 +22,8 @@
    "degil": "Bu bir filtre değil.",
    "ad": "Tuz Gölü",
    "il": "Aksaray · Konya · Ankara",
-   "karart": 0
+   "karart": 0,
+   "sure": 4.6
   },
   {
    "tip": "yer",
@@ -31,7 +32,8 @@
    "degil": "Monako değil.",
    "ad": "Marmaris",
    "il": "Muğla",
-   "karart": 15
+   "karart": 15,
+   "sure": 4.6
   },
   {
    "tip": "yer",
@@ -40,7 +42,8 @@
    "degil": "Tibet değil.",
    "ad": "Sümela Manastırı",
    "il": "Maçka, Trabzon",
-   "karart": 15
+   "karart": 15,
+   "sure": 4.6
   },
   {
    "tip": "yer",
@@ -49,7 +52,8 @@
    "degil": "Venedik değil.",
    "ad": "Gölyazı",
    "il": "Nilüfer, Bursa",
-   "karart": 15
+   "karart": 15,
+   "sure": 4.6
   },
   {
    "tip": "yer",
@@ -58,17 +62,20 @@
    "degil": "Rüya değil.",
    "ad": "Kapadokya",
    "il": "Nevşehir",
-   "karart": 15
+   "karart": 15,
+   "sure": 4.6
   },
   {
    "tip": "kapanis",
    "video": 0,
    "hesap": "tatil",
    "buyuk": "Hangisini biliyordun?",
-   "satir": "Numarasını yorumlara yaz.",
-   "alt": "Bunu birlikte gideceğin kişiye gönder.",
-   "sure": 3.4
+   "satir": "01'den 05'e, numarasını yaz.",
+   "sure": 4.6,
+   "karart": 95
   }
  ],
- "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Marmaris, Muğla\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #marmaris #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet"
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder. 5 yer, hepsi Türkiye'de 🇹🇷\n\n01 Tuz Gölü, Aksaray–Konya–Ankara arası (yaz aylarında bazı kıyıları pembeleşir)\n02 Marmaris, Muğla\n03 Sümela Manastırı, Maçka, Trabzon\n04 Gölyazı, Bursa\n05 Kapadokya, Nevşehir\n\nHangisini biliyordun? Numarasını yorumlara yaz 👇\nKampanyalı oteller ve gezilecek yerler için @geziotatil'i takip et.\n\n#türkiye #gezilecekyerler #tuzgölü #marmaris #sümela #gölyazı #kapadokya #tatil #yurtiçitatil #keşfet",
+ "yavas": 1.8,
+ "gecis": 0.7
 }

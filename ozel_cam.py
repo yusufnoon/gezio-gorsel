@@ -9,7 +9,7 @@ Sahne türleri (ozel.json "sahneler" listesi, sırayla):
    "fiyat": "33.568", "fiyat_not": "TL'den · gidiş-dönüş", "haplar": [["1 AKTARMA", "cerceve"], ["VİZESİZ", "yesil"]]}
   {"tip": "kapanis", "video": i, "buyuk": "Kaydet.", "satir": "Tatil arkadaşına at, izinleri birlikte alın.", "not": "Fiyatlar 1 Aralık itibarıyla…"}
 Her sahnede isteğe bağlı "sure" (sn) ve "karart" (0–255)."""
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import karusel_reels as K
 from cam_bilet import f, olc, yaz, cam_kart, BEYAZ, ALTIN, YESIL
 from gezi_yazili import Yaz, blok, baslik_f, metin_f, etiket_f, etiket
@@ -123,17 +123,77 @@ def yer(s):
     og.append(oge(lambda k: yaz(k, (W / 2, y0 + 168), s.get("il", ""), f("b6", 40), ALTIN, hiza="orta"), 1.05, 0.35, 8))
     return [o for o in og if o]
 
+class Pop:
+    """Sticker gibi beliren öğe: 0,6 → 1,08 → 1 ölçek, hafif eğik; isteğe bağlı kısa patlama çizgileri."""
+    def __init__(self, img, cx, cy, t0, aci=-2.5, patlama=True):
+        self.img, self.cx, self.cy, self.t0, self.patlama = img.rotate(aci, Image.BICUBIC, expand=True), cx, cy, t0, patlama
+    def ciz(self, kare, t):
+        lt = t - self.t0
+        if lt <= 0: return
+        if lt < 0.22: o = 0.6 + 0.48 * K.ease(lt / 0.22)
+        elif lt < 0.42: o = 1.08 - 0.08 * K.ease((lt - 0.22) / 0.2)
+        else: o = 1.0
+        a = min(1.0, lt / 0.12)
+        im = self.img if abs(o - 1) < 1e-3 else self.img.resize((max(1, int(self.img.width * o)), max(1, int(self.img.height * o))), Image.BICUBIC)
+        if a < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+        kare.alpha_composite(im, (int(self.cx - im.width / 2), int(self.cy - im.height / 2)))
+        if self.patlama and 0.15 < lt < 0.75:
+            p = (lt - 0.15) / 0.6; d = ImageDraw.Draw(kare); w2, h2 = self.img.width / 2, self.img.height / 2
+            for kx, ky in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+                for j, (dx, dy) in enumerate(((0.0, 1.0), (0.7, 0.7), (1.0, 0.0))):
+                    bx, by = self.cx + kx * (w2 - 10), self.cy + ky * (h2 - 6)
+                    r0, r1 = 14 + 40 * p, 34 + 52 * p
+                    al = int(235 * (1 - p))
+                    d.line([(bx + kx * dx * r0, by + ky * dy * r0), (bx + kx * dx * r1, by + ky * dy * r1)], fill=(255, 196, 110, al), width=6)
+
+def ucak_ikon(boy, renk):
+    im = Image.new("RGBA", (boy, boy), (0, 0, 0, 0)); d = ImageDraw.Draw(im); b = boy
+    d.polygon([(0.06 * b, 0.46 * b), (0.94 * b, 0.10 * b), (0.62 * b, 0.92 * b), (0.46 * b, 0.58 * b)], fill=renk)
+    d.polygon([(0.46 * b, 0.58 * b), (0.94 * b, 0.10 * b), (0.52 * b, 0.62 * b)], fill=renk[:3] + (150,))
+    return im
+
+def balon_ikon(boy, renk):
+    im = Image.new("RGBA", (boy, boy), (0, 0, 0, 0)); d = ImageDraw.Draw(im); b = boy
+    d.rounded_rectangle((0.06 * b, 0.10 * b, 0.94 * b, 0.74 * b), int(0.22 * b), fill=renk)
+    d.polygon([(0.24 * b, 0.66 * b), (0.22 * b, 0.94 * b), (0.48 * b, 0.70 * b)], fill=renk)
+    for i in range(3):
+        cx = (0.32 + 0.18 * i) * b; d.ellipse((cx - 0.055 * b, 0.42 * b - 0.055 * b, cx + 0.055 * b, 0.42 * b + 0.055 * b), fill=(255, 255, 255, 255))
+    return im
+
+def eylem_hapi(sol="Arkadaşına gönder", sag="Yorumlara yaz"):
+    """Tek beyaz sticker: [uçak  Arkadaşına gönder | balon  Yorumlara yaz] (Yusuf 02.12: ikisi tek çerçevede, yan yana)."""
+    LACIV = (2, 16, 40, 255); fn = f("k7", 46); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    ik = 50; ara = 18; pad = 38; boy_h = 128
+    w1 = ik + ara + olc(d0, sol, fn); w2 = ik + ara + olc(d0, sag, fn)
+    w = int(pad + w1 + 2 * pad + 4 + w2 + pad)
+    im = Image.new("RGBA", (w + 40, boy_h + 50), (0, 0, 0, 0))
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).rounded_rectangle((24, 34, 20 + w - 4, 20 + boy_h + 14), boy_h // 2, fill=(0, 6, 20, 150))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((20, 20, 20 + w, 20 + boy_h), boy_h // 2, fill=(255, 255, 255, 250), outline=(255, 196, 110, 255), width=5)
+    x = 20 + pad; cy = 20 + boy_h / 2
+    im.alpha_composite(ucak_ikon(ik, LACIV), (int(x), int(cy - ik / 2))); x += ik + ara
+    yaz(im, (x, cy - 31), sol, fn, LACIV[:3], golge=False); x += olc(d0, sol, fn) + pad
+    d.line([(x, cy - 34), (x, cy + 34)], fill=(2, 16, 40, 60), width=3); x += 4 + pad
+    im.alpha_composite(balon_ikon(ik, (254, 140, 1, 255)), (int(x), int(cy - ik / 2))); x += ik + ara
+    yaz(im, (x, cy - 31), sag, fn, LACIV[:3], golge=False)
+    return im
+
 def kapanis(s):
+    """Kapanış (Yusuf 02.12, bütün Reels'lerde standart): ferah, az söz. Üstte logo, ortada tek büyük soru + tek kısa satır,
+    altta tek sticker [Arkadaşına gönder | Yorumlara yaz] (hafif patlamayla gelir), en altta hesap adları.
+    {"tip": "kapanis", "buyuk": "Hangisini biliyordun?", "satir": "Numarasını yaz: 01, 02…", "hap_sol": …, "hap_sag": …, "not": …}"""
     og = []
     tatil = s.get("hesap") == "tatil"
-    lg = K.logo("tatil" if tatil else "bilet", 300); og.append(ortala(lg, 470, 0.0, 0.4, 0))
-    y = 640
-    b = blok(s.get("buyuk", "Kaydet."), baslik_f(112), hiza="orta", gen=W - 140, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.45, 12)); y += b.height + 30
-    b = blok(s.get("satir", ""), metin_f(50), ALTIN, hiza="orta", gen=W - 200); og.append(ortala(b, y, 0.5, 0.45, 10)); y += b.height + 70
-    alt = s.get("alt") or s.get("satir2") or ("Türkiye'nin en güzel yerleri ve kampanyalı oteller: takip et." if tatil else "Ucuz bilet çıkınca ilk biz paylaşırız: takip et.")
-    b = blok(alt, metin_f(40), BEYAZ, hiza="orta", gen=W - 200); og.append(ortala(b, y, 0.9, 0.45, 8)); y += b.height + 40
-    og.append(ortala(blok("@geziotatil   ·   @geziobilet" if tatil else "@geziobilet   ·   @geziotatil", etiket_f(32), SOLUK, aralik=2), y, 1.1, 0.4, 6)); y += 110
-    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), y, 1.3, 0.4, 4))
+    lg = K.logo("tatil" if tatil else "bilet", 360); og.append(ortala(lg, 300, 0.0, 0.5, 0))
+    y = 720
+    b = blok(s.get("buyuk", "Kaydet."), baslik_f(118), hiza="orta", gen=W - 160, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height + 20
+    if s.get("satir"):
+        b = blok(s["satir"], metin_f(48), ALTIN, hiza="orta", gen=W - 220); og.append(ortala(b, y, 0.45, 0.5, 10))
+    og.append(Pop(eylem_hapi(s.get("hap_sol", "Arkadaşına gönder"), s.get("hap_sag", "Yorumlara yaz")), W / 2, 1360, s.get("hap_t", 0.85)))
+    og.append(ortala(blok("@geziotatil   ·   @geziobilet" if tatil else "@geziobilet   ·   @geziotatil", etiket_f(34), SOLUK, aralik=2), 1640, 1.2, 0.5, 6))
+    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1730, 1.3, 0.4, 4))
     return og
 
 
@@ -214,7 +274,7 @@ def ikitarih(s):
         og.append(Yaz(*kes(lambda k: yaz(k, (W - 60, H - 120), s["temsili"], f("b6", 26), (230, 232, 238), hiza="sag")), -1, sure=0.3, kayma=0))
     return [o for o in og if o]
 
-TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 170), "yer": (yer, 2.7, 45)}
+TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45)}
 
 def sahneler(S, gk, Sahne):
     out = []

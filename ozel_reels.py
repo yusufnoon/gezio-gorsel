@@ -29,6 +29,7 @@ def video_indir(vid, hedef, yavas=1.0, kx=None):
             if not c: break
             f.write(c)
     vf = f"setpts={yavas}*PTS," if yavas != 1 else ""
+    if yavas > 1.3: vf += f"fps={FPS},tblend=all_mode=average:all_opacity=0.35,"   # ağır çekimde kare tekrarı yumuşasın
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-t", "16", "-an", "-vf",
                     f"{vf}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}" + (f":(iw-{W})*{float(kx):.3f}:0" if kx is not None else "") + f",fps={FPS}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(hedef)], check=True)
@@ -151,11 +152,11 @@ def main(kimlik, anlar=None):
     klasor = KOK / "docs" / kimlik
     S = json.load(open(klasor / "ozel.json", encoding="utf-8"))
     gk = pathlib.Path("/tmp/ozel_v"); gk.mkdir(exist_ok=True)
-    yavas = 1.35 if S["tur"] == "tahmin" else 1.0
+    yavas = S.get("yavas") or (1.35 if S["tur"] == "tahmin" else 1.0)   # 02.12: ozel.json "yavas" (ör. 1.8 = ağır akış)
     for vid in dict.fromkeys(S["videolar"]): video_indir(vid, gk / f"v_{vid}.mp4", yavas, (S.get("kirp") or {}).get(str(vid)))
     kapak_yap(S, gk, klasor)
     if anlar == "kapak": print("kapak hazır"); return
-    sc = sahneler(S, gk); X = GECIS[S["tur"]]; golge = golge2()
+    sc = sahneler(S, gk); X = S.get("gecis", GECIS[S["tur"]]); golge = golge2()
     toplam = sum(s.sure for s in sc) - X * (len(sc) - 1)
     if anlar:
         for T, kare in kareler(sc, golge, X):
