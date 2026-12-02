@@ -4,7 +4,7 @@ Düzen: hafif karartma → küçük altın etiket (aralıklı büyük harf) → 
 alt satır (Inter) → altta küçük Gezio logosu. Çıktı: docs/<kimlik>/kapak.jpg (paylas.py cover_url olarak verir).
 Kullanım (deneme): python kapak.py <arka.jpg|video.mp4> <çıktı.jpg> "<etiket>" "<başlık>" "<alt>" [bilet|tatil]"""
 import sys, subprocess, pathlib
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from reels import KOK, W, H
 from gezi_yazili import blok, etiket, baslik_f, metin_f, ALTIN
 
@@ -30,7 +30,6 @@ def kapak_ciz(arka, cikti, ust, baslik, alt="", logo="bilet"):
     """Yusuf 02.12: bütün kapaklar profil ızgarasında aynı görünsün → fırsat Reels'iyle AYNI çerçeve (marka.py):
     üstte aynı logo, aynı boyda cam kart, altında aynı "Gönder" hapı. Kartın içinde: altın etiket, Lora italik başlık,
     ince çizgi, alt satır. Arka plan Reels'in kendi görüntüsü; sadece kartın arkası ölçülü gölgelenir (görüntü canlı kalır)."""
-    import numpy as np
     import marka
     from cam_bilet import cam_kart
     if isinstance(arka, Image.Image):
@@ -39,14 +38,17 @@ def kapak_ciz(arka, cikti, ust, baslik, alt="", logo="bilet"):
         x, y = (a.width - W) // 2, (a.height - H) // 2; arka = a.crop((x, y, x + W, y + H))
     im = (arka if isinstance(arka, Image.Image) else kare_al(arka)).convert("RGB")
     x0, y0, w, h = marka.KART
-    # ölçülü gölge: kartın arkası, görüntünün parlaklığına göre (%18–42), dışa doğru yumuşakça söner
+    # ölçülü gölge: kartın arkası, görüntünün parlaklığına göre (%18–42), dışa doğru yumuşakça söner (numpy'siz)
     isik = sum(im.crop((x0, y0, x0 + w, y0 + h)).resize((24, 40)).convert("L").getdata()) / (24 * 40 * 255)
     a_ = max(0.18, min(0.42, 0.22 + (isik - 0.35) * 0.8))
-    yy, xx = np.mgrid[0:H, 0:W].astype("float32")
-    dx = np.maximum(0, np.abs(xx - (x0 + w / 2)) - w / 2 + 60) / 260; dy = np.maximum(0, np.abs(yy - (y0 + h / 2)) - h / 2 + 60) / 260
-    m = np.clip(1 - np.sqrt(dx ** 2 + dy ** 2), 0, 1); m = m * m * (3 - 2 * m)
-    ust_alt = np.clip(1 - np.minimum(yy, H - yy) / 420, 0, 1) * 0.35      # logo ve hap okunsun diye üst/alt kenar hafif koyu
-    im = Image.fromarray(np.clip(np.asarray(im, dtype="float32") * (1 - np.maximum(a_ * m, ust_alt))[..., None], 0, 255).astype("uint8"), "RGB").convert("RGBA")
+    m = Image.new("L", (W // 4, H // 4), 0)
+    ImageDraw.Draw(m).rounded_rectangle(((x0 - 20) // 4, (y0 - 20) // 4, (x0 + w + 20) // 4, (y0 + h + 20) // 4), 20, fill=int(255 * a_))
+    m = m.filter(ImageFilter.GaussianBlur(22)).resize((W, H), Image.BILINEAR)
+    kenar = Image.new("L", (1, H))
+    for yy in range(H): kenar.putpixel((0, yy), int(255 * 0.35 * max(0, 1 - min(yy, H - yy) / 420)))   # logo ve hap okunsun
+    m = ImageChops.lighter(m, kenar.resize((W, H)))
+    siyah = Image.new("RGB", (W, H), (2, 8, 20))
+    im = Image.composite(siyah, im, m).convert("RGBA")
     cam_kart(im, x0, y0, w, h)
     parca = []
     if ust: parca.append(etiket(ust, ALTIN, 30))
