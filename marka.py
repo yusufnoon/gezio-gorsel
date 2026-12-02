@@ -11,7 +11,7 @@ LOGO_GEN = 190
 LOGO_Y = 273
 KART = (170, 386, 740, 1162)          # x, y, genişlik, yükseklik → kart y 386–1548
 GON_DY = 26                           # kartın altından "Gönder" hapına boşluk (hap y ≈ 1570–1630)
-KARARTMA = "duz"                      # tüm sayfaya katman: "duz" | "vinyet" | "sis" (veri.json "karartma" ile değişir)
+KARARTMA = "vinyet"                    # tüm sayfaya katman: "duz" | "vinyet" | "sis" (veri.json "karartma" ile değişir)
 
 
 def logo(hesap="bilet"):
