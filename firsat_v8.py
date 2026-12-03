@@ -274,7 +274,7 @@ def main(kimlik):
             golgeli(im, (x + 48, y - 6), ad, IS(46), anchor='lm', g=190)
         return katman(f)
     KY = {p[4]: pin_ad(p[4]) for p in PLAN if p[0] == 'yer'}
-    BILD_Y = 1440   # 03.12 21:45 Yusuf: yer adının altında, biraz daha aşağıda (gezio_kimlik.BILDIRIM_Y)
+    BILD_Y = 1500   # 04.12 Yusuf: Reels kullanılabilir alanın alt sınırına (gezio_kimlik.BILDIRIM_Y ile aynı)
     def bildirim(ikon, s1, s2, vurgu=None):
         def f(im, d):
             f1, f2 = IS(33), IM(33); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 150

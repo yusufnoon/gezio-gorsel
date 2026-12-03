@@ -333,8 +333,10 @@ def sahneler(S, gk, Sahne):
         fn, sure, kar = TIP[s["tip"]]
         v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
         og = fn(s)
-        if len(out) == 1 and s["tip"] != "kapanis":   # 2. sahne: Gezio takip bildirimi (marka dili, 03.12)
-            img, x, yy = G.bildirim_pil("takip"); sr = s.get("sure", sure)   # 03.12 21:45: hep altta, içeriğin altında (G.BILDIRIM_Y)
+        # 04.12 Yusuf: takip bildirimi her videoda şart değil; garip videoda/garip yerde çıkmasın. Yalnız ozel.json'da
+        # "takip": true işaretli sahnede çıkar (mantıklı video, uygun an: ör. listenin son maddesi; tahmin/merak anında değil).
+        if s.get("takip") and s["tip"] != "kapanis":
+            img, x, yy = G.bildirim_pil("takip"); sr = s.get("sure", sure)   # hep altta, içeriğin altında (G.BILDIRIM_Y)
             og = list(og) + [Yaz(img, x, yy, 0.35, sure=0.35, kayma=50, t1=max(0.9, sr - 0.6))]
         sc = Sahne(s.get("sure", sure), v, og, karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
         sc.gecis = s.get("gecis")   # bu sahneye geçiş süresi (sn); 0,1 civarı = sert kesme (ortaya çıkış anı)

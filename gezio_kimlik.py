@@ -23,7 +23,9 @@ BEYAZ, ALTIN, TURUNCU, YESIL, LACI_K, WHATSAPP = (255, 255, 255), (255, 196, 110
 GUVENLI = (90, 230, 940, 1480)
 # 03.12 21:45 Yusuf: bildirimler hep aynı yerde, içeriğin ALTINDA (yer adı / kart / yazılar üstte kalır, bildirim onların altında).
 # Bütün üreticiler bu değeri kullanır; sahne içeriği BILDIRIM_UST'ün üstünde bitmelidir (çakışma yok).
-BILDIRIM_Y = 1440
+# 04.12 00:30 Yusuf: "hâlâ biraz yukarıda, Reels'te kullanılabilir alanın alt sınırına kadar çek": kutu 1444–1556 (IG yazı/hesap
+# katmanı ~1600'den başlar). Takip bildirimi her videoda ZORUNLU DEĞİL: yalnız mantıklı videolarda, uygun sahnede (ozel_cam: sahnede "takip": true).
+BILDIRIM_Y = 1500
 BILDIRIM_UST = BILDIRIM_Y - 70
 TAKIP_METNI = ('Ucuz rotaları biz buluruz,', 'sen takip etmeyi unutma!')
 GONDER_METNI = ('Beraber gitmek istediğin', 'arkadaşına gönder.')

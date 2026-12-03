@@ -3,7 +3,7 @@ daha nasıl daha güzel ve kullanılır olur, neyi düzeltmek gerek bak, kalite 
 
 Ölçülebilenleri otomatik ölçer, gerisini Claude'un puanlaması için rapora boş satır olarak koyar:
   - sahne sahne süre, ekrandaki yazının kelime sayısı, okuma için gereken süre (ana metin kelime/3 + 1 sn; takvimde gün başına +0,12 sn) → KISA uyarısı
-  - 2. sahnedeki Gezio takip bildiriminin ekranda kalma süresi (≥ 2,5 sn olmalı)
+  - "takip": true sahnedeki Gezio takip bildiriminin ekranda kalma süresi (≥ 2,5 sn olmalı)
   - toplam süre, ilk kare (0,0 sn) ve her 0,5 sn'den kareler → docs/<kimlik>/_kk_kareler.jpg (iletişim sayfası)
   - ses var mı, ortalama ses seviyesi
 VİRAL PUANI (100): ilk kare mesajı 15 · kanca 15 · okunurluk 15 · hareket/akış 10 · kaydetme sebebi 10 · gönderme sebebi 10 ·
@@ -43,7 +43,7 @@ def main(kimlik):
             sr = float(s.get("sure", VARS.get(s["tip"], 3.0))); w = kelimeler(s)
             ger = round(w / 3.0 + 1.0 + (0.12 * len(s.get("gunler", [])) if s["tip"] == "takvim" else 0), 1)   # 3 kelime/sn + 1 sn ilk bakış; takvimde günlerin yanma süresi
             durum = "OK" if sr >= ger else "KISA"
-            if i == 1 and s["tip"] != "kapanis":
+            if s.get("takip") and s["tip"] != "kapanis":
                 bil = max(0.9, sr - 0.6) - 0.35
                 durum += f" · takip bildirimi {bil:.1f} sn" + (" KISA" if bil < 2.5 else "")
             satir.append(f"| {i+1} | {s['tip']} | {t:.1f} | {sr:.1f} | {w} | {ger} | {durum} |"); t += sr
