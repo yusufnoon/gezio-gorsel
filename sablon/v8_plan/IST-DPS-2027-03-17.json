@@ -1,0 +1,87 @@
+{
+ "kanca": [
+  "Bali'de 10 gün:",
+  "gidiş-dönüş bu fiyata!"
+ ],
+ "sehir": "BALİ",
+ "ulke": "Endonezya",
+ "bayrak": "id",
+ "rota": "IST → DPS",
+ "yon": "GİDİŞ-DÖNÜŞ",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "28.272",
+ "den": false,
+ "tarih": "17 – 27 MART",
+ "vize": "Kapıda vize",
+ "vize_iyi": false,
+ "ortalama": null,
+ "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 39360472,
+  "bas": 0.0
+ },
+ "yerler": [
+  {
+   "ad": "Uluwatu",
+   "kaynak": "pexels",
+   "id": 38701713,
+   "bas": 0.5
+  },
+  {
+   "ad": "Ulun Danu Tapınağı",
+   "kaynak": "pexels",
+   "id": 33628474,
+   "bas": 0.5
+  },
+  {
+   "ad": "Pirinç terasları",
+   "kaynak": "pexels",
+   "id": 32604566,
+   "bas": 0.5
+  },
+  {
+   "ad": "Besakih Tapınağı",
+   "kaynak": "pexels",
+   "id": 8335342,
+   "bas": 0.5
+  },
+  {
+   "ad": "Bali kıyıları",
+   "kaynak": "pexels",
+   "id": 11856437,
+   "bas": 0.5
+  }
+ ],
+ "otel": {
+  "baslik": "Seminyak · 18–27 Mart · 9 gece",
+  "not": "2 kişilik oda, gecelik fiyat",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Bali Ayu Hotel & Villas",
+    "puan": "★ 8,5",
+    "fiyat": "1.350",
+    "alt": "gecelik · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Lasanti Villas Seminyak",
+    "puan": "★ 9,1",
+    "fiyat": "4.281",
+    "alt": "gecelik · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 38701713,
+  "bas": 5.0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 39360472,
+  "bas": 5.0
+ }
+}

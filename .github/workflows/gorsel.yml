@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Kurulum
         run: |
-          pip install playwright==1.48.0 pillow numpy
+          pip install playwright==1.48.0 pillow numpy opencv-python-headless
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python -m playwright install --with-deps chromium
       - name: Slaytlari uret
@@ -36,6 +36,9 @@ jobs:
           K="$(python -c "import json,re;print(re.sub(r'[^A-Za-z0-9._-]','-',json.load(open('/tmp/veri.json'))['kimlik']))")"
           # Yusuf 01.12: her bilet fırsatı karuselle aynı tasarımda Reels'e dönüşür (IG'de karusel yerine Reels gider)
           python karusel_reels.py "$K" || echo "Karusel Reels'i üretilemedi (slaytlar hazır, IG karusel atılır)"
+          # Yusuf 03.12 18:35: STANDART fırsat Reels'i V8 (firsat_v8.py). Plan (sablon/v8_plan/<kimlik>.json) varsa
+          # bilet_reel_pro.mp4'ü V8 ile yeniden yazar; plan yoksa yukarıdaki eski Reels kalır (yedek).
+          if [ -f "sablon/v8_plan/$K.json" ]; then python firsat_v8.py "$K" || echo "V8 Reels üretilemedi (eski Reels kaldı)"; fi
           python otel_reels.py "$K" || echo "Gezi Reels'i (@geziotatil) üretilemedi"
           # Yusuf 02.12: tatil kampanyası karuselinin 1. slaytı hareketli + müzikli cam kapak (kampanya postu değilse hiçbir şey yapmaz)
           python kampanya_kapak.py "$K" || echo "Kampanya kapak videosu üretilemedi (görsel karusel gider)"

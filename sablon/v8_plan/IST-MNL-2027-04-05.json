@@ -1,0 +1,87 @@
+{
+ "kanca": [
+  "Filipinler'e vizesiz gitmek",
+  "bu kadar kolay mıydı?"
+ ],
+ "sehir": "MANİLA",
+ "ulke": "Filipinler",
+ "bayrak": "ph",
+ "rota": "IST → MNL",
+ "yon": "TEK YÖN",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "11.511",
+ "den": true,
+ "tarih": "2 · 5 · 9 NİSAN",
+ "vize": "Vizesiz",
+ "vize_iyi": true,
+ "ortalama": null,
+ "kontrol": "Fiyatlar 2 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 36976119,
+  "bas": 0.0
+ },
+ "yerler": [
+  {
+   "ad": "Intramuros",
+   "kaynak": "pexels",
+   "id": 35958181,
+   "bas": 0.5
+  },
+  {
+   "ad": "Intramuros'ta kalesa",
+   "kaynak": "pexels",
+   "id": 35957844,
+   "bas": 0.5
+  },
+  {
+   "ad": "Quiapo Kilisesi",
+   "kaynak": "pexels",
+   "id": 35957697,
+   "bas": 0.5
+  },
+  {
+   "ad": "Quezon Anıtı",
+   "kaynak": "pexels",
+   "id": 36019377,
+   "bas": 0.5
+  },
+  {
+   "ad": "Manila sahili",
+   "kaynak": "pexels",
+   "id": 40326836,
+   "bas": 0.5
+  }
+ ],
+ "otel": {
+  "baslik": "Makati · varış: 3 · 6 · 10 Nisan",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 6 Nisan gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Hop Inn Hotel Makati Avenue",
+    "puan": "★ 8,2",
+    "fiyat": "1.461",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "City Garden Grand Hotel",
+    "puan": "★ 8,8",
+    "fiyat": "3.954",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 36976119,
+  "bas": 5.0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 40326836,
+  "bas": 5.0
+ }
+}

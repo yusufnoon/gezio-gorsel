@@ -1,0 +1,40 @@
+name: Firsat V8
+# Yusuf 03.12: standart fırsat Reels'ini (firsat_v8.py) tek başına yeniden üretir. Plan: sablon/v8_plan/<kimlik>.json
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Kimlik (plan sablon/v8_plan/<kimlik>.json olmalı); virgülle birden çok"
+        required: true
+permissions:
+  contents: write
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install -q pillow numpy opencv-python-headless
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIK: ${{ github.event.inputs.kimlik }}
+        run: |
+          for k in $(echo "$KIMLIK" | tr ',' ' '); do python firsat_v8.py "$(echo "$k" | tr -cd 'A-Za-z0-9._-')"; done
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Firsat V8: ${{ github.event.inputs.kimlik }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 7))
+          done
+          exit 1
