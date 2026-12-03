@@ -40,12 +40,14 @@ def kapak_ciz(arka, cikti, ust, baslik, alt="", logo="bilet", karartma=None):
     x0, y0, w, h = marka.KART
     im = marka.karartma(im, karartma).convert("RGBA")   # Yusuf 02.12 22:18: bütün sayfaya genel katman
     cam_kart(im, x0, y0, w, h)
+    # 03.12 20:10 marka dili: başlık Bricolage (beyaz), üst satır ve alt satır turuncu Bricolage; eski Lora/etiket yok
+    import gezio_kimlik as G
     parca = []
-    if ust: parca.append(etiket(ust, ALTIN, 30))
-    b = blok(baslik, baslik_f(118 if len(baslik) <= 12 else 96 if len(baslik) <= 22 else 80), hiza="orta", gen=w - 110, satir_ara=1.06)
+    if ust: parca.append(blok(ust, G.BR(44), ALTIN, hiza="orta", gen=w - 110))
+    b = blok(baslik, G.BR(96 if len(baslik) <= 12 else 80 if len(baslik) <= 22 else 66), hiza="orta", gen=w - 110, satir_ara=1.06)
     parca.append(b)
     parca.append(Image.new("RGBA", (90, 5), ALTIN + (255,)))
-    if alt: parca.append(blok(alt, metin_f(44), (236, 238, 244), hiza="orta", gen=w - 130))
+    if alt: parca.append(blok(alt, G.BR(50), ALTIN, hiza="orta", gen=w - 130, satir_ara=1.06))
     bosluk = [0, 22, 38, 32]
     toplam = sum(p.height for p in parca) + sum(bosluk[1:len(parca)])
     y = y0 + h // 2 - toplam // 2
@@ -53,8 +55,7 @@ def kapak_ciz(arka, cikti, ust, baslik, alt="", logo="bilet", karartma=None):
         if i: y += bosluk[i]
         im.alpha_composite(p, ((W - p.width) // 2, y)); y += p.height
     lg = marka.logo(logo); im.alpha_composite(lg, marka.logo_xy(lg))
-    marka.gon_ciz(im)
-    im.convert("RGB").save(cikti, quality=90)
+    im.convert("RGB").save(cikti, quality=90)   # 03.12: kapakta gönder hapı yok (V8 kapağı gibi sade)
     return cikti
 
 if __name__ == "__main__":

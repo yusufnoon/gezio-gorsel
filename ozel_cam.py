@@ -14,6 +14,11 @@ import karusel_reels as K
 from cam_bilet import f, olc, yaz, cam_kart, BEYAZ, ALTIN, YESIL
 from gezi_yazili import Yaz, blok, baslik_f, metin_f, etiket_f, etiket
 from reels import W, H
+import gezio_kimlik as G
+
+# 03.12 20:10 Yusuf: iki hesapta bütün içeriklerde aynı dil — başlıklar Bricolage (beyaz + turuncu), Gezio bildirimleri,
+# iki logo; içerik aynı kalır. Lora italik ve el yazısı (Caveat) artık kullanılmaz.
+def baslik_f(boy): return G.BR(max(30, int(boy * 0.8)))
 
 TURUNCU = (254, 140, 1)
 SOLUK = (226, 230, 238)
@@ -41,7 +46,8 @@ def kanca(s):
     if s.get("ust"): og.append(ortala(etiket(s["ust"], ALTIN, 32), 430, -1, 0.3))
     y = s.get("y", 520); zam = s.get("satir_t") or [-1] * 9
     for j, sat in enumerate(s.get("satirlar", [])):
-        b = blok(sat, baslik_f(s.get("boy", 96)), hiza="orta", gen=W - 160, satir_ara=1.05)
+        son = len(s.get("satirlar", [])) > 1 and j == len(s["satirlar"]) - 1
+        b = blok(sat, baslik_f(s.get("boy", 96)), ALTIN if son else BEYAZ, hiza="orta", gen=W - 160, satir_ara=1.05)
         t0 = zam[j] if j < len(zam) else -1
         og.append(ortala(b, y, t0, 0.3 if t0 < 0 else 0.9, 0 if t0 < 0 else 10)); y += b.height - 34      # -1: 0. sn'de hazır
     if s.get("vurgu"):
@@ -124,15 +130,12 @@ def yer(s):
     return [o for o in og if o]
 
 def el_f(boy):
-    """El yazısı (Yusuf 03.12: "yazılar yapay zekâ kokuyor, yukarıda yatay olmayan fontla"). Caveat Brush, Türkçe karakterli."""
-    from PIL import ImageFont
-    from reels import KOK
-    return ImageFont.truetype(str(KOK / "sablon/font/CaveatBrush-Regular.ttf"), boy)
+    """03.12 20:10: el yazısı yerine marka başlığı (Bricolage) — bütün içeriklerde aynı dil."""
+    return G.BR(max(30, int(boy * 0.62)))
 
 def el_blok(metin, boy, renk=BEYAZ, gen=W - 150, aci=4):
     """Elle yazılmış not gibi: beyaz, yumuşak gölge, hafif eğik (aci derece, + = sağa doğru yükselir)."""
-    b = blok(metin, el_f(boy), renk, hiza="orta", gen=gen, satir_ara=1.0)
-    return b.rotate(aci, Image.BICUBIC, expand=True) if aci else b
+    return blok(metin, el_f(boy), renk, hiza="orta", gen=gen, satir_ara=1.05)   # eğiklik yok (marka dili)
 
 def elyazi(s):
     """İkiz yer sahnesi (Burası Türkiye #2 düzeni): ekranın ÜSTÜNDE eğik el yazısı, 0. sn'de hazır; isteğe bağlı alt satır
@@ -211,25 +214,22 @@ def eylem_hapi(sol="Arkadaşına gönder", sag="Yorumlara yaz"):
     return im
 
 def kapanis(s):
-    """Kapanış (Yusuf 02.12, bütün Reels'lerde standart): ferah, az söz. Üstte logo, ortada tek büyük soru + tek kısa satır,
-    altta tek sticker [Arkadaşına gönder | Yorumlara yaz] (hafif patlamayla gelir), en altta hesap adları.
-    {"tip": "kapanis", "buyuk": "Hangisini biliyordun?", "satir": "Numarasını yaz: 01, 02…", "hap_sol": …, "hap_sag": …, "not": …}"""
+    """Kapanış — marka dili (03.12 20:10): üstte iki logo yan yana, ortada büyük başlık (beyaz, Bricolage) + kısa satır (turuncu),
+    altta Gezio gönder bildirimi (yarı saydam koyu kutu, aşağıdan gelir); WhatsApp şeridi (whatsapp: true ise). İçerik ozel.json'dan.
+    {"tip": "kapanis", "buyuk": "Tahminini yaz.", "satir": "Cevap sabit yorumda.", "not": …, "whatsapp": false}"""
     og = []
-    tatil = s.get("hesap") == "tatil"
-    lg = K.logo("tatil" if tatil else "bilet", 360); og.append(ortala(lg, 300, 0.0, 0.5, 0))
-    y = 720
-    if s.get("el"):   # 03.12: el yazısı kapanış (yapay zekâ kokmasın)
-        y = 600
-        b = el_blok(s.get("buyuk", "Kaydet."), 140, gen=W - 160, aci=s.get("aci", 4)); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height - 50
-        if s.get("satir"):
-            b = el_blok(s["satir"], 72, ALTIN, gen=W - 160, aci=s.get("aci", 4)); og.append(ortala(b, y, 0.45, 0.5, 10))
-    else:
-        b = blok(s.get("buyuk", "Kaydet."), baslik_f(118), hiza="orta", gen=W - 160, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height + 20
-        if s.get("satir"):
-            b = blok(s["satir"], metin_f(48), ALTIN, hiza="orta", gen=W - 220); og.append(ortala(b, y, 0.45, 0.5, 10))
-    og.append(Pop(eylem_hapi(s.get("hap_sol", "Arkadaşına gönder"), s.get("hap_sag", "Yorumlara yaz")), W / 2, 1360, s.get("hap_t", 0.85)))
-    og.append(ortala(blok("@geziotatil   ·   @geziobilet" if tatil else "@geziobilet   ·   @geziotatil", etiket_f(34), SOLUK, aralik=2), 1640, 1.2, 0.5, 6))
-    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1730, 1.3, 0.4, 4))
+    logo = G.pil_katman(lambda im, d: G.iki_logo(im, d, cy=520))
+    og.append(Yaz(*G.kirp(logo), 0.0, 0.5, 0))
+    y = 700
+    b = blok(s.get("buyuk", "Kaydet."), baslik_f(118), hiza="orta", gen=W - 160, satir_ara=1.05); og.append(ortala(b, y, 0.15, 0.5, 12)); y += b.height + 10
+    if s.get("satir"):
+        b = blok(s["satir"], baslik_f(80), ALTIN, hiza="orta", gen=W - 180, satir_ara=1.05); og.append(ortala(b, y, 0.4, 0.5, 10)); y += b.height + 10
+    if s.get("whatsapp"):
+        ser = G.pil_katman(lambda im, d: (d.rounded_rectangle((W / 2 - 340, 1200, W / 2 + 340, 1264), 32, fill=G.WHATSAPP + (240,)),
+                                          d.text((W / 2, 1233), "Bilet ve otel linkleri WhatsApp kanalımızda", font=G.IS(33), fill=(255, 255, 255, 255), anchor="mm")))
+        og.append(Yaz(*G.kirp(ser), 0.6, 0.4, 8))
+    img, x, yy = G.bildirim_pil("gonder", 1360); og.append(Yaz(img, x, yy, s.get("hap_t", 0.85), sure=0.35, kayma=50))
+    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1460, 1.3, 0.4, 4))
     return og
 
 
@@ -317,7 +317,11 @@ def sahneler(S, gk, Sahne):
     for s in S["sahneler"]:
         fn, sure, kar = TIP[s["tip"]]
         v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
-        sc = Sahne(s.get("sure", sure), v, fn(s), karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
+        og = fn(s)
+        if len(out) == 1 and s["tip"] != "kapanis":   # 2. sahne: Gezio takip bildirimi (marka dili, 03.12)
+            img, x, yy = G.bildirim_pil("takip", 1360); sr = s.get("sure", sure)
+            og = list(og) + [Yaz(img, x, yy, 0.35, sure=0.35, kayma=50, t1=max(0.9, sr - 0.6))]
+        sc = Sahne(s.get("sure", sure), v, og, karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
         sc.gecis = s.get("gecis")   # bu sahneye geçiş süresi (sn); 0,1 civarı = sert kesme (ortaya çıkış anı)
         out.append(sc)
     return out

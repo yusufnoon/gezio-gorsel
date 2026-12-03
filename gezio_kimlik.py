@@ -13,8 +13,8 @@ Kullanım (1080x1920 RGBA katman üretir; numpy BGR karelere bindir() ile basıl
     kare = G.bildirim_gir(kare, TAKIP, t, t_gir, t_cik)   # aşağıdan yumuşak giriş/çıkış
 Fırsat Reels'inin tam akışı: firsat_v8.py."""
 import pathlib
-import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+# numpy/cv2 yalnız katman()/bindir() içinde (pillow'la çalışan üreticiler de bu modülü kullanabilsin)
 
 KOK = pathlib.Path(__file__).resolve().parent
 S_ = KOK / 'sablon'
@@ -33,9 +33,16 @@ IB = lambda s: F('InterDisplay-Bold.otf', s); IS = lambda s: F('InterDisplay-Sem
 
 def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
 def giris(t, t0, sure=0.35): return ease((t - t0) / sure)
+def pil_katman(fn):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im)); return im
 def katman(fn):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(im, ImageDraw.Draw(im)); return np.asarray(im, np.float32)
+    import numpy as np
+    return np.asarray(pil_katman(fn), np.float32)
+def kirp(im):
+    """PIL katmanı → (kırpılmış img, x, y)"""
+    bb = im.getbbox(); return (im.crop(bb), bb[0], bb[1]) if bb else (None, 0, 0)
 def bindir(dst, rgba, a=1.0, dx=0, dy=0):
+    import numpy as np, cv2
     if a <= 0: return dst
     L = rgba if not (dx or dy) else cv2.warpAffine(rgba, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H), flags=cv2.INTER_LINEAR)
     al = L[..., 3:4] / 255 * a
@@ -69,6 +76,7 @@ def zil_ikon(boy, renk):
     q.ellipse((s * .42, s * .76, s * .58, s * .9), fill=renk); q.ellipse((s * .45, s * .05, s * .55, s * .15), fill=renk)
     return im.resize((boy, boy), Image.LANCZOS)
 
+PIL_MOD = False
 def bildirim(ikon, s1, s2, vurgu=None, y=1360):
     """Gezio bildirimi: yarı saydam koyu cam kutu, ikon dairesi, iki satır. Takip ve gönder aynı aileden."""
     def f(im, d):
@@ -78,9 +86,16 @@ def bildirim(ikon, s1, s2, vurgu=None, y=1360):
         im.alpha_composite(ikon(32, (255, 255, 255, 235)), (int(x0 + 38), y - 16))
         d.text((x0 + 108, y - 19), s1, font=f1, fill=(255, 255, 255, 240), anchor='lm')
         d.text((x0 + 108, y + 21), s2, font=f2, fill=vurgu or (255, 255, 255, 215), anchor='lm')
-    return katman(f)
+    return katman(f) if not PIL_MOD else pil_katman(f)
 def bildirim_takip(metin=TAKIP_METNI, y=1360): return bildirim(zil_ikon, metin[0], metin[1], (255, 205, 150, 235), y)
 def bildirim_gonder(metin=GONDER_METNI, y=1360): return bildirim(gonder_ikon, metin[0], metin[1], None, y)
+def bildirim_pil(tur='takip', y=1360):
+    """Pillow sürümü (kırpılmış img, x, y) — ozel_cam / otel_reels gibi PIL tabanlı üreticiler için."""
+    global PIL_MOD
+    PIL_MOD = True
+    try: im = bildirim_takip(y=y) if tur == 'takip' else bildirim_gonder(y=y)
+    finally: PIL_MOD = False
+    return kirp(im)
 def bildirim_gir(img, L, t, t_in, t_out=None):
     a = giris(t, t_in, 0.35)
     if t_out is not None: a = min(a, 1 - giris(t, t_out, 0.3))
