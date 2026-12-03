@@ -1,14 +1,45 @@
 {
-  "kanca": "Vizesiz, aktarmasız… Üstelik bu fiyata!",
-  "muzik": "muzik_bolge/tropik/t01-tropical-house.mp3",
-  "bilet_video": {"kaynak": "pexels", "id": 31255795},
-  "yerler": [
-    {"ad": "Petronas İkiz Kuleleri", "kaynak": "pexels", "id": 35738820},
-    {"ad": "Batu Mağaraları", "kaynak": "pexels", "id": 20119060},
-    {"ad": "Saloma Köprüsü", "kaynak": "pexels", "id": 19715183},
-    {"ad": "Merdeka Meydanı", "kaynak": "pixabay", "id": 114732},
-    {"ad": "Gece pazarında satay", "kaynak": "pexels", "id": 40265212}
-  ],
-  "otel_video": {"kaynak": "pexels", "id": 40877420},
-  "konak_soru": "Peki burada konaklama ne kadar?"
+ "kanca": "Vizesiz, aktarmasız… Üstelik bu fiyata!",
+ "muzik": "muzik_bolge/tropik/t01-tropical-house.mp3",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 31255795,
+  "url": "https://videos.pexels.com/video-files/31255795/13348197_1080_1920_30fps.mp4"
+ },
+ "yerler": [
+  {
+   "ad": "Petronas İkiz Kuleleri",
+   "kaynak": "pexels",
+   "id": 35738820,
+   "url": "https://videos.pexels.com/video-files/35738820/15148810_1080_1920_30fps.mp4"
+  },
+  {
+   "ad": "Batu Mağaraları",
+   "kaynak": "pexels",
+   "id": 20119060
+  },
+  {
+   "ad": "Saloma Köprüsü",
+   "kaynak": "pexels",
+   "id": 19715183,
+   "url": "https://videos.pexels.com/video-files/19715183/19715183-hd_1080_1918_30fps.mp4"
+  },
+  {
+   "ad": "Merdeka Meydanı",
+   "kaynak": "pixabay",
+   "id": 114732
+  },
+  {
+   "ad": "Gece pazarında satay",
+   "kaynak": "pexels",
+   "id": 40265212,
+   "url": "https://videos.pexels.com/video-files/40265212/17198025_1080_1920_50fps.mp4"
+  }
+ ],
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 40877420,
+  "url": "https://videos.pexels.com/video-files/40877420/17473576_1080_1920_60fps.mp4"
+ },
+ "konak_soru": "Peki burada konaklama ne kadar?"
 }

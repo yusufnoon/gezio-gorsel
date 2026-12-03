@@ -56,9 +56,16 @@ def pixabay_indir(vid, hedef):
     hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(s, headers=K.UA), timeout=240).read()); return True
 
 
-def kesit(kaynak, vid, is_, ad, sure, bas=None):
+def url_indir(u, hedef):
+    try:
+        hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=240).read()); return True
+    except Exception as e:
+        print("indirilemedi:", u, str(e)[:80]); return False
+
+
+def kesit(kaynak, vid, is_, ad, sure, bas=None, url=None):
     ham = is_ / f"{ad}.mp4"
-    ok = pexels_indir(vid, ham) if kaynak == "pexels" else pixabay_indir(vid, ham)
+    ok = url_indir(url, ham) if url else (pexels_indir(vid, ham) if kaynak == "pexels" else pixabay_indir(vid, ham))
     if not ok: return None
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ham)], capture_output=True, text=True).stdout or 6)
     b = bas if bas is not None else max(0.2, min(dur * 0.3, dur - sure - 0.2))
@@ -229,13 +236,13 @@ def main(kimlik):
     kes = [kes[0]] + [oturt(t, vur, 0.2) for t in kes[1:-1]] + [kes[-1]]
     print("vuruş sayısı:", len(vur), "sınırlar:", [round(x, 2) for x in sinir], "yer kesmeleri:", [round(x, 2) for x in kes])
     # görüntüler
-    bv = P["bilet_video"]; b_kr = kesit(bv["kaynak"], bv["id"], is_, "bilet", sinir[1] + 0.3, bv.get("bas"))
+    bv = P["bilet_video"]; b_kr = kesit(bv["kaynak"], bv["id"], is_, "bilet", sinir[1] + 0.3, bv.get("bas"), bv.get("url"))
     yerler = []
     for i, y in enumerate(P["yerler"]):
-        kr = kesit(y["kaynak"], y["id"], is_, f"y{i}", (kes[i + 1] - kes[i]) + 0.3, y.get("bas"))
+        kr = kesit(y["kaynak"], y["id"], is_, f"y{i}", (kes[i + 1] - kes[i]) + 0.3, y.get("bas"), y.get("url"))
         if kr: yerler.append({"ad": y["ad"], "kr": kr, "id": y["id"], "kaynak": y["kaynak"], "s": kes[i], "e": kes[i + 1]})
-    ov = P["otel_video"]; o_kr = kesit(ov["kaynak"], ov["id"], is_, "otel", sinir[5] - sinir[3] + 0.3, ov.get("bas"))
-    kv = P.get("kapanis_video", bv); k_kr = kesit(kv["kaynak"], kv["id"], is_, "kap", sinir[6] - sinir[5] + 0.3, kv.get("bas")) if kv is not bv else b_kr
+    ov = P["otel_video"]; o_kr = kesit(ov["kaynak"], ov["id"], is_, "otel", sinir[5] - sinir[3] + 0.3, ov.get("bas"), ov.get("url"))
+    kv = P.get("kapanis_video", bv); k_kr = kesit(kv["kaynak"], kv["id"], is_, "kap", sinir[6] - sinir[5] + 0.3, kv.get("bas"), kv.get("url")) if kv is not bv else b_kr
     if not b_kr or not yerler or not o_kr: raise SystemExit("Görüntü indirilemedi")
     if len(yerler) < n:   # eksik yer varsa süreyi kalanlara böl
         for j, y in enumerate(yerler): y["s"] = yer_bas + (yer_son - yer_bas) * j / len(yerler); y["e"] = yer_bas + (yer_son - yer_bas) * (j + 1) / len(yerler)
