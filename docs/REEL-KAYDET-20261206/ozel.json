@@ -1,0 +1,127 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "baslik": "1 Ocak Cuma: yılbaşı kaçamağı",
+ "kapak_ust": "",
+ "kapak_baslik": "1 Ocak Cuma",
+ "kapak_alt": "Yılbaşı için 3 kaçamak",
+ "videolar": [
+  151927,
+  326677,
+  278524,
+  8406,
+  45157,
+  187509
+ ],
+ "muzik": "02-chill-upbeat-summer.mp3",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "satirlar": [
+    "1 Ocak",
+    "Cuma."
+   ],
+   "vurgu": "YILBAŞI + HAFTA SONU",
+   "hap": "PERŞEMBE GECE ÇIK, PAZAR DÖN"
+  },
+  {
+   "tip": "takvim",
+   "video": 1,
+   "baslik": "ARALIK – OCAK",
+   "alt": "1 Ocak Cuma: hafta sonuyla 3 gün.",
+   "alt2": "Pazartesi izin alırsan 4 gün.",
+   "gunler": [
+    {
+     "no": 31,
+     "gun": "PER",
+     "tur": "arife"
+    },
+    {
+     "no": 1,
+     "gun": "CUM",
+     "tur": "bayram"
+    },
+    {
+     "no": 2,
+     "gun": "CMT",
+     "tur": "hafta"
+    },
+    {
+     "no": 3,
+     "gun": "PAZ",
+     "tur": "hafta"
+    },
+    {
+     "no": 4,
+     "gun": "PZT",
+     "tur": "izin"
+    }
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 2,
+   "sira": "01 / 03",
+   "ad": "Münih",
+   "satir": "İstanbul – Münih · 30 Ara–3 Oca",
+   "fiyat": "6.242",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "AKTARMASIZ",
+     "cerceve"
+    ],
+    [
+     "SCHENGEN",
+     "cerceve"
+    ]
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 3,
+   "sira": "02 / 03",
+   "ad": "Prag",
+   "satir": "İstanbul – Prag · 1–4 Ocak",
+   "fiyat": "8.540",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "AKTARMASIZ",
+     "cerceve"
+    ],
+    [
+     "SCHENGEN",
+     "cerceve"
+    ]
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 4,
+   "sira": "03 / 03",
+   "ad": "Viyana",
+   "satir": "Antalya – Viyana · 30 Ara–4 Oca",
+   "fiyat": "10.838",
+   "fiyat_not": "TL'den · gidiş-dönüş",
+   "haplar": [
+    [
+     "AKTARMASIZ",
+     "cerceve"
+    ],
+    [
+     "SCHENGEN",
+     "cerceve"
+    ]
+   ]
+  },
+  {
+   "tip": "kapanis",
+   "video": 5,
+   "buyuk": "Kaydet.",
+   "satir": "Yılbaşını birlikte geçireceğin kişiye at."
+  }
+ ],
+ "aciklama": "Yılbaşını birlikte geçireceğin kişiye gönder: 1 Ocak Cuma 🎆\n\nYılbaşı hafta sonuna denk geliyor: Perşembe akşam çık, Pazar dön. Pazartesi izin alırsan 4 gün.\n\n✈️ İstanbul – Münih · 30 Aralık–3 Ocak · 6.242 TL'den\n✈️ İstanbul – Prag · 1–4 Ocak · 8.540 TL'den\n✈️ Antalya – Viyana · 30 Aralık–4 Ocak · 10.838 TL'den\n\nKişi başı gidiş-dönüş, aktarmasız, Schengen vizesi gerekir. Fiyatlar 3 Aralık itibarıyla, değişebilir. Yılbaşı fırsatları çıktıkça ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#yılbaşı #yılbaşıtatili #münih #prag #viyana #ucuzuçakbileti #avrupa #gezio"
+}
