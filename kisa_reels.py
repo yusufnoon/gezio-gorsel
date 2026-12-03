@@ -54,8 +54,13 @@ def uygun(hit, anah):
     return sec, ""
 
 
-def videolari_bul(V, sehir, zorla_ids, adet=8):
+GUZEL = ("old town", "oldtown", "castle", "christmas", "market", "church", "cathedral", "historic", "skyline", "sunset", "night",
+         "temple", "beach", "bridge", "square", "palace", "street", "harbor", "harbour", "landmark", "panorama")
+
+
+def videolari_bul(V, sehir, zorla_ids, adet=8, haric=(), ara=()):
     anah = anahtarlar(V, sehir)
+    haric = {int(x) for x in haric}
     hits = []
     for vid in zorla_ids:
         hits += pixabay({"id": vid})
@@ -64,14 +69,17 @@ def videolari_bul(V, sehir, zorla_ids, adet=8):
     for y in (V.get("yerler") or [])[:4]:
         ad = re.sub(r"[^\w\s]", " ", K._ascii(y.get("ad", ""))).strip()
         if ad: aramalar.append(f"{sehir or V.get('varis', '')} {ad}")
+    aramalar = list(ara) + aramalar
     for q in aramalar:
         hits += pixabay({"q": q})
     secilen, gorulen, red = [], set(), {}
     # önce kullanıcının verdiği / onaylı video, sonra dikey, sonra en çok indirilen
     zor = {int(x) for x in zorla_ids} | ({int(V["reels_video"])} if V.get("reels_video") else set())
-    hits.sort(key=lambda h: (h.get("id") not in zor, not (h.get("videos", {}).get("large", {}).get("height", 0) > h.get("videos", {}).get("large", {}).get("width", 1)), -h.get("downloads", 0)))
+    # sıra: verilen ID → turistik/simge etiketi olan → dikey → çok indirilen
+    hits.sort(key=lambda h: (h.get("id") not in zor, not any(g in katla(h.get("tags", "")) for g in GUZEL),
+                             not (h.get("videos", {}).get("large", {}).get("height", 0) > h.get("videos", {}).get("large", {}).get("width", 1)), -h.get("downloads", 0)))
     for h in hits:
-        if h.get("id") in gorulen: continue
+        if h.get("id") in gorulen or h.get("id") in haric: continue
         gorulen.add(h.get("id"))
         sec, neden = uygun(h, anah)
         if not sec: red[h.get("id")] = neden; continue
@@ -96,7 +104,7 @@ def kesit_cikar(h, sec, hedef, sure):
 
 def on_katman(V, klasor, ilk_kare):
     """Cam bilet ilk ekranının oturmuş hali (bütün öğeler yerinde) şeffaf katman olarak."""
-    S0 = C.bilet_cam(V, {"bilet": ilk_kare}, klasor)
+    S0 = C.bilet_cam(V, {"bilet": ilk_kare}, klasor)   # klasor: geçici iş klasörü (docs'a _vid yazılmasın)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for kat in S0.katmanlar:
         ov.alpha_composite(kat[0], kat[1]) if isinstance(kat, tuple) else ov.alpha_composite(kat)
@@ -115,7 +123,7 @@ def muzik(V, kimlik):
     return p
 
 
-def main(kimlik, sehir="", zorla_ids=(), hedef_sure=9.0):
+def main(kimlik, sehir="", zorla_ids=(), hedef_sure=9.0, haric=(), ara=()):
     klasor = KOK / "docs" / kimlik
     V = json.load(open(klasor / "veri.json", encoding="utf-8"))
     V["normal"] = ""   # eski fiyat / yüzde hiçbir yerde yok (Yusuf 01.12)
@@ -124,7 +132,16 @@ def main(kimlik, sehir="", zorla_ids=(), hedef_sure=9.0):
     is_ = KOK / "sablon" / "is_kisa" / kimlik
     if is_.exists(): shutil.rmtree(is_)
     is_.mkdir(parents=True)
-    vids = videolari_bul(V, sehir, zorla_ids)
+    # tarihler kartta takvim sırasıyla (2 · 5 · 9 NİSAN); başlık fiyatı yine en ucuz tarihin fiyatı
+    try:
+        import datetime
+        AY = {"oca": 1, "şub": 2, "sub": 2, "mar": 3, "nis": 4, "may": 5, "haz": 6, "tem": 7, "ağu": 8, "agu": 8, "eyl": 9, "eki": 10, "kas": 11, "ara": 12}
+        def sira(t):
+            m = re.match(r"\s*(\d+)\D.*?([A-Za-zçğıöşüÇĞİÖŞÜ]{3})", str(t.get("tarih", "")))
+            return (AY.get(m.group(2).lower(), 13), int(m.group(1))) if m else (99, 99)
+        if V.get("tarihler"): V["tarihler"] = sorted(V["tarihler"], key=sira)
+    except Exception as e: print("tarih sıralanamadı:", e)
+    vids = videolari_bul(V, sehir, zorla_ids, haric=haric, ara=ara)
     if len(vids) < 3: raise SystemExit(f"Yeterli doğru şehir videosu yok ({len(vids)}). --video ile ID verilebilir.")
     n = min(8, len(vids)); L = max(1.1, min(2.4, hedef_sure / n)); n = min(n, max(3, int(round(hedef_sure / L))))
     kesitler = []
@@ -138,7 +155,7 @@ def main(kimlik, sehir="", zorla_ids=(), hedef_sure=9.0):
             print("kesit alınamadı:", h.get("id"), str(e)[:100])
     if len(kesitler) < 3: raise SystemExit("Kesit çıkarılamadı")
     ilk = Image.open(kesitler[0]["kareler"][0]).convert("RGB")
-    ov, parilti = on_katman(V, klasor, ilk)
+    ov, parilti = on_katman(V, is_, ilk)
     kpk = int(round(L * FPS)); toplam_kare = kpk * len(kesitler); toplam = toplam_kare / FPS
     gor = klasor / "_kisa_v.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -194,4 +211,5 @@ def main(kimlik, sehir="", zorla_ids=(), hedef_sure=9.0):
 if __name__ == "__main__":
     a = sys.argv[1:]
     al = lambda k, v=None: a[a.index(k) + 1] if k in a else v
-    main(a[0], al("--sehir", ""), [x for x in (al("--video", "") or "").split(",") if x.strip()], float(al("--sure", 9)))
+    liste = lambda k: [x.strip() for x in (al(k, "") or "").split(",") if x.strip()]
+    main(a[0], al("--sehir", ""), liste("--video"), float(al("--sure", 9)), liste("--haric"), liste("--ara"))

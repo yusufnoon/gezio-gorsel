@@ -15,6 +15,14 @@ on:
         description: "Zorla kullanılacak Pixabay video ID'leri (tek kimlik için), virgülle"
         required: false
         default: ""
+      haric:
+        description: "Kullanılmayacak Pixabay video ID'leri, virgülle"
+        required: false
+        default: ""
+      ara:
+        description: "Ek Pixabay aramaları (tek kimlik için), virgülle (ör. Nuremberg old town,Nuremberg christmas market)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -38,12 +46,14 @@ jobs:
           KIMLIK: ${{ github.event.inputs.kimlik }}
           SEHIR: ${{ github.event.inputs.sehir }}
           VIDEO: ${{ github.event.inputs.video }}
+          HARIC: ${{ github.event.inputs.haric }}
+          ARA: ${{ github.event.inputs.ara }}
         run: |
           IFS=',' read -ra KS <<< "$KIMLIK"; IFS=',' read -ra SS <<< "$SEHIR"
           hata=0
           for i in "${!KS[@]}"; do
             k="$(echo "${KS[$i]}" | tr -cd 'A-Za-z0-9._-')"; s="${SS[$i]:-}"
-            python kisa_reels.py "$k" --sehir "$s" ${VIDEO:+--video "$VIDEO"} || hata=1
+            python kisa_reels.py "$k" --sehir "$s" ${VIDEO:+--video "$VIDEO"} ${HARIC:+--haric "$HARIC"} ${ARA:+--ara "$ARA"} || hata=1
           done
           exit $hata
       - name: Kaydet
