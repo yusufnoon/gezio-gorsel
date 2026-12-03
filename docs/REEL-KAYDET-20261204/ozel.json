@@ -42,7 +42,8 @@
      "VİZESİZ",
      "yesil"
     ]
-   ]
+   ],
+   "sure": 4.8
   },
   {
    "tip": "kart",
@@ -61,7 +62,8 @@
      "VİZESİZ",
      "yesil"
     ]
-   ]
+   ],
+   "sure": 4.8
   },
   {
    "tip": "kart",
@@ -81,7 +83,8 @@
      "yesil"
     ]
    ],
-   "takip": true
+   "takip": true,
+   "sure": 4.8
   },
   {
    "tip": "kapanis",
