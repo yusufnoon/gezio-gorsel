@@ -1,0 +1,96 @@
+{
+ "kanca": [
+  "Dünyanın en ünlü Noel pazarı",
+  "aktarmasız uçuş mesafesinde!"
+ ],
+ "sehir": "NÜRNBERG",
+ "ulke": "Almanya",
+ "bayrak": "de",
+ "rota": "AYT → NUE",
+ "yon": "TEK YÖN",
+ "aktarma": "AKTARMASIZ",
+ "direkt": true,
+ "fiyat": "1.751",
+ "den": false,
+ "tarih": "18 ARALIK",
+ "vize": "Schengen vizesi",
+ "vize_iyi": false,
+ "ortalama": null,
+ "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 37732915,
+  "bas": 0.0,
+  "kay": -0.3
+ },
+ "yerler": [
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 29655503,
+   "bas": 0.0,
+   "ad": "Christkindlesmarkt"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 18548690,
+   "bas": 0.0,
+   "ad": "Kaiserburg"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 36864190,
+   "bas": 0.0,
+   "ad": "Pegnitz Nehri"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 32471745,
+   "bas": 0.0,
+   "ad": "St. Lorenz Kilisesi"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 20753809,
+   "bas": 0.0,
+   "ad": "Schöner Brunnen"
+  }
+ ],
+ "otel": {
+  "baslik": "Merkez · eski şehre yakın",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 18 Aralık gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Living Hotel Nürnberg",
+    "puan": "★ 8,3",
+    "fiyat": "6.642",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Das Falk Apartmenthaus",
+    "puan": "★ 8,7",
+    "fiyat": "7.501",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 35334135,
+  "bas": 0.0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 33301927,
+  "bas": 1.0
+ }
+}

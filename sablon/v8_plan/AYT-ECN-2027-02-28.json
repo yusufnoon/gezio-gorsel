@@ -1,0 +1,96 @@
+{
+ "kanca": [
+  "Kimlikle yurt dışı tatili,",
+  "üstelik aktarmasız!"
+ ],
+ "sehir": "KIBRIS",
+ "ulke": "Kuzey Kıbrıs",
+ "bayrak": "tr",
+ "rota": "AYT → ECN",
+ "yon": "TEK YÖN",
+ "aktarma": "AKTARMASIZ",
+ "direkt": true,
+ "fiyat": "952",
+ "den": true,
+ "tarih": "18 · 19 OCA · 28 ŞUB · 14 · 20 MAR",
+ "vize": "Kimlikle",
+ "vize_iyi": true,
+ "ortalama": null,
+ "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 13042270,
+  "bas": 0.0,
+  "kay": -0.3
+ },
+ "yerler": [
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 27212271,
+   "bas": 0.0,
+   "ad": "Girne Antik Limanı"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 17577833,
+   "bas": 0.0,
+   "ad": "Bellapais Manastırı"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 19988752,
+   "bas": 0.0,
+   "ad": "Büyük Han (Lefkoşa)"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 33826152,
+   "bas": 0.0,
+   "ad": "Lala Mustafa Paşa Camii"
+  },
+  {
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 34273653,
+   "bas": 0.0,
+   "ad": "Gazimağusa Limanı"
+  }
+ ],
+ "otel": {
+  "baslik": "Girne · liman ve kale çevresi",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 28 Şubat gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Riverside Garden Resort",
+    "puan": "★ 8,1",
+    "fiyat": "3.041",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "The Horse Farm Hotel",
+    "puan": "★ 8,6",
+    "fiyat": "3.520",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 12809011,
+  "bas": 0.0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 20049980,
+  "bas": 1.0
+ }
+}
