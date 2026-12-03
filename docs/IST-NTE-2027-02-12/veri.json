@@ -1,0 +1,123 @@
+{
+ "kimlik": "IST-NTE-2027-02-12",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "İstanbul",
+ "varis": "Nantes",
+ "varisDa": "Nantes'ta",
+ "varisYa": "Nantes'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Transavia France",
+ "fiyat": "2.639",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "2.639",
+ "avia": "2.805",
+ "ucus": "12 ve 17 Şubat · 13:25 / 14:30, direkt\nİstanbul Havalimanı → Nantes",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "12 Şub",
+   "fiyat": "2.639"
+  },
+  {
+   "tarih": "17 Şub",
+   "fiyat": "2.639"
+  }
+ ],
+ "bagaj": "Sadece küçük kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MERKEZ · KALE VE KATEDRAL ÇEVRESİ",
+  "tarihler": "12–13 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.902",
+  "liste": [
+   {
+    "ad": "Logis Hôtel Duquesne",
+    "puan": "8,0",
+    "fiyat": "2.902",
+    "eski": "4.041",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "İade edilmez · merkeze 600 m"
+   },
+   {
+    "ad": "DEMAIN Hôtel",
+    "puan": "8,2",
+    "fiyat": "3.152",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · tesiste ödeme"
+   },
+   {
+    "ad": "Hôtel Saint-Patrick Cœur de Nantes",
+    "puan": "9,0",
+    "fiyat": "3.563",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 600 m"
+   },
+   {
+    "ad": "LHotel – face au château",
+    "puan": "8,4",
+    "fiyat": "3.601",
+    "eski": "4.513",
+    "kampanya": "%21 indirim",
+    "not": "İade edilmez · kalenin karşısında"
+   },
+   {
+    "ad": "Chachacha Hôtel",
+    "puan": "9,0",
+    "fiyat": "3.933",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 400 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Château des Ducs",
+   "not": "Surlarda yürü,\nşehri tepeden izle",
+   "foto": "https://pixabay.com/get/g8d4bb31185797b165788e6a4ce258b0b5d8b1c95aadee813919cf676a79c71110f5a81db0b6617fd7c4ca3f4998367f1f11c48187589a931e142d9ed3ce0c76e_1280.jpg"
+  },
+  {
+   "ad": "Les Machines de l'île",
+   "not": "12 metrelik mekanik\nfile bin",
+   "foto": "https://pixabay.com/get/g2c7bd7f159b85a8c5fd30b2a0867cb8d6bb7abe7e1fecf6edbfc0fd5320595da4fd76bff92579e5eda2cdd7cb5d048b49722ca5224e621013d4f3a819decb275_1280.jpg"
+  },
+  {
+   "ad": "Saint-Pierre Katedrali",
+   "not": "Bembeyaz gotik\ndev katedral",
+   "foto": "https://pixabay.com/get/g3d2408e2e2462a45b1221951441d1f03763d4fb6002a6d74e93e28ed5a3e8ff0df09df8e295b0d524f3628c62c5e37a9ac4c9bbf68aade4c729eedb80bc3dd4f_1280.jpg"
+  },
+  {
+   "ad": "Passage Pommeraye",
+   "not": "1843'ten kalma\nüç katlı pasaj",
+   "foto": "https://pixabay.com/get/g77e5ffe14890d1df6327a51d696e3fcf11fe5d9de6d58196d4e047d6281ca6294eb3ac7d2d3e08bde27807278bbc57e7490ce15543e3e2331883054cb6244c73_1280.jpg"
+  },
+  {
+   "ad": "Trentemoult",
+   "not": "Renkli balıkçı köyü,\nvapurla git",
+   "foto": "https://pixabay.com/get/g0702848212eca59e677c243cffc488325bd238834b7191347548472cfc345dce6aea30e8a312dca359b634611fe1bd20c39e3891fb7a5d9902c9f1e7fd227d98_1280.jpg"
+  },
+  {
+   "ad": "Jardin des Plantes",
+   "not": "Şehrin kalbinde\nbotanik bahçe",
+   "foto": "https://pixabay.com/get/gd68d1e5c48cea8f9edf09c5f4e3dba6e4606e0eb12a396f7f9705c8478b7491be5afdb3cae974c56bc5a26fbb4acb8638a2da5e3a706f92cd0f22786897420a1_1280.jpg"
+  },
+  {
+   "ad": "Île de Nantes",
+   "not": "Loire kıyısında\ngün batımı",
+   "foto": "https://pixabay.com/get/gf17b6b91860b8d0114fa628464583c0736f9a607d4422eab79065d70f88ebd260abbbc5a0f099a2d1fed15ce4e250c5fca3b20a44112da83ed4742ad18935296_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g43193150590b2c2f4d2eb116d171b97fc187491042bca8722e922d9820dea40d9b0159829bd5f78c81f81c76c5c494314ce26f8c0f31dcf4472aa827c215da17_1280.jpg",
+  "otel": "https://pixabay.com/get/gcd50b7c27fa6e29635e36fe31e47775e22652e9a5accefbeb153a8b5842d570d968d07de8096dbe203bb3135c92e5b790b3a12fd8086b56984d284496a69b8de_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g1870497e524e44746dc4c0d5eeb5b8cdc98b204f264cd33e30f6daa58f403e068fff87f9e2f990c3680dc9c73955c2e2535f5ce3b801e97d7be9a8aec35467d8_1280.jpg"
+ }
+}
