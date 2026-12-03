@@ -1,0 +1,39 @@
+name: D format
+# Yusuf 03.12: D formatı prototipi (d_format.py). Plan: sablon/d_plan/<kimlik>.json. Paylaşılan Reels'e dokunmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Kimlik (plan dosyası sablon/d_plan/<kimlik>.json olmalı)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install -q pillow numpy
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIK: ${{ github.event.inputs.kimlik }}
+        run: python d_format.py "$(echo "$KIMLIK" | tr -cd 'A-Za-z0-9._-')"
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "D format: ${{ github.event.inputs.kimlik }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 7))
+          done
+          exit 1

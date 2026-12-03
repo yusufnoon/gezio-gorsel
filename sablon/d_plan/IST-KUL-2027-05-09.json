@@ -1,0 +1,14 @@
+{
+  "kanca": "Vizesiz, aktarmasız… Üstelik bu fiyata!",
+  "muzik": "muzik_bolge/tropik/t01-tropical-house.mp3",
+  "bilet_video": {"kaynak": "pexels", "id": 31255795},
+  "yerler": [
+    {"ad": "Petronas İkiz Kuleleri", "kaynak": "pexels", "id": 35738820},
+    {"ad": "Batu Mağaraları", "kaynak": "pexels", "id": 20119060},
+    {"ad": "Saloma Köprüsü", "kaynak": "pexels", "id": 19715183},
+    {"ad": "Merdeka Meydanı", "kaynak": "pixabay", "id": 114732},
+    {"ad": "Gece pazarında satay", "kaynak": "pexels", "id": 40265212}
+  ],
+  "otel_video": {"kaynak": "pexels", "id": 40877420},
+  "konak_soru": "Peki burada konaklama ne kadar?"
+}
