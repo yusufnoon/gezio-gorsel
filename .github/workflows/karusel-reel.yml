@@ -23,11 +23,13 @@ jobs:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           KIMLIKLER: ${{ github.event.inputs.kimlik }}
         run: |
-          pip install -q pillow numpy
+          pip install -q pillow numpy opencv-python-headless
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           for K in $(echo "$KIMLIKLER" | tr ',' ' '); do
             echo "== $K"; rm -rf sablon/is; mkdir -p sablon/is
             python foto_indir.py "$K" && python karusel_reels.py "$K" || echo "üretilemedi: $K"
+            # V8 standart (03.12): plan varsa Reels V8 ile yeniden yazılır
+            if [ -f "sablon/v8_plan/$K.json" ] || python -c "import json,sys;sys.exit(0 if json.load(open('docs/$K/veri.json')).get('v8') else 1)" 2>/dev/null; then python firsat_v8.py "$K" || echo "V8 üretilemedi: $K"; fi
           done
       - name: Kaydet
         run: |

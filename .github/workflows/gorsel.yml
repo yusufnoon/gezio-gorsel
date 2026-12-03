@@ -37,8 +37,8 @@ jobs:
           # Yusuf 01.12: her bilet fırsatı karuselle aynı tasarımda Reels'e dönüşür (IG'de karusel yerine Reels gider)
           python karusel_reels.py "$K" || echo "Karusel Reels'i üretilemedi (slaytlar hazır, IG karusel atılır)"
           # Yusuf 03.12 18:35: STANDART fırsat Reels'i V8 (firsat_v8.py). Plan (sablon/v8_plan/<kimlik>.json) varsa
-          # bilet_reel_pro.mp4'ü V8 ile yeniden yazar; plan yoksa yukarıdaki eski Reels kalır (yedek).
-          if [ -f "sablon/v8_plan/$K.json" ]; then python firsat_v8.py "$K" || echo "V8 Reels üretilemedi (eski Reels kaldı)"; fi
+          # ya da veri.json'da "v8" alanı varsa bilet_reel_pro.mp4'ü V8 ile yeniden yazar; plan yoksa yukarıdaki eski Reels kalır (yedek).
+          if [ -f "sablon/v8_plan/$K.json" ] || python -c "import json,sys;sys.exit(0 if json.load(open('docs/$K/veri.json')).get('v8') else 1)" 2>/dev/null; then python firsat_v8.py "$K" || echo "V8 Reels üretilemedi (eski Reels kaldı)"; fi
           python otel_reels.py "$K" || echo "Gezi Reels'i (@geziotatil) üretilemedi"
           # Yusuf 02.12: tatil kampanyası karuselinin 1. slaytı hareketli + müzikli cam kapak (kampanya postu değilse hiçbir şey yapmaz)
           python kampanya_kapak.py "$K" || echo "Kampanya kapak videosu üretilemedi (görsel karusel gider)"

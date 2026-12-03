@@ -18,7 +18,7 @@ AKIŞ (müzik vuruşuna oturur, 1 vuruş = 0,4644 sn, toplam ~22 sn, sonda ilk k
 Ses: Gezio zili (ses logosu) 0. sn; müzik 2 vuruş sonra vuruşla girer; perde sesi.
 Güvenli alan: yazılar x 90–940, y 230–1480 (Reels arayüzü üstte ~220, altta ~420 px, sağda butonlar).
 
-Girdi: sablon/v8_plan/<kimlik>.json (bkz. sablon/v8_plan/ORNEK.md). Görüntüler: Pexels (ücretsiz, atıf gerekmez) / Pixabay.
+Girdi: sablon/v8_plan/<kimlik>.json ya da docs/<kimlik>/veri.json içindeki "v8" alanı (bkz. sablon/v8_plan/ORNEK.md). Görüntüler: Pexels (ücretsiz, atıf gerekmez) / Pixabay.
 Yerel kaynak klasörü (isteğe bağlı): V8_KAYNAK=<klasör> içinde <id>.mp4 varsa indirilmez.
 Çıktı: docs/<kimlik>/bilet_reel_pro.mp4 (+ .json tarz "v8") ve kapak.jpg. Kullanım: python firsat_v8.py <kimlik>"""
 import sys, os, json, math, subprocess, pathlib, urllib.request
@@ -133,8 +133,12 @@ def kareler(v, is_, ss, n):
 
 # ------------------------------------------------------------------ ana iş
 def main(kimlik):
-    P = json.load(open(S_ / 'v8_plan' / f'{kimlik}.json', encoding='utf-8'))
     klasor = KOK / 'docs' / kimlik; klasor.mkdir(parents=True, exist_ok=True)
+    plan = S_ / 'v8_plan' / f'{kimlik}.json'
+    if plan.exists(): P = json.load(open(plan, encoding='utf-8'))
+    else:   # onay hazırlığı planı Postlar K JSON'una "v8" alanı olarak yazar → docs/<kimlik>/veri.json
+        P = json.load(open(klasor / 'veri.json', encoding='utf-8')).get('v8')
+        if not P: raise SystemExit('V8 planı yok (sablon/v8_plan/<kimlik>.json ya da veri.json "v8")')
     is_ = KOK / 'sablon' / 'is' / f'v8_{kimlik}'; is_.mkdir(parents=True, exist_ok=True)
     BEAT = float(P.get('beat', 0.4644))
     nv = lambda v: int(round(v * BEAT * FPS))

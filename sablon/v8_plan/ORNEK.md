@@ -1,6 +1,6 @@
 # V8 plan dosyası — standart fırsat Reels'i (firsat_v8.py)
-Yusuf 03.12 18:35: "Hepsi artık böyle çıkacak. Direkt kural." Her onaylanan bilet fırsatı için onay hazırlığı
-`sablon/v8_plan/<kimlik>.json` yazar; Görsel üret iş akışı plan varsa Reels'i V8 ile üretir (yoksa eski Reels yedek kalır).
+Yusuf 03.12 18:35: "Hepsi artık böyle çıkacak. Direkt kural." Her onaylanan bilet fırsatı için onay hazırlığı planı
+Postlar K JSON'una `"v8": {…}` alanı olarak yazar (ya da elle `sablon/v8_plan/<kimlik>.json`); Görsel üret iş akışı plan varsa Reels'i V8 ile üretir (yoksa eski Reels yedek kalır).
 
 ## Alanlar
 - `kanca`: [satır1 (beyaz), satır2 (turuncu)] — rotaya özel, yaratıcı; tarih/mevsimle ÇELİŞMEZ (Mayıs uçuşuna "bu yaz" yazılmaz).
