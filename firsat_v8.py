@@ -8,7 +8,7 @@ AKIŞ (müzik vuruşuna oturur, 1 vuruş = 0,4644 sn, toplam ~22 sn, sonda ilk k
     Kartın altında "Fiyatlar <gün>'da kontrol edildi" hapı (yeşil onay). Havayolu yazılmaz (açıklamada).
  2) Perdeli cam (3 vuruş): açık kabin duvarı, "Oraya gittiğinde / seni ne bekliyor?" (lacivert + turuncu), perde kapalı gelir,
     yukarı çekilir, cam büyüyüp ilk yere girer (aynı çekim kesintisiz devam eder). Perde sesi.
- 3) Yerler (5 × 4 vuruş ≈ 1,9 sn): tam ekran gerçek çekim, sol altta konum ikonu + ad (yalnız doğrulanmış yer adı).
+ 3) Yerler (5 × 4 vuruş ≈ 1,9 sn; doğrulanmış video azsa 3–4 yer — o zaman gönder bildirimi çıkmaz, takip çıkar): tam ekran gerçek çekim, sol altta konum ikonu + ad (yalnız doğrulanmış yer adı).
     Gezio bildirimleri (aynı kutu ailesi, yarı saydam koyu cam): 2. yerde takip ("Ucuz rotaları biz buluruz, / sen takip
     etmeyi unutma!"), 3. yerin ilk yarısında gider; 4. yerde gönder ("Beraber gitmek istediğin / arkadaşına gönder.").
  4) Konaklama (8 vuruş): "Peki burada / konaklama ne kadar?" · bölge · varış geceleri · iki cam kart (Ekonomik seçim, Kaliteli
@@ -145,7 +145,9 @@ def main(kimlik):
     # sahne planı
     PLAN = [('firsat', P['bilet_video'], 10, P['bilet_video'].get('bas', 0.0), None)]
     y0 = P['yerler'][0]; PLAN.append(('gecis', y0, 3, y0.get('bas', 0.0), None))
-    for i, y in enumerate(P['yerler'][:5]):
+    yerler = P['yerler'][:5]
+    if len(yerler) < 3: raise SystemExit('V8 için en az 3 doğrulanmış yer gerekli (eski Reels kalır)')
+    for i, y in enumerate(yerler):
         bas = y.get('bas', 0.0) + (nv(3) / FPS if i == 0 else 0)          # 1. yer geçişin bittiği yerden devam eder
         PLAN.append(('yer', y, 4, bas, y['ad']))
     PLAN.append(('otel', P['otel_video'], 8, P['otel_video'].get('bas', 0.0), None))
@@ -324,8 +326,9 @@ def main(kimlik):
             return out
         img = grade(it(img, j, n, 1.0, 1.05)) * (1 - alt_karartma(1000, 1600, 0.55))
         img = bindir(img, KY[PLAN[si][4]], giris(t, t0 + 0.1, 0.3), dx=(1 - giris(t, t0 + 0.1, 0.3)) * -20)
-        img = bild(img, K_TAKIP, t, T(3) + 0.2, T(4) + 0.6)
-        return bild(img, K_GONDER, t, T(5) + 0.2)
+        img = bild(img, K_TAKIP, t, T(3) + 0.2, T(4) + 0.6)            # takip: 2. yerde gelir, 3. yerin ilk yarısında gider
+        if len(yerler) >= 5: img = bild(img, K_GONDER, t, T(5) + 0.2)   # gönder: 4. yerde (yalnız 5 yer varsa; Yusuf 03.12 19:03)
+        return img
 
     gv = is_ / '_v.mp4'
     pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -345,7 +348,7 @@ def main(kimlik):
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(cikti)], check=True)
     Image.fromarray(cv2.cvtColor(kapak, cv2.COLOR_BGR2RGB)).save(klasor / 'kapak.jpg', quality=92)
     json.dump({'muzik': pathlib.Path(muzik).name, 'sure': round(sure, 2), 'tarz': 'v8', 'kanca': ' '.join(P['kanca']),
-               'yerler': [y['ad'] for y in P['yerler'][:5]]}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
+               'yerler': [y['ad'] for y in yerler]}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
     gv.unlink(missing_ok=True)
     print(f'V8 Reels -> docs/{kimlik}/bilet_reel_pro.mp4 ({sure:.1f} sn)')
 
