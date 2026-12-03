@@ -36,8 +36,12 @@
    "alt": "8 Mart yarım gün + 12 Mart izin al",
    "alt_t": 0.6,
    "alt_renk": "altin",
-   "sure": 4.8,
-   "karart": 110
+   "sure": 5.1,
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "takvim",
@@ -91,7 +95,8 @@
      "gun": "PAZ",
      "tur": "hafta"
     }
-   ]
+   ],
+   "karart": 95
   },
   {
    "tip": "elyazi",
@@ -100,8 +105,12 @@
    "alt": "20–21 Mayıs izin al",
    "alt_t": 0.6,
    "alt_renk": "altin",
-   "sure": 3.8,
-   "karart": 110
+   "sure": 4.3,
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "takvim",
@@ -155,7 +164,8 @@
      "gun": "PAZ",
      "tur": "hafta"
     }
-   ]
+   ],
+   "karart": 95
   },
   {
    "tip": "elyazi",
@@ -164,8 +174,12 @@
    "alt": "16 Temmuz izin al",
    "alt_t": 0.6,
    "alt_renk": "altin",
-   "sure": 3.6,
-   "karart": 110
+   "sure": 4.1,
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "elyazi",
@@ -175,7 +189,11 @@
    "alt_t": 0.6,
    "alt_renk": "altin",
    "sure": 4.8,
-   "karart": 110
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "kapanis",

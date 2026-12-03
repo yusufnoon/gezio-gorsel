@@ -34,7 +34,11 @@
    "alt_t": 0.5,
    "alt_renk": "altin",
    "sure": 4.5,
-   "karart": 120
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "elyazi",
@@ -44,7 +48,11 @@
    "alt_t": 0.5,
    "alt_renk": "altin",
    "sure": 3.4,
-   "karart": 150
+   "karart": 105,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "elyazi",
@@ -54,7 +62,11 @@
    "alt_t": 0.5,
    "alt_renk": "altin",
    "sure": 3.4,
-   "karart": 120
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "elyazi",
@@ -64,7 +76,11 @@
    "alt_t": 0.5,
    "alt_renk": "altin",
    "sure": 3.6,
-   "karart": 120
+   "karart": 75,
+   "z": [
+    1.0,
+    1.14
+   ]
   },
   {
    "tip": "kapanis",
