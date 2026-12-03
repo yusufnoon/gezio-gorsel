@@ -169,6 +169,10 @@ def main(kimlik):
         P = json.load(open(klasor / 'veri.json', encoding='utf-8')).get('v8')
         if not P: raise SystemExit('V8 planı yok (sablon/v8_plan/<kimlik>.json ya da veri.json "v8")')
     is_ = KOK / 'sablon' / 'is' / f'v8_{kimlik}'; is_.mkdir(parents=True, exist_ok=True)
+    if not P.get('muzik'):   # Yusuf 04.12: müzik bölgeye/havaya göre katalogdan ("muzik_tur"); her video aynı parça olmaz
+        from gezio_kimlik import muzik_sec
+        sec = muzik_sec(P.get('muzik_tur') or 'dj', kimlik)
+        if sec: P.update(muzik=sec['muzik'], beat=sec['beat'], muzik_vurus=sec['muzik_vurus'])
     BEAT = float(P.get('beat', 0.4644))
     nv = lambda v: int(round(v * BEAT * FPS))
     # sahne planı
@@ -376,7 +380,7 @@ def main(kimlik):
                                        f"[3:a]adelay={pd}|{pd},volume=0.7[pe];[1:a][m][pe]amix=inputs=3:normalize=0:duration=longest,atrim=0:{sure:.3f}[a]",
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(cikti)], check=True)
     Image.fromarray(cv2.cvtColor(kapak, cv2.COLOR_BGR2RGB)).save(klasor / 'kapak.jpg', quality=92)
-    json.dump({'muzik': pathlib.Path(muzik).name, 'sure': round(sure, 2), 'tarz': 'v8', 'kanca': ' '.join(P['kanca']),
+    json.dump({'muzik': pathlib.Path(muzik).name, 'muzik_tur': P.get('muzik_tur', ''), 'sure': round(sure, 2), 'tarz': 'v8', 'kanca': ' '.join(P['kanca']),
                'yerler': [y['ad'] for y in yerler]}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
     gv.unlink(missing_ok=True)
     print(f'V8 Reels -> docs/{kimlik}/bilet_reel_pro.mp4 ({sure:.1f} sn)')

@@ -180,7 +180,11 @@ def main(kimlik, anlar=None):
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hatası")
     m = S.get("muzik"); parca = None
-    for kl in ("sablon/muzik_sakin", "sablon/muzik", *sorted(str(p.relative_to(KOK)) for p in (KOK / "sablon/muzik_bolge").glob("*"))):
+    if not m and S.get("muzik_tur"):   # Yusuf 04.12: katalogdan türe göre (dj / piyano / lounge / akustik / noel / bölgesel)
+        import gezio_kimlik as G
+        sec = G.muzik_sec(S["muzik_tur"], klasor.name, senkron=False)
+        if sec: parca = KOK / "sablon" / sec["muzik"]
+    for kl in (() if parca else ("sablon/muzik_sakin", "sablon/muzik", *sorted(str(p.relative_to(KOK)) for p in (KOK / "sablon/muzik_bolge").glob("*")))):
         if m and (KOK / kl / m).exists(): parca = KOK / kl / m; break
     if not parca: raise SystemExit(f"müzik bulunamadı: {m}")
     giris = 1.5 if S["tur"] == "tahmin" else 0.4

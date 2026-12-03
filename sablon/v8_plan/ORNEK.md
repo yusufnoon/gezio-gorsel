@@ -23,7 +23,13 @@ Postlar K JSON'una `"v8": {…}` alanı olarak yazar (ya da elle `sablon/v8_plan
   Kaliteli seçim (en yüksek puanlı)] {etiket, ad, puan "★ 8,9", fiyat, alt "1 gece · 2 kişi"}}. Otel fiyatı = uçağın İNDİĞİ
   gecelerin ortalaması (çok tarihli fırsatta her varış gecesi kontrol edilir); yoksa notta hangi geceye ait olduğu yazılır.
 - `otel_video`, `son_video`: şehrin güzel genel çekimleri (sokak/otobüs gibi alakasız görüntü yok)
-- isteğe bağlı: `muzik` (varsayılan muzik_bolge/tropik/t02-house-july.mp3), `muzik_vurus` (32.59), `beat` (0.4644)
+- `muzik_tur` (ZORUNLU, Yusuf 04.12): bölgenin havasına göre müzik türü → parça sablon/muzik_katalog.json'dan seçilir, son 8 Reels'te çalan
+  tekrar seçilmez, sahne geçişleri parçanın kendi vuruşuna oturur (video ~19–30 sn). Türler:
+  `dj` (gece hayatı, metropol, parti: Bangkok, Dubai, Ibiza, Berlin, Kuala Lumpur, Manila) · `lounge` / `tropik` (sahil, ada, plaj: Bali, Maldivler, Phuket)
+  · `piyano` (huzur, sessizlik, kar, doğa: Tromsø, Hallstatt, İzlanda, Kapadokya) · `akustik` (kasaba, kırsal, sıcak) · `ambient` (doğa manzarası)
+  · `noel` (Aralık Noel pazarları) · bölgesel: `akdeniz` (Yunan/İtalya/Kıbrıs sahili), `orta_dogu` (ud), `asya` (Bali, Japonya), `kuzey`, `orta_avrupa`, `dunya`.
+  Hareketiyle ünlü yer → dj; sessizliği/huzuruyla anılan yer → piyano. Aynı türü üst üste kullanmamaya çalış.
+- isteğe bağlı (elle): `muzik` (sablon'a göre yol; verilirse katalog seçimi yapılmaz), `muzik_vurus`, `beat`
 
 ## Değişmeyen marka dili (bilet + tatil, bütün içeriklerde)
 Bricolage Grotesque başlıklar (beyaz + turuncu), Barlow Condensed rakamlar, Inter metin; turuncu fiyat; cam kart;

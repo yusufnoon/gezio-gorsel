@@ -12,7 +12,7 @@ Kullanım (1080x1920 RGBA katman üretir; numpy BGR karelere bindir() ile basıl
     TAKIP = G.bildirim_takip(); GONDER = G.bildirim_gonder(); AD = G.yer_adi("Batu Mağaraları"); SON = G.son_sayfa()
     kare = G.bildirim_gir(kare, TAKIP, t, t_gir, t_cik)   # aşağıdan yumuşak giriş/çıkış
 Fırsat Reels'inin tam akışı: firsat_v8.py."""
-import pathlib
+import json, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 # numpy/cv2 yalnız katman()/bindir() içinde (pillow'la çalışan üreticiler de bu modülü kullanabilsin)
 
@@ -244,3 +244,41 @@ def kart_verisi(s):
             "aktarma": s.get('aktarma', akt), "direkt": s.get('direkt', akt == 'AKTARMASIZ'), "fiyat": s['fiyat'],
             "den": s.get('den', "den" in fn), "tarih": s.get('tarih', buyuk(tarih)), "vize": s.get('vize', vz_ad),
             "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz')}
+
+# ---- MÜZİK KATALOĞU (Yusuf 04.12: bölgeye ve havaya göre müzik; bütün içerikler)
+# sablon/muzik_katalog.json: her parça {dosya, turler, kaynak, lisans, bpm, beat, vurus, video_sn}
+# Türler: dj (gece hayatı/metropol/parti) · lounge (sahil, ada, şık ama yumuşak) · tropik · piyano (sakin, huzur, kar, doğa)
+#         akustik (kasaba, kırsal, sıcak) · ambient · noel (Aralık Noel pazarları) · gezi (genel hareketli)
+#         bölgesel: akdeniz · orta_dogu · asya · kuzey · orta_avrupa · dunya
+MUZIK_TURLERI = ('dj', 'lounge', 'tropik', 'piyano', 'akustik', 'ambient', 'noel', 'gezi', 'akdeniz', 'orta_dogu', 'asya', 'kuzey', 'orta_avrupa', 'dunya')
+
+def muzik_katalogu():
+    try: return json.load(open(S_ / 'muzik_katalog.json', encoding='utf-8'))
+    except (OSError, ValueError): return []
+
+def son_muzikler(adet=8, haric_kimlik=None):
+    """docs/*/ altındaki Reels json'larından en son kullanılan parça adları (yeniden eskiye)."""
+    kayit = []
+    for j in list((KOK / 'docs').glob('*/bilet_reel_pro.json')) + list((KOK / 'docs').glob('*/ozel_reel.json')) + list((KOK / 'docs').glob('*/gezi_reel_pro.json')):
+        if haric_kimlik and j.parent.name == haric_kimlik: continue
+        try: m = json.load(open(j, encoding='utf-8')).get('muzik')
+        except (OSError, ValueError): m = None
+        if m: kayit.append((j.stat().st_mtime, m))
+    kayit.sort(reverse=True)
+    return [m for _, m in kayit[:adet]]
+
+def muzik_sec(tur, kimlik='', senkron=True, tekrar_yok=8):
+    """Türe uygun parça seçer: son `tekrar_yok` Reels'te çalan parça tekrar seçilmez; kimliğe göre sabit (aynı içerik hep aynı parça).
+    senkron=True → V8 gibi vuruşa oturan akışlar için yalnız beat 0,40–0,62 sn olanlar (video ~19–30 sn).
+    Dönüş: {"muzik": "<sablon'a göre yol>", "beat": .., "muzik_vurus": .., "tur": ..} ya da None."""
+    import hashlib
+    turler = [tur] if isinstance(tur, str) else list(tur)
+    K = muzik_katalogu()
+    aday = [e for e in K if set(e.get('turler', [])) & set(turler) and (S_ / e['dosya']).exists()]
+    if senkron: aday = [e for e in aday if 0.40 <= float(e.get('beat', 0)) <= 0.62]
+    if not aday: return None
+    son = set(son_muzikler(tekrar_yok, haric_kimlik=kimlik))
+    taze = [e for e in aday if pathlib.Path(e['dosya']).name not in son] or aday
+    taze.sort(key=lambda e: e['dosya'])
+    e = taze[int(hashlib.md5((kimlik or 'x').encode()).hexdigest(), 16) % len(taze)]
+    return {'muzik': e['dosya'], 'beat': e['beat'], 'muzik_vurus': e['vurus'], 'tur': turler[0]}
