@@ -32,16 +32,18 @@
    "alt": "Japonya · 90 güne kadar vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2
+   "sure": 2.2,
+   "karart": 120
   },
   {
    "tip": "elyazi",
    "video": 2,
    "satir": "Kuala Lumpur.",
-   "alt": "Malezya · 90 gün vizesiz (önce online MDAC formu)",
+   "alt": "Malezya · 90 gün vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2
+   "sure": 2.2,
+   "karart": 150
   },
   {
    "tip": "elyazi",
@@ -50,7 +52,8 @@
    "alt": "Bosna-Hersek · 90 gün vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2
+   "sure": 2.2,
+   "karart": 120
   },
   {
    "tip": "kapanis",
