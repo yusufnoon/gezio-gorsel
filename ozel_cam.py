@@ -68,7 +68,8 @@ def takvim(s):
     x0, y0, w, h = 70, 560, 940, 470
     og = [oge(lambda k: cam_kart(k, x0, y0, w, h), -1, 0.3)]
     og.append(oge(lambda k: yaz(k, (W / 2, y0 + 44), s.get("baslik", ""), f("k6", 44), ALTIN, ar=6, hiza="orta"), 0.1, 0.4, 6))
-    hucre, ara = 92, 8; gx = (W - (n * hucre + (n - 1) * ara)) // 2; gy = y0 + 140
+    ara = 8; hucre = 92 if n >= 7 else min(190, int((900 - (n - 1) * ara) / n))   # 04.12: az günde geniş hücre (ay adı sığsın)
+    gx = (W - (n * hucre + (n - 1) * ara)) // 2; gy = y0 + 140
     for i, g in enumerate(G):
         x = gx + i * (hucre + ara); tur = g.get("tur", "hafta")
         def ciz(k, x=x, g=g, tur=tur):
@@ -88,10 +89,25 @@ def takvim(s):
         d.line([(gx + 10, yy), (gx + n * hucre + (n - 1) * ara - 10, yy)], fill=(255, 255, 255, 200), width=3)
         for xx in (gx + 10, gx + n * hucre + (n - 1) * ara - 10): d.ellipse((xx - 7, yy - 7, xx + 7, yy + 7), fill=BEYAZ + (255,))
         yaz(k, (W / 2, yy + 22), f"{n} GÜN", f("k7", 40), BEYAZ, ar=4, hiza="orta")
-    og.append(oge(kol, t_son + 0.05, 0.4, 0))
+    if s.get("cizgi", True): og.append(oge(kol, t_son + 0.05, 0.4, 0))
+    # 04.12 Yusuf: "Tarihler gelsin, orada yaz" — işaretler: kartın üstünde, işaret edilen günlerin tam üstünde turuncu not + ok.
+    # "isaret": [{"gunler": [8], "yazi": "Yarım gün izin"}, {"gunler": [12], "yazi": "İzin al"}]  (gün numaraları)
+    for j, m in enumerate(s.get("isaret", [])):
+        idx = [i for i, g in enumerate(G) if g["no"] in m.get("gunler", [])]
+        if not idx: continue
+        cx = gx + (idx[0] + idx[-1] + 1) * (hucre + ara) / 2 - ara / 2
+        def ciz_isaret(k, cx=cx, m=m, j=j):
+            d = ImageDraw.Draw(k); fn = G.BR(40); tw = d.textlength(m["yazi"], font=fn)
+            sat = j % 2; yb = y0 - 96 - sat * 78                      # yan yana iki işaret üst üste binmesin diye iki sıra
+            x1 = max(70, min(W - 70 - tw - 44, cx - tw / 2 - 22))
+            d.rounded_rectangle((x1, yb, x1 + tw + 44, yb + 64), 32, fill=TURUNCU + (255,))
+            d.text((x1 + 22 + tw / 2, yb + 32), m["yazi"], font=fn, fill=(20, 20, 30, 255), anchor="mm")
+            d.line([(cx, yb + 64), (cx, y0 - 16)], fill=TURUNCU + (255,), width=5)          # ok kartın üst kenarında biter (başlığı kesmez)
+            d.polygon([(cx - 13, y0 - 18), (cx + 13, y0 - 18), (cx, y0 - 2)], fill=TURUNCU + (255,))
+        og.append(oge(ciz_isaret, t_son + 0.25 + j * 0.55, 0.4, 14))
     if s.get("alt"):
         b = blok(s["alt"], baslik_f(80), hiza="orta", gen=W - 140); og.append(ortala(b, y0 + h + 60, t_son + 0.4, 0.5, 12))
-        if s.get("alt2"):
+        if s.get("alt2"):   # (isaretlerden sonra gelir)
             og.append(ortala(blok(s["alt2"], metin_f(44), SOLUK, hiza="orta", gen=W - 180), y0 + h + 60 + b.height - 10, t_son + 0.9, 0.5, 10))
     return [o for o in og if o]
 
