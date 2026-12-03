@@ -1,0 +1,62 @@
+name: Kisa reel
+# Yusuf 02.12 22:05: fırsat Reels'inin yeni işlenişi — 8–10 sn, cam kart ilk karede tam dolu, arkada şehrin akan gerçek çekimleri.
+# kisa_reels.py docs/<kimlik>/bilet_reel_pro.mp4'ü yeniden yazar (eskisi bilet_reel_uzun.mp4), kapak.jpg ve _kisa_kesitler.jpg (kontrol).
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Kimlik(ler), virgülle"
+        required: true
+      sehir:
+        description: "Pixabay için İngilizce şehir adı(ları), kimliklerle aynı sırada, virgülle (ör. Nuremberg,Manila)"
+        required: false
+        default: ""
+      video:
+        description: "Zorla kullanılacak Pixabay video ID'leri (tek kimlik için), virgülle"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: kisa-reel-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install pillow numpy
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIK: ${{ github.event.inputs.kimlik }}
+          SEHIR: ${{ github.event.inputs.sehir }}
+          VIDEO: ${{ github.event.inputs.video }}
+        run: |
+          IFS=',' read -ra KS <<< "$KIMLIK"; IFS=',' read -ra SS <<< "$SEHIR"
+          hata=0
+          for i in "${!KS[@]}"; do
+            k="$(echo "${KS[$i]}" | tr -cd 'A-Za-z0-9._-')"; s="${SS[$i]:-}"
+            python kisa_reels.py "$k" --sehir "$s" ${VIDEO:+--video "$VIDEO"} || hata=1
+          done
+          exit $hata
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Kisa reel: ${{ github.event.inputs.kimlik }}" || { echo "degisiklik yok"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 7))
+          done
+          echo "Gönderilemedi"; exit 1
