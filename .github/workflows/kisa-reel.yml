@@ -20,7 +20,7 @@ on:
         required: false
         default: ""
       duzen:
-        description: "c (bilet + kabin camında yerler + kapanış, ~13 sn) ya da b (9 sn tek sayfa)"
+        description: "aday (birlesik + dogal adayları, paylaşılan Reels değişmez) · birlesik · dogal · c · b"
         required: false
         default: "c"
       ara:
@@ -58,6 +58,12 @@ jobs:
           hata=0
           for i in "${!KS[@]}"; do
             k="$(echo "${KS[$i]}" | tr -cd 'A-Za-z0-9._-')"; s="${SS[$i]:-}"
+            if [ "${DUZEN:-c}" = "birlesik" ] || [ "${DUZEN:-c}" = "dogal" ] || [ "${DUZEN:-c}" = "aday" ]; then
+              for d in $( [ "$DUZEN" = "aday" ] && echo "birlesik dogal" || echo "$DUZEN" ); do
+                python firsat_bc.py "$k" "$d" --sehir "$s" ${VIDEO:+--video "$VIDEO"} ${HARIC:+--haric "$HARIC"} || hata=1
+              done
+              continue
+            fi
             prog=firsat_c.py; [ "${DUZEN:-c}" = "b" ] && prog=kisa_reels.py
             python $prog "$k" --sehir "$s" ${VIDEO:+--video "$VIDEO"} ${HARIC:+--haric "$HARIC"} ${ARA:+--ara "$ARA"} || hata=1
           done
