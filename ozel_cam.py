@@ -15,6 +15,7 @@ from cam_bilet import f, olc, yaz, cam_kart, BEYAZ, ALTIN, YESIL
 from gezi_yazili import Yaz, blok, baslik_f, metin_f, etiket_f, etiket
 from reels import W, H
 import gezio_kimlik as G
+import gezio_kimlik as GK   # takvim() içinde G yerel değişkenle gölgeleniyor
 
 # 03.12 20:10 Yusuf: iki hesapta bütün içeriklerde aynı dil — başlıklar Bricolage (beyaz + turuncu), Gezio bildirimleri,
 # iki logo; içerik aynı kalır. Lora italik ve el yazısı (Caveat) artık kullanılmaz.
@@ -97,12 +98,12 @@ def takvim(s):
         if not idx: continue
         cx = gx + (idx[0] + idx[-1] + 1) * (hucre + ara) / 2 - ara / 2
         def ciz_isaret(k, cx=cx, m=m, j=j):
-            d = ImageDraw.Draw(k); fn = G.BR(40); tw = d.textlength(m["yazi"], font=fn)
+            d = ImageDraw.Draw(k); fn = GK.BR(46); tw = d.textlength(m["yazi"], font=fn)
             sat = j % 2; yb = y0 - 96 - sat * 78                      # yan yana iki işaret üst üste binmesin diye iki sıra
             x1 = max(70, min(W - 70 - tw - 44, cx - tw / 2 - 22))
-            d.rounded_rectangle((x1, yb, x1 + tw + 44, yb + 64), 32, fill=TURUNCU + (255,))
-            d.text((x1 + 22 + tw / 2, yb + 32), m["yazi"], font=fn, fill=(20, 20, 30, 255), anchor="mm")
-            d.line([(cx, yb + 64), (cx, y0 - 16)], fill=TURUNCU + (255,), width=5)          # ok kartın üst kenarında biter (başlığı kesmez)
+            d.rounded_rectangle((x1, yb, x1 + tw + 44, yb + 70), 35, fill=TURUNCU + (255,))
+            d.text((x1 + 22 + tw / 2, yb + 35), m["yazi"], font=fn, fill=(20, 20, 30, 255), anchor="mm")
+            d.line([(cx, yb + 70), (cx, y0 - 16)], fill=TURUNCU + (255,), width=5)          # ok kartın üst kenarında biter (başlığı kesmez)
             d.polygon([(cx - 13, y0 - 18), (cx + 13, y0 - 18), (cx, y0 - 2)], fill=TURUNCU + (255,))
         og.append(oge(ciz_isaret, t_son + 0.25 + j * 0.55, 0.4, 14))
     if s.get("alt"):
