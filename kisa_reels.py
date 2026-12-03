@@ -70,13 +70,15 @@ def videolari_bul(V, sehir, zorla_ids, adet=8, haric=(), ara=()):
         ad = re.sub(r"[^\w\s]", " ", K._ascii(y.get("ad", ""))).strip()
         if ad: aramalar.append(f"{sehir or V.get('varis', '')} {ad}")
     aramalar = list(ara) + aramalar
+    if zorla_ids: aramalar = []   # ID verildiyse sadece onlar, verilen sırayla (ilk ID = ilk kare)
     for q in aramalar:
         hits += pixabay({"q": q})
     secilen, gorulen, red = [], set(), {}
     # önce kullanıcının verdiği / onaylı video, sonra dikey, sonra en çok indirilen
     zor = {int(x) for x in zorla_ids} | ({int(V["reels_video"])} if V.get("reels_video") else set())
     # sıra: verilen ID → turistik/simge etiketi olan → dikey → çok indirilen
-    hits.sort(key=lambda h: (h.get("id") not in zor, not any(g in katla(h.get("tags", "")) for g in GUZEL),
+    sira_ = {int(x): i for i, x in enumerate(zorla_ids)}
+    hits.sort(key=lambda h: (sira_.get(h.get("id"), 999), h.get("id") not in zor, not any(g in katla(h.get("tags", "")) for g in GUZEL),
                              not (h.get("videos", {}).get("large", {}).get("height", 0) > h.get("videos", {}).get("large", {}).get("width", 1)), -h.get("downloads", 0)))
     for h in hits:
         if h.get("id") in gorulen or h.get("id") in haric: continue
