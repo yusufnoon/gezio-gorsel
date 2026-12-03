@@ -1,0 +1,116 @@
+{
+ "tip": "kampanya",
+ "kimlik": "TATIL-YILBASI-20261203",
+ "etiket": "Yılbaşı kampanyası",
+ "ust": "YILBAŞI GECESİ · 5 OTEL",
+ "baslik": "Yeni yıla\nfarklı bir köşede gir",
+ "birim": "2 kişi · 1 gece",
+ "tarih": "31 Aralık – 1 Ocak · 1 gece · 2 kişi",
+ "kaynak": "Etstur",
+ "wa_baslik": "Yılbaşı gecesi kampanyalı 5 otel",
+ "oteller": [
+  {
+   "ad": "Wyndham Grand Kayseri",
+   "yer": "Merkez, Kayseri",
+   "bolge": "Kayseri",
+   "pansiyon": "Sadece oda",
+   "puan": "8,2",
+   "fiyat": "6.353",
+   "etiketler": [
+    "Erken rezervasyon",
+    "Ücretsiz iptal"
+   ]
+  },
+  {
+   "ad": "Aspera Hotel Altunizade",
+   "yer": "Üsküdar, İstanbul",
+   "bolge": "İstanbul",
+   "pansiyon": "Sadece oda",
+   "puan": "9,2",
+   "fiyat": "7.373",
+   "etiketler": [
+    "Özel fırsat",
+    "Boğaz manzarası"
+   ]
+  },
+  {
+   "ad": "Salmakis Resort & Spa",
+   "yer": "Bodrum, Muğla",
+   "bolge": "Bodrum",
+   "pansiyon": "Kahvaltı dahil",
+   "puan": "8,1",
+   "fiyat": "8.075",
+   "etiketler": [
+    "Erken rezervasyon",
+    "Denize sıfır"
+   ]
+  },
+  {
+   "ad": "Club Hotel Sera",
+   "yer": "Lara, Antalya",
+   "bolge": "Antalya",
+   "pansiyon": "Her şey dahil",
+   "puan": "9,0",
+   "fiyat": "25.500",
+   "etiketler": [
+    "Yılbaşı galası dahil",
+    "Ücretsiz iptal"
+   ]
+  },
+  {
+   "ad": "Vonresort Abant Hotel & Spa",
+   "yer": "Abant, Bolu",
+   "bolge": "Abant",
+   "pansiyon": "Yarım pansiyon",
+   "puan": "8,7",
+   "fiyat": "30.000",
+   "etiketler": [
+    "Yılbaşı programı dahil"
+   ]
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gea74e4c732f027b261c5ae1a58dc0aba69a42f3370f5c5e653eb323b9bb3e76a4e60e2c72469eeff7123a9ce52b0338b8f6de88cc2a036a33a5b9848832cbb3e_1280.jpg",
+  "otel": "https://pixabay.com/get/g7d584e738df096fec37246ec1bbfd534c294194350f356552082b6166539860ec129d260b7a47c4b5a4e4f6fc77392ca90878b18e8bb40fd3ed848c2f4e3937f_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gff3aea5ee852891d4e1af328e9bd887346f80d9520e07edf8d9e3370f5401ca8978fd51a03587bcf66558caca88c7ce1b18ce034ebe56b2a93850cc8e3d869da_1280.jpg"
+ },
+ "yerler": [
+  {
+   "ad": "Kayseri",
+   "foto": "https://pixabay.com/get/g45b308d2df823e00ac97c109ff658dde453338bb195adfedb0182c50373c361fe903303aa383f249adcd78e8b202e969a56ca6658cb2d9d97b35983f61f68d3a_1280.jpg"
+  },
+  {
+   "ad": "İstanbul",
+   "foto": "https://pixabay.com/get/ga5b7ffb91601618795fc32fbbfdc152c888f13611c077dba6ad1ba307b9a9e89dc74dd1c851cecad377ff6fb6c64cbb2b29e689309b98fea899ffa57a3472a3d_1280.jpg"
+  },
+  {
+   "ad": "Bodrum",
+   "foto": "https://pixabay.com/get/gc3b495c34034e9ebc3e6992e1edd475250516a02953a7cd0ac8eec593df328be120f7a4a574d5c9f9b658c0ff99c2ebaf8996a86e49711e7aea3201d5a8de4eb_1280.jpg"
+  },
+  {
+   "ad": "Antalya",
+   "foto": "https://pixabay.com/get/g1b51b9d614b39dc3a89f0455d4503ae9b5845581ba65040803db51a40e895e74d966dc415159955885a4203e09baa522ab1259dc093e62d10c20b6a5e58d824e_1280.jpg"
+  },
+  {
+   "ad": "Abant",
+   "foto": "https://pixabay.com/get/g9e8cf8b4e9a08ebd38918e6b09e803b71eea93ff9d12f1baef155449b81667ee48aa46f1e3109e6cc33a5a112ecca3bedd473a781d5dbee357605e0b286905dc_1280.jpg"
+  }
+ ],
+ "reels_gezi": {
+  "yildiz": 3,
+  "kanca": "Yeni yıla denize sıfır bir galada gir",
+  "kanca_alt": "Antalya, Lara sahilinde",
+  "sebepler": [
+   "Denize sıfır, 200 metre kum plaj",
+   "Yılbaşı galası fiyata dahil",
+   "Her şey dahil, Lara'da"
+  ],
+  "videolar": {
+   "kanca": 326677,
+   "sebep0": 24216,
+   "sebep1": 21534,
+   "sebep2": 1303,
+   "fiyat": 135141
+  }
+ }
+}
