@@ -313,7 +313,8 @@ def karusel_reels_hazir(kimlik):
     b = KOK / "docs" / kimlik / "bilet_reel_pro.json"
     try: j = json.load(open(b, encoding="utf-8"))
     except (OSError, ValueError): return False
-    return j.get("tarz") == "karusel" and bool(j.get("muzik")) and (KOK / "docs" / kimlik / "bilet_reel_pro.mp4").exists()
+    # "kisa": yeni işleniş (kisa_reels.py, Yusuf 02.12 22:05) — aynı yerde, aynı şekilde Reels olarak gider
+    return j.get("tarz") in ("karusel", "kisa") and bool(j.get("muzik")) and (KOK / "docs" / kimlik / "bilet_reel_pro.mp4").exists()
 
 def bugun_firsat_reels_var(haric=""):
     """Bugün (İstanbul saati) bir bilet fırsatının Reels'i paylaşıldı mı? Günde 1 fırsat Reels'i kuralı için (Yusuf 30.11).
