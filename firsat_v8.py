@@ -359,7 +359,7 @@ def main(kimlik):
             return out
         img = grade(it(img, j, n, 1.0, 1.05)) * (1 - alt_karartma(1000, 1600, 0.55))
         img = bindir(img, KY[PLAN[si][4]], giris(t, t0 + 0.1, 0.3), dx=(1 - giris(t, t0 + 0.1, 0.3)) * -20)
-        img = bild(img, K_TAKIP, t, T(3) + 0.2, T(4) + 0.6)            # takip: 2. yerde gelir, 3. yerin ilk yarısında gider
+        img = bild(img, K_TAKIP, t, T(3) + 0.2, max(T(4) + 0.6, T(3) + 2.9))   # kural 12: takip ≥ 2,5 sn okunur (müzik temposu değişse de)            # takip: 2. yerde gelir, 3. yerin ilk yarısında gider
         if len(yerler) >= 5: img = bild(img, K_GONDER, t, T(5) + 0.2)   # gönder: 4. yerde (yalnız 5 yer varsa; Yusuf 03.12 19:03)
         return img
 
