@@ -160,39 +160,60 @@ def kabin_zemin():
     return z, (x, y, w, h), maske, parlak, ust
 
 
+TR_EN = {"kilisesi": "church", "parki": "park", "korfezi": "bay", "sarayi": "palace", "evi": "house", "kalesi": "castle",
+         "koprusu": "bridge", "camii": "mosque", "kulesi": "tower", "meydani": "square", "muzesi": "museum", "golu": "lake",
+         "carsisi": "bazaar", "mahallesi": "", "tapinagi": "temple", "plaji": "beach", "adasi": "island", "selalesi": "waterfall",
+         "dagi": "mountain", "caddesi": "street", "bahcesi": "garden", "pazari": "market", "katedrali": "cathedral", "kopru": "bridge"}
+SANAT = ("painting", "illustration", "drawing", "tin", "box", "souvenir", "toy", "model", "map", "poster", "postcard", "vector",
+         "cartoon", "clipart", "sketch", "watercolor")
+
+
 def yer_medyasi(V, sehir, haric_ids, is_):
-    """Her yer için: o yerin adı etiketinde geçen HD video (1,3 sn) ya da o yerin fotoğrafı (Ken Burns)."""
-    anah_sehir = KR.anahtarlar(V, sehir); sonuc = []
+    """Her yer için sırayla: (1) etiketinde yerin adı geçen HD video, (2) hazırlıkta seçilmiş onaylı fotoğraf (veri.json),
+    (3) etiketinde yer ya da şehir adı geçen gerçek fotoğraf (resim/çizim/hediyelik değil). Aynı görüntü iki yere KONMAZ;
+    uygun görüntü yoksa o yer atlanır (yanlış görüntüye yer adı yazılmasın)."""
+    anah_sehir = KR.anahtarlar(V, sehir); sonuc = []; kullanilan = set(haric_ids)
     genel = {"city", "park", "church", "palace", "market", "tower", "bridge", "street", "museum", "temple", "castle", "square",
-             "district", "house", "old", "town", "global", "bay", "fort", "kilisesi", "korfezi", "parki", "sarayi", "evi", "kalesi"}
+             "district", "house", "old", "town", "global", "bay", "fort", "garden", "lake", "beach", "island"}
+    sehir_q = sehir or K._ascii(V.get("varis", ""))
     for i, yer in enumerate([y for y in (V.get("yerler") or []) if y.get("ad")][:6]):
-        ad = KR.katla(K._ascii(yer["ad"])); kel = [t for t in re.findall(r"[a-z]{4,}", ad) if t not in genel]
-        q = f"{K._ascii(yer['ad'])} {sehir or V.get('varis', '')}"
+        kel_ham = re.findall(r"[a-z]+", KR.katla(yer["ad"]).replace("ß", "ss"))
+        q_kel = [TR_EN.get(t, t) for t in kel_ham]; q = " ".join(x for x in q_kel if x) + f" {sehir_q}"
+        kel = [t for t in kel_ham if len(t) >= 4 and t not in TR_EN and t not in genel and t not in anah_sehir]   # şehir adı yer kanıtı sayılmaz
         sec = None
-        for h in KR.pixabay({"q": q}):
-            if h.get("id") in haric_ids: continue
-            tg = KR.katla(h.get("tags", "")) + " " + KR.katla(h.get("pageURL", ""))
-            if not kel or not any(t in tg for t in kel): continue
-            v, neden = KR.uygun(h, anah_sehir | set(kel))
-            if v: sec = ("video", h, v); break
-        if not sec:   # fotoğraf: Pixabay görsel araması (uret.py'deki gibi)
+        if kel:
+            for h in KR.pixabay({"q": q}):
+                if h.get("id") in kullanilan: continue
+                tg = KR.katla(h.get("tags", "")) + " " + KR.katla(h.get("pageURL", ""))
+                if not any(t in tg for t in kel): continue
+                v, neden = KR.uygun(h, set(kel))
+                if v: sec = ("video", h, v); break
+        if not sec and str(yer.get("foto", "")).startswith("http"):   # hazırlığın seçtiği onaylı fotoğraf
+            try:
+                b = urllib.request.urlopen(urllib.request.Request(yer["foto"], headers=K.UA), timeout=40).read()
+                if len(b) > 60000: sec = ("onayli", {"id": f"onayli{i}"}, b)
+            except Exception as e: print("onaylı foto inmedi:", yer["ad"], str(e)[:60])
+        if not sec:
             try:
                 key = os.environ.get("PIXABAY_KEY", "")
-                u = "https://pixabay.com/api/?" + urllib.parse.urlencode({"key": key, "q": q, "image_type": "photo", "per_page": 10, "safesearch": "true", "order": "popular"})
-                hits = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=K.UA), timeout=30)).get("hits", [])
-                hits = [h for h in hits if h.get("imageWidth", 0) >= 1600 and not any(y_ in KR.katla(h.get("tags", "")) for y_ in KR.YASAK)]
-                if hits: sec = ("foto", hits[0], hits[0]["largeImageURL"])
+                u = "https://pixabay.com/api/?" + urllib.parse.urlencode({"key": key, "q": q, "image_type": "photo", "per_page": 20, "safesearch": "true", "order": "popular"})
+                for h in json.load(urllib.request.urlopen(urllib.request.Request(u, headers=K.UA), timeout=30)).get("hits", []):
+                    tg = KR.katla(h.get("tags", ""))
+                    if h.get("id") in kullanilan or h.get("imageWidth", 0) < 1600: continue
+                    if any(y_ in tg for y_ in KR.YASAK + SANAT): continue
+                    if not any(t in tg for t in kel + list(anah_sehir)): continue
+                    sec = ("foto", h, h["largeImageURL"]); break
             except Exception as e: print("foto arama hatası:", q, str(e)[:80])
-        if not sec: print("yer için görüntü yok:", yer["ad"]); continue
-        hedef = is_ / f"y{i}"
+        if not sec: print("yer için uygun görüntü yok, atlandı:", yer["ad"]); continue
+        kullanilan.add(sec[1]["id"]); hedef = is_ / f"y{i}"
         try:
             if sec[0] == "video":
                 kr = KR.kesit_cikar(sec[1], sec[2], hedef, KESIT)
                 sonuc.append({"ad": yer["ad"], "not": " ".join(str(yer.get("not", "")).split()), "tur": "video", "id": sec[1]["id"], "kareler": kr})
             else:
                 hedef.mkdir(parents=True, exist_ok=True); p = hedef / "foto.jpg"
-                p.write_bytes(urllib.request.urlopen(urllib.request.Request(sec[2], headers=K.UA), timeout=60).read())
-                sonuc.append({"ad": yer["ad"], "not": " ".join(str(yer.get("not", "")).split()), "tur": "foto", "id": sec[1]["id"],
+                p.write_bytes(sec[2] if sec[0] == "onayli" else urllib.request.urlopen(urllib.request.Request(sec[2], headers=K.UA), timeout=60).read())
+                sonuc.append({"ad": yer["ad"], "not": " ".join(str(yer.get("not", "")).split()), "tur": sec[0], "id": sec[1]["id"],
                               "foto": C.renk_tonu(Image.open(p).convert("RGB"))})
         except Exception as e: print("yer görüntüsü alınamadı:", yer["ad"], str(e)[:80])
     print("yerler:", [(s["ad"], s["tur"], s["id"]) for s in sonuc])
