@@ -4,12 +4,13 @@
  "baslik": "Pasaportun yeter",
  "kapak_ust": "",
  "kapak_baslik": "Pasaportun yeter",
- "kapak_alt": "Vizesiz 3 şehir",
+ "kapak_alt": "Vizesiz 4 şehir",
  "videolar": [
   134789,
   256109,
   279955,
-  219101,
+  163213,
+  29404,
   29806
  ],
  "muzik": "08-upbeat-indie-rock.mp3",
@@ -23,7 +24,7 @@
    ],
    "vurgu": "pasaportun yeter.",
    "hap": "TÜRK PASAPORTUYLA VİZESİZ",
-   "sure": 2.4
+   "sure": 4.0
   },
   {
    "tip": "elyazi",
@@ -32,7 +33,7 @@
    "alt": "Japonya · 90 güne kadar vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2,
+   "sure": 4.5,
    "karart": 120
   },
   {
@@ -42,26 +43,36 @@
    "alt": "Malezya · 90 gün vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2,
+   "sure": 3.4,
    "karart": 150
   },
   {
    "tip": "elyazi",
    "video": 3,
-   "satir": "Saraybosna.",
-   "alt": "Bosna-Hersek · 90 gün vizesiz",
+   "satir": "Belgrad.",
+   "alt": "Sırbistan · 90 gün vizesiz",
    "alt_t": 0.5,
    "alt_renk": "altin",
-   "sure": 2.2,
+   "sure": 3.4,
+   "karart": 120
+  },
+  {
+   "tip": "elyazi",
+   "video": 4,
+   "satir": "Tiflis.",
+   "alt": "Gürcistan · kimlikle bile gidilir",
+   "alt_t": 0.5,
+   "alt_renk": "altin",
+   "sure": 3.6,
    "karart": 120
   },
   {
    "tip": "kapanis",
-   "video": 4,
+   "video": 5,
    "buyuk": "Kaydet.",
    "satir": "Vize beklemeden gideceğin kişiye gönder.",
-   "sure": 2.4
+   "sure": 4.0
   }
  ],
- "aciklama": "Vize beklemeden gideceğin kişiye gönder ✈️\n\n🇯🇵 Tokyo · Japonya: 90 güne kadar vizesiz\n🇲🇾 Kuala Lumpur · Malezya: 90 gün vizesiz (girişten önce online MDAC formu)\n🇧🇦 Saraybosna · Bosna-Hersek: 90 gün vizesiz\n\nTürkiye Cumhuriyeti umuma mahsus (bordo) pasaportla. Gitmeden önce pasaportunun en az 6 ay geçerli olduğunu kontrol et.\n\nBu rotalarda ucuz bilet çıktıkça ilk biz paylaşırız; linkler WhatsApp kanalımızda.\n\nListene hangi vizesiz şehri eklerdin? Yorumlara yaz 👇\n\n#vizesiz #vizesizülkeler #tokyo #kualalumpur #saraybosna #ucuzuçakbileti #gezio"
+ "aciklama": "Vize beklemeden gideceğin kişiye gönder ✈️\n\n🇯🇵 Tokyo · Japonya: 90 güne kadar vizesiz\n🇲🇾 Kuala Lumpur · Malezya: 90 gün vizesiz (girişten önce online MDAC formu)\n🇷🇸 Belgrad · Sırbistan: 90 gün vizesiz\n🇬🇪 Tiflis · Gürcistan: kimlik kartıyla bile gidilir\n\nTürkiye Cumhuriyeti umuma mahsus (bordo) pasaportla. Gitmeden önce pasaportunun en az 6 ay geçerli olduğunu kontrol et.\n\nBu rotalarda ucuz bilet çıktıkça ilk biz paylaşırız; linkler WhatsApp kanalımızda.\n\nListene hangi vizesiz şehri eklerdin? Yorumlara yaz 👇\n\n#vizesiz #vizesizülkeler #tokyo #kualalumpur #belgrad #tiflis #ucuzuçakbileti #gezio"
 }
