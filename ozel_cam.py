@@ -52,6 +52,7 @@ def kanca(s):
         og.append(ortala(b, y, t0, 0.3 if t0 < 0 else 0.9, 0 if t0 < 0 else 10)); y += b.height - 34      # -1: 0. sn'de hazır
     if s.get("vurgu"):
         fn = f("k7", 230)
+        while olc(ImageDraw.Draw(Image.new("L", (1, 1))), s["vurgu"], fn) > W - 120 and fn.size > 90: fn = f("k7", fn.size - 8)   # ekrana sığsın
         og.append(oge(lambda k: yaz(k, (W / 2, y + 10), s["vurgu"], fn, hiza="orta"), 0.35, 0.45, 26))
         y += 290
     if s.get("hap"):
@@ -319,7 +320,8 @@ def sahneler(S, gk, Sahne):
         v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
         og = fn(s)
         if len(out) == 1 and s["tip"] != "kapanis":   # 2. sahne: Gezio takip bildirimi (marka dili, 03.12)
-            img, x, yy = G.bildirim_pil("takip", 1360); sr = s.get("sure", sure)
+            by = 330 if s["tip"] in ("kart", "takvim", "ikitarih", "yer") else 1360   # kart/takvim varsa üstte, yoksa altta
+            img, x, yy = G.bildirim_pil("takip", by); sr = s.get("sure", sure)
             og = list(og) + [Yaz(img, x, yy, 0.35, sure=0.35, kayma=50, t1=max(0.9, sr - 0.6))]
         sc = Sahne(s.get("sure", sure), v, og, karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
         sc.gecis = s.get("gecis")   # bu sahneye geçiş süresi (sn); 0,1 civarı = sert kesme (ortaya çıkış anı)
