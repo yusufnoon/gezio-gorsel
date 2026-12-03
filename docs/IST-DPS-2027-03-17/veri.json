@@ -1,0 +1,115 @@
+{
+ "kimlik": "IST-DPS-2027-03-17",
+ "ulke": "ENDONEZYA",
+ "bayrak": "id",
+ "kalkis": "İstanbul",
+ "varis": "Bali",
+ "varisDa": "Bali'de",
+ "varisYa": "Bali'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "28.272",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "28.272",
+ "avia": "29.303",
+ "ucus": "17 Mart 17:20 gidiş\n27 Mart 19:45 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Endonezya)",
+ "otel": {
+  "bolge": "SEMİNYAK · PLAJ VE GÜN BATIMI",
+  "tarihler": "18–27 Mart",
+  "gece": 9,
+  "kisi": 2,
+  "enUcuz": "1.350",
+  "liste": [
+   {
+    "ad": "Bali Ayu Hotel & Villas",
+    "puan": "8,5",
+    "fiyat": "1.350",
+    "eski": "2.074",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "İade edilmez · plaja 10 dk yürüme"
+   },
+   {
+    "ad": "Metland Seva Seminyak",
+    "puan": "8,7",
+    "fiyat": "1.426",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · beach club deneyimi"
+   },
+   {
+    "ad": "The Salila Beach Resort",
+    "puan": "8,5",
+    "fiyat": "2.665",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   },
+   {
+    "ad": "IZE Seminyak",
+    "puan": "8,5",
+    "fiyat": "3.769",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · çatı havuzu"
+   },
+   {
+    "ad": "Lasanti Villas Seminyak",
+    "puan": "9,1",
+    "fiyat": "4.281",
+    "eski": "",
+    "kampanya": "",
+    "not": "Özel havuzlu villa · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Uluwatu Tapınağı",
+   "not": "Uçurumda gün batımı\nve Kecak dansı",
+   "foto": "https://pixabay.com/get/g9b8308461a1427e08aee9a975d97fe68d2ebcf530fb31c0a2275c360ff23f39ee9fa96b7bd2a8440b10d81c39fc7ce5b4cc3ae15d42206ea65a9c57e3459a06f_1280.jpg"
+  },
+  {
+   "ad": "Tegallalang Pirinç Terasları",
+   "not": "Ubud'un yeşil\nbasamakları",
+   "foto": "https://pixabay.com/get/g18604728aedc64f405baadeb444d48000801db0fdba9156c645df39f5605434e325c972f23250b5fcae64d6f78b8b21962ed59e8bef7145bac71256487c01c88_1280.png"
+  },
+  {
+   "ad": "Tanah Lot",
+   "not": "Denizin içindeki\ntapınak",
+   "foto": "https://pixabay.com/get/g2d05a8d88e13522117bd2b067bf1f9e7e7b0f0242828084c2cffd9d42d6c991184e623618295ac665e65b1e5ee24c7718a2e1de7d9386fecd88e589a73a21f45_1280.jpg"
+  },
+  {
+   "ad": "Kelingking Plajı",
+   "not": "Nusa Penida'nın\nT-Rex burnu",
+   "foto": "https://pixabay.com/get/g99db253daf399ebd39f5c520eb7f0af5c4d7ef1c055c62fc518981862d7e13a00c0dd5390cd8e0378bbd8fcfc3fdb59b96ccbfbe6cf626711e44ea494bb81524_1280.jpg"
+  },
+  {
+   "ad": "Ulun Danu Beratan",
+   "not": "Göl üstünde\nsüzülen tapınak",
+   "foto": "https://pixabay.com/get/g5a1676a2edee24c5f6bb24f380b5bba92070ca917d5b6e0a72ccf616ef86bfa777241ed89ad73f801c21573bfaeafbc375bf5026aee4b2957c9ba75aea823d6b_1280.jpg"
+  },
+  {
+   "ad": "Ubud Maymun Ormanı",
+   "not": "Kadim orman,\nyüzlerce maymun",
+   "foto": "https://pixabay.com/get/gf4cc0f697173812283d18c7ccaa20ea0406d43842e43883ca6d6a04c6a729da53864024f74df7d872539382a01b31db24fd0a6db743d01bc6a60a40de4b16704_1280.jpg"
+  },
+  {
+   "ad": "Seminyak Plajı",
+   "not": "Beach club'da\ngün batımı",
+   "foto": "https://pixabay.com/get/g8a609865dd9c5c1c3e17c22079754a535e157822b41f810ab6541a195d20d451a8f0ab4644b36a37bfdd9d08a6633f2171a0765e15c220ca1267a776d8ed381a_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g8112a10366f5717e2543d2ec4ddb427f864c85fc667fd68d3a581c16f5e02c0d9910713a8db37e91961f8323f4ab6e84a96fe821d4aea778275f1518ad4c9a72_1280.jpg",
+  "otel": "https://pixabay.com/get/g0c263969fc2edaa8ee30b2e58549bf9f12dc17515112372928231bac4c010a40f49ddb701cc057ec0f72e913dbd4ad7a40d4dfbb74bbda229afe3e409ee4947e_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g96a4aa89d00225f6c21ad3d4af1f5bce87c9595e2c104bf638d7384722892de58416dd230b168c770eab348c1a06df9040f9b61b4f37d8c1be2c6e86a02b1aa3_1280.jpg"
+ },
+ "reels_video": 262603
+}
