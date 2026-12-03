@@ -24,7 +24,7 @@
    ],
    "vurgu": "pasaportun yeter.",
    "hap": "TÜRK PASAPORTUYLA VİZESİZ",
-   "sure": 4.0
+   "sure": 4
   },
   {
    "tip": "elyazi",
@@ -36,7 +36,7 @@
    "sure": 4.5,
    "karart": 75,
    "z": [
-    1.0,
+    1,
     1.14
    ]
   },
@@ -50,7 +50,7 @@
    "sure": 3.4,
    "karart": 105,
    "z": [
-    1.0,
+    1,
     1.14
    ]
   },
@@ -64,7 +64,7 @@
    "sure": 3.4,
    "karart": 75,
    "z": [
-    1.0,
+    1,
     1.14
    ]
   },
@@ -78,17 +78,19 @@
    "sure": 3.6,
    "karart": 75,
    "z": [
-    1.0,
+    1,
     1.14
-   ]
+   ],
+   "takip": true
   },
   {
    "tip": "kapanis",
    "video": 5,
    "buyuk": "Kaydet.",
    "satir": "Vize beklemeden gideceğin kişiye gönder.",
-   "sure": 4.0
+   "sure": 4
   }
  ],
- "aciklama": "Vize beklemeden gideceğin kişiye gönder ✈️\n\n🇯🇵 Tokyo · Japonya: 90 güne kadar vizesiz\n🇲🇾 Kuala Lumpur · Malezya: 90 gün vizesiz (girişten önce online MDAC formu)\n🇷🇸 Belgrad · Sırbistan: 90 gün vizesiz\n🇬🇪 Tiflis · Gürcistan: kimlik kartıyla bile gidilir\n\nTürkiye Cumhuriyeti umuma mahsus (bordo) pasaportla. Gitmeden önce pasaportunun en az 6 ay geçerli olduğunu kontrol et.\n\nBu rotalarda ucuz bilet çıktıkça ilk biz paylaşırız; linkler WhatsApp kanalımızda.\n\nListene hangi vizesiz şehri eklerdin? Yorumlara yaz 👇\n\n#vizesiz #vizesizülkeler #tokyo #kualalumpur #belgrad #tiflis #ucuzuçakbileti #gezio"
+ "aciklama": "Vize beklemeden gideceğin kişiye gönder ✈️\n\n🇯🇵 Tokyo · Japonya: 90 güne kadar vizesiz\n🇲🇾 Kuala Lumpur · Malezya: 90 gün vizesiz (girişten önce online MDAC formu)\n🇷🇸 Belgrad · Sırbistan: 90 gün vizesiz\n🇬🇪 Tiflis · Gürcistan: kimlik kartıyla bile gidilir\n\nTürkiye Cumhuriyeti umuma mahsus (bordo) pasaportla. Gitmeden önce pasaportunun en az 6 ay geçerli olduğunu kontrol et.\n\nBu rotalarda ucuz bilet çıktıkça ilk biz paylaşırız; linkler WhatsApp kanalımızda.\n\nListene hangi vizesiz şehri eklerdin? Yorumlara yaz 👇\n\n#vizesiz #vizesizülkeler #tokyo #kualalumpur #belgrad #tiflis #ucuzuçakbileti #gezio",
+ "takip_notu": "04.12: takip yalnız işaretli sahnede"
 }
