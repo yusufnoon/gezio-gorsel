@@ -1,0 +1,64 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "baslik": "Pasaportun yeter",
+ "kapak_ust": "",
+ "kapak_baslik": "Pasaportun yeter",
+ "kapak_alt": "Vizesiz 3 şehir",
+ "videolar": [
+  134789,
+  256109,
+  279955,
+  219101,
+  29806
+ ],
+ "muzik": "08-upbeat-indie-rock.mp3",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "ust": "KAYDET · VİZESİZ ROTALAR",
+   "satirlar": [
+    "Vize derdi yok,"
+   ],
+   "vurgu": "pasaportun yeter.",
+   "hap": "TÜRK PASAPORTUYLA VİZESİZ",
+   "sure": 2.4
+  },
+  {
+   "tip": "elyazi",
+   "video": 1,
+   "satir": "Tokyo.",
+   "alt": "Japonya · 90 güne kadar vizesiz",
+   "alt_t": 0.5,
+   "alt_renk": "altin",
+   "sure": 2.2
+  },
+  {
+   "tip": "elyazi",
+   "video": 2,
+   "satir": "Kuala Lumpur.",
+   "alt": "Malezya · 90 gün vizesiz (önce online MDAC formu)",
+   "alt_t": 0.5,
+   "alt_renk": "altin",
+   "sure": 2.2
+  },
+  {
+   "tip": "elyazi",
+   "video": 3,
+   "satir": "Saraybosna.",
+   "alt": "Bosna-Hersek · 90 gün vizesiz",
+   "alt_t": 0.5,
+   "alt_renk": "altin",
+   "sure": 2.2
+  },
+  {
+   "tip": "kapanis",
+   "video": 4,
+   "buyuk": "Kaydet.",
+   "satir": "Vize beklemeden gideceğin kişiye gönder.",
+   "sure": 2.4
+  }
+ ],
+ "aciklama": "Vize beklemeden gideceğin kişiye gönder ✈️\n\n🇯🇵 Tokyo · Japonya: 90 güne kadar vizesiz\n🇲🇾 Kuala Lumpur · Malezya: 90 gün vizesiz (girişten önce online MDAC formu)\n🇧🇦 Saraybosna · Bosna-Hersek: 90 gün vizesiz\n\nTürkiye Cumhuriyeti umuma mahsus (bordo) pasaportla. Gitmeden önce pasaportunun en az 6 ay geçerli olduğunu kontrol et.\n\nBu rotalarda ucuz bilet çıktıkça ilk biz paylaşırız; linkler WhatsApp kanalımızda.\n\nListene hangi vizesiz şehri eklerdin? Yorumlara yaz 👇\n\n#vizesiz #vizesizülkeler #tokyo #kualalumpur #saraybosna #ucuzuçakbileti #gezio"
+}
