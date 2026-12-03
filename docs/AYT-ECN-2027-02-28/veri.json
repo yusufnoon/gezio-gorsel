@@ -1,0 +1,127 @@
+{
+ "kimlik": "AYT-ECN-2027-02-28",
+ "ulke": "KUZEY KIBRIS",
+ "bayrak": "tr",
+ "kalkis": "Antalya",
+ "varis": "Kıbrıs (Ercan)",
+ "varisDa": "Kıbrıs'ta",
+ "varisYa": "Kıbrıs'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "952",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "952",
+ "avia": "967",
+ "ucus": "28 Şubat · 07:25, direkt\nAntalya → Ercan",
+ "donus": "5 Mar · 1.264 TL",
+ "tarihler": [
+  {
+   "tarih": "28 Şub",
+   "fiyat": "952"
+  },
+  {
+   "tarih": "14 Mar",
+   "fiyat": "952"
+  },
+  {
+   "tarih": "19 Oca",
+   "fiyat": "967"
+  },
+  {
+   "tarih": "20 Mar",
+   "fiyat": "969"
+  },
+  {
+   "tarih": "18 Oca",
+   "fiyat": "1.048"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nValiz ücretli",
+ "vize": "Çipli kimlik kartıyla gidilebilir",
+ "otel": {
+  "bolge": "GİRNE · LİMAN VE KALE ÇEVRESİ",
+  "tarihler": "28 Şub–1 Mar",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.041",
+  "liste": [
+   {
+    "ad": "Riverside Garden Resort",
+    "puan": "8,1",
+    "fiyat": "3.041",
+    "eski": "4.969",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "25 Şub'a kadar ücretsiz iptal · kahvaltı hariç"
+   },
+   {
+    "ad": "The Horse Farm Hotel",
+    "puan": "8,6",
+    "fiyat": "3.520",
+    "eski": "",
+    "kampanya": "",
+    "not": "27 Şub'a kadar ücretsiz iptal · tesiste öde"
+   },
+   {
+    "ad": "Lighthouse Hotel",
+    "puan": "8,1",
+    "fiyat": "4.070",
+    "eski": "",
+    "kampanya": "",
+    "not": "25 Şub'a kadar ücretsiz iptal · merkeze 700 m"
+   },
+   {
+    "ad": "Sofia Boutique Hotel",
+    "puan": "8,6",
+    "fiyat": "4.755",
+    "eski": "",
+    "kampanya": "",
+    "not": "14 Şub'a kadar ücretsiz iptal · merkeze 250 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Girne Antik Limanı",
+   "not": "Kalenin dibinde\ngün batımı yürüyüşü",
+   "foto": "https://pixabay.com/get/gb7375475ab4fce13d003ec739ea731a860acae4646c94c24a19572a8d010ae71c9ca52c57df0a50e6f8a0b195706313a2dd161d0c831372fbdb77a67976ecff5_1280.jpg"
+  },
+  {
+   "ad": "St. Hilarion Kalesi",
+   "not": "Dağın tepesinden\nGirne manzarası",
+   "foto": "https://pixabay.com/get/gec8c50bcdc3cbd1f63d02fa2347bef58e31ea62ec48bb56e5001565742542c3de277b0cfa826400770b6b09d3b1536105ff47aff57ea895a592d9bb7725bc2e4_1280.jpg"
+  },
+  {
+   "ad": "Bellapais Manastırı",
+   "not": "Gotik kemerler,\nköy kahvesi",
+   "foto": "https://pixabay.com/get/g0d3d25ce98a9aa19c493a00a0cdec9c08016304a9559c94af05fe272eeef3cd528e8ee239b5440e031fe2fee368e9f43875a21926dbff3732778490168819e08_1280.jpg"
+  },
+  {
+   "ad": "Salamis Antik Kenti",
+   "not": "Denize bakan\nRoma tiyatrosu",
+   "foto": "https://pixabay.com/get/g542cd026cc92e73e360a68def055d89fce5b5c28cbd7588a44fa03033cd0971486f3bf3a670a431417df71c3d483a99ae7610db04c858727ec387bd89cad5679_1280.jpg"
+  },
+  {
+   "ad": "Altın Kum Plajı",
+   "not": "Karpaz'ın el değmemiş\nkumsalı",
+   "foto": "https://pixabay.com/get/gebd25ef542aca68b7597f08ac9a0b493bcb83a661e449b0e18027e2fe1b0f11d55a3718666136aa64bc48a23d6d3b944006681a66f4541b58ccb5af4885c30ca_1280.jpg"
+  },
+  {
+   "ad": "Büyük Han (Lefkoşa)",
+   "not": "Osmanlı hanında\nkahve molası",
+   "foto": "https://pixabay.com/get/g5a512ac208ffde94b9aa1722b0b456045886fcd53944dd5f1e5e51abf379f2a9df2324c3517dd587c3b2f2c1124edbb36186e3f038c18dc48ae99aafb54965da_1280.jpg"
+  },
+  {
+   "ad": "Alagadi Plajı",
+   "not": "Kaplumbağaların\nyuva yaptığı koy",
+   "foto": "https://pixabay.com/get/gfe53410300585ee8522de13dbe286467ab4f28e56c8521600f4a09c0c68dbdf32de195e88c279ad0c4a760e62d6a05beecb0a03405829466955259f38b9b6d0d_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd5672e125b58f2c3598bf8e07ed2ae0c1915f04fe411a9c1381a06d7f91db8b93ec7f314e794b0b3218a8b1e2c9191b3e642fb7aebea8a11c62b0ef878963577_1280.jpg",
+  "otel": "https://pixabay.com/get/g083ab0ea9b02d58ccb60349f54d11dd5639d9a2f42a7d5a45e8ccac74bdeede4e9be5de63aeeafcdf53295c262aa047408e87d0c728a8368fa3c253e22b5873b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g3e2070b2065374cf8c134583a257e797213f4bfe777c4ecbaa02d0280ffa8e32347a1be7ef0e5a98071602af927be14a680fd045fd6e789344e42555c9907bd0_1280.jpg"
+ }
+}
