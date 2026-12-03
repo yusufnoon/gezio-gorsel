@@ -72,7 +72,7 @@ def takvim(s):
             yr = (20, 20, 30) if tur == "bayram" else BEYAZ
             yaz(k, (x + hucre / 2, gy + 16), g["gun"], f("k6", 27), yr, ar=2, hiza="orta", golge=False)
             yaz(k, (x + hucre / 2, gy + 56), str(g["no"]), f("k7", 74), yr, hiza="orta", golge=not dolu)
-            yaz(k, (x + hucre / 2, gy + 152), ETIKET[tur], f("k6", 21 if tur != "bayram" else 19), yr, ar=1, hiza="orta", golge=False)
+            yaz(k, (x + hucre / 2, gy + 152), g.get("etiket") or ETIKET[tur], f("k6", 21 if tur != "bayram" else 19), yr, ar=1, hiza="orta", golge=False)
         og.append(oge(ciz, 0.35 + i * 0.17, 0.35, 18))
     t_son = 0.35 + n * 0.17
     # 9 gün çizgisi

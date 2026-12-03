@@ -6,12 +6,12 @@
  "kapak_baslik": "1 Ocak Cuma",
  "kapak_alt": "Yılbaşı için 3 kaçamak",
  "videolar": [
-  151927,
+  187509,
   326677,
   278524,
   8406,
   45157,
-  187509
+  187511
  ],
  "muzik": "02-chill-upbeat-summer.mp3",
  "sahneler": [
@@ -22,25 +22,21 @@
     "1 Ocak",
     "Cuma."
    ],
-   "vurgu": "YILBAŞI + HAFTA SONU",
-   "hap": "PERŞEMBE GECE ÇIK, PAZAR DÖN"
+   "vurgu": "YILBAŞI 3 GÜN",
+   "hap": "PERŞEMBE AKŞAM ÇIK, PAZAR DÖN"
   },
   {
    "tip": "takvim",
    "video": 1,
-   "baslik": "ARALIK – OCAK",
-   "alt": "1 Ocak Cuma: hafta sonuyla 3 gün.",
-   "alt2": "Pazartesi izin alırsan 4 gün.",
+   "baslik": "OCAK 2027",
+   "alt": "Pazartesi izin = 4 gün tatil.",
+   "alt2": "1 Ocak Cuma, hafta sonuna bitişik.",
    "gunler": [
-    {
-     "no": 31,
-     "gun": "PER",
-     "tur": "arife"
-    },
     {
      "no": 1,
      "gun": "CUM",
-     "tur": "bayram"
+     "tur": "bayram",
+     "etiket": "TATİL"
     },
     {
      "no": 2,
@@ -123,5 +119,5 @@
    "satir": "Yılbaşını birlikte geçireceğin kişiye at."
   }
  ],
- "aciklama": "Yılbaşını birlikte geçireceğin kişiye gönder: 1 Ocak Cuma 🎆\n\nYılbaşı hafta sonuna denk geliyor: Perşembe akşam çık, Pazar dön. Pazartesi izin alırsan 4 gün.\n\n✈️ İstanbul – Münih · 30 Aralık–3 Ocak · 6.242 TL'den\n✈️ İstanbul – Prag · 1–4 Ocak · 8.540 TL'den\n✈️ Antalya – Viyana · 30 Aralık–4 Ocak · 10.838 TL'den\n\nKişi başı gidiş-dönüş, aktarmasız, Schengen vizesi gerekir. Fiyatlar 3 Aralık itibarıyla, değişebilir. Yılbaşı fırsatları çıktıkça ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#yılbaşı #yılbaşıtatili #münih #prag #viyana #ucuzuçakbileti #avrupa #gezio"
+ "aciklama": "Yılbaşını birlikte geçireceğin kişiye gönder: 1 Ocak Cuma 🎆\n\n1 Ocak Cuma, hafta sonuna bitişik: Perşembe akşam çık, Pazar dön. Pazartesi izin alırsan 4 gün.\n\n✈️ İstanbul – Münih · 30 Aralık–3 Ocak · 6.242 TL'den\n✈️ İstanbul – Prag · 1–4 Ocak · 8.540 TL'den\n✈️ Antalya – Viyana · 30 Aralık–4 Ocak · 10.838 TL'den\n\nKişi başı gidiş-dönüş, aktarmasız, Schengen vizesi gerekir. Fiyatlar 3 Aralık itibarıyla, değişebilir. Yılbaşı fırsatları çıktıkça ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#yılbaşı #yılbaşıtatili #münih #prag #viyana #ucuzuçakbileti #avrupa #gezio"
 }
