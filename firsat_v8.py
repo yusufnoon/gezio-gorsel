@@ -120,10 +120,39 @@ def video_yolu(v, is_):
     hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300).read())
     return hedef
 
+def foto_yolu(v, is_):
+    """v: {"id": 123, "foto": true} → Pexels fotoğrafı. Yerel V8_KAYNAK/foto/<id>.jpg, sonra indirme."""
+    yerel = os.environ.get('V8_KAYNAK')
+    if yerel and (pathlib.Path(yerel) / 'foto' / f"{v['id']}.jpg").exists(): return pathlib.Path(yerel) / 'foto' / f"{v['id']}.jpg"
+    hedef = is_ / f"foto_{v['id']}.jpg"
+    if hedef.exists(): return hedef
+    u = v.get('url') or f"https://images.pexels.com/photos/{v['id']}/pexels-photo-{v['id']}.jpeg?auto=compress&cs=tinysrgb&w=2160"
+    hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read())
+    return hedef
+
+def foto_kareler(v, is_, ss, n):
+    """Fotoğraftan yavaş yakınlaşma (Ken Burns). ss saniye ofseti: geçişten sonra hareket kesintisiz sürer."""
+    im = Image.open(foto_yolu(v, is_)).convert('RGB')
+    BW, BH = int(W * 1.3), int(H * 1.3)
+    r = max(BW / im.width, BH / im.height); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    x0, y0 = (im.width - BW) // 2, (im.height - BH) // 2
+    base = cv2.cvtColor(np.asarray(im.crop((x0, y0, x0 + BW, y0 + BH))), cv2.COLOR_RGB2BGR)
+    hiz = float(v.get("hiz", 0.02)); dy = float(v.get('kay', 0.0))   # saniyede yakınlaşma, dikey kayma (-1..1)
+    out = []
+    for i in range(n):
+        t = ss + i / FPS; z = min(1.3, 1.0 + hiz * t)
+        cw, ch = BW / z, BH / z
+        cx = BW / 2; cy = BH / 2 + dy * (BH - ch) / 2 * min(1, t / 6)
+        M = np.float32([[W / cw, 0, -(cx - cw / 2) * W / cw], [0, H / ch, -(cy - ch / 2) * H / ch]])
+        out.append(cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT))
+    return out
+
 _cache = {}
 def kareler(v, is_, ss, n):
     k = (v['id'], ss, n)
     if k in _cache: return _cache[k]
+    if v.get('foto'):
+        _cache[k] = foto_kareler(v, is_, ss, n); return _cache[k]
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', str(video_yolu(v, is_)), '-t', f'{n / FPS + 0.3:.3f}',
                           '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}',
                           '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout

@@ -1,0 +1,89 @@
+{
+ "kanca": [
+  "Paris'i herkes biliyor,",
+  "Nantes'ı bilen var mı?"
+ ],
+ "sehir": "NANTES",
+ "ulke": "Fransa",
+ "bayrak": "fr",
+ "rota": "IST → NTE",
+ "yon": "TEK YÖN",
+ "aktarma": "AKTARMASIZ",
+ "direkt": true,
+ "fiyat": "2.639",
+ "den": false,
+ "tarih": "12 · 17 ŞUBAT",
+ "vize": "Schengen vizesi",
+ "vize_iyi": false,
+ "ortalama": null,
+ "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 32116846,
+  "bas": 0.0,
+  "kay": -0.3
+ },
+ "yerler": [
+  {
+   "ad": "Château des Ducs",
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 30635949,
+   "bas": 0.0
+  },
+  {
+   "ad": "Passage Pommeraye",
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 32116839,
+   "bas": 0.0
+  },
+  {
+   "ad": "Saint-Pierre Katedrali",
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 32116844,
+   "bas": 0.0
+  },
+  {
+   "ad": "Saint-Nicolas Bazilikası",
+   "kaynak": "pexels",
+   "foto": true,
+   "id": 35460358,
+   "bas": 0.0
+  }
+ ],
+ "otel": {
+  "baslik": "Merkez · kale ve katedral çevresi",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 12 Şubat gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Logis Hôtel Duquesne",
+    "puan": "★ 8,0",
+    "fiyat": "2.902",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Hôtel Saint-Patrick Cœur de Nantes",
+    "puan": "★ 9,0",
+    "fiyat": "3.563",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 30635924,
+  "bas": 0.0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "foto": true,
+  "id": 32116843,
+  "bas": 1.0
+ }
+}
