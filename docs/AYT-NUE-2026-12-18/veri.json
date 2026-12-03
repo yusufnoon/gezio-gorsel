@@ -1,0 +1,114 @@
+{
+ "kimlik": "AYT-NUE-2026-12-18",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Nürnberg",
+ "varisDa": "Nürnberg'de",
+ "varisYa": "Nürnberg'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "1.751",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatlarından",
+ "sky": "1.751",
+ "avia": "1.900",
+ "ucus": "18 Aralık · 23:10, direkt\nAntalya → Nürnberg (varış 00:35)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MERKEZ · ESKİ ŞEHRE YAKIN",
+  "tarihler": "18–19 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "6.642",
+  "liste": [
+   {
+    "ad": "Living Hotel Nürnberg",
+    "puan": "8,3",
+    "fiyat": "6.642",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · mini mutfaklı oda"
+   },
+   {
+    "ad": "Eco Smart Apartments Premium City",
+    "puan": "8,1",
+    "fiyat": "7.156",
+    "eski": "11.926",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "Stüdyo daire, mutfaklı"
+   },
+   {
+    "ad": "Das Falk Apartmenthaus",
+    "puan": "8,7",
+    "fiyat": "7.501",
+    "eski": "",
+    "kampanya": "",
+    "not": "Şehir manzaralı daire · mutfaklı"
+   },
+   {
+    "ad": "Motel One Nürnberg-Plärrer",
+    "puan": "8,4",
+    "fiyat": "8.282",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · eski şehre 1 km"
+   },
+   {
+    "ad": "Leonardo Hotel Nürnberg City Center",
+    "puan": "8,5",
+    "fiyat": "9.347",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 1 km"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Christkindlesmarkt",
+   "not": "Ünlü Noel pazarı,\n24 Aralık'a kadar",
+   "foto": "https://pixabay.com/get/gc4622fb52bbd10219fd03146f6d144437e9c66cff68c8e2630b7d4cc73bdd808a11c8dca70a08983573d5c2a5dd9c829fc630a16e4d9a6aed0981be191e3c3ec_1280.jpg"
+  },
+  {
+   "ad": "Kaiserburg",
+   "not": "Şehre surların\ntepesinden bak",
+   "foto": "https://pixabay.com/get/geca22af4012e7102bf2f886aa8053c525f1117dddcbd52b75744a6f10c94fe35e58612a236abe4898b3087a88558b92955a7965c93c3e574072d2e0343f9938a_1280.jpg"
+  },
+  {
+   "ad": "Henkersteg",
+   "not": "Nehir üstünde\nmasal köprüsü",
+   "foto": "https://pixabay.com/get/g6d2998b0d5e1a5899f409dfd2a261c45a092cf21caaabe4801e5a6053c4990a0556898689ef9f933db641f2a2b4273d52441083e2764e12de46d61b2b398a024_1280.jpg"
+  },
+  {
+   "ad": "St. Lorenz Kilisesi",
+   "not": "Gotik ikiz kuleler",
+   "foto": "https://pixabay.com/get/g9a26f0aaf6810f1a0a1a4bde18c41d4cee380c2fd596a9c7ce2264f7189663d9cb3942f6d11dd98415cc97be25247db100e1865c617a1a4abf27108f152549b2_1280.jpg"
+  },
+  {
+   "ad": "Weißgerbergasse",
+   "not": "Renkli yarı ahşap\nevler sokağı",
+   "foto": "https://pixabay.com/get/g82a8cc0913dc4b3a9ace39dcd253a34ea5b9380591f47828892c44a90ddac97241f9e94238319b4ee374ddd51c7a4b1d10d345d07c28cc3e547d10df333aec9f_1280.jpg"
+  },
+  {
+   "ad": "Schöner Brunnen",
+   "not": "Altın çeşmede\nhalkayı çevir",
+   "foto": "https://pixabay.com/get/ged6b1e096ff176e7feb8bf7569428591e72226a33922c8410f2668fa82a58b3c6818c35d97f09d16d35c03d60d8718684490321624691cb522bc1d2918034365_1280.jpg"
+  },
+  {
+   "ad": "Albrecht Dürer Evi",
+   "not": "Ünlü ressamın\n500 yıllık evi",
+   "foto": "https://pixabay.com/get/g9f747064fa7566cb1d55608aa8f76f661049ee1b3f2ed6510c827effdb949f33cbf3c5c3e9488851ec27bb1cfd729d0ff02445a4069ff41533fbe720186a9e53_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb0823bc3d11d69d4adf8940fb289d88f0482996944c4e1881004d58eed3d9d1f8a2005d1d1ec1b1582bf5aaf31ff5d8d44e9fd3fd11b57fd825252e3b43c710f_1280.jpg",
+  "otel": "https://pixabay.com/get/ge659ba74d91d4352550ed8ff4a698c08aa8913058c1c8a2cbec9d3eae21597730ea1dfdb58a6811f7d5aa803ee5b8f00e28c3725615f90d5d011e098b0faca92_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge6fd7cdfb8728e39331f9354ce8cf8709acae83f1c8394f887b1773839be0ac6e0d19cf0e3761f4fc6d3e96f9a788270684028a57f38af36cfe46fa2ad884548_1280.jpg"
+ }
+}
