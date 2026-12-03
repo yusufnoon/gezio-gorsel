@@ -6,10 +6,13 @@
  "kapak_baslik": "4,5 gün izin",
  "kapak_alt": "2027'de 34 gün tatil",
  "videolar": [
-  332784,
+  383350,
+  21526,
   169442,
+  159473,
   267743,
-  174992,
+  218139,
+  293788,
   336755
  ],
  "muzik": "04-sunny-travel-diary.mp3",
@@ -24,15 +27,24 @@
    ],
    "vurgu": "34 gün tatil.",
    "hap": "RESMİ TATİLLER + DOĞRU İZİN GÜNLERİ",
-   "sure": 2.6
+   "sure": 4.0
+  },
+  {
+   "tip": "elyazi",
+   "video": 1,
+   "satir": "Mart'ta 9 gün.",
+   "alt": "8 Mart yarım gün + 12 Mart izin al",
+   "alt_t": 0.6,
+   "alt_renk": "altin",
+   "sure": 4.8,
+   "karart": 110
   },
   {
    "tip": "takvim",
-   "video": 1,
+   "video": 2,
    "baslik": "MART 2027",
    "alt": "1,5 gün izin = 9 gün tatil.",
-   "alt2": "Ramazan Bayramı: 8 Mart yarım gün + 12 Mart izin.",
-   "sure": 2.8,
+   "sure": 5.2,
    "gunler": [
     {
      "no": 6,
@@ -82,12 +94,21 @@
    ]
   },
   {
+   "tip": "elyazi",
+   "video": 3,
+   "satir": "Mayıs'ta 9 gün.",
+   "alt": "20–21 Mayıs izin al",
+   "alt_t": 0.6,
+   "alt_renk": "altin",
+   "sure": 3.8,
+   "karart": 110
+  },
+  {
    "tip": "takvim",
-   "video": 2,
+   "video": 4,
    "baslik": "MAYIS 2027",
    "alt": "2 gün izin = 9 gün tatil.",
-   "alt2": "Kurban Bayramı: 20–21 Mayıs izin.",
-   "sure": 2.8,
+   "sure": 5.2,
    "gunler": [
     {
      "no": 15,
@@ -137,41 +158,31 @@
    ]
   },
   {
-   "tip": "takvim",
-   "video": 3,
-   "baslik": "TEMMUZ 2027",
-   "alt": "1 gün izin = 4 gün tatil.",
-   "alt2": "15 Temmuz Perşembe + 16 Temmuz izin.",
-   "sure": 2.4,
-   "gunler": [
-    {
-     "no": 15,
-     "gun": "PER",
-     "tur": "bayram"
-    },
-    {
-     "no": 16,
-     "gun": "CUM",
-     "tur": "izin"
-    },
-    {
-     "no": 17,
-     "gun": "CMT",
-     "tur": "hafta"
-    },
-    {
-     "no": 18,
-     "gun": "PAZ",
-     "tur": "hafta"
-    }
-   ]
+   "tip": "elyazi",
+   "video": 5,
+   "satir": "Temmuz'da 4 gün.",
+   "alt": "16 Temmuz izin al",
+   "alt_t": 0.6,
+   "alt_renk": "altin",
+   "sure": 3.6,
+   "karart": 110
+  },
+  {
+   "tip": "elyazi",
+   "video": 6,
+   "satir": "İzinsiz 3 gün:",
+   "alt": "1 Ocak · 23 Nisan · 30 Ağustos · 29 Ekim",
+   "alt_t": 0.6,
+   "alt_renk": "altin",
+   "sure": 4.8,
+   "karart": 110
   },
   {
    "tip": "kapanis",
-   "video": 4,
+   "video": 7,
    "buyuk": "Kaydet.",
    "satir": "İzin arkadaşına at, aynı günleri alın.",
-   "sure": 2.4
+   "sure": 4.0
   }
  ],
  "aciklama": "İzin arkadaşına gönder: 2027'de 4,5 gün izinle 34 gün tatil 🗓️\n\nRamazan Bayramı (9–11 Mart): 8 Mart yarım gün + 12 Mart izin → 6–14 Mart, 9 gün\nKurban Bayramı (16–19 Mayıs): 20–21 Mayıs izin → 15–23 Mayıs, 9 gün\n15 Temmuz Perşembe: 16 Temmuz izin → 15–18 Temmuz, 4 gün\n\nİzin almadan 3 günlük hafta sonları: 1 Ocak Cuma, 23 Nisan Cuma, 30 Ağustos Pazartesi, 29 Ekim Cuma (28 Ekim yarım gün).\n\nTarihler resmi tatil takvimine göre. Bu tarihler için en ucuz biletleri radar her gün tarıyor; çıktıkça ilk biz paylaşırız. Linkler WhatsApp kanalımızda.\n\nSen hangi bayramda nereye gitmek istersin? Yorumlara yaz 👇\n\n#2027tatil #resmitatil #ramazanbayramı #kurbanbayramı #köprütatil #ucuzuçakbileti #gezio"
