@@ -21,6 +21,10 @@ S_ = KOK / 'sablon'
 W, H = 1080, 1920
 BEYAZ, ALTIN, TURUNCU, YESIL, LACI_K, WHATSAPP = (255, 255, 255), (255, 196, 110), (254, 140, 1), (25, 179, 107), (14, 22, 40), (37, 211, 102)
 GUVENLI = (90, 230, 940, 1480)
+# 03.12 21:45 Yusuf: bildirimler hep aynı yerde, içeriğin ALTINDA (yer adı / kart / yazılar üstte kalır, bildirim onların altında).
+# Bütün üreticiler bu değeri kullanır; sahne içeriği BILDIRIM_UST'ün üstünde bitmelidir (çakışma yok).
+BILDIRIM_Y = 1440
+BILDIRIM_UST = BILDIRIM_Y - 70
 TAKIP_METNI = ('Ucuz rotaları biz buluruz,', 'sen takip etmeyi unutma!')
 GONDER_METNI = ('Beraber gitmek istediğin', 'arkadaşına gönder.')
 YORUM_METNI = ('Gitmek istediğin şehri', 'yorumlara yaz,', 'en ucuzunu bulup', 'senin için paylaşalım!')
@@ -77,8 +81,9 @@ def zil_ikon(boy, renk):
     return im.resize((boy, boy), Image.LANCZOS)
 
 PIL_MOD = False
-def bildirim(ikon, s1, s2, vurgu=None, y=1360):
+def bildirim(ikon, s1, s2, vurgu=None, y=None):
     """Gezio bildirimi: yarı saydam koyu cam kutu, ikon dairesi, iki satır. Takip ve gönder aynı aileden."""
+    y = BILDIRIM_Y if y is None else y
     def f(im, d):
         f1, f2 = IS(33), IM(33); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 150; x0 = W / 2 - w / 2
         d.rounded_rectangle((x0, y - 56, W / 2 + w / 2, y + 56), 30, fill=(10, 16, 30, 150), outline=(255, 255, 255, 70), width=2)
@@ -87,9 +92,9 @@ def bildirim(ikon, s1, s2, vurgu=None, y=1360):
         d.text((x0 + 108, y - 19), s1, font=f1, fill=(255, 255, 255, 240), anchor='lm')
         d.text((x0 + 108, y + 21), s2, font=f2, fill=vurgu or (255, 255, 255, 215), anchor='lm')
     return katman(f) if not PIL_MOD else pil_katman(f)
-def bildirim_takip(metin=TAKIP_METNI, y=1360): return bildirim(zil_ikon, metin[0], metin[1], (255, 205, 150, 235), y)
-def bildirim_gonder(metin=GONDER_METNI, y=1360): return bildirim(gonder_ikon, metin[0], metin[1], None, y)
-def bildirim_pil(tur='takip', y=1360):
+def bildirim_takip(metin=TAKIP_METNI, y=None): return bildirim(zil_ikon, metin[0], metin[1], (255, 205, 150, 235), y)
+def bildirim_gonder(metin=GONDER_METNI, y=None): return bildirim(gonder_ikon, metin[0], metin[1], None, y)
+def bildirim_pil(tur='takip', y=None):
     """Pillow sürümü (kırpılmış img, x, y) — ozel_cam / otel_reels gibi PIL tabanlı üreticiler için."""
     global PIL_MOD
     PIL_MOD = True
@@ -136,3 +141,104 @@ def kontrol_hapi(im, d, metin, cy):
     cx_ = W / 2 - sw / 2 + 34; d.ellipse((cx_ - 13, cy - 13, cx_ + 13, cy + 13), fill=WHATSAPP + (255,))
     d.line([(cx_ - 6, cy + 1), (cx_ - 1, cy + 6), (cx_ + 7, cy - 5)], fill=(255, 255, 255, 255), width=4)
     d.text((W / 2 - sw / 2 + 62, cy + 1), metin, font=fs_, fill=(255, 255, 255, 240), anchor='lm')
+
+
+# ---------------- fırsat kartı (V8 cam kart) — fırsat, özel, kaydet… her yerde aynı kart ----------------
+SEHIR = {   # ad → (ülke, bayrak, IATA); içerikte "ulke" / "bayrak" / "rota" verilirse onlar kullanılır
+    "Budapeşte": ("Macaristan", "hu", "BUD"), "Prag": ("Çekya", "cz", "PRG"), "Atina": ("Yunanistan", "gr", "ATH"),
+    "Saraybosna": ("Bosna-Hersek", "ba", "SJJ"), "Tiran": ("Arnavutluk", "al", "TIA"), "Üsküp": ("K. Makedonya", "mk", "SKP"),
+    "Hong Kong": ("Hong Kong", "hk", "HKG"), "Phuket": ("Tayland", "th", "HKT"), "Seul": ("Güney Kore", "kr", "ICN"),
+    "Nantes": ("Fransa", "fr", "NTE"), "Manila": ("Filipinler", "ph", "MNL"), "Bali": ("Endonezya", "id", "DPS"),
+    "Kuala Lumpur": ("Malezya", "my", "KUL")}
+
+def buyuk(s): return s.replace("i", "İ").replace("ı", "I").upper()
+
+def bayrak(kod, boy=60):
+    """Yuvarlak bayrak (beyaz halkasız). sablon/bayrak/<kod>.png, yoksa flagcdn'den indirilir."""
+    import urllib.request
+    yol = S_ / 'bayrak' / f'{kod}.png'
+    if not yol.exists():
+        yol.parent.mkdir(exist_ok=True)
+        yol.write_bytes(urllib.request.urlopen(urllib.request.Request(f"https://flagcdn.com/w160/{kod}.png", headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())
+    fl = Image.open(yol).convert('RGBA'); r = max(boy / fl.width, boy / fl.height)
+    fl = fl.resize((int(fl.width * r + 1), int(fl.height * r + 1)), Image.LANCZOS)
+    fl = fl.crop(((fl.width - boy) // 2, (fl.height - boy) // 2, (fl.width - boy) // 2 + boy, (fl.height - boy) // 2 + boy))
+    m = Image.new('L', (boy, boy), 0); ImageDraw.Draw(m).ellipse((0, 0, boy - 1, boy - 1), fill=255); fl.putalpha(m); return fl
+
+def hap(d, cx, cy, s, f, dolgu=None, cizgi=None, yazi=BEYAZ, px=24, h=58):
+    w = d.textlength(s, font=f) + 2 * px
+    d.rounded_rectangle((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), h / 2, fill=dolgu, outline=cizgi, width=3 if cizgi else 0)
+    d.text((cx, cy + 1), s, font=f, fill=yazi, anchor='mm'); return w
+
+def hap_img(metin, tur="altin", boy=32):
+    """Modern hap (Inter Bold, düz): altin = turuncu dolgu koyu yazı · yesil · cerceve."""
+    f = IB(boy); w = int(ImageDraw.Draw(Image.new('L', (1, 1))).textlength(metin, font=f) + boy * 1.6); h = int(boy * 1.9)
+    im = Image.new('RGBA', (w + 4, h + 4), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    dolgu = {"altin": ALTIN + (255,), "yesil": YESIL + (255,)}.get(tur); yazi = (20, 22, 32) if tur == "altin" else BEYAZ
+    d.rounded_rectangle((2, 2, w + 1, h + 1), h / 2, fill=dolgu or (10, 16, 30, 120), outline=None if dolgu else (255, 255, 255, 235), width=3)
+    d.text((w / 2 + 2, h / 2 + 3), metin, font=f, fill=yazi, anchor='mm'); return im
+
+def cam_zemin(im, box, r=44):
+    """Cam kart zemini (PIL): koyu yarı saydam dolgu + üstte hafif ışık + ince beyaz çerçeve, yumuşak gölge."""
+    x0, y0, x1, y1 = box
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0, y0 + 14, x1, y1 + 14), r, fill=(0, 4, 16, 120))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+    k = Image.new('RGBA', im.size, (0, 0, 0, 0)); q = ImageDraw.Draw(k)
+    q.rounded_rectangle(box, r, fill=(12, 18, 34, 150))
+    q.rounded_rectangle((x0 + 2, y0 + 2, x1 - 2, y0 + (y1 - y0) * 0.42), r, fill=(255, 255, 255, 14))
+    q.rounded_rectangle(box, r, outline=(255, 255, 255, 120), width=2)
+    im.alpha_composite(k)
+
+def firsat_karti(im, d, box, P):
+    """V8 fırsat kartının içeriği. P: sehir, ulke, bayrak, rota, yon, aktarma, direkt, fiyat, den, tarih, vize, vize_iyi,
+    (ortalama, ortalama_etiket). Zemin ayrı çizilir (cam_zemin ya da V8'de canlı bulanık cam)."""
+    x0, y0, x1, y1 = box
+    if P.get('bayrak'):
+        halka = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(halka).ellipse((x0 + 37, y0 + 35, x0 + 103, y0 + 101), fill=(255, 255, 255, 230))
+        im.alpha_composite(halka); im.alpha_composite(bayrak(P['bayrak']), (x0 + 40, y0 + 38))
+    sx = x0 + (114 if P.get('bayrak') else 42)
+    sf = BC7(72)
+    while d.textlength(P['sehir'], font=sf) > (x1 - x0) * 0.59: sf = BC7(sf.size - 2)
+    golgeli(im, (sx, y0 + 68), P['sehir'], sf, anchor='lm')
+    if P.get('ulke'):
+        uw = d.textlength(P['ulke'], font=IS(29))
+        d.text((x1 - 40, y0 + 70), P['ulke'], font=IS(29), fill=(255, 255, 255, 215), anchor='rm')
+        pin_ikon(d, x1 - 40 - uw - 32, y0 + 78, 23, (255, 255, 255, 215), (40, 48, 66, 255))
+    if P.get('ortalama'):
+        a = P['ortalama_etiket'] + ' '; fa, fb = IM(28), IS(30); ga = d.textlength(a, font=fa); b = P['ortalama']; gb = d.textlength(b, font=fb)
+        d.text((x0 + 42, y0 + 128), a, font=fa, fill=(255, 255, 255, 170), anchor='lm')
+        d.text((x0 + 42 + ga, y0 + 128), b, font=fb, fill=(255, 255, 255, 200), anchor='lm')
+        d.line((x0 + 40 + ga, y0 + 130, x0 + 44 + ga + gb, y0 + 130), fill=(255, 255, 255, 220), width=3)
+    pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
+    sag = max(d.textlength(P['yon'], font=IB(29)), d.textlength(P['aktarma'], font=IB(29)), d.textlength(P.get('rota', ''), font=IB(40)) - 48) + 48
+    sinir = min(520, (x1 - x0) - 80 - sag - 36)       # fiyat sağdaki haplara değmesin
+    while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
+    golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
+    d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
+    if P.get('rota'): d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
+    w1 = d.textlength(P['yon'], font=IB(29)) + 48; hap(d, x1 - 40 - w1 / 2, y0 + 222, P['yon'], IB(29), cizgi=(255, 255, 255, 235), h=52)
+    w2 = d.textlength(P['aktarma'], font=IB(29)) + 48
+    if P.get('direkt'): hap(d, x1 - 40 - w2 / 2, y0 + 286, P['aktarma'], IB(29), dolgu=YESIL + (255,), h=52)
+    else: hap(d, x1 - 40 - w2 / 2, y0 + 286, P['aktarma'], IB(29), cizgi=(255, 214, 150, 235), yazi=(255, 214, 150), h=52)
+    q = x0 + 36
+    while q < x1 - 36: d.line((q, y0 + 346, q + 13, y0 + 346), fill=(255, 255, 255, 110), width=2); q += 26
+    tf2 = BC7(64)
+    while d.textlength(P['tarih'], font=tf2) > 470: tf2 = BC7(tf2.size - 2)
+    golgeli(im, (x0 + 40, y0 + 405), P['tarih'], tf2, anchor='lm')
+    d.text((x1 - 40, y0 + 405), P['vize'], font=IB(34), fill=(150, 240, 190, 255) if P.get('vize_iyi', True) else (255, 214, 150, 255), anchor='rm')
+
+def kart_verisi(s):
+    """Eski özel kart alanlarından (ad, satir, fiyat_not, haplar) V8 kart verisine çevirir; yeni alanlar verilmişse onlar geçer."""
+    ad = s.get('ad', ''); u, b, iata = SEHIR.get(ad, ("", "", ""))
+    satir = s.get('satir', ''); tarih = satir.split('·')[-1].strip() if '·' in satir else ''
+    haplar = [m for m, _ in s.get('haplar', [])]
+    akt = next((m for m in haplar if 'AKTARMA' in m), 'AKTARMASIZ')
+    vize = [m for m in haplar if m != akt]
+    vz = (vize[0] if vize else 'Vizesiz')
+    vz_ad = {'VİZESİZ': 'Vizesiz', 'SCHENGEN': 'Schengen vizesi'}.get(vz, vz[:1] + vz[1:].lower().replace('i̇', 'i'))
+    fn = s.get('fiyat_not', '')
+    return {"sehir": buyuk(s.get('sehir', ad)), "ulke": s.get('ulke', u), "bayrak": s.get('bayrak', b),
+            "rota": s.get('rota', f"IST → {iata}" if iata else ''), "yon": s.get('yon', 'GİDİŞ-DÖNÜŞ' if 'dönüş' in fn else 'TEK YÖN'),
+            "aktarma": s.get('aktarma', akt), "direkt": s.get('direkt', akt == 'AKTARMASIZ'), "fiyat": s['fiyat'],
+            "den": s.get('den', "den" in fn), "tarih": s.get('tarih', buyuk(tarih)), "vize": s.get('vize', vz_ad),
+            "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz')}

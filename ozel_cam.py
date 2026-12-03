@@ -36,9 +36,8 @@ def ortala(img, y, t0, sure=0.5, kayma=14):
     return Yaz(img, (W - img.width) // 2, y, t0, sure=sure, kayma=kayma)
 
 def hap_img(metin, tur, boy=30):
-    if tur == "yesil": return K.hap(metin, "N", boy, YESIL, px=18, py=7)
-    if tur == "altin": return K.hap(metin, "N", boy, ALTIN + (255,), renk=(20, 20, 30), px=18, py=7)
-    return K.hap(metin, "N", boy, (255, 255, 255, 28), px=18, py=7, cerceve=(255, 255, 255, 235))
+    """03.12 21:45: modern hap (Inter Bold, düz) — gezio_kimlik.hap_img."""
+    return G.hap_img(metin, tur if tur in ("altin", "yesil") else "cerceve", boy)
 
 # ---------------- sahneler ----------------
 def kanca(s):
@@ -50,11 +49,12 @@ def kanca(s):
         b = blok(sat, baslik_f(s.get("boy", 96)), ALTIN if son else BEYAZ, hiza="orta", gen=W - 160, satir_ara=1.05)
         t0 = zam[j] if j < len(zam) else -1
         og.append(ortala(b, y, t0, 0.3 if t0 < 0 else 0.9, 0 if t0 < 0 else 10)); y += b.height - 34      # -1: 0. sn'de hazır
-    if s.get("vurgu"):
-        fn = f("k7", 230)
-        while olc(ImageDraw.Draw(Image.new("L", (1, 1))), s["vurgu"], fn) > W - 120 and fn.size > 90: fn = f("k7", fn.size - 8)   # ekrana sığsın
-        og.append(oge(lambda k: yaz(k, (W / 2, y + 10), s["vurgu"], fn, hiza="orta"), 0.35, 0.45, 26))
-        y += 290
+    if s.get("vurgu"):     # 03.12 21:45: vurgu da marka başlığıyla (Bricolage), ekrana sığar
+        d0 = ImageDraw.Draw(Image.new("L", (1, 1))); fn = G.BR(190)
+        while d0.textlength(s["vurgu"], font=fn) > W - 160 and fn.size > 80: fn = G.BR(fn.size - 6)
+        vy = y + 6
+        og.append(oge(lambda k: G.golgeli(k, (W / 2, vy + fn.size * 0.55), s["vurgu"], fn, anchor="mm", g=210, bl=12), 0.35, 0.45, 26))
+        y += int(fn.size * 1.25)
     if s.get("hap"):
         h = hap_img(s["hap"], "altin", 34)
         og.append(ortala(h, y + 20, 1.1, 0.45, 10))
@@ -96,22 +96,19 @@ def takvim(s):
     return [o for o in og if o]
 
 def kart(s):
-    x0, y0, w, h = 70, 860, 860, 600
-    og = [oge(lambda k: cam_kart(k, x0, y0, w, h, kesikler=(330,)), -1, 0.25, 0)]
-    px = x0 + 56
-    og.append(oge(lambda k: yaz(k, (px, y0 + 44), s.get("sira", ""), f("k6", 34), ALTIN, ar=5), 0.0, 0.3, 6))
-    ad = K.buyuk(s["ad"]) if hasattr(K, "buyuk") else s["ad"].upper()
-    fn_ad = f("k7", 128)
-    while olc(ImageDraw.Draw(Image.new("L", (1, 1))), ad, fn_ad, 2) > w - 112 and fn_ad.size > 70: fn_ad = f("k7", fn_ad.size - 6)
-    og.append(oge(lambda k: yaz(k, (px, y0 + 90), ad, fn_ad, BEYAZ, ar=2), 0.08, 0.4, 16))
-    og.append(oge(lambda k: yaz(k, (px, y0 + 250), s.get("satir", ""), f("b6", 36), SOLUK), 0.3, 0.4, 8))
-    def fiyat(k):
-        g = yaz(k, (px, y0 + 360), s["fiyat"], f("k7", 120), BEYAZ)
-        yaz(k, (px + g + 18, y0 + 428), s.get("fiyat_not", "TL'den"), f("b6", 34), ALTIN)
-    og.append(oge(fiyat, 0.5, 0.45, 18))
-    x = px
-    for j, (m, tur) in enumerate(s.get("haplar", [])):
-        hp = hap_img(m, tur, 28); og.append(Yaz(hp, x, y0 + 505, 0.85 + 0.12 * j, sure=0.35, kayma=8)); x += hp.width + 14
+    """03.12 21:45 Yusuf: eski bilet kartı yerine V8 fırsat kartı (bayrak + ŞEHİR, ülke, fiyat, rota, yön/aktarma, tarih, vize).
+    Eski alanlar (ad, satir, fiyat_not, haplar) otomatik çevrilir; isterse ulke/bayrak/rota/tarih/vize açıkça verilir."""
+    P = G.kart_verisi(s); box = (140, 830, 940, 1300)
+    og = []
+    if s.get("sira"):
+        og.append(oge(lambda k: G.golgeli(k, (W / 2, box[1] - 70), s["sira"], G.BC6(40), ALTIN, anchor="mm", g=170), -1, 0.3, 0))
+    if s.get("baslik"):
+        og.append(oge(lambda k: G.kanca(k, ImageDraw.Draw(k), s["baslik"] if isinstance(s["baslik"], list) else [s["baslik"]], y=box[1] - 250), -1, 0.3, 0))
+    def ciz(k):
+        d = ImageDraw.Draw(k); G.cam_zemin(k, box); G.firsat_karti(k, d, box, P)
+    og.append(oge(ciz, 0.0, 0.4, 24))
+    if s.get("kontrol"):
+        og.append(oge(lambda k: G.kontrol_hapi(k, ImageDraw.Draw(k), s["kontrol"], box[3] + 52), 0.5, 0.35, 8))
     return [o for o in og if o]
 
 def yer(s):
@@ -229,8 +226,8 @@ def kapanis(s):
         ser = G.pil_katman(lambda im, d: (d.rounded_rectangle((W / 2 - 340, 1200, W / 2 + 340, 1264), 32, fill=G.WHATSAPP + (240,)),
                                           d.text((W / 2, 1233), "Bilet ve otel linkleri WhatsApp kanalımızda", font=G.IS(33), fill=(255, 255, 255, 255), anchor="mm")))
         og.append(Yaz(*G.kirp(ser), 0.6, 0.4, 8))
-    img, x, yy = G.bildirim_pil("gonder", 1360); og.append(Yaz(img, x, yy, s.get("hap_t", 0.85), sure=0.35, kayma=50))
-    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), 1460, 1.3, 0.4, 4))
+    if s.get("not"): og.append(ortala(blok(s["not"], metin_f(28), (200, 206, 218), hiza="orta", gen=W - 240), max(y + 20, 1180), 1.3, 0.4, 4))
+    img, x, yy = G.bildirim_pil("gonder"); og.append(Yaz(img, x, yy, s.get("hap_t", 0.85), sure=0.35, kayma=50))
     return og
 
 
@@ -320,8 +317,7 @@ def sahneler(S, gk, Sahne):
         v = gk / f"v_{S['videolar'][s.get('video', 0)]}.mp4"
         og = fn(s)
         if len(out) == 1 and s["tip"] != "kapanis":   # 2. sahne: Gezio takip bildirimi (marka dili, 03.12)
-            by = 330 if s["tip"] in ("kart", "takvim", "ikitarih", "yer") else 1360   # kart/takvim varsa üstte, yoksa altta
-            img, x, yy = G.bildirim_pil("takip", by); sr = s.get("sure", sure)
+            img, x, yy = G.bildirim_pil("takip"); sr = s.get("sure", sure)   # 03.12 21:45: hep altta, içeriğin altında (G.BILDIRIM_Y)
             og = list(og) + [Yaz(img, x, yy, 0.35, sure=0.35, kayma=50, t1=max(0.9, sr - 0.6))]
         sc = Sahne(s.get("sure", sure), v, og, karart=s.get("karart", kar), z=tuple(s.get("z", (1.0, 1.07))))
         sc.gecis = s.get("gecis")   # bu sahneye geçiş süresi (sn); 0,1 civarı = sert kesme (ortaya çıkış anı)
