@@ -218,11 +218,11 @@ def main(kimlik):
         uw = d.textlength(P['ulke'], font=IS(29))
         d.text((x1 - 40, y0 + 70), P['ulke'], font=IS(29), fill=(255, 255, 255, 215), anchor='rm')
         pin_ikon(d, x1 - 40 - uw - 32, y0 + 78, 23, (255, 255, 255, 215), (40, 48, 66, 255))
-        if P.get('ortalama'):
-            a = P['ortalama_etiket'] + ' '; fa, fb = IM(28), IS(30); ga = d.textlength(a, font=fa); b = P['ortalama']; gb = d.textlength(b, font=fb)
-            d.text((x0 + 42, y0 + 128), a, font=fa, fill=(255, 255, 255, 170), anchor='lm')
-            d.text((x0 + 42 + ga, y0 + 128), b, font=fb, fill=(255, 255, 255, 200), anchor='lm')
-            d.line((x0 + 40 + ga, y0 + 130, x0 + 44 + ga + gb, y0 + 130), fill=(255, 255, 255, 220), width=3)
+        if P.get('ortalama'):   # 04.12 Yusuf: "fiyatın fırsat olduğu belli olmuyor" → normal fiyat daha görünür, kırmızı-turuncu çizgiyle üstü çizili
+            a = P['ortalama_etiket'] + ' '; fa, fb = IM(31), IS(36); ga = d.textlength(a, font=fa); b = P['ortalama']; gb = d.textlength(b, font=fb)
+            d.text((x0 + 42, y0 + 130), a, font=fa, fill=(255, 255, 255, 200), anchor='lm')
+            d.text((x0 + 42 + ga, y0 + 130), b, font=fb, fill=(255, 255, 255, 235), anchor='lm')
+            d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
         pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
         while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
         golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
@@ -245,6 +245,25 @@ def main(kimlik):
         d.line([(cx_ - 6, cy + 1), (cx_ - 1, cy + 6), (cx_ + 7, cy - 5)], fill=(255, 255, 255, 255), width=4)
         d.text((W / 2 - sw / 2 + 62, cy + 1), st, font=fs_, fill=(255, 255, 255, 240), anchor='lm')
     KK = katman(KART)
+    # 04.12 Yusuf: kartın sol üst köşesinde yan duran turuncu "FIRSAT" etiketi (plan "rozet"; boş = yok). İlk karede hazır, 0,5 ve 2,7 sn'de hafif nabız.
+    ROZET = None
+    if P.get('rozet'):   # deneme: şimdilik planda açıkça yazılınca
+        rz = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rz); rf = BR(46); rs = P['rozet']
+        rw = rd.textlength(rs, font=rf) + 56; rh = 74; rx, ry = BOX[0] + 8, BOX[1] - 44
+        g_ = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g_).rounded_rectangle((rx, ry + 8, rx + rw, ry + rh + 8), 22, fill=(0, 0, 0, 120))
+        rz.alpha_composite(g_.filter(ImageFilter.GaussianBlur(8)))
+        rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=TURUNCU + (255,), outline=(255, 220, 170, 255), width=3)
+        rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 255, 255, 255), anchor='mm')
+        RC = (rx + rw / 2, ry + rh / 2)
+        rz = rz.rotate(9, center=RC, resample=Image.BICUBIC)
+        ROZET = np.asarray(rz, np.float32)
+    def rozet(img, t):
+        if ROZET is None: return img
+        sc = 1.0
+        for t0 in (0.45, 2.7):
+            if t0 <= t <= t0 + 0.4: sc = 1 + 0.13 * math.sin(math.pi * (t - t0) / 0.4)
+        L = ROZET if sc == 1.0 else cv2.warpAffine(ROZET, cv2.getRotationMatrix2D(RC, 0, sc), (W, H), flags=cv2.INTER_LINEAR)
+        return bindir(img, L, 1.0)
 
     # ---- 2) perdeli cam
     def SORU(im, d):
@@ -341,7 +360,7 @@ def main(kimlik):
         if tur == 'firsat':
             img = grade(it(img, j, n, 1.0, 1.07), isik=1.02) * (1 - UST * 0.8) * (1 - alt_karartma(1350, 1850, 0.5))
             img = img * (1 - (np.clip(1 - np.abs(yy - 690) / 200, 0, 1) * 0.35)[..., None])
-            out = bindir(cam_panel(img, BOX, ton=0.44), KK, 1.0)
+            out = rozet(bindir(cam_panel(img, BOX, ton=0.44), KK, 1.0), t)
             if k == 0: durum['ilk'] = out.copy()
             return out
         if tur == 'gecis':

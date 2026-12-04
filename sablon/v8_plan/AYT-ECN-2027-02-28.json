@@ -15,7 +15,7 @@
  "tarih": "18 · 19 OCA · 28 ŞUB · 14 · 20 MAR",
  "vize": "Kimlikle",
  "vize_iyi": true,
- "ortalama": null,
+ "ortalama": "~1.822 TL",
  "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
  "bilet_video": {
   "kaynak": "pexels",
@@ -93,5 +93,7 @@
   "id": 20049980,
   "bas": 1.0
  },
- "muzik_tur": "akdeniz"
+ "muzik_tur": "akdeniz",
+ "ortalama_etiket": "Şubat'ta normalde",
+ "rozet": "FIRSAT"
 }
