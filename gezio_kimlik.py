@@ -25,7 +25,7 @@ GUVENLI = (90, 230, 940, 1480)
 # Bütün üreticiler bu değeri kullanır; sahne içeriği BILDIRIM_UST'ün üstünde bitmelidir (çakışma yok).
 # 04.12 00:30 Yusuf: "hâlâ biraz yukarıda, Reels'te kullanılabilir alanın alt sınırına kadar çek": kutu 1444–1556 (IG yazı/hesap
 # katmanı ~1600'den başlar). Takip bildirimi her videoda ZORUNLU DEĞİL: yalnız mantıklı videolarda, uygun sahnede (ozel_cam: sahnede "takip": true).
-BILDIRIM_Y = 1585   # 04.12 10:41 Yusuf: "biraz daha aşağıda, neredeyse ortaya geliyor" (kutu 1523–1647)
+BILDIRIM_Y = 1450   # 04.12 15:30 Yusuf onayı: Instagram açıklama satırının hemen üstü (1585 kullanıcı adına çarpıyordu)
 BILDIRIM_UST = BILDIRIM_Y - 70
 TAKIP_METNI = ('Ucuz rotaları biz buluruz,', 'sen takip etmeyi unutma!')
 GONDER_METNI = ('Beraber gitmek istediğin', 'arkadaşına gönder.')
@@ -88,13 +88,13 @@ def bildirim(ikon, s1, s2, vurgu=None, y=None):
     y = BILDIRIM_Y if y is None else y
     def f(im, d):
         Y = y
-        f1, f2 = IS(37), IM(37); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 166; x0 = W / 2 - w / 2
-        tk = vurgu is not None   # takip bildirimi: turuncu çerçeve + turuncu zil dairesi (04.12 Yusuf: "biraz daha belirgin")
-        d.rounded_rectangle((x0, Y - 62, W / 2 + w / 2, Y + 62), 32, fill=(8, 12, 24, 205), outline=(254, 140, 1, 190) if tk else (255, 255, 255, 90), width=3)
-        d.ellipse((x0 + 24, Y - 34, x0 + 92, Y + 34), fill=(254, 140, 1, 235) if tk else (255, 255, 255, 50))
-        im.alpha_composite(ikon(36, (255, 255, 255, 250)), (int(x0 + 40), Y - 18))
-        d.text((x0 + 116, Y - 21), s1, font=f1, fill=(255, 255, 255, 250), anchor='lm')
-        d.text((x0 + 116, Y + 23), s2, font=f2, fill=vurgu or (255, 255, 255, 230), anchor='lm')
+        f1, f2 = IS(32), IM(32); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 140; x0 = W / 2 - w / 2
+        tk = vurgu is not None   # 04.12 15:30: eski (küçük) boyut; takipte sadece zil dairesi turuncu
+        d.rounded_rectangle((x0, Y - 52, W / 2 + w / 2, Y + 52), 26, fill=(8, 12, 24, 185), outline=(255, 255, 255, 70), width=2)
+        d.ellipse((x0 + 20, Y - 28, x0 + 76, Y + 28), fill=(254, 140, 1, 230) if tk else (255, 255, 255, 45))
+        im.alpha_composite(ikon(30, (255, 255, 255, 250)), (int(x0 + 33), Y - 15))
+        d.text((x0 + 96, Y - 17), s1, font=f1, fill=(255, 255, 255, 250), anchor='lm')
+        d.text((x0 + 96, Y + 19), s2, font=f2, fill=vurgu or (255, 255, 255, 230), anchor='lm')
     return katman(f) if not PIL_MOD else pil_katman(f)
 def bildirim_takip(metin=TAKIP_METNI, y=None): return bildirim(zil_ikon, metin[0], metin[1], (255, 205, 150, 235), y)
 def bildirim_gonder(metin=GONDER_METNI, y=None): return bildirim(gonder_ikon, metin[0], metin[1], None, y)
@@ -110,14 +110,13 @@ def bildirim_gir(img, L, t, t_in, t_out=None):
     if t_out is not None: a = min(a, 1 - giris(t, t_out, 0.3))
     return bindir(img, L, a, dy=(1 - a) * 50) if a > 0 else img
 
-def yer_adi(ad, x=96, y=268):
+def yer_adi(ad, x=64, y=318):   # 04.12 15:30: küçük, hapsız, Instagram geri tuşunun altında
     def f(im, d):
-        # 04.12 Yusuf: yer adı + ikon sol üstte (Reels üst arayüzünün hemen altı), koyu cam hap üstünde, daha büyük ve net
-        fn = IS(52); tw = d.textlength(ad, font=fn)
-        d.rounded_rectangle((x - 30, y - 46, x + 60 + tw + 30, y + 46), 46, fill=(8, 12, 24, 150), outline=(255, 255, 255, 60), width=2)
-        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); pin_ikon(ImageDraw.Draw(sh), x, y + 3, 36, (0, 0, 0, 130), (0, 0, 0, 0))
-        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); pin_ikon(d, x, y, 36)
-        golgeli(im, (x + 56, y - 4), ad, fn, anchor='lm', g=170)
+        fn = IS(40)
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+        pin_ikon(sd, x, y + 2, 28, (0, 0, 0, 150), (0, 0, 0, 0)); sd.text((x + 44, y + 2), ad, font=fn, fill=(0, 0, 0, 150), anchor='lm')
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); pin_ikon(d, x, y, 28)
+        golgeli(im, (x + 42, y - 2), ad, fn, anchor='lm', g=150)
     return katman(f)
 
 def logo_img(tur, gen):
