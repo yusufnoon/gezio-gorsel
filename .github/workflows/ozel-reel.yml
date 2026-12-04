@@ -9,6 +9,10 @@ on:
         description: "evet: videoyu yeniden üretme, sadece kapak.jpg"
         required: false
         default: "hayir"
+      veri:
+        description: "İsteğe bağlı: ozel.json içeriği (JSON). Verilirse docs/<kimlik>/ozel.json olarak yazılır (kampanya Reels'i, Apps Script gönderir)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -26,15 +30,24 @@ jobs:
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           K: ${{ github.event.inputs.kimlik }}
+          VERI: ${{ github.event.inputs.veri }}
         run: |
           pip install -q pillow
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           case "$K" in REEL-*) ;; *) echo "kimlik REEL- ile başlamalı"; exit 1;; esac
+          K="$(echo "$K" | tr -cd 'A-Za-z0-9._-')"
+          if [ -n "$VERI" ]; then mkdir -p "docs/$K" && python -c 'import json,os,sys; json.dump(json.loads(os.environ["VERI"]), open(sys.argv[1],"w",encoding="utf-8"), ensure_ascii=False, indent=1)' "docs/$K/ozel.json"; fi
           if [ "${{ github.event.inputs.sadece_kapak }}" = "evet" ]; then python ozel_reels.py "$K" --kapak; else python ozel_reels.py "$K"; fi
+          python kalite_kontrol.py "$K" || echo "kalite kontrol raporu üretilemedi"
       - name: Kaydet
         run: |
           git config user.name "gezio-bot"
           git config user.email "gezio-bot@users.noreply.github.com"
           git add docs
-          git commit -m "Özel Reels: ${{ github.event.inputs.kimlik }}" || echo "degisiklik yok"
-          git pull --rebase --autostash && git push
+          git commit -m "Özel Reels: ${{ github.event.inputs.kimlik }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 7))
+          done
+          exit 1
