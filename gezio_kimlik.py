@@ -215,7 +215,78 @@ def firsat_karti(im, d, box, P):
         d.text((x0 + 42, y0 + 128), a, font=fa, fill=(255, 255, 255, 170), anchor='lm')
         d.text((x0 + 42 + ga, y0 + 128), b, font=fb, fill=(255, 255, 255, 200), anchor='lm')
         d.line((x0 + 40 + ga, y0 + 130, x0 + 44 + ga + gb, y0 + 130), fill=(255, 255, 255, 220), width=3)
-    pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
+    pf = BC7(176); tl = P.get('birim') or ("TL'den" if P.get('den') else 'TL'); tf = BC7(52 if P.get('den') or P.get('birim') else 64)   # 04.12: kampanya Reels'i "birim": "€'dan" / "
+    sag = max(d.textlength(P['yon'], font=IB(29)), d.textlength(P['aktarma'], font=IB(29)), d.textlength(P.get('rota', ''), font=IB(40)) - 48) + 48
+    sinir = min(520, (x1 - x0) - 80 - sag - 36)       # fiyat sağdaki haplara değmesin
+    while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
+    golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
+    d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
+    if P.get('rota'): d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
+    w1 = d.textlength(P['yon'], font=IB(29)) + 48; hap(d, x1 - 40 - w1 / 2, y0 + 222, P['yon'], IB(29), cizgi=(255, 255, 255, 235), h=52)
+    w2 = d.textlength(P['aktarma'], font=IB(29)) + 48
+    if P.get('direkt'): hap(d, x1 - 40 - w2 / 2, y0 + 286, P['aktarma'], IB(29), dolgu=YESIL + (255,), h=52)
+    else: hap(d, x1 - 40 - w2 / 2, y0 + 286, P['aktarma'], IB(29), cizgi=(255, 214, 150, 235), yazi=(255, 214, 150), h=52)
+    q = x0 + 36
+    while q < x1 - 36: d.line((q, y0 + 346, q + 13, y0 + 346), fill=(255, 255, 255, 110), width=2); q += 26
+    tf2 = BC7(64)
+    while d.textlength(P['tarih'], font=tf2) > 470: tf2 = BC7(tf2.size - 2)
+    golgeli(im, (x0 + 40, y0 + 405), P['tarih'], tf2, anchor='lm')
+    d.text((x1 - 40, y0 + 405), P['vize'], font=IB(34), fill=(150, 240, 190, 255) if P.get('vize_iyi', True) else (255, 214, 150, 255), anchor='rm')
+
+def kart_verisi(s):
+    """Eski özel kart alanlarından (ad, satir, fiyat_not, haplar) V8 kart verisine çevirir; yeni alanlar verilmişse onlar geçer."""
+    ad = s.get('ad', ''); u, b, iata = SEHIR.get(ad, ("", "", ""))
+    satir = s.get('satir', ''); tarih = satir.split('·')[-1].strip() if '·' in satir else ''
+    haplar = [m for m, _ in s.get('haplar', [])]
+    akt = next((m for m in haplar if 'AKTARMA' in m), 'AKTARMASIZ')
+    vize = [m for m in haplar if m != akt]
+    vz = (vize[0] if vize else 'Vizesiz')
+    vz_ad = {'VİZESİZ': 'Vizesiz', 'SCHENGEN': 'Schengen vizesi'}.get(vz, vz[:1] + vz[1:].lower().replace('i̇', 'i'))
+    fn = s.get('fiyat_not', '')
+    return {"sehir": buyuk(s.get('sehir', ad)), "ulke": s.get('ulke', u), "bayrak": s.get('bayrak', b),
+            "rota": s.get('rota', f"IST → {iata}" if iata else ''), "yon": s.get('yon', 'GİDİŞ-DÖNÜŞ' if 'dönüş' in fn else 'TEK YÖN'),
+            "aktarma": s.get('aktarma', akt), "direkt": s.get('direkt', akt == 'AKTARMASIZ'), "fiyat": s['fiyat'],
+            "den": s.get('den', "den" in fn), "tarih": s.get('tarih', buyuk(tarih)), "vize": s.get('vize', vz_ad),
+            "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz'), "birim": s.get('birim')}
+
+# ---- MÜZİK KATALOĞU (Yusuf 04.12: bölgeye ve havaya göre müzik; bütün içerikler)
+# sablon/muzik_katalog.json: her parça {dosya, turler, kaynak, lisans, bpm, beat, vurus, video_sn}
+# Türler: dj (gece hayatı/metropol/parti) · lounge (sahil, ada, şık ama yumuşak) · tropik · piyano (sakin, huzur, kar, doğa)
+#         akustik (kasaba, kırsal, sıcak) · ambient · noel (Aralık Noel pazarları) · gezi (genel hareketli)
+#         bölgesel: akdeniz · orta_dogu · asya · kuzey · orta_avrupa · dunya
+MUZIK_TURLERI = ('dj', 'lounge', 'tropik', 'piyano', 'akustik', 'ambient', 'noel', 'gezi', 'akdeniz', 'orta_dogu', 'asya', 'kuzey', 'orta_avrupa', 'dunya')
+
+def muzik_katalogu():
+    try: return json.load(open(S_ / 'muzik_katalog.json', encoding='utf-8'))
+    except (OSError, ValueError): return []
+
+def son_muzikler(adet=8, haric_kimlik=None):
+    """docs/*/ altındaki Reels json'larından en son kullanılan parça adları (yeniden eskiye)."""
+    kayit = []
+    for j in list((KOK / 'docs').glob('*/bilet_reel_pro.json')) + list((KOK / 'docs').glob('*/ozel_reel.json')) + list((KOK / 'docs').glob('*/gezi_reel_pro.json')):
+        if haric_kimlik and j.parent.name == haric_kimlik: continue
+        try: m = json.load(open(j, encoding='utf-8')).get('muzik')
+        except (OSError, ValueError): m = None
+        if m: kayit.append((j.stat().st_mtime, m))
+    kayit.sort(reverse=True)
+    return [m for _, m in kayit[:adet]]
+
+def muzik_sec(tur, kimlik='', senkron=True, tekrar_yok=8):
+    """Türe uygun parça seçer: son `tekrar_yok` Reels'te çalan parça tekrar seçilmez; kimliğe göre sabit (aynı içerik hep aynı parça).
+    senkron=True → V8 gibi vuruşa oturan akışlar için yalnız beat 0,40–0,62 sn olanlar (video ~19–30 sn).
+    Dönüş: {"muzik": "<sablon'a göre yol>", "beat": .., "muzik_vurus": .., "tur": ..} ya da None."""
+    import hashlib
+    turler = [tur] if isinstance(tur, str) else list(tur)
+    K = muzik_katalogu()
+    aday = [e for e in K if set(e.get('turler', [])) & set(turler) and (S_ / e['dosya']).exists()]
+    if senkron: aday = [e for e in aday if 0.40 <= float(e.get('beat', 0)) <= 0.62]
+    if not aday: return None
+    son = set(son_muzikler(tekrar_yok, haric_kimlik=kimlik))
+    taze = [e for e in aday if pathlib.Path(e['dosya']).name not in son] or aday
+    taze.sort(key=lambda e: e['dosya'])
+    e = taze[int(hashlib.md5((kimlik or 'x').encode()).hexdigest(), 16) % len(taze)]
+    return {'muzik': e['dosya'], 'beat': e['beat'], 'muzik_vurus': e['vurus'], 'tur': turler[0]}
+dan"
     sag = max(d.textlength(P['yon'], font=IB(29)), d.textlength(P['aktarma'], font=IB(29)), d.textlength(P.get('rota', ''), font=IB(40)) - 48) + 48
     sinir = min(520, (x1 - x0) - 80 - sag - 36)       # fiyat sağdaki haplara değmesin
     while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
