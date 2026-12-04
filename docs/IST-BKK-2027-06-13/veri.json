@@ -1,0 +1,224 @@
+{
+ "kimlik": "IST-BKK-2027-06-13",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Bangkok",
+ "varisDa": "Bangkok'ta",
+ "varisYa": "Bangkok'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "12.118",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Haziran ayının en uygun fiyatı",
+ "sky": "12.118",
+ "avia": "12.224",
+ "ucus": "13 Haziran · 17:15, 1 aktarmalı (Kuala Lumpur)\nSabiha Gökçen → Don Mueang",
+ "donus": "17 Haz · 14.749 TL",
+ "tarihler": [
+  {
+   "tarih": "11 Haz",
+   "fiyat": "12.118"
+  },
+  {
+   "tarih": "13 Haz",
+   "fiyat": "12.118"
+  },
+  {
+   "tarih": "16 Haz",
+   "fiyat": "12.118"
+  },
+  {
+   "tarih": "20 Haz",
+   "fiyat": "12.118"
+  },
+  {
+   "tarih": "21 Haz",
+   "fiyat": "12.118"
+  }
+ ],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(Tayland)",
+ "otel": {
+  "bolge": "SUKHUMVIT · BTS HATTI",
+  "tarihler": "14–15 Haziran",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.218",
+  "liste": [
+   {
+    "ad": "Solumie Boutique Hotel",
+    "puan": "8,4",
+    "fiyat": "1.218",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, Deluxe oda"
+   },
+   {
+    "ad": "CJ ELAND Sukhumvit36 BTS Thonglor",
+    "puan": "9,1",
+    "fiyat": "2.315",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, balkonlu daire"
+   },
+   {
+    "ad": "Hide and Seek Boutique Hometel",
+    "puan": "9,2",
+    "fiyat": "2.924",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, Deluxe King stüdyo"
+   },
+   {
+    "ad": "Away Bangkok Sukhumvit",
+    "puan": "9,1",
+    "fiyat": "3.187",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, Superior oda"
+   },
+   {
+    "ad": "Gardina Asoke Hotel & Residence",
+    "puan": "9,4",
+    "fiyat": "4.544",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (9 Haz'a kadar)"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Wat Arun",
+   "not": "Nehir kıyısında\nŞafak Tapınağı",
+   "foto": "https://pixabay.com/get/gdd1f89dfcc2c5ab358b6ab016fccaa1defa731467c825c698913580c29e8738853cf1c48055b912ae92b12988b9199343726a534bd9ff6031cd8ea35b82b24c5_1280.jpg"
+  },
+  {
+   "ad": "Büyük Saray",
+   "not": "Altın kuleli\nkraliyet sarayı",
+   "foto": "https://pixabay.com/get/g3c5b7e268d1a82bac96236232010bc7782908f9add282376135420b9545d7e4081a904632efe8567bb88dbb749dce4657bb776c210770afdada5bca00969c486_1280.jpg"
+  },
+  {
+   "ad": "Wat Pho",
+   "not": "Dev yatan Buda\nheykeli burada",
+   "foto": "https://pixabay.com/get/g64e4107d7098b086a5bf4a0191955e93edb41e4291c6eae6c7ad7188cf76c1b12f18699c6d638bda911785e07f3a7fbc104b3cc131ac9ceb9c22f3e86c3c6311_1280.jpg"
+  },
+  {
+   "ad": "Chao Phraya",
+   "not": "Tekneyle nehir\nturu yap",
+   "foto": "https://pixabay.com/get/g2e79d8c9b6cfdbfebf41238b46413b962ecea655beec1586f258a9eead6929ce43c97bddbea6e4feab83ef8cf4a3cfebe4908fbd06ca9f5d4f047b2bd36cd591_1280.jpg"
+  },
+  {
+   "ad": "Yaowarat (Çin Mahallesi)",
+   "not": "Gece sokak\nlezzetleri",
+   "foto": "https://pixabay.com/get/g564436c61bff53383187db53c6cfdf7d4df6b151aa55645054df539cca6e9a074e0b64a026343d6e20ec3a663f3b6fe392954ade0ca8897c9965de9219e6f78c_1280.jpg"
+  },
+  {
+   "ad": "Chatuchak Pazarı",
+   "not": "Hafta sonu dev\nkapalı çarşı",
+   "foto": "https://pixabay.com/get/ga26a26d0a83a5bbe49733a831d217c87452209851f5038fac6a0ea2b677ca2323ff5d3cbbd6f8401ec43548ec8daab19789611f902fc0965c768cc07063969f3_1280.jpg"
+  },
+  {
+   "ad": "Lumphini Parkı",
+   "not": "Gökdelenler arası\nyeşil mola",
+   "foto": "https://pixabay.com/get/g2dc8f4949c634b9ad82c9c15eec82db87a02d25b3debc080186c4fc169bf2993f86c7992c0f6edd720f0b2ea18ea1d8b58d6ba1943dae0a1118c4daa6ae53287_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g9d6d72892e490ada88f6bb80425d53326824b689eed0ccbfb14aebcf7e20a2498b454db38f002f8151c99cf000ea05d61a09f2b655095094fc7b4d635c5c8489_1280.jpg",
+  "otel": "https://pixabay.com/get/g62328d9b2d0da6a330319b66530eaec78c4e6756a66727018d12dda716e1cd2bae0dbe34396d87133b80dc8e653ad550e7e334052837834db1b3b97edb0c8f40_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc6b7295286c6eefd95ad7700624f3cc051d2c8d59d7ee918f143ab462277fd469da506ef9744a60e3be90cb00a7405fbc220fb82c7009e9b73a9596ef7d9633a_1280.jpg"
+ },
+ "kanca": "Bangkok'a tek yön kaça?",
+ "v8": {
+  "kanca": [
+   "Bangkok'a gitmek için",
+   "vize derdi yok!"
+  ],
+  "sehir": "BANGKOK",
+  "ulke": "Tayland",
+  "bayrak": "th",
+  "rota": "IST → BKK",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "12.118",
+  "den": true,
+  "tarih": "11 · 13 · 16 · 20 · 21 HAZİRAN",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35554135,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Wat Arun",
+    "kaynak": "pexels",
+    "id": 36401541,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok silüeti",
+    "kaynak": "pexels",
+    "id": 29635659,
+    "bas": 0.5
+   },
+   {
+    "ad": "Çin Mahallesi",
+    "kaynak": "pexels",
+    "id": 31387500,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok kanalları",
+    "kaynak": "pexels",
+    "id": 39068444,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok'ta gün batımı",
+    "kaynak": "pexels",
+    "id": 19409794,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Sukhumvit · varış: 12 · 14 · 17 · 21 · 22 Haziran",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 14 Haziran gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Solumie Boutique Hotel",
+     "puan": "★ 8,4",
+     "fiyat": "1.218",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Gardina Asoke Hotel & Residence",
+     "puan": "★ 9,4",
+     "fiyat": "4.544",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 38292161,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 33804468,
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ }
+}
