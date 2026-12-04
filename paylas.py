@@ -408,12 +408,12 @@ def main(yol):
             print("Tatil alıntı önizleme (slayt " + (str(tm[1] + 1) if tm else "-") + "):\n" + (tm[0] if tm else "yerler yok, alıntı atılmaz"))
         return
     if V.get("sadece_tatil"):
-        return sadece_tatil(V["kimlik"], bool(V.get("tekrar")))
+        print("Threads kapalı (Yusuf 04.12): @geziotatil alıntısı gönderilmedi."); return
     if V.get("sadece_reels"):
         return sadece_reels(V)
-    kimlik = V["kimlik"]; hedefler = V.get("hedefler") or ["instagram", "facebook", "threads"]
+    kimlik = V["kimlik"]; hedefler = [h for h in (V.get("hedefler") or ["instagram", "facebook"]) if h != "threads"]   # Yusuf 04.12 23:22: Threads TÜM hesaplarda kapalı
     if kimlik.startswith("THR-") or kimlik.startswith("THRB-"):
-        return sadece_threads_metni(V)
+        print("Threads kapalı (Yusuf 04.12): gönderilmedi."); return
     tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
     resimler = gorseller(kimlik)
     # Yusuf 02.12: tatil kampanyası IG ve Threads'te karusel, 1. öğe hareketli + müzikli kapak (kampanya_kapak.py).
