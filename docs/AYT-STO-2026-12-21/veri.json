@@ -1,0 +1,213 @@
+{
+ "kimlik": "AYT-STO-2026-12-21",
+ "ulke": "İSVEÇ",
+ "bayrak": "se",
+ "kalkis": "Antalya",
+ "varis": "Stockholm",
+ "varisDa": "Stockholm'de",
+ "varisYa": "Stockholm'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.395",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "2.395",
+ "avia": "2.373",
+ "ucus": "Pzt 10:55 · Cmt 15:55, direkt\nAntalya → Stockholm Arlanda",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "12 Ara",
+   "fiyat": "2.395"
+  },
+  {
+   "tarih": "14 Ara",
+   "fiyat": "2.395"
+  },
+  {
+   "tarih": "19 Ara",
+   "fiyat": "2.395"
+  },
+  {
+   "tarih": "21 Ara",
+   "fiyat": "2.395"
+  }
+ ],
+ "bagaj": "Sadece küçük kabin çantası (3 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "NORRMALM · ŞEHİR MERKEZİ",
+  "tarihler": "21–22 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.239",
+  "liste": [
+   {
+    "ad": "Zzz Dreamscape Hotel",
+    "puan": "8,1",
+    "fiyat": "4.239",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (19 Ara öncesi) · penceresiz çift kişilik oda"
+   },
+   {
+    "ad": "Scandic Go Upplandsgatan",
+    "puan": "8,6",
+    "fiyat": "4.831",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkezde"
+   },
+   {
+    "ad": "Hobo Stockholm",
+    "puan": "8,7",
+    "fiyat": "5.180",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (20 Ara öncesi) · penceresiz oda"
+   },
+   {
+    "ad": "Scandic Wallin",
+    "puan": "8,5",
+    "fiyat": "5.323",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Norra Bantorget"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gamla Stan",
+   "not": "Renkli sokaklar,\nNoel pazarı",
+   "foto": "https://pixabay.com/get/g4edee39bd7ad3c1e294eae5e7199da606d969bf4b3f31a672d6e37271bba83a66968031b6319cb940512cb5001e40c516946286b5647c5e7b858876f9c29723e_1280.jpg"
+  },
+  {
+   "ad": "Stadshuset",
+   "not": "Kule tepesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/ga45f6a10f22000dc4d0086eee29c1a08ba60baf7489fe60a33f202e009b09407d2a3df0c5825d910043b8354b884a93011bdbcb3a207ec6234eac3eb5412111e_1280.jpg"
+  },
+  {
+   "ad": "Vasa Müzesi",
+   "not": "1628'den kalma\nsavaş gemisi",
+   "foto": "https://pixabay.com/get/g96d2cbdefa07140e1c09bb7d60b6354d3fa466417b68b0b53daa5d3717893a20128c968a9cd811be0e76704211bbf7a342f60c8ca6fce0fae35f1ce57f27bede_1280.jpg"
+  },
+  {
+   "ad": "Skansen",
+   "not": "Açık hava müzesi,\nNoel pazarı",
+   "foto": "https://pixabay.com/get/ge2a92452198a50971bb99f2882646607272b162dae7c5f8b22424c3151804907c162562e77058a5555df3d45ebcab6684c1b14ed7d6e9fe446867eba611ac41f_1280.jpg"
+  },
+  {
+   "ad": "Fotografiska",
+   "not": "Teras kafeden\nliman manzarası",
+   "foto": "https://pixabay.com/get/g29d6e63d6e98e535affe297add92c537a29ef0ec62f7a564d8c52be80b25f95148d6fb59ed568288bd298622c6ebc2cc6d8e24b42333c728c5f27a239e92382a_1280.jpg"
+  },
+  {
+   "ad": "Riddarholmen",
+   "not": "Göl kıyısında\ngün batımı",
+   "foto": "https://pixabay.com/get/g2fecb389d6dfeb9bd520bdc6e7aa06c56009bd71d50e87cceca3f5b8bb64b29bb76f39f508c72e57a0f478b602e1a7a098b191cd9a011f0153167726ada2d11f_1280.jpg"
+  },
+  {
+   "ad": "Monteliusvägen",
+   "not": "Şehrin en güzel\nseyir terası",
+   "foto": "https://pixabay.com/get/g6a6ba409cdec9d843eaabe31996c28916635fa836d5d598a3ac85e19918f2fc6bee997b482b166d7291a15dd9cabc99efb333cf128d3018673af4dcce4fe5fb8_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb81d00c2b479ca57a6407cf27464f628ff81695958604e0e470396f36e0c53ed6fdbd0462973ba4acaa315e3b81956b0a22431b2089f3b9137c9769053ec17bd_1280.jpg",
+  "otel": "https://pixabay.com/get/gb5f2e1e810ee7cef186d62cbd40c74a61d51e3428b4b39ab27de162eba862a7e35cbb8c3aa97a9acb0b61425845c96bea916c47240698de27fd1e57421fab68d_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g16586771bd915fea53404dc671b23add7789d2d0331e94460ec83ec5d64ed22410bb752f87ec4cedecf73160aea8351a27c86b667806d0b192b8996de6741e43_1280.jpg"
+ },
+ "reels_video": 262218,
+ "v8": {
+  "kanca": [
+   "Noel'i İskandinavya'da geçirmek",
+   "Antalya'dan aktarmasız mümkün!"
+  ],
+  "sehir": "STOCKHOLM",
+  "ulke": "İsveç",
+  "bayrak": "se",
+  "rota": "AYT → ARN",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.395",
+  "den": false,
+  "tarih": "12 · 14 · 19 · 21 ARALIK",
+  "vize": "Schengen vizesi",
+  "vize_iyi": false,
+  "ortalama": null,
+  "ortalama_etiket": null,
+  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 13391687,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Stadshuset",
+    "kaynak": "pexels",
+    "id": 12051091,
+    "bas": 0
+   },
+   {
+    "ad": "Riddarholmen Kilisesi",
+    "kaynak": "pexels",
+    "id": 32717694,
+    "bas": 0
+   },
+   {
+    "ad": "Slussen",
+    "kaynak": "pexels",
+    "id": 34508982,
+    "bas": 0
+   },
+   {
+    "ad": "Stockholm limanı",
+    "kaynak": "pexels",
+    "id": 33064447,
+    "bas": 0
+   },
+   {
+    "ad": "St. Jacobs Kilisesi",
+    "kaynak": "pexels",
+    "id": 9823241,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Norrmalm · varış: 12 · 14 · 19 · 21 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 21 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Zzz Dreamscape Hotel",
+     "puan": "★ 8,1",
+     "fiyat": "4.239",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hobo Stockholm",
+     "puan": "★ 8,7",
+     "fiyat": "5.180",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 32724738,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39238296,
+   "bas": 0
+  },
+  "muzik_tur": "kuzey"
+ }
+}
