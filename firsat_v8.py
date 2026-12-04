@@ -307,7 +307,7 @@ def main(kimlik):
             golgeli(im, (x + 42, y - 2), ad, fn, anchor='lm', g=150)
         return katman(f)
     KY = {p[4]: pin_ad(p[4]) for p in PLAN if p[0] == 'yer'}
-    BILD_Y = 1585   # 04.12 10:41 Yusuf: daha aşağıda ve daha belirgin (gezio_kimlik.BILDIRIM_Y ile aynı)
+    BILD_Y = 1450   # 04.12 14:50: mobil önizlemede 1585 Instagram kullanıcı adı/açıklama satırına çarpıyordu; 1450 = açıklamanın hemen üstü
     def bildirim(ikon, s1, s2, vurgu=None):
         def f(im, d):
             Y = BILD_Y
