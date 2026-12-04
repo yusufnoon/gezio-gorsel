@@ -1,0 +1,217 @@
+{
+ "kimlik": "IST-CAI-2027-05-16",
+ "ulke": "MISIR",
+ "bayrak": "eg",
+ "kalkis": "İstanbul",
+ "varis": "Kahire",
+ "varisDa": "Kahire'de",
+ "varisYa": "Kahire'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "3.495",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "3.495",
+ "avia": "3.868",
+ "ucus": "16 Mayıs · 18:35, Bükreş aktarmalı\nİstanbul Havalimanı → Kahire (03:30)",
+ "donus": "21 May · 4.292 TL",
+ "tarihler": [
+  {
+   "tarih": "16 May",
+   "fiyat": "3.495"
+  },
+  {
+   "tarih": "27 May",
+   "fiyat": "3.495"
+  },
+  {
+   "tarih": "30 May",
+   "fiyat": "3.495"
+  },
+  {
+   "tarih": "3 Haz",
+   "fiyat": "3.495"
+  },
+  {
+   "tarih": "10 Haz",
+   "fiyat": "3.495"
+  }
+ ],
+ "bagaj": "Sadece kabin (6 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Mısır)",
+ "otel": {
+  "bolge": "GİZE · PİRAMİTLERİN DİBİ",
+  "tarihler": "17–18 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.463",
+  "liste": [
+   {
+    "ad": "Glow Pyramids View Hotel",
+    "puan": "9,2",
+    "fiyat": "1.463",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Pyramids Crypt Hotel",
+    "puan": "9,6",
+    "fiyat": "1.589",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Crystal Pyramid Inn",
+    "puan": "9,2",
+    "fiyat": "1.639",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Mazaya Pyramids View Inn",
+    "puan": "9,5",
+    "fiyat": "2.500",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "DAR Pyramids View Inn - Rooftop",
+    "puan": "9,4",
+    "fiyat": "4.093",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gize Piramitleri",
+   "not": "Sabah erken git,\nöğle sıcağı sert",
+   "foto": "https://pixabay.com/get/gfe63a1df022d84630eeb178c62bf2c1000dc92aa9dd965668610fbd89b7bdf6ab10d3d1dd268424bbdd502d0c42412fad4b9cd760c0189b057adebd9d144fe91_1280.jpg"
+  },
+  {
+   "ad": "Büyük Sfenks",
+   "not": "Piramitlerin bekçisi",
+   "foto": "https://pixabay.com/get/g5aea31bb3964db7f57f1b54e33fc827fb53f8fe2c7f6b1581aefe50db4cc48ac5624fa4ec19a9f77f0d7056e1f6aa5d75a583928e2703a459507f1401928aa6b_1280.jpg"
+  },
+  {
+   "ad": "Büyük Mısır Müzesi",
+   "not": "Tutankamon hazineleri",
+   "foto": "https://pixabay.com/get/geb027721b0d138f78609eb131969f01ba39a053f8708f013182462831f089b82c47843deec9009b1eccba1fb7a93aadf639d4da52f295aa899923338a12c2e34_1280.jpg"
+  },
+  {
+   "ad": "Nil'de feluka",
+   "not": "Gün batımında\nyelkenli tur",
+   "foto": "https://pixabay.com/get/g3badf65f4f5a2b01f33991d0828ad05c252e448fea5d3c452888f4e7488a60b3de256ab72209f210fa8cb0df5979683179242cf6c27279502c8242b331b78251_1280.jpg"
+  },
+  {
+   "ad": "Han el-Halili",
+   "not": "Baharat, lamba, çay",
+   "foto": "https://pixabay.com/get/g4d3e5710d51491a89f19f61f64d3802d8402c5f951fa949bc67fe833f4346497412db6bbb7aeecce149c5495e07112922aa0e18335caaecc45de34a6a7d6af55_1280.jpg"
+  },
+  {
+   "ad": "Muhammed Ali Camii",
+   "not": "Kale'den Kahire manzarası",
+   "foto": "https://pixabay.com/get/g2a8e34478485450e3df8e1b529a18d46cac4c05bbe12ad66be3514761d2acaee150c9537a1a8ce05397d8c0a275f6acb649a8b223bb6da08edac76cfb31ddaa2_1280.jpg"
+  },
+  {
+   "ad": "Kahire Kulesi",
+   "not": "Şehre 187 m'den bak",
+   "foto": "https://pixabay.com/get/g0d944f0bcd161630a73c8be2303d1b9237a5adee5c7b3a1a875b09e95be1274938a90a7dd76f6a445e472c2729a635ee989092e53f93393f6f5a02c3818bb6fd_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g7c0c4ecfb34fa8dd5a74acb597e0f52de7f6d59970f6e69e94999948518f9673e2f316cb10242dcb6c54c2e450b13cea757b3576582eb7fc3e513b45d61a8f15_1280.jpg",
+  "otel": "https://pixabay.com/get/g1e920c53780acf5952da3e585c22ca988fc494f7940bab1eff60cf4bf3af7c81a17be3ceec64f80d8600eb1a737629666b50dc643a1c54dd3d1d275130d35ca1_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g6ba1c26ef63317f52591997cffda7a3c9d069fda4bfd64cdf84e5a2caf05eed04fe6a4906a64a56c03d2d379b2c407c80efaf907bbf8523e1d52c79c74dc3d82_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Firavunların şehrine",
+   "kapıda vizeyle uç!"
+  ],
+  "sehir": "KAHİRE",
+  "ulke": "Mısır",
+  "bayrak": "eg",
+  "rota": "IST → CAI",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "3.495",
+  "den": true,
+  "tarih": "16 · 27 · 30 MAY · 3 · 10 HAZ",
+  "vize": "Kapıda vize",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Gize Piramitleri",
+    "kaynak": "pexels",
+    "id": 19502910,
+    "bas": 0.5
+   },
+   {
+    "ad": "Büyük Sfenks",
+    "kaynak": "pexels",
+    "id": 36169637,
+    "bas": 0.5
+   },
+   {
+    "ad": "Nil'de gün batımı",
+    "kaynak": "pexels",
+    "id": 27433325,
+    "bas": 0.5
+   },
+   {
+    "ad": "Piramitlerin eteğinde",
+    "kaynak": "pexels",
+    "id": 25797443,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Gize · varış: 17 · 28 · 31 May · 4 · 11 Haz",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 17 Mayıs gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Glow Pyramids View Hotel",
+     "puan": "★ 9,2",
+     "fiyat": "1.463",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Pyramids Crypt Hotel",
+     "puan": "★ 9,6",
+     "fiyat": "1.589",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 27433325,
+   "bas": 10
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 4
+  },
+  "muzik_tur": "orta_dogu"
+ }
+}
