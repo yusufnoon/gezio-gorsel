@@ -117,7 +117,11 @@ def video_yolu(v, is_):
         hits = KR.pixabay({"id": v['id']}); vv = (hits[0].get('videos', {}) if hits else {})
         u = (vv.get('large') or {}).get('url') or (vv.get('medium') or {}).get('url')
     if not u: raise SystemExit(f"video bulunamadı: {v}")
-    hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300).read())
+    for den in range(3):   # yarım inen dosyada (IncompleteRead) tekrar dene
+        try: hedef.write_bytes(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300).read()); break
+        except Exception as e:
+            print('indirme tekrar', den + 1, v['id'], e)
+            if den == 2: raise
     return hedef
 
 def foto_yolu(v, is_):
