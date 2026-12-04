@@ -201,8 +201,9 @@ def main(kimlik):
         logo_kucuk(im)
         k1, k2 = P['kanca']; f = BR(88)   # 04.12 Yusuf: kanca %25 büyük (70 → 88)
         while max(d.textlength(k1, font=f), d.textlength(k2, font=f)) > 980: f = BR(f.size - 2)
-        golgeli(im, (W / 2, y0 - 212), k1, f, anchor='mm', g=200, bl=10)
-        golgeli(im, (W / 2, y0 - 110), k2, f, ALTIN, anchor='mm', g=200, bl=10)
+        ara = int(f.size * 0.98)   # 04.12 14:50 Yusuf: satır arası dar
+        golgeli(im, (W / 2, y0 - 108 - ara), k1, f, anchor='mm', g=200, bl=10)
+        golgeli(im, (W / 2, y0 - 108), k2, f, ALTIN, anchor='mm', g=200, bl=10)
         fyol = (KOK / 'sablon' / 'is' / f"_bayrak_{P['bayrak']}.png")
         if os.environ.get('V8_KAYNAK') and (pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png").exists():
             fyol = pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png"
@@ -225,13 +226,10 @@ def main(kimlik):
             d.text((x0 + 42, y0 + 130), a, font=fa, fill=(255, 255, 255, 200), anchor='lm')
             d.text((x0 + 42 + ga, y0 + 130), b, font=fb, fill=(255, 255, 255, 235), anchor='lm')
             d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
-        # 04.12 Yusuf: fiyat sağa ve aşağı doğru boşluğu kullanıp daha büyük (176 → en fazla 224); sağ sütuna (rota/haplar) 28 px kala durur
-        pf = BC7(224); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(56 if P.get('den') else 70)
-        sag = max(d.textlength(P['rota'], font=IB(40)), d.textlength(P['yon'], font=IB(29)) + 48, d.textlength(P['aktarma'], font=IB(29)) + 48)
-        while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > (x1 - 40 - sag - 28) - (x0 + 40): pf = BC7(pf.size - 4)
-        py = y0 + 236
-        golgeli(im, (x0 + 40, py), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
-        d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), py + pf.size * 0.2), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
+        pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
+        while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
+        golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
+        d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
         d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
         w1 = d.textlength(P['yon'], font=IB(29)) + 48; hap(d, x1 - 40 - w1 / 2, y0 + 222, P['yon'], IB(29), cizgi=(255, 255, 255, 235), h=52)
         w2 = d.textlength(P['aktarma'], font=IB(29)) + 48
@@ -301,26 +299,25 @@ def main(kimlik):
     # ---- 3) yer adı + Gezio bildirimleri
     def pin_ad(ad):
         def f(im, d):
-            x, y = 96, 268
-            # 04.12 Yusuf: yer adı + ikon sol üstte (Reels üst arayüzünün hemen altı), koyu cam hap üstünde, daha büyük ve net
-            fn = IS(52); tw = d.textlength(ad, font=fn)
-            d.rounded_rectangle((x - 30, y - 46, x + 60 + tw + 30, y + 46), 46, fill=(8, 12, 24, 150), outline=(255, 255, 255, 60), width=2)
-            sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); pin_ikon(ImageDraw.Draw(sh), x, y + 3, 36, (0, 0, 0, 130), (0, 0, 0, 0))
-            im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); pin_ikon(d, x, y, 36)
-            golgeli(im, (x + 56, y - 4), ad, fn, anchor='lm', g=170)
+            x, y = 64, 318   # 04.12 14:50 Yusuf: küçük ve sade; Instagram üst çubuğunun (geri tuşu) altında
+            fn = IS(40)
+            sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+            pin_ikon(sd, x, y + 2, 28, (0, 0, 0, 150), (0, 0, 0, 0)); sd.text((x + 44, y + 2), ad, font=fn, fill=(0, 0, 0, 150), anchor='lm')
+            im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); pin_ikon(d, x, y, 28)
+            golgeli(im, (x + 42, y - 2), ad, fn, anchor='lm', g=150)
         return katman(f)
     KY = {p[4]: pin_ad(p[4]) for p in PLAN if p[0] == 'yer'}
     BILD_Y = 1585   # 04.12 10:41 Yusuf: daha aşağıda ve daha belirgin (gezio_kimlik.BILDIRIM_Y ile aynı)
     def bildirim(ikon, s1, s2, vurgu=None):
         def f(im, d):
             Y = BILD_Y
-            f1, f2 = IS(37), IM(37); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 166; x0 = W / 2 - w / 2
-            tk = vurgu is not None   # takip bildirimi: turuncu çerçeve + turuncu zil dairesi (04.12 Yusuf: "biraz daha belirgin")
-            d.rounded_rectangle((x0, Y - 62, W / 2 + w / 2, Y + 62), 32, fill=(8, 12, 24, 205), outline=(254, 140, 1, 190) if tk else (255, 255, 255, 90), width=3)
-            d.ellipse((x0 + 24, Y - 34, x0 + 92, Y + 34), fill=(254, 140, 1, 235) if tk else (255, 255, 255, 50))
-            im.alpha_composite(ikon(36, (255, 255, 255, 250)), (int(x0 + 40), Y - 18))
-            d.text((x0 + 116, Y - 21), s1, font=f1, fill=(255, 255, 255, 250), anchor='lm')
-            d.text((x0 + 116, Y + 23), s2, font=f2, fill=vurgu or (255, 255, 255, 230), anchor='lm')
+            f1, f2 = IS(32), IM(32); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 140; x0 = W / 2 - w / 2
+            tk = vurgu is not None
+            d.rounded_rectangle((x0, Y - 52, W / 2 + w / 2, Y + 52), 26, fill=(8, 12, 24, 185), outline=(255, 255, 255, 70), width=2)
+            d.ellipse((x0 + 20, Y - 28, x0 + 76, Y + 28), fill=(254, 140, 1, 230) if tk else (255, 255, 255, 45))
+            im.alpha_composite(ikon(30, (255, 255, 255, 250)), (int(x0 + 33), Y - 15))
+            d.text((x0 + 96, Y - 17), s1, font=f1, fill=(255, 255, 255, 250), anchor='lm')
+            d.text((x0 + 96, Y + 19), s2, font=f2, fill=vurgu or (255, 255, 255, 230), anchor='lm')
         return katman(f)
     K_TAKIP = bildirim(zil_ikon, 'Ucuz rotaları biz buluruz,', 'sen takip etmeyi unutma!', (255, 205, 150, 235))
     K_GONDER = bildirim(gonder_ikon, 'Beraber gitmek istediğin', 'arkadaşına gönder.')
