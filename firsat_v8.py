@@ -247,13 +247,17 @@ def main(kimlik):
     KK = katman(KART)
     # 04.12 Yusuf: kartın sol üst köşesinde yan duran turuncu "FIRSAT" etiketi (plan "rozet"; boş = yok). İlk karede hazır, 0,5 ve 2,7 sn'de hafif nabız.
     ROZET = None
-    if P.get('rozet'):   # deneme: şimdilik planda açıkça yazılınca
+    if P.get('rozet'):   # plan "rozet": FIRSAT | UYGUN (onay hazırlığı yazar; boş = yok)
         rz = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rz); rf = BR(46); rs = P['rozet']
         rw = rd.textlength(rs, font=rf) + 56; rh = 74; rx, ry = BOX[0] + 8, BOX[1] - 44
         g_ = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g_).rounded_rectangle((rx, ry + 8, rx + rw, ry + rh + 8), 22, fill=(0, 0, 0, 120))
         rz.alpha_composite(g_.filter(ImageFilter.GaussianBlur(8)))
-        rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=TURUNCU + (255,), outline=(255, 220, 170, 255), width=3)
-        rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 255, 255, 255), anchor='mm')
+        if rs.upper() == 'FIRSAT':   # doğrulanmış fırsat: dolu turuncu
+            rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=TURUNCU + (255,), outline=(255, 220, 170, 255), width=3)
+            rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 255, 255, 255), anchor='mm')
+        else:                         # "UYGUN" (yedek / daha küçük indirim): koyu cam, turuncu çerçeve ve yazı
+            rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=(14, 22, 40, 235), outline=TURUNCU + (255,), width=4)
+            rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 176, 80, 255), anchor='mm')
         RC = (rx + rw / 2, ry + rh / 2)
         rz = rz.rotate(9, center=RC, resample=Image.BICUBIC)
         ROZET = np.asarray(rz, np.float32)

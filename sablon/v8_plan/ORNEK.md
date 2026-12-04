@@ -36,3 +36,5 @@ Bricolage Grotesque başlıklar (beyaz + turuncu), Barlow Condensed rakamlar, In
 Gezio bildirimleri (yarı saydam koyu cam, aynı köşe/yazı/giriş-çıkış); konum ikonu + yer adı; perdeli uçak camı geçişi;
 Gezio zili ses logosu; son sayfa "Gitmek istediğin şehri yorumlara yaz, en ucuzunu bulup senin için paylaşalım!" + WhatsApp şeridi;
 güvenli alan x 90–940, y 230–1480. Havayolu Reels'te yazılmaz, açıklamada olur.
+- `rozet` (Yusuf 04.12): kart sol üst köşesinde yan etiket. "FIRSAT" = doğrulanmış fırsat (dolu turuncu); "UYGUN" = yedek ya da sıradan güne göre %25'ten az ucuz (koyu cam, turuncu yazı). Boş = etiket yok.
+- `ortalama` + `ortalama_etiket`: "~1.822 TL" + "Şubat'ta normalde" (Sky takvimi "siradan"); kartta fiyatın üstünde kırmızı-turuncu çizgiyle üstü çizili. Veri yoksa null, uydurma yok, yüzde yok.

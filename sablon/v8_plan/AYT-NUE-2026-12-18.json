@@ -15,7 +15,7 @@
  "tarih": "18 ARALIK",
  "vize": "Schengen vizesi",
  "vize_iyi": false,
- "ortalama": null,
+ "ortalama": "~2.041 TL",
  "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
  "bilet_video": {
   "kaynak": "pexels",
@@ -93,5 +93,7 @@
   "id": 33301927,
   "bas": 1.0
  },
- "muzik_tur": "noel"
+ "muzik_tur": "noel",
+ "ortalama_etiket": "Aralık'ta normalde",
+ "rozet": "UYGUN"
 }

@@ -15,7 +15,7 @@
  "tarih": "12 · 17 ŞUBAT",
  "vize": "Schengen vizesi",
  "vize_iyi": false,
- "ortalama": null,
+ "ortalama": "~4.583 TL",
  "kontrol": "Fiyatlar 3 Aralık'ta kontrol edildi",
  "bilet_video": {
   "kaynak": "pexels",
@@ -86,5 +86,7 @@
   "id": 32116843,
   "bas": 1.0
  },
- "muzik_tur": "piyano"
+ "muzik_tur": "piyano",
+ "ortalama_etiket": "Şubat'ta normalde",
+ "rozet": "FIRSAT"
 }
