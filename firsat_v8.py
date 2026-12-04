@@ -239,7 +239,8 @@ def main(kimlik):
         else: hap(d, x1 - 40 - w2 / 2, y0 + 286, P['aktarma'], IB(29), cizgi=(255, 214, 150, 235), yazi=(255, 214, 150), h=52)
         for q in np.arange(x0 + 36, x1 - 36, 26): d.line((q, y0 + 346, q + 13, y0 + 346), fill=(255, 255, 255, 110), width=2)
         tf2 = BC7(64)
-        while d.textlength(P['tarih'], font=tf2) > 520: tf2 = BC7(tf2.size - 2)
+        tmax = (x1 - 40 - d.textlength(P['vize'], font=IB(34)) - 28) - (x0 + 40)   # tarih vizeyle çakışmasın (Stockholm 04.12)
+        while d.textlength(P['tarih'], font=tf2) > min(520, tmax): tf2 = BC7(tf2.size - 2)
         golgeli(im, (x0 + 40, y0 + 405), P['tarih'], tf2, anchor='lm')
         d.text((x1 - 40, y0 + 405), P['vize'], font=IB(34), fill=(150, 240, 190, 255) if P.get('vize_iyi', True) else (255, 214, 150, 255), anchor='rm')
         st = P['kontrol']; fs_ = IS(28); sw = d.textlength(st, font=fs_) + 92; cy = y1 + 52
