@@ -272,22 +272,26 @@ def main(kimlik):
     # ---- 3) yer adı + Gezio bildirimleri
     def pin_ad(ad):
         def f(im, d):
-            x, y = 90, 1230
-            sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); pin_ikon(ImageDraw.Draw(sh), x, y + 3, 32, (0, 0, 0, 130), (0, 0, 0, 0))
-            im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); pin_ikon(d, x, y, 32)
-            golgeli(im, (x + 48, y - 6), ad, IS(46), anchor='lm', g=190)
+            x, y = 96, 268
+            # 04.12 Yusuf: yer adı + ikon sol üstte (Reels üst arayüzünün hemen altı), koyu cam hap üstünde, daha büyük ve net
+            fn = IS(52); tw = d.textlength(ad, font=fn)
+            d.rounded_rectangle((x - 30, y - 46, x + 60 + tw + 30, y + 46), 46, fill=(8, 12, 24, 150), outline=(255, 255, 255, 60), width=2)
+            sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); pin_ikon(ImageDraw.Draw(sh), x, y + 3, 36, (0, 0, 0, 130), (0, 0, 0, 0))
+            im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); pin_ikon(d, x, y, 36)
+            golgeli(im, (x + 56, y - 4), ad, fn, anchor='lm', g=170)
         return katman(f)
     KY = {p[4]: pin_ad(p[4]) for p in PLAN if p[0] == 'yer'}
-    BILD_Y = 1500   # 04.12 Yusuf: Reels kullanılabilir alanın alt sınırına (gezio_kimlik.BILDIRIM_Y ile aynı)
+    BILD_Y = 1585   # 04.12 10:41 Yusuf: daha aşağıda ve daha belirgin (gezio_kimlik.BILDIRIM_Y ile aynı)
     def bildirim(ikon, s1, s2, vurgu=None):
         def f(im, d):
-            f1, f2 = IS(33), IM(33); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 150
-            x0 = W / 2 - w / 2
-            d.rounded_rectangle((x0, BILD_Y - 56, W / 2 + w / 2, BILD_Y + 56), 30, fill=(10, 16, 30, 150), outline=(255, 255, 255, 70), width=2)
-            d.ellipse((x0 + 24, BILD_Y - 30, x0 + 84, BILD_Y + 30), fill=(255, 255, 255, 38))
-            im.alpha_composite(ikon(32, (255, 255, 255, 235)), (int(x0 + 38), BILD_Y - 16))
-            d.text((x0 + 108, BILD_Y - 19), s1, font=f1, fill=(255, 255, 255, 240), anchor='lm')
-            d.text((x0 + 108, BILD_Y + 21), s2, font=f2, fill=vurgu or (255, 255, 255, 215), anchor='lm')
+            Y = BILD_Y
+            f1, f2 = IS(37), IM(37); w = max(d.textlength(s1, font=f1), d.textlength(s2, font=f2)) + 166; x0 = W / 2 - w / 2
+            tk = vurgu is not None   # takip bildirimi: turuncu çerçeve + turuncu zil dairesi (04.12 Yusuf: "biraz daha belirgin")
+            d.rounded_rectangle((x0, Y - 62, W / 2 + w / 2, Y + 62), 32, fill=(8, 12, 24, 205), outline=(254, 140, 1, 190) if tk else (255, 255, 255, 90), width=3)
+            d.ellipse((x0 + 24, Y - 34, x0 + 92, Y + 34), fill=(254, 140, 1, 235) if tk else (255, 255, 255, 50))
+            im.alpha_composite(ikon(36, (255, 255, 255, 250)), (int(x0 + 40), Y - 18))
+            d.text((x0 + 116, Y - 21), s1, font=f1, fill=(255, 255, 255, 250), anchor='lm')
+            d.text((x0 + 116, Y + 23), s2, font=f2, fill=vurgu or (255, 255, 255, 230), anchor='lm')
         return katman(f)
     K_TAKIP = bildirim(zil_ikon, 'Ucuz rotaları biz buluruz,', 'sen takip etmeyi unutma!', (255, 205, 150, 235))
     K_GONDER = bildirim(gonder_ikon, 'Beraber gitmek istediğin', 'arkadaşına gönder.')
