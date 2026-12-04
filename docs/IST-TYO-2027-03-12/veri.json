@@ -1,0 +1,202 @@
+{
+ "kimlik": "IST-TYO-2027-03-12",
+ "ulke": "JAPONYA",
+ "bayrak": "jp",
+ "kalkis": "İstanbul",
+ "varis": "Tokyo",
+ "varisDa": "Tokyo'da",
+ "varisYa": "Tokyo'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air China",
+ "fiyat": "32.611",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "32.611",
+ "avia": "33.096",
+ "ucus": "12 Mart 14:55 gidiş (Pekin aktarmalı)\n18 Mart 14:20 dönüş (Pekin aktarmalı)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "2 × 23 kg bagaj dahil",
+ "vize": "Vize gerekmez\n(Japonya, 90 gün)",
+ "otel": {
+  "bolge": "SHİNJUKU · TOKYO'NUN KALBİ",
+  "tarihler": "13–18 Mart",
+  "gece": 5,
+  "kisi": 2,
+  "enUcuz": "4.756",
+  "liste": [
+   {
+    "ad": "APA Hotel Higashi Shinjuku Kabukicho Higashi",
+    "puan": "8,0",
+    "fiyat": "4.756",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında"
+   },
+   {
+    "ad": "Hotel Keihan Tokyo Yotsuya",
+    "puan": "8,5",
+    "fiyat": "4.909",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Shinjuku Washington Hotel Annex",
+    "puan": "8,1",
+    "fiyat": "5.438",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Via Inn Shinjuku",
+    "puan": "8,6",
+    "fiyat": "6.230",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Keio Plaza Hotel Tokyo",
+    "puan": "8,8",
+    "fiyat": "14.583",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya Kavşağı",
+   "not": "Dünyanın en kalabalık\nyaya geçidi",
+   "foto": "https://pixabay.com/get/g45661f3882316dfc918384604f5abc654d75192ad017ebba93375ad7a881658ef340fe7d5a1078d181b9d61be5db6320f16ad0346a46bdc24405301268063ec1_1280.jpg"
+  },
+  {
+   "ad": "Senso-ji Tapınağı",
+   "not": "Asakusa'da sabah erken git",
+   "foto": "https://pixabay.com/get/g8bc03dccbb2012ec2a794d334e8473337ad8c1a9619e2fc758b14367d4f37816beb9f380dba55a35f9a66c819477866e0d136a246596797d33fe55bc8fef45d5_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Kulesi",
+   "not": "Gün batımında manzara",
+   "foto": "https://pixabay.com/get/gdf230e93fa9fe3ad64283731b5fdf8ed92e2837ba7a8b3a0c0327eb8cc031f5366f0350f928350d85c8e53ca5296714939740f1e46d3dbd755e53609a87b78b6_1280.jpg"
+  },
+  {
+   "ad": "Shinjuku",
+   "not": "Neon ışıklı geceler",
+   "foto": "https://pixabay.com/get/gd1f6a1e809507e8c05a1e36c342d7cc73a9ecd7264321b07916c61828a027d52b5fc43669ef3b63b30bbcc7659dcd747cf6970c83fade1cbbfe50b2b5dc5f133_1280.jpg"
+  },
+  {
+   "ad": "Fuji Dağı",
+   "not": "Günübirlik tura değer",
+   "foto": "https://pixabay.com/get/g0fe407ca3ca21b645c8f41dcaccc30fca31bec8cfde1edc1c32e35d8190e1dcaa2125600cd07d5f840877ed8fa23c8c10d21a5efe20c53c9728a96fcaa7b4b0d_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Skytree",
+   "not": "634 m'den Tokyo",
+   "foto": "https://pixabay.com/get/g3e3791cbfd62c5202ea50e8d2e19dc3bfde93938d8e3ced5a43a65b0f6ce66b1a48064c0cb1e4f2c5c3dc59859d005e21bd16ffc56fc6708376648e6886dfb83_1280.jpg"
+  },
+  {
+   "ad": "Meiji Tapınağı",
+   "not": "Şehrin ortasında orman",
+   "foto": "https://pixabay.com/get/g3314c8edfde9364773127ff837d951e1a971992e29377949236f8399b1de003fff6ff562acf4c7e34284d820f23766ed1570f447817cf93a9984aebd1f4e835b_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g1d61af0a806c43b928f1967b7a612861edcaeaae1be20bd3396196da8ddeb8f6712ed317a1e04d38aff797d3c82e672bb572377bacdf59adff6e53dce6080a54_1280.jpg",
+  "otel": "https://pixabay.com/get/g05ac278477c80cf549b5db1d423a4dcb46a46a5c7a2b00fba5103b7fdba8158756ab6bb07c9c61b569cc3b0a8acc8bf6d64eaffd0a5e800072b98eed78cf302a_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge324c19b0803fba3b683f44f80465c9b7fcd7d61378fbdc7270843179a65dc2f776eac594b816fb031a6e54b1dd591f3e40495880c86380bb9eb5a9ded9886db_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Japonya rüyası",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "TOKYO",
+  "ulke": "Japonya",
+  "bayrak": "jp",
+  "rota": "IST → HND",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "32.611",
+  "den": false,
+  "tarih": "12 – 18 MART",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31053919,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Shibuya Kavşağı",
+    "kaynak": "pexels",
+    "id": 28883548,
+    "bas": 0.5
+   },
+   {
+    "ad": "Tokyo Kulesi",
+    "kaynak": "pexels",
+    "id": 31380964,
+    "bas": 0.5
+   },
+   {
+    "ad": "Senso-ji Tapınağı",
+    "kaynak": "pexels",
+    "id": 37688848,
+    "bas": 0.5
+   },
+   {
+    "ad": "Shinjuku",
+    "kaynak": "pexels",
+    "id": 32287884,
+    "bas": 0.5
+   },
+   {
+    "ad": "Fuji Dağı",
+    "kaynak": "pexels",
+    "id": 35468483,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Shinjuku · varış: 13 Mart",
+   "not": "2 kişilik oda, gecelik · 13–18 Mart, 5 gece",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "APA Hotel Higashi Shinjuku Kabukicho Higashi",
+     "puan": "★ 8,0",
+     "fiyat": "4.756",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Keio Plaza Hotel Tokyo",
+     "puan": "★ 8,8",
+     "fiyat": "14.583",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 31310968,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31013035,
+   "bas": 5
+  },
+  "muzik_tur": "asya"
+ }
+}
