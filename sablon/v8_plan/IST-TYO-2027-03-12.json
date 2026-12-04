@@ -1,0 +1,90 @@
+{
+ "kanca": [
+  "Japonya rüyası",
+  "gidiş-dönüş bu fiyata!"
+ ],
+ "sehir": "TOKYO",
+ "ulke": "Japonya",
+ "bayrak": "jp",
+ "rota": "IST → HND",
+ "yon": "GİDİŞ-DÖNÜŞ",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "32.611",
+ "den": false,
+ "tarih": "12 – 18 MART",
+ "vize": "Vizesiz",
+ "vize_iyi": true,
+ "ortalama": "~44.100 TL",
+ "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 31053919,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya Kavşağı",
+   "kaynak": "pexels",
+   "id": 28883548,
+   "bas": 0.5
+  },
+  {
+   "ad": "Tokyo Kulesi",
+   "kaynak": "pexels",
+   "id": 31380964,
+   "bas": 0.5
+  },
+  {
+   "ad": "Senso-ji Tapınağı",
+   "kaynak": "pexels",
+   "id": 37688848,
+   "bas": 0.5
+  },
+  {
+   "ad": "Shinjuku",
+   "kaynak": "pexels",
+   "id": 32287884,
+   "bas": 0.5
+  },
+  {
+   "ad": "Fuji Dağı",
+   "kaynak": "pexels",
+   "id": 35468483,
+   "bas": 0.5
+  }
+ ],
+ "otel": {
+  "baslik": "Shinjuku · varış: 13 Mart",
+  "not": "2 kişilik oda, gecelik · 13–18 Mart, 5 gece",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "APA Hotel Higashi Shinjuku Kabukicho Higashi",
+    "puan": "★ 8,0",
+    "fiyat": "4.756",
+    "alt": "gecelik · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Keio Plaza Hotel Tokyo",
+    "puan": "★ 8,8",
+    "fiyat": "14.583",
+    "alt": "gecelik · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 31310968,
+  "bas": 0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 31013035,
+  "bas": 5
+ },
+ "muzik_tur": "asya",
+ "ortalama_etiket": "Mart'ta normalde",
+ "rozet": "FIRSAT"
+}

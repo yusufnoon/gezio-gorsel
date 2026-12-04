@@ -1,0 +1,84 @@
+{
+ "kanca": [
+  "Firavunların şehrine",
+  "kapıda vizeyle uç!"
+ ],
+ "sehir": "KAHİRE",
+ "ulke": "Mısır",
+ "bayrak": "eg",
+ "rota": "IST → CAI",
+ "yon": "TEK YÖN",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "3.495",
+ "den": true,
+ "tarih": "16 · 27 · 30 MAY · 3 · 10 HAZ",
+ "vize": "Kapıda vize",
+ "vize_iyi": true,
+ "ortalama": "~5.217 TL",
+ "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 34939275,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Gize Piramitleri",
+   "kaynak": "pexels",
+   "id": 19502910,
+   "bas": 0.5
+  },
+  {
+   "ad": "Büyük Sfenks",
+   "kaynak": "pexels",
+   "id": 36169637,
+   "bas": 0.5
+  },
+  {
+   "ad": "Nil'de gün batımı",
+   "kaynak": "pexels",
+   "id": 27433325,
+   "bas": 0.5
+  },
+  {
+   "ad": "Piramitlerin eteğinde",
+   "kaynak": "pexels",
+   "id": 25797443,
+   "bas": 0
+  }
+ ],
+ "otel": {
+  "baslik": "Gize · varış: 17 · 28 · 31 May · 4 · 11 Haz",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 17 Mayıs gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Glow Pyramids View Hotel",
+    "puan": "★ 9,2",
+    "fiyat": "1.463",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Pyramids Crypt Hotel",
+    "puan": "★ 9,6",
+    "fiyat": "1.589",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 27433325,
+  "bas": 10
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 34939275,
+  "bas": 4
+ },
+ "muzik_tur": "orta_dogu",
+ "ortalama_etiket": "Mayıs'ta normalde",
+ "rozet": "FIRSAT"
+}

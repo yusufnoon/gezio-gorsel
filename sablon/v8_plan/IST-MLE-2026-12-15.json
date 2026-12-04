@@ -1,0 +1,90 @@
+{
+ "kanca": [
+  "Aralık soğuğundan kaç,",
+  "Maldivler'de güneşe uç!"
+ ],
+ "sehir": "MALDİVLER",
+ "ulke": "Malé",
+ "bayrak": "mv",
+ "rota": "IST → MLE",
+ "yon": "TEK YÖN",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "13.365",
+ "den": true,
+ "tarih": "15 · 16 · 18 ARALIK",
+ "vize": "Kapıda vize",
+ "vize_iyi": true,
+ "ortalama": "~17.800 TL",
+ "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 39507145,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Okyanusta iskele",
+   "kaynak": "pexels",
+   "id": 6145259,
+   "bas": 0.5
+  },
+  {
+   "ad": "Maldiv resortları",
+   "kaynak": "pexels",
+   "id": 27689661,
+   "bas": 0.5
+  },
+  {
+   "ad": "Adalar arası tekne turu",
+   "kaynak": "pexels",
+   "id": 12541034,
+   "bas": 0.5
+  },
+  {
+   "ad": "Beyaz kumlu plajlar",
+   "kaynak": "pexels",
+   "id": 12541033,
+   "bas": 0.5
+  },
+  {
+   "ad": "Kıyıda gün batımı",
+   "kaynak": "pexels",
+   "id": 12541009,
+   "bas": 0.5
+  }
+ ],
+ "otel": {
+  "baslik": "Malé · Hulhumalé · varış: 17 · 19 Aralık",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 17 Aralık gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Resting View",
+    "puan": "★ 8,4",
+    "fiyat": "2.738",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "The Malé Stopover",
+    "puan": "★ 9,9",
+    "fiyat": "4.351",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 28156618,
+  "bas": 2
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 39507145,
+  "bas": 5
+ },
+ "muzik_tur": "tropik",
+ "ortalama_etiket": "Aralık'ta normalde",
+ "rozet": "FIRSAT"
+}

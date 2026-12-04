@@ -166,7 +166,9 @@ def main(kimlik):
     plan = S_ / 'v8_plan' / f'{kimlik}.json'
     if plan.exists(): P = json.load(open(plan, encoding='utf-8'))
     else:   # onay hazırlığı planı Postlar K JSON'una "v8" alanı olarak yazar → docs/<kimlik>/veri.json
-        P = json.load(open(klasor / 'veri.json', encoding='utf-8')).get('v8')
+        _v = json.load(open(klasor / 'veri.json', encoding='utf-8')); P = _v.get('v8')
+        if P and not P.get('rozet') and _v.get('rozet'):   # 04.12: kart köşe etiketi postun rozetinden (FIRSAT / UYGUN FİYAT → UYGUN)
+            P['rozet'] = 'FIRSAT' if _v['rozet'].upper().startswith('FIRSAT') else 'UYGUN'
         if not P: raise SystemExit('V8 planı yok (sablon/v8_plan/<kimlik>.json ya da veri.json "v8")')
     is_ = KOK / 'sablon' / 'is' / f'v8_{kimlik}'; is_.mkdir(parents=True, exist_ok=True)
     if not P.get('muzik'):   # Yusuf 04.12: müzik bölgeye/havaya göre katalogdan ("muzik_tur"); her video aynı parça olmaz

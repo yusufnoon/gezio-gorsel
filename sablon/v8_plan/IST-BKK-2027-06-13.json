@@ -1,0 +1,90 @@
+{
+ "kanca": [
+  "Bangkok'a gitmek için",
+  "vize derdi yok!"
+ ],
+ "sehir": "BANGKOK",
+ "ulke": "Tayland",
+ "bayrak": "th",
+ "rota": "IST → BKK",
+ "yon": "TEK YÖN",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "12.118",
+ "den": true,
+ "tarih": "11 · 13 · 16 · 20 · 21 HAZİRAN",
+ "vize": "Vizesiz",
+ "vize_iyi": true,
+ "ortalama": "~14.500 TL",
+ "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 35554135,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Wat Arun",
+   "kaynak": "pexels",
+   "id": 36401541,
+   "bas": 0.5
+  },
+  {
+   "ad": "Bangkok silüeti",
+   "kaynak": "pexels",
+   "id": 29635659,
+   "bas": 0.5
+  },
+  {
+   "ad": "Çin Mahallesi",
+   "kaynak": "pexels",
+   "id": 31387500,
+   "bas": 0.5
+  },
+  {
+   "ad": "Bangkok kanalları",
+   "kaynak": "pexels",
+   "id": 39068444,
+   "bas": 0.5
+  },
+  {
+   "ad": "Bangkok'ta gün batımı",
+   "kaynak": "pexels",
+   "id": 19409794,
+   "bas": 0.5
+  }
+ ],
+ "otel": {
+  "baslik": "Sukhumvit · varış: 12 · 14 · 17 · 21 · 22 Haziran",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 14 Haziran gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Solumie Boutique Hotel",
+    "puan": "★ 8,4",
+    "fiyat": "1.218",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Gardina Asoke Hotel & Residence",
+    "puan": "★ 9,4",
+    "fiyat": "4.544",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 38292161,
+  "bas": 0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 33804468,
+  "bas": 0
+ },
+ "muzik_tur": "dj",
+ "ortalama_etiket": "Haziran'da normalde",
+ "rozet": "UYGUN"
+}

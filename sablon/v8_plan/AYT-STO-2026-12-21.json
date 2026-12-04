@@ -1,0 +1,90 @@
+{
+ "kanca": [
+  "Noel'i İskandinavya'da geçirmek",
+  "Antalya'dan aktarmasız mümkün!"
+ ],
+ "sehir": "STOCKHOLM",
+ "ulke": "İsveç",
+ "bayrak": "se",
+ "rota": "AYT → ARN",
+ "yon": "TEK YÖN",
+ "aktarma": "AKTARMASIZ",
+ "direkt": true,
+ "fiyat": "2.395",
+ "den": false,
+ "tarih": "12 · 14 · 19 · 21 ARALIK",
+ "vize": "Schengen vizesi",
+ "vize_iyi": false,
+ "ortalama": "~4.379 TL",
+ "ortalama_etiket": "Aralık'ta normalde",
+ "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 13391687,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Stadshuset",
+   "kaynak": "pexels",
+   "id": 12051091,
+   "bas": 0
+  },
+  {
+   "ad": "Riddarholmen Kilisesi",
+   "kaynak": "pexels",
+   "id": 32717694,
+   "bas": 0
+  },
+  {
+   "ad": "Slussen",
+   "kaynak": "pexels",
+   "id": 34508982,
+   "bas": 0
+  },
+  {
+   "ad": "Stockholm limanı",
+   "kaynak": "pexels",
+   "id": 33064447,
+   "bas": 0
+  },
+  {
+   "ad": "St. Jacobs Kilisesi",
+   "kaynak": "pexels",
+   "id": 9823241,
+   "bas": 0
+  }
+ ],
+ "otel": {
+  "baslik": "Norrmalm · varış: 12 · 14 · 19 · 21 Aralık",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 21 Aralık gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Zzz Dreamscape Hotel",
+    "puan": "★ 8,1",
+    "fiyat": "4.239",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Hobo Stockholm",
+    "puan": "★ 8,7",
+    "fiyat": "5.180",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 32724738,
+  "bas": 0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 39238296,
+  "bas": 0
+ },
+ "muzik_tur": "kuzey",
+ "rozet": "FIRSAT"
+}
