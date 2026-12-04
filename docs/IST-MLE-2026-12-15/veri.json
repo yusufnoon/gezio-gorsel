@@ -1,0 +1,215 @@
+{
+ "kimlik": "IST-MLE-2026-12-15",
+ "ulke": "MALDİVLER",
+ "bayrak": "mv",
+ "kalkis": "İstanbul",
+ "varis": "Maldivler",
+ "varisDa": "Maldivler'de",
+ "varisYa": "Maldivler'e",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Azerbaijan Airlines",
+ "fiyat": "13.365",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "13.365",
+ "avia": "13.420",
+ "ucus": "15, 16, 18 Aralık · Bakü aktarmalı\nİstanbul Havalimanı → Malé",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "15 Ara",
+   "fiyat": "13.365"
+  },
+  {
+   "tarih": "16 Ara",
+   "fiyat": "13.390"
+  },
+  {
+   "tarih": "18 Ara",
+   "fiyat": "13.390"
+  }
+ ],
+ "bagaj": "10 kg kabin bagajı dahil\nValiz bilgisi bilet sayfasında",
+ "vize": "Kapıda vize\n(ücretsiz)",
+ "otel": {
+  "bolge": "MALÉ · HULHUMALÉ",
+  "tarihler": "17–18 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.738",
+  "liste": [
+   {
+    "ad": "Resting View",
+    "puan": "8,4",
+    "fiyat": "2.738",
+    "eski": "",
+    "kampanya": "",
+    "not": "233 yorum"
+   },
+   {
+    "ad": "Reef Guest House",
+    "puan": "9,1",
+    "fiyat": "3.071",
+    "eski": "",
+    "kampanya": "",
+    "not": "1.738 yorum"
+   },
+   {
+    "ad": "Riviera Cove Transit Apartment",
+    "puan": "9,0",
+    "fiyat": "3.580",
+    "eski": "",
+    "kampanya": "",
+    "not": "Havalimanına 15 dk"
+   },
+   {
+    "ad": "LemonRock Comfort",
+    "puan": "8,9",
+    "fiyat": "4.068",
+    "eski": "",
+    "kampanya": "",
+    "not": "Konuk puanı 8,9"
+   },
+   {
+    "ad": "The Malé Stopover",
+    "puan": "9,9",
+    "fiyat": "4.351",
+    "eski": "",
+    "kampanya": "",
+    "not": "Konuk puanı 9,9"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Su üstü villalar",
+   "not": "Turkuaz lagünde\nbir gece hayali",
+   "foto": "https://pixabay.com/get/gd3fec6561d0ebaa84e56b3add691a621ef7a57fe5b9253aca78094461def217fbeb9d8d9c0ae1a69725d259f8b11ab91e2808d7ff70d94ed5666487b53435815_1280.jpg"
+  },
+  {
+   "ad": "Hulhumalé plajı",
+   "not": "Havalimanına yakın\nbeyaz kumlu plaj",
+   "foto": "https://pixabay.com/get/gdfc09d59512c2c34ea50b8151bb61b39aaec0f13dcb66f620bc5c0927f075fef63b9652b449bbd251de721df1718c662adb5f948aa20327455a7a16c8b3a9973_1280.jpg"
+  },
+  {
+   "ad": "Malé şehri",
+   "not": "Dünyanın en sık\nbaşkentlerinden",
+   "foto": "https://pixabay.com/get/g24a162738096685da4d46936135e855c3c610326b4a3ac9b782eae9bfb103be44e456049a7a30eeb86ee4fabe6737eafeb4417ea0744c96aea6e860f5ec7c688_1280.jpg"
+  },
+  {
+   "ad": "Tekne turu",
+   "not": "Adalar arası\nturkuaz yolculuk",
+   "foto": "https://pixabay.com/get/gdbc7cd0ecf90267c52fc62d7c055b8a4a3aaeae01f1557c9acc60c1209a35bfa1de9c26ba9d15cf38232cd4741ea8f5dd0532a6d6deef2a32c946f94aef57524_1280.jpg"
+  },
+  {
+   "ad": "Sandbank",
+   "not": "Okyanusun ortasında\nkum adacığı",
+   "foto": "https://pixabay.com/get/g9993235658002b05b260379d0cd266abfd9e99c49490a7ddf39161df2e4bcc194c842710305ff8b686c3df80b37092984fa959ce615f8dd1ee537098873291a5_1280.jpg"
+  },
+  {
+   "ad": "Şnorkel",
+   "not": "Mercan resifleri,\nrenkli balıklar",
+   "foto": "https://pixabay.com/get/gafc6e18de5d1a367875e906f26cb0067349e7b500bee9815a93199891f95689d7df608e21f406b18bfc8d433d14f91f15ebc470c39598a0424e8846fc2fdf288_1280.jpg"
+  },
+  {
+   "ad": "Gün batımı",
+   "not": "Kıyıda tekneler\nve kızıl gökyüzü",
+   "foto": "https://pixabay.com/get/g956be920025763f6381a2fcb00c60cafffce8fe1dc094520d1132226ce77a219453e1027f04f63b7b1f3983e2a3f3c942b9557c2059a4fb8570269987fa55550_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g7f8efc06205dab943216ec9221ecf0f9a1c0575bb59d862b68dc0de986d402a66518e7962f9bbd80aba87690e72ac027f2b6d4e5e3c1a99a2f1df8ba311a43e9_1280.jpg",
+  "otel": "https://pixabay.com/get/g70f42f705d4561c1b8bc3d0d43185d2e0c1f36ed7bc89eba56518dc286ec794c626bdb62bb385bfa1483f85c610a186050501a401ee41cf7343392d0f3601858_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g61e4f3b29ae095cf6cdacddca9619498da2d2861161eb7f5986ee69cab89daf8875f631f65534f5ff6250333f0eed857ea12010cc6323e7676b2f9e2883e80d9_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Aralık soğuğundan kaç,",
+   "Maldivler'de güneşe uç!"
+  ],
+  "sehir": "MALDİVLER",
+  "ulke": "Malé",
+  "bayrak": "mv",
+  "rota": "IST → MLE",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "13.365",
+  "den": true,
+  "tarih": "15 · 16 · 18 ARALIK",
+  "vize": "Kapıda vize",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 39507145,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Okyanusta iskele",
+    "kaynak": "pexels",
+    "id": 6145259,
+    "bas": 0.5
+   },
+   {
+    "ad": "Maldiv resortları",
+    "kaynak": "pexels",
+    "id": 27689661,
+    "bas": 0.5
+   },
+   {
+    "ad": "Adalar arası tekne turu",
+    "kaynak": "pexels",
+    "id": 12541034,
+    "bas": 0.5
+   },
+   {
+    "ad": "Beyaz kumlu plajlar",
+    "kaynak": "pexels",
+    "id": 12541033,
+    "bas": 0.5
+   },
+   {
+    "ad": "Kıyıda gün batımı",
+    "kaynak": "pexels",
+    "id": 12541009,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Malé · Hulhumalé · varış: 17 · 19 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 17 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Resting View",
+     "puan": "★ 8,4",
+     "fiyat": "2.738",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "The Malé Stopover",
+     "puan": "★ 9,9",
+     "fiyat": "4.351",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 28156618,
+   "bas": 2
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39507145,
+   "bas": 5
+  },
+  "muzik_tur": "tropik"
+ }
+}
