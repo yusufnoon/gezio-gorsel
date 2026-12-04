@@ -197,10 +197,10 @@ def main(kimlik):
     def KART(im, d):
         x0, y0, x1, y1 = BOX
         logo_kucuk(im)
-        k1, k2 = P['kanca']; f = BR(70)
-        while max(d.textlength(k1, font=f), d.textlength(k2, font=f)) > 940: f = BR(f.size - 2)
-        golgeli(im, (W / 2, y0 - 182), k1, f, anchor='mm', g=200, bl=10)
-        golgeli(im, (W / 2, y0 - 98), k2, f, ALTIN, anchor='mm', g=200, bl=10)
+        k1, k2 = P['kanca']; f = BR(88)   # 04.12 Yusuf: kanca %25 büyük (70 → 88)
+        while max(d.textlength(k1, font=f), d.textlength(k2, font=f)) > 980: f = BR(f.size - 2)
+        golgeli(im, (W / 2, y0 - 212), k1, f, anchor='mm', g=200, bl=10)
+        golgeli(im, (W / 2, y0 - 110), k2, f, ALTIN, anchor='mm', g=200, bl=10)
         fyol = (KOK / 'sablon' / 'is' / f"_bayrak_{P['bayrak']}.png")
         if os.environ.get('V8_KAYNAK') and (pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png").exists():
             fyol = pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png"
@@ -223,10 +223,13 @@ def main(kimlik):
             d.text((x0 + 42, y0 + 130), a, font=fa, fill=(255, 255, 255, 200), anchor='lm')
             d.text((x0 + 42 + ga, y0 + 130), b, font=fb, fill=(255, 255, 255, 235), anchor='lm')
             d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
-        pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
-        while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
-        golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
-        d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
+        # 04.12 Yusuf: fiyat sağa ve aşağı doğru boşluğu kullanıp daha büyük (176 → en fazla 224); sağ sütuna (rota/haplar) 28 px kala durur
+        pf = BC7(224); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(56 if P.get('den') else 70)
+        sag = max(d.textlength(P['rota'], font=IB(40)), d.textlength(P['yon'], font=IB(29)) + 48, d.textlength(P['aktarma'], font=IB(29)) + 48)
+        while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > (x1 - 40 - sag - 28) - (x0 + 40): pf = BC7(pf.size - 4)
+        py = y0 + 236
+        golgeli(im, (x0 + 40, py), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
+        d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), py + pf.size * 0.2), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
         d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
         w1 = d.textlength(P['yon'], font=IB(29)) + 48; hap(d, x1 - 40 - w1 / 2, y0 + 222, P['yon'], IB(29), cizgi=(255, 255, 255, 235), h=52)
         w2 = d.textlength(P['aktarma'], font=IB(29)) + 48
