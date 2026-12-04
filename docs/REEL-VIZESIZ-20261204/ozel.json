@@ -3,8 +3,8 @@
  "duzen": "cam",
  "baslik": "Pasaportun yeter",
  "kapak_ust": "",
- "kapak_baslik": "Pasaportun yeter",
- "kapak_alt": "Vizesiz 4 şehir",
+ "kapak_baslik": "Vize randevusu yok mu?",
+ "kapak_alt": "Bu 4 şehre gerek yok",
  "videolar": [
   134789,
   256109,
@@ -20,11 +20,16 @@
    "video": 0,
    "ust": "KAYDET · VİZESİZ ROTALAR",
    "satirlar": [
-    "Vize derdi yok,"
+    "Vize randevusu",
+    "bulamadın mı?"
    ],
-   "vurgu": "pasaportun yeter.",
-   "hap": "TÜRK PASAPORTUYLA VİZESİZ",
-   "sure": 4
+   "satir_t": [
+    -1,
+    0.15
+   ],
+   "vurgu": "Bu 4 şehre gerek yok.",
+   "hap": "TÜRK PASAPORTUYLA · 90 GÜNE KADAR",
+   "sure": 4.4
   },
   {
    "tip": "elyazi",
