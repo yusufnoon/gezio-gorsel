@@ -1,0 +1,206 @@
+{
+ "kimlik": "AYT-LON-2026-12-21",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "Antalya",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "easyJet",
+ "fiyat": "1.713",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "1.713",
+ "avia": "1.745",
+ "ucus": "21 Aralık · 21:05, direkt\nAntalya → Londra Southend",
+ "donus": "31 Ara · 2.436 TL",
+ "tarihler": [],
+ "bagaj": "Sadece küçük kabin çantası (15 kg)\nValiz ücretli",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "SHOREDITCH · LIVERPOOL STREET",
+  "tarihler": "21–22 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "7.157",
+  "liste": [
+   {
+    "ad": "Aimi Luxury Living",
+    "puan": "8,1",
+    "fiyat": "7.157",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · ekonomik çift kişilik oda"
+   },
+   {
+    "ad": "The Shoreditch Inn",
+    "puan": "8,2",
+    "fiyat": "7.242",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · kahvaltı dahil"
+   },
+   {
+    "ad": "Hampton by Hilton London Old Street",
+    "puan": "8,5",
+    "fiyat": "8.176",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · kahvaltı dahil · penceresiz oda"
+   },
+   {
+    "ad": "citizenM London Shoreditch",
+    "puan": "8,7",
+    "fiyat": "8.419",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · king oda"
+   },
+   {
+    "ad": "Point A London Liverpool Street",
+    "puan": "8,1",
+    "fiyat": "9.944",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Liverpool Street'e yürüme mesafesi"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Tower Bridge",
+   "not": "Thames üstünde\nsimge köprü",
+   "foto": "https://pixabay.com/get/g52d26d3c2eddc08794a0d5dc43a283b179f47871be296df3c5f2a33dd39e7fa479b956465a08719c9e7a0507a46ddc106f1697732880340c2d8d2fc2afc86a00_1280.jpg"
+  },
+  {
+   "ad": "Big Ben",
+   "not": "Westminster ve\nParlamento binası",
+   "foto": "https://pixabay.com/get/g0bb21ca8a3ab453830799e1e8a1e21de6081a461e847e3202b8c5cd60f00637b666e86d4694f55888e3ac7e5a8f53af7966b31e852d9f52ffb98b502f4992f9e_1280.jpg"
+  },
+  {
+   "ad": "London Eye",
+   "not": "Dönme dolaptan\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gefbf138e815d40c6e0e9716772bee1a40fed852b0779eba4bb0cf794cb713cea59494afa4ab1f06a64fe1c5146122b79_1280.jpg"
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "not": "Kubbesinden\nLondra manzarası",
+   "foto": "https://pixabay.com/get/g41bae4e45faa964d60d6b8f485dfc76a620437a0cae4e11685ad7dfaa74785e1dfacca9fd5d25db5bcbbcc5bb6c8211978730b2feec3800eeaa8867a67ecd4f6_1280.jpg"
+  },
+  {
+   "ad": "Hyde Park",
+   "not": "Aralıkta Winter\nWonderland",
+   "foto": "https://pixabay.com/get/g6808ad69ce4e8412261eab20872f2dd81f50a7beefca1c5416dd1363d2130651f01f45bd28a8e278f73f93ac5363ceb6dee9a8e294ec5ccf9fb95a45ad6b7732_1280.jpg"
+  },
+  {
+   "ad": "Covent Garden",
+   "not": "Noel süsleri,\nsokak sanatçıları",
+   "foto": "https://pixabay.com/get/g8bb5f8bcb5e4dbfd7541059e1fff5d3452ef865d60725da4c9493b9b391ad95fe274db42899ebfa714df4c0d71d186a417412a6641bee0e568d9d0fe4d07ece9_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz,\ndev koleksiyon",
+   "foto": "https://pixabay.com/get/g4a44cfb9bd450d33ee3e803f9beb5c202d6ba2018bc1b3bdcdeeff6eaf7852c0d2f1fde9d9394a93a73f91af230a02b1d36c6cf581761dde312446f11b336649_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g6fab2bbedb4179c9a4889c4d11e11a4e642f6af5cea4e6624d2d0e5c575f4b75fca00f798a86acd5ef0a2cde21ba8adb9977d9b44cb7a909a52030c7b667f57b_1280.jpg",
+  "otel": "https://pixabay.com/get/gfa996ed8897360a68d5403c7071cb10f2d7f7ddadc984e50281918d9b2108b938e10c33d073fbe9ca04fb227621bf0b3b2d5b3defe59c836e7d9b8454995e242_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g8a8ecc9a1181ef73882781642f02472e6abfa386a1439254f4277d826f22dad5d00920d94727cf0d586a93fe19f1e066184f86c3ad7d6ca42ba8fcb589bd9c23_1280.jpg"
+ },
+ "reels_video": 171762,
+ "v8": {
+  "kanca": [
+   "Noel ışıklarıyla süslü Londra",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "LONDRA",
+  "ulke": "İngiltere",
+  "bayrak": "gb",
+  "rota": "AYT → SEN",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "1.713",
+  "den": false,
+  "tarih": "21 ARALIK",
+  "vize": "İngiltere vizesi",
+  "vize_iyi": false,
+  "ortalama": "~2.873 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "rozet": "FIRSAT",
+  "etiket": "Aralık ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 5 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 171762,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Big Ben",
+    "kaynak": "pixabay",
+    "id": 18792,
+    "bas": 0
+   },
+   {
+    "ad": "London Eye",
+    "kaynak": "pixabay",
+    "id": 202368,
+    "bas": 0
+   },
+   {
+    "ad": "Tower Bridge",
+    "kaynak": "pixabay",
+    "id": 143615,
+    "bas": 0
+   },
+   {
+    "ad": "St Paul's Katedrali",
+    "kaynak": "pexels",
+    "id": 5814761,
+    "bas": 0
+   },
+   {
+    "ad": "Thames kıyısı",
+    "kaynak": "pixabay",
+    "id": 239150,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Shoreditch · varış: 21 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 21 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Aimi Luxury Living",
+     "puan": "★ 8,1",
+     "fiyat": "7.157",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "citizenM London Shoreditch",
+     "puan": "★ 8,7",
+     "fiyat": "8.419",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29300146,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 287386,
+   "bas": 0
+  },
+  "muzik_tur": "noel"
+ }
+}
