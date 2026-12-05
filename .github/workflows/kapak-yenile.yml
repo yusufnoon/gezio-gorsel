@@ -41,6 +41,7 @@ jobs:
             K="$(echo "$K" | tr -cd 'A-Za-z0-9._-')"; [ -d "docs/$K" ] || { echo "yok: $K"; continue; }
             case "$K" in
               TATIL-*) python kampanya_kapak.py "$K" || echo "kampanya kapağı üretilemedi: $K" ;;
+              REEL-*) python plan_kapak.py "$K" || echo "plan kapağı üretilemedi: $K" ;;
               *) python -c "import firsat_v8,pathlib,sys; firsat_v8.kapak_gorseli(pathlib.Path('docs/$K'))" || echo "1.jpg üretilemedi: $K" ;;
             esac
           done
