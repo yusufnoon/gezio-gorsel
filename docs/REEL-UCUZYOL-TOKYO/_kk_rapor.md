@@ -1,18 +1,17 @@
 # Kalite kontrolü · REEL-UCUZYOL-TOKYO
 
-- Toplam süre: 20.5 sn · ses: var, ort. -19.6 dB
+- Toplam süre: 24.5 sn · ses: var, ort. -19.3 dB
 
 | # | Sahne | Başlangıç | Süre | Kelime | Gereken | Durum |
 |---|---|---|---|---|---|---|
-| 1 | kanca | 0.0 | 3.6 | 7 | 3.3 | OK |
-| 2 | kart | 3.6 | 4.4 | 2 | 1.7 | OK |
-| 3 | kart | 8.0 | 5.4 | 2 | 1.7 | OK |
-| 4 | kanca | 13.4 | 4.2 | 8 | 3.7 | OK · takip bildirimi 3.2 sn |
-| 5 | kapanis | 17.6 | 4.4 | 10 | 4.3 | OK |
+| 1 | kanca | 0.0 | 3.4 | 10 | 4.3 | KISA |
+| 2 | an | 3.4 | 14.0 | 0 | 1.0 | OK |
+| 3 | kanca | 17.4 | 4.0 | 8 | 3.7 | OK · takip bildirimi 3.0 sn |
+| 4 | kapanis | 21.4 | 4.4 | 10 | 4.3 | OK |
 
 ## Netlik (eşik 250; altı DÜŞÜK → daha net / ≥1440p çekim seç)
 
-- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 16.5 sn (170)
+- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 20.5 sn (211)
 
 ## Viral puanı (Claude doldurur, 80 altı → düzelt)
 
