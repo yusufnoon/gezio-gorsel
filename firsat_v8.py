@@ -219,6 +219,9 @@ def main(kimlik):
         PLAN.append(('yer', y, 4, bas, y['ad']))
     PLAN.append(('otel', P['otel_video'], 8, P['otel_video'].get('bas', 0.0), None))
     PLAN.append(('son', P['son_video'], 7, P['son_video'].get('bas', 0.0), None))
+    TEK = os.environ.get('V8_TEK_KARE')   # deneme: yalnız ilk ekranın tek karesi (video üretmez)
+    if TEK: PLAN = PLAN[:1]
+    OLCEK = float(os.environ.get('V8_KART_OLCEK') or P.get('kart_olcek') or 1.10)   # 05.12 18:32 Yusuf: kapak kartı "B boyutu" = %10 büyük (kartın üst-orta noktasından; kanca ve logo yerinde)
     seq = []
     for si, (tur, v, vur, ss, ad) in enumerate(PLAN):
         n = nv(vur); fr = kareler(v, is_, ss, n); seq += [(fr[i], i, n, si) for i in range(n)]
@@ -229,14 +232,16 @@ def main(kimlik):
     # ---- 1) fırsat kartı
     BOX = (140, 830, 940, 1300)   # 05.12 18:04 Yusuf: kapaktaki fırsat kartı ESKİ yerinde ve boyutunda kalır (sola çekme geri alındı; otel kartları ve son sayfa yeni halinde)
     KCX = (BOX[0] + BOX[2]) / 2
-    def KART(im, d):
+    def KART(im, d, ic=False):
         x0, y0, x1, y1 = BOX
-        logo_kucuk(im)
+        if not ic: logo_kucuk(im)
         k1, k2 = P['kanca']; f = BR(88)   # 04.12 Yusuf: kanca %25 büyük (70 → 88)
         while max(d.textlength(k1, font=f), d.textlength(k2, font=f)) > 980: f = BR(f.size - 2)
         ara = int(f.size * 0.98)   # 04.12 14:50 Yusuf: satır arası dar
-        golgeli(im, (W / 2, y0 - 108 - ara), k1, f, anchor='mm', g=200, bl=10)
-        golgeli(im, (W / 2, y0 - 108), k2, f, ALTIN, anchor='mm', g=200, bl=10)
+        if not ic:
+            golgeli(im, (W / 2, y0 - 108 - ara), k1, f, anchor='mm', g=200, bl=10)
+            golgeli(im, (W / 2, y0 - 108), k2, f, ALTIN, anchor='mm', g=200, bl=10)
+            if OLCEK != 1.0: return
         fyol = (KOK / 'sablon' / 'is' / f"_bayrak_{P['bayrak']}.png")
         if os.environ.get('V8_KAYNAK') and (pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png").exists():
             fyol = pathlib.Path(os.environ['V8_KAYNAK']) / f"flag_{P['bayrak']}.png"
@@ -282,6 +287,11 @@ def main(kimlik):
         d.line([(cx_ - 6, cy + 1), (cx_ - 1, cy + 6), (cx_ + 7, cy - 5)], fill=(255, 255, 255, 255), width=4)
         d.text((KCX - sw / 2 + 62, cy + 1), st, font=fs_, fill=(255, 255, 255, 240), anchor='lm')
     KK = katman(KART)
+    if OLCEK != 1.0:   # kanca/logo yerinde; kart içeriği + kontrol hapı kartın üst-ortasından büyür
+        M_ = np.float32([[OLCEK, 0, KCX * (1 - OLCEK)], [0, OLCEK, BOX[1] * (1 - OLCEK)]])
+        ic_ = cv2.warpAffine(katman(lambda im, d: KART(im, d, True)), M_, (W, H), flags=cv2.INTER_LANCZOS4)
+        a_ = ic_[..., 3:4] / 255; KK = np.concatenate([KK[..., :3] * (1 - a_) + ic_[..., :3] * a_, np.maximum(KK[..., 3:4], ic_[..., 3:4])], 2)
+        BOX = (KCX - (KCX - BOX[0]) * OLCEK, BOX[1], KCX + (BOX[2] - KCX) * OLCEK, BOX[1] + (BOX[3] - BOX[1]) * OLCEK)
     # 05.12 16:40 Yusuf: "Fırsat Reels'lerimizde UYGUN ya da FIRSAT etiketini kaldıralım (onaylanmış postlar ve bundan sonrakiler)".
     # Köşe etiketi artık çizilmez; plandaki "rozet" alanı yok sayılır (kampanya/kaydet kapaklarındaki etiket ayrı, o duruyor).
     def rozet(img, t): return img
@@ -340,7 +350,7 @@ def main(kimlik):
         return bindir(img, L, a, dy=(1 - a) * 50) if a > 0 else img
 
     # ---- 4) konaklama
-    O = P['otel']; OBOX = [(90, 720, 900, 975), (90, 1005, 900, 1260)]   # 05.12: sağ kenar 900 (IG butonları)
+    O = P['otel']; OBOX = [(100, 720, 980, 975), (100, 1005, 980, 1260)]   # 05.12 18:32 Yusuf: otel kartları fırsat kartıyla aynı genişlikte (880) ve ORTADA; Instagram butonlarına göre şekil alınmaz
     def OTEL(im, d):
         golgeli(im, (W / 2, 420), 'Peki burada', BR(78), anchor='mm', g=190, bl=10)
         golgeli(im, (W / 2, 508), 'konaklama ne kadar?', BR(78), ALTIN, anchor='mm', g=190, bl=10)
@@ -407,6 +417,8 @@ def main(kimlik):
         if len(yerler) >= 5: img = bild(img, K_GONDER, t, T(5) + 0.2)   # gönder: 4. yerde (yalnız 5 yer varsa; Yusuf 03.12 19:03)
         return img
 
+    if TEK:
+        cv2.imwrite(TEK, np.clip(kare(0), 0, 255).astype(np.uint8)); print('tek kare ->', TEK); return
     gv = is_ / '_v.mp4'
     pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(gv)], stdin=subprocess.PIPE)
