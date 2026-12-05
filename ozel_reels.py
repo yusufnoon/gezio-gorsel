@@ -150,7 +150,7 @@ def kareler(sc_list, golge, X):
     for k in kay.values(): k.kapat()
 
 def kapak_yap(S, gk, klasor):
-    """05.12 Yusuf (sabit kural 13): BÜTÜN kapaklar tek dil — hook'lu V8 kapak. Kancası olan içerikte kapak başlığı
+    """05.12 Yusuf (sabit kural 14): BÜTÜN kapaklar tek dil — hook'lu V8 kapak. Kancası olan içerikte kapak başlığı
     = videonun kancası (beyaz satır + turuncu vurgu); takvimli kaydet/plan içeriğinde plan_kapak (KAYDET etiketli cam kart)."""
     from kapak import kapak_ciz, kare_al
     v = gk / f"v_{S['videolar'][0]}.mp4"
