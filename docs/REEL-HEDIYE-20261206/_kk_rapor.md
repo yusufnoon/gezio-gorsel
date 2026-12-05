@@ -1,6 +1,6 @@
 # Kalite kontrolü · REEL-HEDIYE-20261206
 
-- Toplam süre: 33.6 sn · ses: var, ort. -18.2 dB
+- Toplam süre: 28.9 sn · ses: var, ort. -18.3 dB
 
 | # | Sahne | Başlangıç | Süre | Kelime | Gereken | Durum |
 |---|---|---|---|---|---|---|
@@ -8,15 +8,13 @@
 | 2 | kanca | 3.6 | 3.8 | 6 | 3.0 | OK |
 | 3 | kanca | 7.4 | 4.4 | 8 | 3.7 | OK |
 | 4 | kanca | 11.8 | 3.8 | 8 | 3.7 | OK |
-| 5 | kanca | 15.6 | 4.2 | 8 | 3.7 | OK |
-| 6 | kanca | 19.8 | 4.2 | 9 | 4.0 | OK |
-| 7 | kanca | 24.0 | 3.6 | 7 | 3.3 | OK |
-| 8 | kanca | 27.6 | 4.2 | 9 | 4.0 | OK · takip bildirimi 3.2 sn |
-| 9 | kapanis | 31.8 | 4.6 | 9 | 4.0 | OK |
+| 5 | liste | 15.6 | 6.6 | 2 | 1.7 | OK |
+| 6 | kanca | 22.2 | 4.2 | 9 | 4.0 | OK · takip bildirimi 3.2 sn |
+| 7 | kapanis | 26.4 | 4.6 | 9 | 4.0 | OK |
 
 ## Netlik (eşik 250; altı DÜŞÜK → daha net / ≥1440p çekim seç)
 
-- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 14.5 sn (203), 25.5 sn (238)
+- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 14.5 sn (27), 24.5 sn (78)
 
 ## Viral puanı (Claude doldurur, 80 altı → düzelt)
 
