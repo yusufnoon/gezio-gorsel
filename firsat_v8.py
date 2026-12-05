@@ -165,6 +165,15 @@ def kareler(v, is_, ss, n):
     out = [fr[min(i, len(fr) - 1)] for i in range(n)]; _cache[k] = out; return out
 
 # ------------------------------------------------------------------ ana iş
+def kapak_gorseli(klasor):
+    """05.12 Yusuf ("fırsat postlarında hâlâ eski kapak"): postun kapak görseli 1.jpg (Facebook/Threads karuseli, WhatsApp,
+    Ofis küçük resmi, reklam) = V8 ilk ekranın 4:5 kesiti (logo + kanca + cam kart + kontrol hapı). Eski şablon kapağı 1_eski.jpg."""
+    import shutil
+    k1, e = klasor / '1.jpg', klasor / '1_eski.jpg'
+    if not (klasor / 'kapak.jpg').exists(): return
+    if k1.exists() and not e.exists(): shutil.copy(k1, e)
+    Image.open(klasor / 'kapak.jpg').convert('RGB').crop((0, 180, 1080, 1530)).save(k1, quality=92)
+
 def main(kimlik):
     klasor = KOK / 'docs' / kimlik; klasor.mkdir(parents=True, exist_ok=True)
     plan = S_ / 'v8_plan' / f'{kimlik}.json'
@@ -414,6 +423,7 @@ def main(kimlik):
                                        f"[3:a]adelay={pd}|{pd},volume=0.7[pe];[1:a][m][pe]amix=inputs=3:normalize=0:duration=longest,atrim=0:{sure:.3f}[a]",
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(cikti)], check=True)
     Image.fromarray(cv2.cvtColor(kapak, cv2.COLOR_BGR2RGB)).save(klasor / 'kapak.jpg', quality=92)
+    kapak_gorseli(klasor)
     json.dump({'muzik': pathlib.Path(muzik).name, 'muzik_tur': P.get('muzik_tur', ''), 'sure': round(sure, 2), 'tarz': 'v8', 'kanca': ' '.join(P['kanca']),
                'yerler': [y['ad'] for y in yerler]}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
     gv.unlink(missing_ok=True)

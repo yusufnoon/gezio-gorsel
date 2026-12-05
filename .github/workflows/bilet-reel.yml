@@ -25,7 +25,7 @@ jobs:
         run: |
           pip install -q pillow
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          mkdir -p sablon/is && cp "docs/$K/1.jpg" sablon/is/bilet.jpg && cp "docs/$K/4.jpg" sablon/is/kapanis.jpg
+          mkdir -p sablon/is && (cp "docs/$K/1_eski.jpg" sablon/is/bilet.jpg 2>/dev/null || cp "docs/$K/1.jpg" sablon/is/bilet.jpg) && cp "docs/$K/4.jpg" sablon/is/kapanis.jpg
           rm -f "docs/$K/bilet_reel_pro.json"
           python bilet_pro.py "$K"
       - name: Kaydet

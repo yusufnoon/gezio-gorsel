@@ -124,7 +124,24 @@ def facebook(sayfa, resimler, metin):
     g = istek(f"{G}/{pid}/feed", veri)
     return f"https://www.facebook.com/{g['id']}"
 
-def facebook_reel(sayfa, video_url, metin):
+def fb_kapak(vid, tok, yol):
+    """05.12: Facebook Reels'ine kapak (Instagram'daki cover_url ile aynı V8 kapak). Graph: POST /{video-id}/thumbnails
+    (source dosyası, is_preferred=true). Hata ana paylaşımı etkilemez."""
+    import uuid
+    sinir = uuid.uuid4().hex
+    govde = b"".join([
+        f"--{sinir}\r\nContent-Disposition: form-data; name=\"access_token\"\r\n\r\n{tok}\r\n".encode(),
+        f"--{sinir}\r\nContent-Disposition: form-data; name=\"is_preferred\"\r\n\r\ntrue\r\n".encode(),
+        f"--{sinir}\r\nContent-Disposition: form-data; name=\"source\"; filename=\"kapak.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".encode(),
+        pathlib.Path(yol).read_bytes(), f"\r\n--{sinir}--\r\n".encode()])
+    req = urllib.request.Request(f"{G}/{vid}/thumbnails", data=govde, method="POST",
+                                 headers={"Content-Type": f"multipart/form-data; boundary={sinir}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"FB kapak {e.code} {e.read().decode(errors='replace')[:300]}") from None
+
+def facebook_reel(sayfa, video_url, metin, kapak_yol=None):
     """Facebook sayfasına Reels (Yusuf 01.12: fırsat videosu Instagram, Facebook ve Threads'in hepsinde).
     Akış: video_reels start → rupload'a file_url ile yükleme → finish (PUBLISHED). Döner: reel linki."""
     tok, pid = sayfa["access_token"], sayfa["id"]
@@ -144,6 +161,9 @@ def facebook_reel(sayfa, video_url, metin):
         vs = d.get("video_status")
         if vs == "ready" or (d.get("publishing_phase") or {}).get("status") == "complete": break
         if vs == "error" or (d.get("processing_phase") or {}).get("status") == "error": raise RuntimeError(f"FB reel işlenemedi: {d}")
+    if kapak_yol and pathlib.Path(kapak_yol).exists():
+        try: fb_kapak(vid, tok, kapak_yol); print("FB Reels kapağı eklendi:", vid)
+        except Exception as e: print("FB Reels kapağı eklenemedi (Reels yayında):", e)
     return f"https://www.facebook.com/reel/{vid}"
 
 def threads(token, resimler, metin):
@@ -509,7 +529,7 @@ def main(yol):
     if "facebook" in hedefler:
         # Yusuf 01.12: Facebook'a da aynı Reels gider; olmazsa eski usul karusel (post kaybolmaz)
         if video_url and sayfa:
-            try: sonuc["linkler"]["facebook"] = facebook_reel(sayfa, video_url, V.get("fb") or V["ig"]); sonuc["fb_bicim"] = "reels"
+            try: sonuc["linkler"]["facebook"] = facebook_reel(sayfa, video_url, V.get("fb") or V["ig"], KOK / "docs" / kimlik / "kapak.jpg"); sonuc["fb_bicim"] = "reels"
             except Exception as e: sonuc["hatalar"]["facebook_reel"] = str(e); print("FB Reels olmadı, karusel atılıyor:", e)
         if not sonuc["linkler"].get("facebook"):
             try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
@@ -520,7 +540,7 @@ def main(yol):
                 l = None
                 tm_ = tatil_metni(kimlik, uzun=True) if video_url else None
                 if tm_:   # Reels varsa Gezio Tatil sayfasına da aynı video, tatil metniyle
-                    try: l = facebook_reel(sayfa_bilgisi(meta, "Gezio Tatil", kesin=True), video_url, fb_tatil_metni(tm_[0]))
+                    try: l = facebook_reel(sayfa_bilgisi(meta, "Gezio Tatil", kesin=True), video_url, fb_tatil_metni(tm_[0]), KOK / "docs" / kimlik / "kapak.jpg")
                     except Exception as e: print("Gezio Tatil FB Reels olmadı, görselli post:", e)
                 l = l or facebook_tatil(meta, kimlik, resimler)
                 if l: sonuc["linkler"]["facebook_tatil"] = l

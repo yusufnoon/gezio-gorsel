@@ -33,8 +33,20 @@ def video_indir(vid, hedef, yavas=1.7, kx=0.5):
                     f"setpts={yavas}*PTS,fps={FPS},tblend=all_mode=average:all_opacity=0.35,"
                     f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{kx:.3f}:(ih-{H})/2",
                     "-t", f"{SURE + 1:.1f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(hedef)], check=True)
+    # 05.12: Reels kapağı (9:16) için aynı videodan dikey kare (yazısız)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-frames:v", "1", "-vf",
+                    f"scale={W}:1920:force_original_aspect_ratio=increase,crop={W}:1920:(iw-{W})*{kx:.3f}:(ih-1920)/2",
+                    str(hedef.with_suffix(".dikey.jpg"))])
     ham.unlink(missing_ok=True)
     return hedef
+
+def reels_kapagi(V, arka, cikti):
+    """05.12: @geziotatil gezi Reels'inin kapağı = karuseldeki kapakla aynı V8 kart (9:16, fırsat Reels'iyle aynı yerler)."""
+    a = K.kapla(arka.convert("RGB"), W, 1920, 1.0)
+    a = a.crop(((a.width - W) // 2, (a.height - 1920) // 2, (a.width - W) // 2 + W, (a.height - 1920) // 2 + 1920))
+    Y = yerlesim(1920)
+    im = G.cam_canli(G.karart(a, alt0=Y["kart"][1] + 170), Y["kart"], ton=0.44).convert("RGBA")
+    im.alpha_composite(katman(V, 1920)); im.convert("RGB").save(cikti, quality=92); return cikti
 
 def kareler_oku(yol, adet):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(yol), "-frames:v", str(adet),
@@ -46,58 +58,37 @@ def kareler_oku(yol, adet):
         yield son
     p.kill()
 
-# ---------------- sabit katman (0. karede hazır) ----------------
-KART = (70, 430, W - 140, 650)          # x, y, w, h
+# ---------------- sabit katman (0. karede hazır) — 05.12 V8 DİLİ (Yusuf: "kapak hâlâ eski tasarım") ----------------
+# Fırsat Reels'inin ilk ekranıyla aynı aile: üstte logo, iki satır kanca (beyaz + turuncu, Bricolage), canlı cam kart
+# (arka bulanık + lacivert ton), kartın köşesinde yan duran turuncu KAMPANYA etiketi, turuncu büyük fiyat, haplar, kesik çizgi, tarih.
+import gezio_kimlik as G
+def yerlesim(Hh):
+    """Kanvas yüksekliğine göre yerleşim: 1350 (karusel 1. öğe) / 1920 (Reels kapağı, fırsat V8 ile aynı yerler)."""
+    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (140, 830, 940, 1300), "bolge_y": 1356}
+    return {"logo_y": 64, "logo_gen": 190, "kart": (80, 470, 1000, 940), "bolge_y": 990}
+KART = yerlesim(H)["kart"]
 
-def katman(V):
+def katman(V, Hh=H):
+    Y = yerlesim(Hh); box = Y["kart"]; P = G.kampanya_verisi(V)
+    k = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(k)
+    G.logo_ortala(k, "tatil", Y["logo_y"], Y["logo_gen"])
+    G.kanca_iki(k, d, [s.strip() for s in str(V.get("baslik") or V.get("etiket") or "").split("\n") if s.strip()],
+                box[1] - 108, boy=86 if Hh >= 1900 else 80)
+    G.kampanya_karti(k, d, box, P)
+    k.alpha_composite(G.rozet_katman((W, Hh), box, "KAMPANYA"))
     O = (V.get("oteller") or [])[:6]
-    ucuz = min(O, key=lambda x: sayi(x["fiyat"])) if O else {"fiyat": ""}
-    k = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    # ölçülü gölge: yalnızca kartın arkasında, videoya dokunmadan
-    x0, y0, w, h = KART
-    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(g).rounded_rectangle((x0 + 10, y0 + 24, x0 + w - 10, y0 + h + 30), 50, fill=(0, 6, 20, 120))
-    k.alpha_composite(g.filter(ImageFilter.GaussianBlur(34)))
-    lg = K.logo("tatil", 300); k.alpha_composite(lg, ((W - lg.width) // 2, 34))
-    cam_kart(k, x0, y0, w, h, kesikler=(318,))
-    px = x0 + 58
-    yaz(k, (px, y0 + 50), K.buyuk(V.get("ust") or "KAMPANYALI OTELLER"), f("k6", 32), ALTIN, ar=5)
-    satir = [K.buyuk(s) for s in str(V.get("baslik") or "").split("\n") if s.strip()]
-    fn = f("k7", 104)
-    while fn.size > 64 and max(olc(ImageDraw.Draw(k), s, fn, 1) for s in satir) > w - 116: fn = f("k7", fn.size - 4)
-    yy = y0 + 100
-    for s in satir: yaz(k, (px, yy), s, fn, BEYAZ, ar=1); yy += int(fn.size * 0.98)
-    ayrac(k, x0 + 40, x0 + w - 40, y0 + 318, kesik=True)
-    # fiyat bloğu
-    yaz(k, (px, y0 + 352), "EN UYGUN OTEL", f("k6", 28), SOLUK, ar=4)
-    fy = y0 + 392
-    gen = yaz(k, (px - 4, fy), ucuz["fiyat"], f("k7", 156), ALTIN)
-    yaz(k, (px + gen + 16, fy + 44), "TL'den", f("k7", 46), BEYAZ)
-    yaz(k, (px + gen + 16, fy + 100), V.get("birim") or "2 kişi · 1 gece", f("b6", 32), SOLUK)
-    # tarih + bölgeler
-    tarih = str(V.get("tarih") or "").split(" · ")[0]
-    yaz(k, (px, y0 + 578), tarih, f("k6", 38), BEYAZ, ar=1)
-    if V.get("kaynak"):
-        yaz(k, (x0 + w - 58, y0 + 582), f"{V['kaynak']} fiyatı", f("b6", 30), SOLUK, hiza="sag")
-    # kampanya hapı (fiyatın sağ üstü; eski fiyat / yüzde YOK)
-    hp = K.hap("KAMPANYALI", "N", 28, TURUNCU + (255,), px=18, py=7)
-    k.alpha_composite(hp, (x0 + w - 58 - hp.width, y0 + 352))
-    # bölgeler kartın altında: tekrarsız, cam haplar
     bolge = list(dict.fromkeys((o.get("bolge") or o.get("yer") or "").strip() for o in O if (o.get("bolge") or o.get("yer"))))
-    haplar = [K.hap(b, "N", 30, (255, 255, 255, 34), px=20, py=8, cerceve=(255, 255, 255, 220)) for b in bolge]
-    ara = 14; tg = sum(h_.width for h_ in haplar) + ara * (len(haplar) - 1)
-    hx, hy = (W - tg) // 2, y0 + h + 40
-    for h_ in haplar: k.alpha_composite(h_, (hx, hy)); hx += h_.width + ara
+    if bolge: G.bolge_haplari(k, d, bolge, Y["bolge_y"])
     return k
 
 def kaydir_hapi(adet):
     """'6 oteli gör' + ok: beyaz hap (pull-up hissi)."""
-    fn = f("k7", 38); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
-    metin = f"{adet} OTELİ GÖR"; tw = olc(d0, metin, fn, 2)
+    fn = G.BR(38); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    metin = f"{adet} OTELİ GÖR"; tw = d0.textlength(metin, font=fn)
     w, h = int(tw) + 34 + 70, 74
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(255, 255, 255, 245))
-    yaz(im, (30, 14), metin, fn, (2, 16, 40), ar=2, golge=False)
+    d.text((30, h / 2 + 1), metin, font=fn, fill=(2, 16, 40, 255), anchor="lm")
     ox = 30 + tw + 22; oy = h / 2
     d.line([(ox, oy), (ox + 30, oy)], fill=(2, 16, 40, 255), width=6)
     d.polygon([(ox + 40, oy), (ox + 24, oy - 13), (ox + 24, oy + 13)], fill=(2, 16, 40, 255))
@@ -105,14 +96,14 @@ def kaydir_hapi(adet):
 
 def isik(t):
     """Cam kart üstünde yavaş, çapraz ışık geçişi (3,6 sn'de bir, 1,4 sn sürer)."""
-    x0, y0, w, h = KART
+    x0, y0, x1, y1 = KART; w, h = x1 - x0, y1 - y0
     p = (t % 3.6) / 1.4
     if p > 1: return None
     m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m)
     cx = -200 + (w + 400) * K.ease(p)
     d.polygon([(cx - 60, 0), (cx + 30, 0), (cx - 110, h), (cx - 200, h)], fill=46)
     m = m.filter(ImageFilter.GaussianBlur(28))
-    km = Image.new("L", (w, h), 0); ImageDraw.Draw(km).rounded_rectangle((0, 0, w - 1, h - 1), 46, fill=255)
+    km = Image.new("L", (w, h), 0); ImageDraw.Draw(km).rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=255)
     from PIL import ImageChops
     m = ImageChops.multiply(m, km)
     im = Image.new("RGBA", (w, h), (255, 255, 255, 0)); im.putalpha(m)
@@ -121,8 +112,13 @@ def isik(t):
 def golge():
     return K.dikey_golge([(0, .55), (.14, .12), (.36, .05), (.62, .28), (1, .72)], gen=W, yuk=H)
 
+def zemin(arka, Hh=H):
+    """V8 zemin: üst/alt karartma + kartın arkasında canlı cam (her karede, video kartın arkasından akar)."""
+    Y = yerlesim(Hh)
+    return G.cam_canli(G.karart(arka, alt0=Y["kart"][1] + 170), Y["kart"], ton=0.44).convert("RGBA")
+
 def kare(arka, sabit, hap_, gl, t, adet):
-    im = arka.convert("RGBA"); im.alpha_composite(gl); im.alpha_composite(sabit)
+    im = zemin(arka); im.alpha_composite(sabit)
     i = isik(t)
     if i is not None: im.alpha_composite(i, KART[:2])
     itis = 10 * max(0.0, math.sin(t * 2 * math.pi / 1.6)) ** 2
@@ -138,7 +134,8 @@ def main(kimlik, arka_foto=None, sadece_kare=False):
     if arka_foto:
         a = Image.open(arka_foto).convert("RGB"); a = K.kapla(a, W, H, 1.0)
         a = a.crop(((a.width - W) // 2, (a.height - H) // 2, (a.width - W) // 2 + W, (a.height - H) // 2 + H))
-        kare(a, sabit, hap_, gl, 0.0, adet).save(kl / "_kapak_deneme.jpg", quality=90); print("deneme kare"); return
+        kare(a, sabit, hap_, gl, 0.0, adet).save(kl / "_kapak_deneme.jpg", quality=90)
+        reels_kapagi(V, Image.open(arka_foto), kl / "_kapak_deneme_dikey.jpg"); print("deneme kare"); return
     kv = V.get("kapak_video") or {"id": ((V.get("reels_gezi") or {}).get("videolar") or {}).get("kanca")}
     if not kv.get("id"): raise SystemExit("kapak videosu yok (veri kapak_video.id)")
     gk = pathlib.Path("/tmp/kapak_v"); gk.mkdir(exist_ok=True)
@@ -166,6 +163,10 @@ def main(kimlik, arka_foto=None, sadece_kare=False):
     gor.unlink(missing_ok=True)
     if r.returncode: raise SystemExit("ffmpeg hatası (müzik)")
     gecici.replace(kl / "kapak_video.mp4")
+    dk = v.with_suffix(".dikey.jpg")
+    try:   # 05.12: gezi Reels'i gidecekse kapağı da aynı V8 kart olsun (otel_reels'in eski çerçeve kapağının yerine)
+        reels_kapagi(V, Image.open(dk) if dk.exists() else hepsi[0], kl / "kapak.jpg")
+    except Exception as e: print("Reels kapağı (V8) üretilemedi:", e)
     json.dump({"video": kv["id"], "muzik": parca.name, "sure": SURE}, open(kl / "kapak_video.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(f"kapak videosu -> docs/{kimlik}/kapak_video.mp4 ({parca.name})")
 

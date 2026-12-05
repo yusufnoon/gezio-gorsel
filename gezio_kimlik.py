@@ -249,6 +249,115 @@ def kart_verisi(s):
             "den": s.get('den', "den" in fn), "tarih": s.get('tarih', buyuk(tarih)), "vize": s.get('vize', vz_ad),
             "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz'), "birim": s.get('birim')}
 
+# ---------------- V8 kapak parçaları (Yusuf 05.12: "kapaklar hâlâ eski tasarım" → fırsat 1.jpg, tatil kampanya kapağı, Reels kapakları) ----------------
+def cam_canli(im, box, r=40, ton=0.46, kenar=0.5):
+    """V8 canlı cam (firsat_v8.cam_panel'in PIL hali): kartın arkası bulanık + lacivert ton, ince beyaz kenar. RGB döner."""
+    base = im.convert('RGB'); w, h = base.size
+    sm = base.resize((w // 4, h // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(13)).resize((w, h), Image.BICUBIC)
+    sm = Image.blend(sm, Image.new('RGB', (w, h), (10, 22, 40)), ton)
+    m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle(box, r, fill=255)
+    out = Image.composite(sm, base, m)
+    e = Image.new('L', (w, h), 0); ImageDraw.Draw(e).rounded_rectangle(box, r, outline=int(255 * kenar), width=3)
+    return Image.composite(Image.new('RGB', (w, h), (255, 255, 255)), out, e)
+
+def karart(im, ust=0.45, alt0=None, alt_guc=0.55):
+    """V8 zemin: üstte logo için hafif karartma + alt kısımda yumuşak karartma (RGB döner)."""
+    import numpy as np
+    a = np.asarray(im.convert('RGB'), np.float32); hh = a.shape[0]; yy_ = np.arange(hh, dtype=np.float32)[:, None, None]
+    k = np.clip(1 - yy_ / 380, 0, 1) ** 1.5 * ust
+    if alt0 is not None: k = np.maximum(k, np.clip((yy_ - alt0) / 600, 0, 1) ** 1.3 * alt_guc)
+    return Image.fromarray(np.clip(a * (1 - k), 0, 255).astype('uint8'))
+
+def logo_ortala(im, tur, y, gen=170):
+    """Logo ortada, hafif gölgeli (firsat_v8.logo_kucuk ile aynı)."""
+    lg = logo_img(tur, gen); sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 120), (im.width // 2 - gen // 2, y + 4), lg.getchannel('A'))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8))); im.alpha_composite(lg, (im.width // 2 - gen // 2, y))
+
+def kanca_iki(im, d, satirlar, alt_y, boy=88, gen=980):
+    """V8 kanca: 1. satır beyaz, 2. satır turuncu; alt_y = 2. satırın merkezi (kartın ~108 px üstü)."""
+    satirlar = [s for s in satirlar if s]
+    if len(satirlar) == 1:   # tek satırı ikiye böl (kelime ortasından)
+        k = satirlar[0].split(); o = max(1, len(k) // 2); satirlar = [' '.join(k[:o]), ' '.join(k[o:])] if len(k) > 1 else satirlar
+    f = BR(boy)
+    while max(d.textlength(s, font=f) for s in satirlar) > gen: f = BR(f.size - 2)
+    ara = int(f.size * 0.98); cx = im.width / 2
+    if len(satirlar) > 1:
+        golgeli(im, (cx, alt_y - ara), satirlar[0], f, anchor='mm', g=200, bl=10)
+        golgeli(im, (cx, alt_y), satirlar[1], f, ALTIN, anchor='mm', g=200, bl=10)
+    else: golgeli(im, (cx, alt_y), satirlar[0], f, anchor='mm', g=200, bl=10)
+
+def rozet_katman(boyut, box, metin, dolu=True):
+    """Kartın sol üst köşesinde yan duran etiket (FIRSAT / KAMPANYA dolu turuncu, UYGUN koyu cam). RGBA katman."""
+    rz = Image.new('RGBA', boyut, (0, 0, 0, 0)); rd = ImageDraw.Draw(rz); rf = BR(46)
+    rw = rd.textlength(metin, font=rf) + 56; rh = 74; rx, ry = box[0] + 8, box[1] - 44
+    g_ = Image.new('RGBA', boyut, (0, 0, 0, 0)); ImageDraw.Draw(g_).rounded_rectangle((rx, ry + 8, rx + rw, ry + rh + 8), 22, fill=(0, 0, 0, 120))
+    rz.alpha_composite(g_.filter(ImageFilter.GaussianBlur(8)))
+    if dolu:
+        rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=TURUNCU + (255,), outline=(255, 220, 170, 255), width=3)
+        rd.text((rx + rw / 2, ry + rh / 2 + 2), metin, font=rf, fill=(255, 255, 255, 255), anchor='mm')
+    else:
+        rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=(14, 22, 40, 235), outline=TURUNCU + (255,), width=4)
+        rd.text((rx + rw / 2, ry + rh / 2 + 2), metin, font=rf, fill=(255, 176, 80, 255), anchor='mm')
+    return rz.rotate(9, center=(rx + rw / 2, ry + rh / 2), resample=Image.BICUBIC)
+
+def kampanya_verisi(V):
+    """Tatil kampanya veri.json → V8 kampanya kartı alanları."""
+    O = (V.get('oteller') or [])[:6]
+    say = lambda x: int(''.join(c for c in str(x) if c.isdigit()) or 0)
+    ucuz = min(O, key=lambda o: say(o.get('fiyat'))) if O else {}
+    ust = str(V.get('ust') or 'KAMPANYALI OTELLER'); parca = [p.strip() for p in ust.split('·')]
+    tarih = str(V.get('tarih') or '').split(' · ')[0]
+    yer = (ucuz.get('bolge') or ucuz.get('yer') or '').split(',')[0].strip()
+    return {"baslik": buyuk(parca[0]), "adet": (parca[1].lower() if len(parca) > 1 else (f"{len(O)} otel" if O else '')),
+            "fiyat": str(ucuz.get('fiyat') or V.get('fiyat') or ''), "birim": V.get('para_birim') or "TL'den",
+            "kisi": buyuk(str(V.get('birim') or '2 kişi · 1 gece')), "pansiyon": buyuk(ucuz.get('pansiyon') or ''),
+            "tarih": buyuk(tarih), "yer": yer, "kaynak": str(V.get('kaynak') or '').replace(', ', ' · ')}
+
+def kampanya_karti(im, d, box, P):
+    """V8 kampanya (otel) kartı içeriği — fırsat kartıyla aynı iskelet: başlık + konum, turuncu büyük fiyat, sağda haplar,
+    kesik çizgi, altta tarih + kaynak. Zemin ayrı çizilir (cam_canli)."""
+    x0, y0, x1, y1 = box
+    sf = BC7(66)
+    sag_ust = P.get('adet', '')
+    uw = d.textlength(sag_ust, font=IS(29)) if sag_ust else 0
+    while d.textlength(P['baslik'], font=sf) > (x1 - x0) - 120 - uw: sf = BC7(sf.size - 2)
+    golgeli(im, (x0 + 40, y0 + 68), P['baslik'], sf, anchor='lm')
+    if sag_ust:
+        d.text((x1 - 40, y0 + 70), sag_ust, font=IS(29), fill=(255, 255, 255, 215), anchor='rm')
+        pin_ikon(d, x1 - 40 - uw - 32, y0 + 78, 23, (255, 255, 255, 215), (40, 48, 66, 255))
+    alt = 'En uygun otel' + (f" · {P['yer']}" if P.get('yer') else '')
+    d.text((x0 + 42, y0 + 130), alt, font=IM(31), fill=(255, 255, 255, 205), anchor='lm')
+    pf = BC7(176); tl = P.get('birim') or "TL'den"; tf = BC7(52)
+    haplar = [h for h in (P.get('kisi'), P.get('pansiyon')) if h]
+    sag = max([d.textlength(h, font=IB(29)) for h in haplar] or [0]) + 48
+    sinir = min(520, (x1 - x0) - 80 - sag - 30)
+    while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
+    golgeli(im, (x0 + 40, y0 + 228), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
+    d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 262), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
+    if haplar:
+        w1 = d.textlength(haplar[0], font=IB(29)) + 48; hap(d, x1 - 40 - w1 / 2, y0 + 200, haplar[0], IB(29), cizgi=(255, 255, 255, 235), h=52)
+    if len(haplar) > 1:
+        w2 = d.textlength(haplar[1], font=IB(29)) + 48; ic = 'DAHİL' in haplar[1] or 'HER ŞEY' in haplar[1]
+        if ic: hap(d, x1 - 40 - w2 / 2, y0 + 264, haplar[1], IB(29), dolgu=YESIL + (255,), h=52)
+        else: hap(d, x1 - 40 - w2 / 2, y0 + 264, haplar[1], IB(29), cizgi=(255, 214, 150, 235), yazi=(255, 214, 150), h=52)
+    q = x0 + 36
+    while q < x1 - 36: d.line((q, y0 + 346, q + 13, y0 + 346), fill=(255, 255, 255, 110), width=2); q += 26
+    kay = (P['kaynak'] + ' fiyatı') if P.get('kaynak') else ''
+    tf2 = BC7(64); tmax = (x1 - 40 - (d.textlength(kay, font=IB(32)) + 28 if kay else 0)) - (x0 + 40)
+    while d.textlength(P['tarih'], font=tf2) > min(560, tmax): tf2 = BC7(tf2.size - 2)
+    golgeli(im, (x0 + 40, y0 + 405), P['tarih'], tf2, anchor='lm')
+    if kay: d.text((x1 - 40, y0 + 405), kay, font=IB(32), fill=(150, 240, 190, 255), anchor='rm')
+
+def bolge_haplari(im, d, bolgeler, cy, gen=None):
+    """Kartın altında bölge hapları (koyu cam, ince beyaz çerçeve, Inter)."""
+    f = IS(30); ws = [d.textlength(b, font=f) + 44 for b in bolgeler]; ara = 14
+    while ws and sum(ws) + ara * (len(ws) - 1) > (gen or im.width - 120) and len(ws) > 1: bolgeler, ws = bolgeler[:-1], ws[:-1]
+    x = im.width / 2 - (sum(ws) + ara * (len(ws) - 1)) / 2
+    for b, w in zip(bolgeler, ws):
+        d.rounded_rectangle((x, cy - 27, x + w, cy + 27), 27, fill=(10, 16, 30, 170), outline=(255, 255, 255, 200), width=2)
+        d.text((x + w / 2, cy + 1), b, font=f, fill=(255, 255, 255, 245), anchor='mm'); x += w + ara
+
 # ---- MÜZİK KATALOĞU (Yusuf 04.12: bölgeye ve havaya göre müzik; bütün içerikler)
 # sablon/muzik_katalog.json: her parça {dosya, turler, kaynak, lisans, bpm, beat, vurus, video_sn}
 # Türler: dj (gece hayatı/metropol/parti) · lounge (sahil, ada, şık ama yumuşak) · tropik · piyano (sakin, huzur, kar, doğa)

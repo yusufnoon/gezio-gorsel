@@ -1,0 +1,50 @@
+name: Kapak yenile
+# 05.12 Yusuf: "kapak hâlâ eski tasarım" → V8 kapakları mevcut (henüz paylaşılmamış) postlar için yeniden üretir.
+# TATIL- kampanya: kampanya_kapak.py (karusel 1. öğe video + 1.jpg + Reels kapağı kapak.jpg). Fırsat: V8 kapak.jpg'den 4:5 1.jpg.
+on:
+  workflow_dispatch:
+    inputs:
+      kimlikler:
+        description: "Virgülle kimlikler"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: kapak-yenile-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install pillow numpy opencv-python-headless
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Kapaklar
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIKLER: ${{ github.event.inputs.kimlikler }}
+        run: |
+          for K in $(echo "$KIMLIKLER" | tr ',' ' '); do
+            K="$(echo "$K" | tr -cd 'A-Za-z0-9._-')"; [ -d "docs/$K" ] || { echo "yok: $K"; continue; }
+            case "$K" in
+              TATIL-*) python kampanya_kapak.py "$K" || echo "kampanya kapağı üretilemedi: $K" ;;
+              *) python -c "import firsat_v8,pathlib,sys; firsat_v8.kapak_gorseli(pathlib.Path('docs/$K'))" || echo "1.jpg üretilemedi: $K" ;;
+            esac
+          done
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Kapak yenile (V8): ${{ github.event.inputs.kimlikler }}" || { echo "degisiklik yok"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true; sleep $((i * 7))
+          done
+          echo "Gönderilemedi"; exit 1
