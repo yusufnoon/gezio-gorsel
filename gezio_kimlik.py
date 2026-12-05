@@ -11,7 +11,10 @@ Kullanım (1080x1920 RGBA katman üretir; numpy BGR karelere bindir() ile basıl
     L = G.katman(lambda im, d: G.kanca(im, d, ("Pasaportsuz yurt dışı:", "Kıbrıs 952 TL'den!"), y=620))
     TAKIP = G.bildirim_takip(); GONDER = G.bildirim_gonder(); AD = G.yer_adi("Batu Mağaraları"); SON = G.son_sayfa()
     kare = G.bildirim_gir(kare, TAKIP, t, t_gir, t_cik)   # aşağıdan yumuşak giriş/çıkış
-Fırsat Reels'inin tam akışı: firsat_v8.py."""
+Fırsat Reels'inin tam akışı: firsat_v8.py.
+KAPAK KURALI (Yusuf 05.12, sabit kural 13): fırsat, tatil, özel, kaydet, tahmin, kampanya… HER içeriğin kapağı aynı dil:
+üstte logo, iki satır hook (beyaz + turuncu Bricolage), canlı cam kart ya da cam hap, köşede turuncu etiket (FIRSAT/KAMPANYA/KAYDET).
+Boş cam çerçeve, eski şablon kapak YOK. Üreticiler: firsat_v8 (kapak.jpg + 1.jpg), kampanya_kapak, plan_kapak, kapak.kapak_ciz."""
 import json, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 # numpy/cv2 yalnız katman()/bindir() içinde (pillow'la çalışan üreticiler de bu modülü kullanabilsin)

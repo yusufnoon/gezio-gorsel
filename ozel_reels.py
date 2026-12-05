@@ -150,12 +150,22 @@ def kareler(sc_list, golge, X):
     for k in kay.values(): k.kapat()
 
 def kapak_yap(S, gk, klasor):
-    from kapak import kapak_ciz
+    """05.12 Yusuf (sabit kural 13): BÜTÜN kapaklar tek dil — hook'lu V8 kapak. Kancası olan içerikte kapak başlığı
+    = videonun kancası (beyaz satır + turuncu vurgu); takvimli kaydet/plan içeriğinde plan_kapak (KAYDET etiketli cam kart)."""
+    from kapak import kapak_ciz, kare_al
     v = gk / f"v_{S['videolar'][0]}.mp4"
+    sah = S.get("sahneler") or []
+    if any(x.get("tip") == "takvim" for x in sah) and any(x.get("tip") == "kanca" for x in sah):
+        import plan_kapak
+        return plan_kapak.ciz(kare_al(v, 0.15), S, klasor / "kapak.jpg")
+    k = next((x for x in sah if x.get("tip") == "kanca"), None)
+    hook = None
+    if k and (k.get("satirlar") or k.get("vurgu")):
+        hook = " ".join(k.get("satirlar") or []) + ("\n" + k["vurgu"].rstrip(".") if k.get("vurgu") else "")
     if S["tur"] == "tahmin":
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"))
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), hook or S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"), logo=S.get("hesap", "bilet"))
     else:
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""), logo=S.get("hesap", "bilet"))
+        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), hook or S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""), logo=S.get("hesap", "bilet"))
 
 def main(kimlik, anlar=None):
     klasor = KOK / "docs" / kimlik
