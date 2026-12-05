@@ -266,6 +266,10 @@ def main(kimlik):
             d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
         pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
         while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
+        # 05.12 18:52 Yusuf: "bazı tasarımlarda değiyorsa fiyatı biraz küçült" → yalnız sağdaki rota/haplara değecekse küçülür (diğer kartlar aynı)
+        sag = max(d.textlength(P['yon'], font=IB(29)) + 48, d.textlength(P['aktarma'], font=IB(29)) + 48, d.textlength(P['rota'], font=IB(40)))
+        while x0 + 50 + d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > x1 - 40 - sag - 18 and pf.size > 120:
+            pf = BC7(pf.size - 4); print('fiyat küçüldü ->', pf.size)
         golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
         d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
         d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
