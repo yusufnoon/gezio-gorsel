@@ -211,6 +211,7 @@ def kare(t, P, DOKU, BULUT, UCAK):
             ex = min(max(x, ew / 2 + 30), W - ew / 2 - 30); ey = y + 44
             d.rounded_rectangle((ex - ew / 2, ey, ex + ew / 2, ey + 54), 27, fill=TUR + (int(235 * u),))
             d.text((ex, ey + 28), e, font=f2, fill=(255, 255, 255, int(255 * u)), anchor="mm")
+    if VIN_G[0] is not None: fr.alpha_composite(VIN_G[0])   # kararma yazılardan ÖNCE (çubuklar/fark parlak kalsın)
     # üst başlık (kanca) — 0. sn'de hazır, sahneye göre değişir
     for b in P.get("basliklar", []):
         if b["t0"] <= t < b.get("t1", 99):
@@ -238,6 +239,7 @@ def kare(t, P, DOKU, BULUT, UCAK):
             if K.get("fark_alt"): d.text((W / 2, y0 + 440), K["fark_alt"], font=BR(40), fill=(225, 232, 245, int(230 * u)), anchor="mm")
     return fr
 
+VIN_G = [None]
 def vinyet():
     y = np.linspace(-1, 1, H)[:, None]; x = np.linspace(-1, 1, W)[None, :]
     a = np.clip((x ** 2 * 0.35 + y ** 2 * 0.25) * 255 * 0.9, 0, 200)
@@ -247,20 +249,20 @@ def vinyet():
 
 def main(plan, cikti):
     P = json.load(open(plan, encoding="utf-8"))
-    DOKU = doku(set(P.get("ulkeler", []))); BULUT = bulut_dokusu(); UCAK = ucak_ikon(64); VIN = vinyet()
+    DOKU = doku(set(P.get("ulkeler", []))); BULUT = bulut_dokusu(); UCAK = ucak_ikon(64); VIN_G[0] = vinyet()
     n = int(P["sure"] * FPS)
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", str(cikti)], stdin=subprocess.PIPE)
     for i in range(n):
-        fr = kare(i / FPS, P, DOKU, BULUT, UCAK); fr.alpha_composite(VIN)
+        fr = kare(i / FPS, P, DOKU, BULUT, UCAK)
         p.stdin.write(fr.convert("RGB").tobytes())
     p.stdin.close(); p.wait()
     print("harita:", cikti, n, "kare")
 
 if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "--kare":
-        P = json.load(open(sys.argv[1], encoding="utf-8")); DOKU = doku(set(P.get("ulkeler", []))); VIN = vinyet()
+        P = json.load(open(sys.argv[1], encoding="utf-8")); DOKU = doku(set(P.get("ulkeler", []))); VIN_G[0] = vinyet()
         for t in [float(x) for x in sys.argv[4].split(",")]:
-            fr = kare(t, P, DOKU, bulut_dokusu(), ucak_ikon(64)); fr.alpha_composite(VIN); fr.convert("RGB").save(f"{sys.argv[2]}_{t:05.2f}.jpg", quality=88)
+            fr = kare(t, P, DOKU, bulut_dokusu(), ucak_ikon(64)); fr.convert("RGB").save(f"{sys.argv[2]}_{t:05.2f}.jpg", quality=88)
     else:
         main(sys.argv[1], sys.argv[2])
