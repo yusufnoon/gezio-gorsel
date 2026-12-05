@@ -123,9 +123,15 @@ def kart(s):
         og.append(oge(lambda k: G.kanca(k, ImageDraw.Draw(k), s["baslik"] if isinstance(s["baslik"], list) else [s["baslik"]], y=box[1] - 250), -1, 0.3, 0))
     def ciz(k):
         d = ImageDraw.Draw(k); G.cam_zemin(k, box); G.firsat_karti(k, d, box, P)
-    og.append(oge(ciz, 0.0, 0.4, 24))
+    # 05.12 19:19 Yusuf: içeriklerde de kart "B boyutu" (%10 büyük; fırsat Reels'iyle aynı) — kartın üst-ortasından büyür
+    OL = float(s.get("kart_olcek", 1.10))
+    def buyut(o):
+        if not o or OL == 1.0: return o
+        o.img = o.img.resize((round(o.img.width * OL), round(o.img.height * OL)), Image.LANCZOS)
+        o.x = round(W / 2 - (W / 2 - o.x) * OL); o.y = round(box[1] + (o.y - box[1]) * OL); return o
+    og.append(buyut(oge(ciz, 0.0, 0.4, 24)))
     if s.get("kontrol"):
-        og.append(oge(lambda k: G.kontrol_hapi(k, ImageDraw.Draw(k), s["kontrol"], box[3] + 52), 0.5, 0.35, 8))
+        og.append(buyut(oge(lambda k: G.kontrol_hapi(k, ImageDraw.Draw(k), s["kontrol"], box[3] + 52), 0.5, 0.35, 8)))
     return [o for o in og if o]
 
 def yer(s):
