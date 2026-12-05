@@ -11,7 +11,7 @@
 
 ## Netlik (eşik 250; altı DÜŞÜK → daha net / ≥1440p çekim seç)
 
-- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 21.5 sn (209)
+- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): DÜŞÜK anlar: 21.5 sn (210)
 
 ## Viral puanı (Claude doldurur, 80 altı → düzelt)
 
