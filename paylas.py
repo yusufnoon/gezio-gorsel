@@ -381,7 +381,8 @@ def sadece_reels(V):
     try: onceki = json.load(open(hedef, encoding="utf-8"))
     except (OSError, ValueError): onceki = {"kimlik": kimlik, "linkler": {}, "hatalar": {}}
     onceki.setdefault("linkler", {}); onceki.setdefault("hatalar", {})
-    if onceki["linkler"].get("reels") and not V.get("tekrar"):
+    ig_var = bool(onceki["linkler"].get("reels")) and not V.get("tekrar")
+    if ig_var and all(onceki["linkler"].get(k) for k in ("facebook", "facebook_tatil")):
         print("Bu kimliğin Reels'i zaten paylaşılmış:", onceki["linkler"]["reels"]); return
     if not (KOK / "docs" / kimlik / dosya).exists(): raise SystemExit(f"docs/{kimlik}/{dosya} yok")
     gonder = "Bunu birlikte gideceğin kişiye gönder."
@@ -393,12 +394,15 @@ def sadece_reels(V):
                           "kapak": (KOK / "docs" / kimlik / "kapak.jpg").exists()}, ensure_ascii=False, indent=1)); return
     meta = os.environ.get("META_TOKEN", "")
     try:
+        if ig_var: raise StopIteration   # Instagram'da zaten var: yalnız eksik Facebook sayfaları tamamlanır
         kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() and V.get("kapak", True) is not False else None
         tatil = V.get("hesap") == "tatil"   # @geziotatil'in kendi Reels'i: Gezio Tatil sayfasından, ortak @geziobilet
         sayfa = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True) if tatil else sayfa_bilgisi(meta)
         link = instagram_reel(sayfa, url, metin, V.get("ortak", "geziobilet" if tatil else "geziotatil"), kp)
         onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
         print("Reels:", link)
+    except StopIteration:
+        print("Instagram'da zaten var:", onceki["linkler"]["reels"])
     except Exception as e:
         onceki["hatalar"]["reels"] = str(e); print("Reels hatası:", e)
     # Yusuf 05.12 22:27: içerik Reels'leri de Facebook'ta Reels olarak çıksın, iki sayfada da (fırsat postları gibi).
