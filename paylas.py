@@ -401,6 +401,18 @@ def sadece_reels(V):
         print("Reels:", link)
     except Exception as e:
         onceki["hatalar"]["reels"] = str(e); print("Reels hatası:", e)
+    # Yusuf 05.12 22:27: içerik Reels'leri de Facebook'ta Reels olarak çıksın, iki sayfada da (fırsat postları gibi).
+    # Instagram'a gittiyse; her sayfa için daha önce gönderilmediyse. Hata Instagram sonucunu bozmaz.
+    if onceki["linkler"].get("reels") and V.get("facebook", True) is not False:
+        kp_yol = KOK / "docs" / kimlik / "kapak.jpg"
+        for anahtar, ad in (("facebook", None), ("facebook_tatil", "Gezio Tatil")):
+            if onceki["linkler"].get(anahtar): continue
+            try:
+                sf = sayfa_bilgisi(meta, ad, kesin=True) if ad else sayfa_bilgisi(meta)
+                onceki["linkler"][anahtar] = facebook_reel(sf, url, metin, kp_yol if kp_yol.exists() else None)
+                onceki["hatalar"].pop(anahtar, None); print("FB Reels", anahtar, onceki["linkler"][anahtar])
+            except Exception as e:
+                onceki["hatalar"][anahtar] = str(e); print("FB Reels hatası", anahtar, e)
     json.dump(onceki, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not onceki["linkler"].get("reels"): sys.exit(1)
 
