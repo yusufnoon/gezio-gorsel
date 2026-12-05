@@ -128,6 +128,7 @@ def kart(s):
     def buyut(o):
         if not o or OL == 1.0: return o
         o.img = o.img.resize((round(o.img.width * OL), round(o.img.height * OL)), Image.LANCZOS)
+        o.alfa = o.img.getchannel("A")
         o.x = round(W / 2 - (W / 2 - o.x) * OL); o.y = round(box[1] + (o.y - box[1]) * OL); return o
     og.append(buyut(oge(ciz, 0.0, 0.4, 24)))
     if s.get("kontrol"):
