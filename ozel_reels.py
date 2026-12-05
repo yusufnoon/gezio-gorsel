@@ -166,9 +166,9 @@ def kapak_yap(S, gk, klasor):
         hook = " ".join(k.get("satirlar") or []) + ("\n" + k["vurgu"].rstrip(".") if k.get("vurgu") else "")
     if S.get("kapak_hook"): hook = S["kapak_hook"]   # 05.12: satır kırılımı elle ("…\n…")
     if S["tur"] == "tahmin":
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), hook or S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"), logo=S.get("hesap", "bilet"))
+        kapak_ciz(v, klasor / "kapak.jpg", (S.get("kapak_ust") or "Tahmin et"), hook or S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"), logo=S.get("hesap", "bilet"))
     else:
-        kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Kaydet · lazım olacak"), hook or S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""), logo=S.get("hesap", "bilet"))
+        kapak_ciz(v, klasor / "kapak.jpg", (S.get("kapak_ust") or "Kaydet · lazım olacak"), hook or S.get("kapak_baslik", S["baslik"]), S.get("kapak_alt", ""), logo=S.get("hesap", "bilet"))
 
 def main(kimlik, anlar=None):
     klasor = KOK / "docs" / kimlik
