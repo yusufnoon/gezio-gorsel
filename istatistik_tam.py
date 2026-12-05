@@ -9,7 +9,7 @@ from paylas import G, T, istek
 KOK = pathlib.Path(__file__).parent
 POST_M = ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions", "follows", "profile_visits"]
 REEL_M = ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions",
-          "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "follows", "profile_visits"]
+          "ig_reels_avg_watch_time", "ig_reels_video_view_total_time", "reels_skip_rate", "reposts", "follows", "profile_visits"]   # 05.12: geçme (ilk 3 sn) oranı
 STORY_M = ["reach", "views", "replies", "shares", "total_interactions"]
 THREADS_M = ["views", "likes", "replies", "reposts", "quotes", "shares"]
 
