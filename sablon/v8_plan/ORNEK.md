@@ -52,3 +52,8 @@ güvenli alan x 90–940, y 230–1480. Havayolu Reels'te yazılmaz, açıklamad
   `python kalite_kontrol.py <kimlik>` raporunda "DÜŞÜK" çıkan klip mümkünse değiştirilir.
 - KART YERİ (Yusuf 05.12 18:04): kapaktaki fırsat kartı ESKİ yerinde, x 140–940 (değiştirilmez); otel kartları x 90–900. Fırsat ekranı 8 vuruş ≈ 4 sn.
 - TASARIM DEĞİŞİKLİĞİ KURALI (Yusuf 05.12): hiçbir tasarım/yerleşim değişikliği Yusuf'a tek örnekte gösterilip onay alınmadan bütün içeriklere uygulanmaz.
+- YERLER = BÖLGENİN EN ÜNLÜ YERLERİ (Yusuf 05.12 18:38: "Phuket'e Patong Beach'i, Walking Street'i nasıl koymazsın? Sana her zaman en ünlü yerlerini koy diyorum"):
+  önce o şehir denince akla ilk gelen 5 yer listelenir (Phuket: Patong Plajı, Bangla Road gece hayatı, Big Buddha, Wat Chalong, Phi Phi/Promthep…),
+  görüntü ONLARA aranır; "kıyılar / koylar / turkuaz sular" gibi genel adlar yalnız ünlü yer için ücretsiz görüntü bulunamazsa kullanılır ve
+  bulunamayan ünlü yer Postlar J notuna yazılır (Yusuf bilsin). Gece hayatıyla ünlü yerde gece hayatı sahnesi mutlaka aranır.
+- KAPAK KARTI B BOYUTU (Yusuf onayı 05.12 18:38): kart %10 büyük (kart_olcek 1.10, üst-ortadan); otel kartları x 100–980, ortada (Instagram butonlarına göre şekil alınmaz).

@@ -25,6 +25,24 @@
  },
  "yerler": [
   {
+   "ad": "Big Buddha",
+   "kaynak": "pexels",
+   "id": 33369068,
+   "bas": 2
+  },
+  {
+   "ad": "Patong Plajı",
+   "kaynak": "pexels",
+   "id": 33369212,
+   "bas": 2
+  },
+  {
+   "ad": "Wat Chalong",
+   "kaynak": "pexels",
+   "id": 33437044,
+   "bas": 3
+  },
+  {
    "kaynak": "pexels",
    "id": 35338532,
    "bas": 0,
@@ -35,24 +53,6 @@
    "id": 31608037,
    "bas": 0,
    "ad": "Phuket kıyıları"
-  },
-  {
-   "kaynak": "pexels",
-   "id": 31874294,
-   "bas": 0,
-   "ad": "Beyaz kumlu koylar"
-  },
-  {
-   "kaynak": "pexels",
-   "id": 31684496,
-   "bas": 0,
-   "ad": "Turkuaz sular"
-  },
-  {
-   "kaynak": "pexels",
-   "id": 30733145,
-   "bas": 0,
-   "ad": "Phuket plajları"
   }
  ],
  "otel": {
