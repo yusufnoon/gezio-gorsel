@@ -34,7 +34,7 @@ def video_indir(vid, hedef, yavas=1.7, kx=0.5):
                     f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})*{kx:.3f}:(ih-{H})/2",
                     "-t", f"{SURE + 1:.1f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(hedef)], check=True)
     # 05.12: Reels kapağı (9:16) için aynı videodan dikey kare (yazısız)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ham), "-frames:v", "1", "-vf",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(ham), "-frames:v", "1", "-vf",
                     f"scale={W}:1920:force_original_aspect_ratio=increase,crop={W}:1920:(iw-{W})*{kx:.3f}:(ih-1920)/2",
                     str(hedef.with_suffix(".dikey.jpg"))])
     ham.unlink(missing_ok=True)
@@ -165,7 +165,10 @@ def main(kimlik, arka_foto=None, sadece_kare=False):
     gecici.replace(kl / "kapak_video.mp4")
     dk = v.with_suffix(".dikey.jpg")
     try:   # 05.12: gezi Reels'i gidecekse kapağı da aynı V8 kart olsun (otel_reels'in eski çerçeve kapağının yerine)
-        reels_kapagi(V, Image.open(dk) if dk.exists() else hepsi[0], kl / "kapak.jpg")
+        from PIL import ImageStat
+        ak = Image.open(dk) if dk.exists() else None
+        if ak is None or ImageStat.Stat(ak.convert("L")).mean[0] < 25: ak = hepsi[min(len(hepsi) - 1, FPS)]   # siyah açılış karesi olmasın
+        reels_kapagi(V, ak, kl / "kapak.jpg")
     except Exception as e: print("Reels kapağı (V8) üretilemedi:", e)
     json.dump({"video": kv["id"], "muzik": parca.name, "sure": SURE}, open(kl / "kapak_video.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(f"kapak videosu -> docs/{kimlik}/kapak_video.mp4 ({parca.name})")
