@@ -7,6 +7,10 @@ on:
       kimlikler:
         description: "Virgülle kimlikler"
         required: true
+      aday:
+        description: "Doluysa: sadece kapak videosu adayları (aramalar | ile ayrılır), kapak üretmez"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -28,7 +32,11 @@ jobs:
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           KIMLIKLER: ${{ github.event.inputs.kimlikler }}
+          ADAY: ${{ github.event.inputs.aday }}
         run: |
+          if [ -n "$ADAY" ]; then
+            IFS='|' read -ra Q <<< "$ADAY"; python kapak_aday.py "$KIMLIKLER" "${Q[@]}"; exit 0
+          fi
           for K in $(echo "$KIMLIKLER" | tr ',' ' '); do
             K="$(echo "$K" | tr -cd 'A-Za-z0-9._-')"; [ -d "docs/$K" ] || { echo "yok: $K"; continue; }
             case "$K" in
