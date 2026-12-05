@@ -1,0 +1,150 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "hesap": "bilet",
+ "baslik": "Birbirinize hediye almayın, bilet alın",
+ "kapak_ust": "",
+ "kapak_hook": "Birbirinize hediye almayın.\nBilet alın.",
+ "kapak_alt": "2 parfüm parasına 2 kişi Budapeşte",
+ "videolar": [
+  387351,
+  143884,
+  123161,
+  387368,
+  211067,
+  40645,
+  102455
+ ],
+ "muzik_tur": "noel",
+ "gecis": 0.35,
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 640,
+   "boy": 108,
+   "satirlar": [
+    "Birbirinize",
+    "hediye almayın."
+   ],
+   "vurgu": "Bilet alın.",
+   "sure": 3.6,
+   "karart": 80
+  },
+  {
+   "tip": "kanca",
+   "video": 1,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "İki orijinal parfüm:"
+   ],
+   "vurgu": "17.490 TL",
+   "hap": "DIOR SAUVAGE EDP 100 ML · 8.745 TL × 2",
+   "sure": 3.8,
+   "karart": 90
+  },
+  {
+   "tip": "kanca",
+   "video": 2,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "Aynı paraya:",
+    "2 kişi Budapeşte"
+   ],
+   "vurgu": "8.904 TL",
+   "hap": "GİDİŞ-DÖNÜŞ · 15–18 OCAK · ÜSTÜNE 8.586 TL ARTIYOR",
+   "sure": 4.4,
+   "karart": 80
+  },
+  {
+   "tip": "kanca",
+   "video": 3,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "Ya iki",
+    "iPhone 17 olsaydı?"
+   ],
+   "vurgu": "199.998 TL",
+   "hap": "APPLE TÜRKİYE · 99.999 TL × 2",
+   "sure": 3.8,
+   "karart": 90
+  },
+  {
+   "tip": "kanca",
+   "video": 4,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "Aynı paraya:",
+    "2 kişi Tokyo"
+   ],
+   "vurgu": "71.810 TL",
+   "hap": "GİDİŞ-DÖNÜŞ · 15–23 MART",
+   "sure": 3.6,
+   "karart": 80
+  },
+  {
+   "tip": "kanca",
+   "video": 5,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "+ 2 kişi Paris,",
+    "Sevgililer Günü'nde"
+   ],
+   "vurgu": "18.944 TL",
+   "hap": "AKTARMASIZ · 12–15 ŞUBAT",
+   "sure": 3.6,
+   "karart": 80
+  },
+  {
+   "tip": "kanca",
+   "video": 6,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "+ 2 kişi Budapeşte,",
+    "yılbaşında"
+   ],
+   "vurgu": "19.282 TL",
+   "hap": "AKTARMASIZ · 30 ARALIK–3 OCAK",
+   "sure": 3.6,
+   "karart": 80
+  },
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 640,
+   "boy": 100,
+   "satirlar": [
+    "3 tatil, 6 bilet.",
+    "Hâlâ cebinizde:"
+   ],
+   "vurgu": "89.962 TL",
+   "sure": 4.2,
+   "karart": 100,
+   "takip": true
+  },
+  {
+   "tip": "kapanis",
+   "video": 3,
+   "buyuk": "Hediye beklediğin kişiye gönder.",
+   "satir": "Hangi rotayı seçerdin? Yorumlara yaz.",
+   "not": "Uçak fiyatları kişi başı gidiş-dönüş, 5 Aralık'ta Skyscanner'da kontrol edildi. Ürün fiyatları Dior Türkiye ve Apple Türkiye sitelerinden. Değişebilir.",
+   "sure": 4.6,
+   "karart": 150
+  }
+ ],
+ "aciklama": "Bunu hediye beklediğin kişiye gönder. 🎁\n\nİki orijinal parfüm (Dior Sauvage EDP 100 ml, 8.745 TL × 2) = 17.490 TL\n→ 2 kişi Budapeşte gidiş-dönüş, aktarmasız, 15–18 Ocak: 8.904 TL. Üstüne 8.586 TL artıyor.\n\nİki iPhone 17 (99.999 TL × 2) = 199.998 TL\n→ 2 kişi Tokyo, 15–23 Mart: 71.810 TL\n→ 2 kişi Paris, Sevgililer Günü 12–15 Şubat, aktarmasız: 18.944 TL\n→ 2 kişi Budapeşte, yılbaşı 30 Aralık–3 Ocak, aktarmasız: 19.282 TL\n3 tatil, 6 bilet: 110.036 TL. Hâlâ 89.962 TL cepte.\n\nUçak fiyatları kişi başı gidiş-dönüş, 5 Aralık'ta Skyscanner'da kontrol edildi; ürün fiyatları Dior Türkiye ve Apple Türkiye resmi sitelerinden. Fiyatlar değişebilir.\n\nSen hangi rotayı seçerdin? Yorumlara yaz 👇 Linkler WhatsApp kanalımızda.\n\n#yılbaşı #yılbaşıhediyesi #sevgililergünü #budapeşte #paris #tokyo #ucuzuçakbileti #gezio",
+ "kaynak": {
+  "dior": "tr.dior.com Sauvage EDP 100 mL 8.745 TL (05.12 22:05)",
+  "apple": "apple.com/tr iPhone 17 başlangıç 99.999 TL (05.12 22:03)",
+  "bud_ocak": "Skyscanner IST-BUD 15-18.01 Wizz aktarmasız 4.452 kb",
+  "par": "Skyscanner IST-PAR 12-15.02 Transavia aktarmasız 9.472 kb",
+  "tyo": "Skyscanner IST-TYO 15-23.03 en ucuz 35.905 kb",
+  "bud_yilbasi": "Skyscanner IST-BUD 30.12-03.01 Wizz aktarmasız 9.641 kb"
+ }
+}
