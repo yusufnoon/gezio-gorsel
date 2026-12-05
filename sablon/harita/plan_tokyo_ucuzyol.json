@@ -35,14 +35,15 @@
    "t0": 4.6,
    "t1": 10.4,
    "satirlar": [
-    "Kazakistan'dan geçersen:"
+    "Tek biletle Kazakistan'dan:"
    ]
   },
   {
    "t0": 10.4,
    "t1": 99,
    "satirlar": [
-    "Aynı gün, aynı Tokyo."
+    "Aynı gün, aynı Tokyo.",
+    "14.346 TL cepte."
    ]
   }
  ],
@@ -82,8 +83,8 @@
    "stil": "turuncu",
    "kavis": 0.12,
    "etiket": [
-    "Almatı aktarmalı · 29 sa",
-    "18.536 TL"
+    "Almatı aktarmalı · TEK BİLET",
+    "18.274 TL"
    ],
    "etiket_dy": 150
   }
@@ -96,7 +97,7 @@
   }
  ],
  "kiyas": {
-  "t0": 10.6,
+  "t0": 10.4,
   "max": 32620,
   "satirlar": [
    [
@@ -110,9 +111,19 @@
     ]
    ],
    [
-    "Almatı aktarmalı (Air Astana)",
-    "18.536 TL",
-    18536,
+    "İki bileti ayrı alırsan",
+    "~26.340 TL",
+    26340,
+    [
+     150,
+     160,
+     180
+    ]
+   ],
+   [
+    "Tek bilet, Almatı aktarmalı",
+    "18.274 TL",
+    18274,
     [
      254,
      140,
@@ -120,8 +131,11 @@
     ]
    ]
   ],
-  "fark": "14.084 TL cepte",
-  "fark_alt": "17 Ocak · tek yön · 1 kişi"
+  "fark": "14.346 TL cepte",
+  "fark_alt": "17 Ocak · tek yön · 1 kişi",
+  "y": 1225,
+  "ara": 108,
+  "fark_goster": false
  },
  "kamera": [
   [

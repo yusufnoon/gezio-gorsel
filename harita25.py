@@ -228,12 +228,12 @@ def kare(t, P, DOKU, BULUT, UCAK):
         for j, (ad, fiyat, deger, renk) in enumerate(K["satirlar"]):
             u = ease((t - K["t0"] - 0.35 * j) / 0.8)
             if u <= 0: continue
-            yy = y0 + j * 150
+            yy = y0 + j * K.get('ara', 150)
             d.text((100, yy), ad, font=BR(40), fill=(225, 232, 245, int(255 * u)), anchor="ls")
             bw = maxw * deger / K["max"] * u
             d.rounded_rectangle((100, yy + 18, 100 + max(bw, 30), yy + 78), 30, fill=tuple(renk) + (int(255 * u),))
             d.text((100 + max(bw, 30) - 22, yy + 48), fiyat, font=BR(44), fill=(10, 16, 30, int(255 * u)) if renk[0] > 200 else (255, 255, 255, int(255 * u)), anchor="rm")
-        if K.get("fark") and t >= K["t0"] + 1.3:
+        if K.get("fark") and K.get("fark_goster", True) and t >= K["t0"] + 1.3:
             u = ease((t - K["t0"] - 1.3) / 0.5); f = BR(int(96 * (0.8 + 0.2 * u)))
             d.text((W / 2, y0 + 360), K["fark"], font=f, fill=TUR + (int(255 * u),), anchor="mm")
             if K.get("fark_alt"): d.text((W / 2, y0 + 440), K["fark_alt"], font=BR(40), fill=(225, 232, 245, int(230 * u)), anchor="mm")

@@ -25,7 +25,7 @@
    "boy": 104,
    "satirlar": [
     "Tokyo'ya 32 bin verme.",
-    "18.536 TL'ye git."
+    "18.274 TL'ye git."
    ],
    "hap": "NASIL MI? HARİTADA GÖSTERDİK",
    "sure": 4.4,
@@ -65,13 +65,13 @@
    "karart": 150
   }
  ],
- "aciklama": "Bunu birlikte gideceğin kişiye gönder. 🇯🇵\n\nTokyo'ya direkt uçmak: 32.620 TL (THY, 11 sa 15 dk)\nKazakistan üzerinden: 18.536 TL (Air Astana, Almatı aktarmalı, toplam 29 sa)\nFark: 14.084 TL\n\n📅 17 Ocak 2027 · İstanbul → Tokyo · tek yön · 1 kişi\n🇰🇿 Almatı'da 16 saat mola. Türk vatandaşları Kazakistan'a 30 güne kadar vizesiz girebiliyor.\n\nFiyatlar 5 Aralık'ta Skyscanner'da kontrol edildi, değişebilir.\n\n\"Dünyanın öbür ucuna en ucuz yol\" serisinin ilk bölümü. Sıradaki şehri yorumlara yaz, en ucuz yolu bulup paylaşalım.\nLinkler WhatsApp kanalımızda.\n\n#tokyo #japonya #ucuzbilet #uçakbileti #almatı #kazakistan #gezio",
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder. 🇯🇵\n\nTokyo'ya direkt uçmak: 32.620 TL (THY, 11 sa 15 dk)\nTek biletle Almatı aktarmalı: 18.274 TL (Air Astana, toplam 29 sa)\nFark: 14.346 TL\n\n⚠️ Önemli: İki bileti ayrı ayrı alırsan (İstanbul–Almatı + Almatı–Tokyo) toplam ~26.340 TL tutuyor. Ucuz olan, aktarmalı TEK bilet.\n\n📅 17 Ocak 2027 · İstanbul → Tokyo · tek yön · 1 kişi\n🇰🇿 Almatı'da 16 saat mola. Türk vatandaşları Kazakistan'a 30 güne kadar vizesiz girebiliyor.\n\nFiyatlar 5 Aralık'ta Skyscanner'da kontrol edildi, değişebilir.\n\n\"Dünyanın öbür ucuna en ucuz yol\" serisinin ilk bölümü. Sıradaki şehri yorumlara yaz, en ucuz yolu bulup paylaşalım.\nLinkler WhatsApp kanalımızda.\n\n#tokyo #japonya #ucuzbilet #uçakbileti #almatı #kazakistan #gezio",
  "kaynak": {
   "direkt": "Skyscanner 05.12 20:55, THY IST 15:25 → NRT 08:40+1, 32.620 TL (THY sitesi 32.917,65)",
   "aktarmali": "Skyscanner 05.12 20:58, Air Astana IST 22:20 → ALA (16 sa 5 dk) → NRT 09:25 (19 Oca), 29 sa 5 dk; Kiwi 18.536, Trip.com 19.066, Air Astana sitesi 19.493 TL",
   "vize_kz": "Kazakistan: TC vatandaşı 30 gün vizesiz (egov.kz / Allianz vize rehberi)"
  },
- "kapak_hook": "Tokyo'ya 32 bin verme.\n18.536 TL'ye git.",
+ "kapak_hook": "Tokyo'ya 32 bin verme.\n18.274 TL'ye git.",
  "eski_v1_kartli": [
   {
    "tip": "kanca",
