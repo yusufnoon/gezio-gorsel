@@ -50,4 +50,5 @@ güvenli alan x 90–940, y 230–1480. Havayolu Reels'te yazılmaz, açıklamad
 - NETLİK: klip seçerken ≥1440p (tercihen 2160p) ve net çekim; yatay 1080p klip dikey kırpılınca bulanır (kaçın). Üretici her kaynağın
   keskinliğini ölçer (gezio_kimlik.netlik_olc, eşik NETLIK_ESIK), yumuşak klibi hafif keskinleştirir ve bilet_reel_pro.json "netlik"e yazar;
   `python kalite_kontrol.py <kimlik>` raporunda "DÜŞÜK" çıkan klip mümkünse değiştirilir.
-- KART YERİ: fırsat kartı x 110–900, otel kartları x 90–900 (y > 1080 bölgesinde sağ kenar 900'ü geçmez: Instagram sağ butonları).
+- KART YERİ (Yusuf 05.12 18:04): kapaktaki fırsat kartı ESKİ yerinde, x 140–940 (değiştirilmez); otel kartları x 90–900. Fırsat ekranı 8 vuruş ≈ 4 sn.
+- TASARIM DEĞİŞİKLİĞİ KURALI (Yusuf 05.12): hiçbir tasarım/yerleşim değişikliği Yusuf'a tek örnekte gösterilip onay alınmadan bütün içeriklere uygulanmaz.

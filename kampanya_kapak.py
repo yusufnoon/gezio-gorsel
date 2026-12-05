@@ -64,7 +64,7 @@ def kareler_oku(yol, adet):
 import gezio_kimlik as G
 def yerlesim(Hh):
     """Kanvas yüksekliğine göre yerleşim: 1350 (karusel 1. öğe) / 1920 (Reels kapağı, fırsat V8 ile aynı yerler)."""
-    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (110, 830, 900, 1300), "bolge_y": 1356}   # 05.12: fırsat kartıyla aynı yer (sağ kenar 900)
+    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (140, 830, 940, 1300), "bolge_y": 1356}
     return {"logo_y": 64, "logo_gen": 190, "kart": (80, 470, 1000, 940), "bolge_y": 990}
 KART = yerlesim(H)["kart"]
 

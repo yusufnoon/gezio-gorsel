@@ -21,7 +21,7 @@ from firsat_v8 import W, H, FPS, grade, it, bindir, cam_panel, alt_karartma, UST
 
 KOK = pathlib.Path(__file__).resolve().parent
 S_ = KOK / 'sablon'
-BOX = (110, 830, 900, 1300)          # fırsat kartıyla aynı yer (sağ kenar 900: Instagram butonları)
+BOX = (140, 830, 940, 1300)          # fırsat kartıyla aynı yer (Yusuf 05.12 18:04: kapak kartı eski yerinde)
 SATIR_X = (90, 900)
 
 def say(x): return int(''.join(c for c in str(x) if c.isdigit()) or 0)

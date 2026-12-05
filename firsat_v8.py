@@ -2,7 +2,7 @@
 Kuala Lumpur prototipinde (03.12, sürüm V8) oturtulan dil; bilet ve tatil içeriklerinde aynı kimlik kullanılır.
 
 AKIŞ (müzik vuruşuna oturur, 1 vuruş = 0,4644 sn, toplam ~22 sn, sonda ilk kareye yumuşak dönüş):
- 1) Fırsat (10 vuruş): TEK imza çekim (şehrin simgesi), sahne boyu yavaş yakınlaşma. Üstte kanca (Bricolage, 2 satır:
+ 1) Fırsat (8 vuruş ≈ 4 sn; Yusuf 05.12): TEK imza çekim (şehrin simgesi), sahne boyu yavaş yakınlaşma. Üstte kanca (Bricolage, 2 satır:
     beyaz + turuncu). Cam kart: bayrak + ŞEHİR, sağ üstte konum ikonu + ülke · "<Ay> ortalaması ~X TL" (üstü çizili, varsa) ·
     büyük turuncu fiyat (TL / TL'den) · rota kodu · TEK YÖN/GİDİŞ-DÖNÜŞ · AKTARMASIZ (yeşil) / N AKTARMALI · tarih · vize.
     Kartın altında "Fiyatlar <gün>'da kontrol edildi" hapı (yeşil onay). Havayolu yazılmaz (açıklamada).
@@ -210,7 +210,7 @@ def main(kimlik):
     for u in UYARI: print('UYARI ·', u)
     nv = lambda v: int(round(v * BEAT * FPS))
     # sahne planı
-    PLAN = [('firsat', P['bilet_video'], 10, P['bilet_video'].get('bas', 0.0), None)]
+    PLAN = [('firsat', P['bilet_video'], 8, P['bilet_video'].get('bas', 0.0), None)]   # 05.12 18:04 Yusuf: fırsat ekranı ~5,5 sn → ~4 sn (10 → 8 vuruş)
     y0 = P['yerler'][0]; PLAN.append(('gecis', y0, 3, y0.get('bas', 0.0), None))
     yerler = P['yerler'][:5]
     if len(yerler) < 3: raise SystemExit('V8 için en az 3 doğrulanmış yer gerekli (eski Reels kalır)')
@@ -227,7 +227,7 @@ def main(kimlik):
     T = lambda si: S[si] / FPS
 
     # ---- 1) fırsat kartı
-    BOX = (110, 830, 900, 1300)   # 05.12 Yusuf: sağ alt köşe Instagram sağ butonlarının altına giriyordu → kart 40 px sola, sağ kenar 900
+    BOX = (140, 830, 940, 1300)   # 05.12 18:04 Yusuf: kapaktaki fırsat kartı ESKİ yerinde ve boyutunda kalır (sola çekme geri alındı; otel kartları ve son sayfa yeni halinde)
     KCX = (BOX[0] + BOX[2]) / 2
     def KART(im, d):
         x0, y0, x1, y1 = BOX
@@ -260,9 +260,7 @@ def main(kimlik):
             d.text((x0 + 42 + ga, y0 + 130), b, font=fb, fill=(255, 255, 255, 235), anchor='lm')
             d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
         pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
-        sag = max(d.textlength(P['yon'], font=IB(29)), d.textlength(P['aktarma'], font=IB(29)), d.textlength(P['rota'], font=IB(40)) - 48) + 48
-        sinir = min(520, (x1 - x0) - 80 - sag - 24)   # fiyat sağdaki rota/haplara değmesin
-        while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
+        while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
         golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
         d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
         d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
