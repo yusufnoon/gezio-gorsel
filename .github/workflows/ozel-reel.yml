@@ -32,7 +32,7 @@ jobs:
           K: ${{ github.event.inputs.kimlik }}
           VERI: ${{ github.event.inputs.veri }}
         run: |
-          pip install -q pillow
+          pip install -q pillow numpy opencv-python-headless
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           case "$K" in REEL-*) ;; *) echo "kimlik REEL- ile başlamalı"; exit 1;; esac
           K="$(echo "$K" | tr -cd 'A-Za-z0-9._-')"
