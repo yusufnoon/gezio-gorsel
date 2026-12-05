@@ -1,0 +1,204 @@
+{
+ "kimlik": "IST-HKT-2027-03-22",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Phuket",
+ "varisDa": "Phuket'te",
+ "varisYa": "Phuket'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air China",
+ "fiyat": "28.279",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "28.285",
+ "avia": "28.279",
+ "ucus": "22 Mart 14:45 gidiş (Pekin aktarmalı)\n30 Mart 16:20 dönüş (Pekin aktarmalı)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "23 kg bagaj dahil",
+ "vize": "Vize gerekmez",
+ "otel": {
+  "bolge": "PATONG · PLAJ ÇEVRESİ",
+  "tarihler": "23–30 Mart",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "1.668",
+  "liste": [
+   {
+    "ad": "The Sense 2",
+    "puan": "9,1",
+    "fiyat": "1.668",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 11.678 TL"
+   },
+   {
+    "ad": "The Lantern Resorts Patong",
+    "puan": "8,3",
+    "fiyat": "2.561",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 17.927 TL"
+   },
+   {
+    "ad": "Patong Diya Coast Garden Hotel",
+    "puan": "9,0",
+    "fiyat": "3.653",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 7 gece 25.568 TL"
+   },
+   {
+    "ad": "Hotel Clover Patong Phuket",
+    "puan": "8,9",
+    "fiyat": "4.595",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 32.167 TL"
+   },
+   {
+    "ad": "Quality Beach Resorts and Spa Patong",
+    "puan": "8,6",
+    "fiyat": "5.175",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 36.223 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Phang Nga Körfezi",
+   "not": "Kireçtaşı adalar,\nJames Bond Adası",
+   "foto": "https://pixabay.com/get/g93122f9b7ea6d4560188e453122a89f6448c0ba4381ed108f8ab72af81804de0d7d76162fe261b9d0c8526d3311b4eb972dc3505aace86b2f1903bcca16ed0ac_1280.jpg"
+  },
+  {
+   "ad": "Phi Phi Adaları",
+   "not": "Maya Bay'in\nturkuaz suları",
+   "foto": "https://pixabay.com/get/g7562ce4642ad7417da924a228b8e05f554cae638ed8ab4981cdcc50143f2f03d263f06342bed0dfbd90766cda3cded57461129b2b67f6c0a20a048375885a435_1280.jpg"
+  },
+  {
+   "ad": "Büyük Buda",
+   "not": "45 metrelik heykel,\nada manzarası",
+   "foto": "https://pixabay.com/get/g657106161cafbbe6035344bca9e88d4b00bc06087ac4e32e8523cc886f62781c6105d78d6c7aa607d1500f863aae7abb8433c2726bfdc66475cd7b089e3fdb0b_1280.jpg"
+  },
+  {
+   "ad": "Kata Plajı",
+   "not": "Sakin deniz,\ngün batımı",
+   "foto": "https://pixabay.com/get/gffcdef257834ad063b7aa1841bc44e1b937a5ee9bc31d01fe4a2d836b69bf8a821965c02f3a8cbdc309f2aeb76fc27d2d45698ed1d8c82596c03331000aca801_1280.jpg"
+  },
+  {
+   "ad": "Promthep Burnu",
+   "not": "Phuket'in en güzel\ngün batımı",
+   "foto": "https://pixabay.com/get/g4fc86aa4cec59f7a9c533f9e74a459f27f68705228d762eb9c8b933ab9426b999e07aa598bde10d18e0fa18bcd352a647fda59edbe22392e67ab1b61927ab3a2_1280.jpg"
+  },
+  {
+   "ad": "Phuket Eski Şehir",
+   "not": "Renkli Sino-Portekiz\nevleri",
+   "foto": "https://pixabay.com/get/g9610fd518ccd1b01258255c17816b073c2e07dc8b8a14dded0e6f01078c9c1eac3cb6ed07bd1bafb7a57025a78558bcc3f006da38ec88e63fa77280ea60f2bb2_1280.jpg"
+  },
+  {
+   "ad": "Wat Chalong",
+   "not": "Adanın en önemli\ntapınağı",
+   "foto": "https://pixabay.com/get/g45f3a869ee01cb00ef3d60be148ec445fad130ae9383bbdcac769dea35f072f05c8349c365f3681c78e5098c2e9619589258f329f660c71ecb42d9dcbeb9fccc_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g58abb206919bc83dece97f9708331a8caa24d7373c9841ad2ef1a742d3af13d51649e9d69e8f328c303cd36acb35fea44a1c1e3f3eb4a63f75554abd54fa9e13_1280.jpg",
+  "otel": "https://pixabay.com/get/gc9a5fdfb63c56d39aab9250e3edac26750092c9593422fcff2d8a6fee4aab77e5efd82390c573607bda3391267a188b8dcccc443d7d48b87f5c46157d431a1e0_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g325d9d37174694ae429912b14b2f4386617980278234c354f4f90146d1ef0cb182c42b75dc98d214ec846905f7eeb3ac2632a99b54754a4bbd6fb56dbdea42e5_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Mart'ta Phuket'e vizesiz kaç,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "PHUKET",
+  "ulke": "Tayland",
+  "bayrak": "th",
+  "rota": "IST → HKT",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "28.279",
+  "den": false,
+  "tarih": "22 – 30 MART",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~34.000 TL",
+  "ortalama_etiket": "Mart'ta normalde",
+  "kontrol": "Fiyatlar 5 Aralık'ta kontrol edildi",
+  "rozet": "UYGUN",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31196157,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "kaynak": "pexels",
+    "id": 35338532,
+    "bas": 0,
+    "ad": "Kata Plajı"
+   },
+   {
+    "kaynak": "pexels",
+    "id": 31608037,
+    "bas": 0,
+    "ad": "Phuket kıyıları"
+   },
+   {
+    "kaynak": "pexels",
+    "id": 31874294,
+    "bas": 0,
+    "ad": "Beyaz kumlu koylar"
+   },
+   {
+    "kaynak": "pexels",
+    "id": 31684496,
+    "bas": 0,
+    "ad": "Turkuaz sular"
+   },
+   {
+    "kaynak": "pexels",
+    "id": 30733145,
+    "bas": 0,
+    "ad": "Phuket plajları"
+   }
+  ],
+  "otel": {
+   "baslik": "Patong · varış: 23 Mart",
+   "not": "2 kişilik oda, 7 gece (23–30 Mart) · gecelik ortalama",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "The Sense 2",
+     "puan": "★ 9,1",
+     "fiyat": "1.668",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Patong Diya Coast Garden",
+     "puan": "★ 9,0",
+     "fiyat": "3.653",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 31407448,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31273734,
+   "bas": 0
+  },
+  "muzik_tur": "tropik"
+ }
+}
