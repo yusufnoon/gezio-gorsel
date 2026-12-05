@@ -1,0 +1,152 @@
+{
+ "sure": 14.0,
+ "merkez_y": 760,
+ "noktalar": {
+  "IST": [
+   28.75,
+   41.26,
+   "İstanbul"
+  ],
+  "ALA": [
+   77.04,
+   43.35,
+   "Almatı"
+  ],
+  "TYO": [
+   140.39,
+   35.77,
+   "Tokyo"
+  ]
+ },
+ "ulkeler": [
+  "TUR",
+  "KAZ",
+  "JPN"
+ ],
+ "basliklar": [
+  {
+   "t0": 0,
+   "t1": 4.6,
+   "satirlar": [
+    "Tokyo'ya direkt uçarsan:"
+   ]
+  },
+  {
+   "t0": 4.6,
+   "t1": 10.4,
+   "satirlar": [
+    "Kazakistan'dan geçersen:"
+   ]
+  },
+  {
+   "t0": 10.4,
+   "t1": 99,
+   "satirlar": [
+    "Aynı gün, aynı Tokyo."
+   ]
+  }
+ ],
+ "yollar": [
+  {
+   "rota": [
+    "IST",
+    "TYO"
+   ],
+   "t0": 0.4,
+   "t1": 3.0,
+   "stil": "soluk",
+   "kavis": 0.16,
+   "etiket": [
+    "Direkt · 11 sa 15 dk",
+    "32.620 TL"
+   ],
+   "etiket_dy": -270
+  },
+  {
+   "rota": [
+    "IST",
+    "ALA"
+   ],
+   "t0": 4.9,
+   "t1": 6.4,
+   "stil": "turuncu",
+   "kavis": 0.12
+  },
+  {
+   "rota": [
+    "ALA",
+    "TYO"
+   ],
+   "t0": 7.4,
+   "t1": 8.9,
+   "stil": "turuncu",
+   "kavis": 0.12,
+   "etiket": [
+    "Almatı aktarmalı · 29 sa",
+    "18.536 TL"
+   ],
+   "etiket_dy": 150
+  }
+ ],
+ "pinler": [
+  {
+   "kod": "ALA",
+   "t": 6.3,
+   "etiket": "16 saat mola · vizesiz"
+  }
+ ],
+ "kiyas": {
+  "t0": 10.6,
+  "max": 32620,
+  "satirlar": [
+   [
+    "Direkt (THY)",
+    "32.620 TL",
+    32620,
+    [
+     235,
+     240,
+     250
+    ]
+   ],
+   [
+    "Almatı aktarmalı (Air Astana)",
+    "18.536 TL",
+    18536,
+    [
+     254,
+     140,
+     1
+    ]
+   ]
+  ],
+  "fark": "14.084 TL cepte",
+  "fark_alt": "17 Ocak · tek yön · 1 kişi"
+ },
+ "kamera": [
+  [
+   0,
+   84.5,
+   40,
+   0.335
+  ],
+  [
+   4.6,
+   84.5,
+   40.2,
+   0.345
+  ],
+  [
+   10.4,
+   84.5,
+   40.2,
+   0.345
+  ],
+  [
+   14,
+   84.5,
+   40.6,
+   0.335
+  ]
+ ]
+}

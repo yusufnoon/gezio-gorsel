@@ -175,6 +175,18 @@ def kare(t, P, DOKU, BULUT, UCAK):
             ang = -math.degrees(math.atan2(yb - ya, xb - xa)) - 90
             uk = UCAK.rotate(ang, Image.BICUBIC, expand=True)
             fr.alpha_composite(uk, (int(xb - uk.width / 2), int(yb - uk.height / 2)))
+        if yol.get("etiket") and u >= 1:
+            e = ease((t - yol["t1"]) / 0.4); m = pts[len(pts) // 2]
+            satir1, satir2 = yol["etiket"]
+            f1, f2 = BR(40), BR(58)
+            w = max(d.textlength(satir1, font=f1), d.textlength(satir2, font=f2)) + 56
+            ex = min(max(m[0], w / 2 + 30), W - w / 2 - 30); ey = m[1] + yol.get("etiket_dy", -150) + 12 * (1 - e)
+            renk = TUR if yol.get("stil") != "soluk" else (235, 240, 250)
+            kut = Image.new("RGBA", (W, H), (0, 0, 0, 0)); kd = ImageDraw.Draw(kut)
+            kd.rounded_rectangle((ex - w / 2, ey, ex + w / 2, ey + 124), 26, fill=(8, 14, 28, int(225 * e)), outline=renk + (int(255 * e),), width=3)
+            kd.text((ex, ey + 36), satir1, font=f1, fill=(225, 232, 245, int(255 * e)), anchor="mm")
+            kd.text((ex, ey + 88), satir2, font=f2, fill=renk + (int(255 * e),), anchor="mm")
+            fr.alpha_composite(kut)
     fr.alpha_composite(bk)
     # şehir noktaları + adlar (hep görünen uçlar ve zamanla açılan pinler)
     for kod, (lo, la, ad) in P["noktalar"].items():
@@ -199,7 +211,31 @@ def kare(t, P, DOKU, BULUT, UCAK):
             ex = min(max(x, ew / 2 + 30), W - ew / 2 - 30); ey = y + 44
             d.rounded_rectangle((ex - ew / 2, ey, ex + ew / 2, ey + 54), 27, fill=TUR + (int(235 * u),))
             d.text((ex, ey + 28), e, font=f2, fill=(255, 255, 255, int(255 * u)), anchor="mm")
-    # kenar kararması (sinematik), alt yarı kart için hafif koyu
+    # üst başlık (kanca) — 0. sn'de hazır, sahneye göre değişir
+    for b in P.get("basliklar", []):
+        if b["t0"] <= t < b.get("t1", 99):
+            y = P.get('baslik_y', 330)
+            for j, sat in enumerate(b["satirlar"]):
+                f = BR(b.get("boy", 92)); renk = TUR if j == len(b["satirlar"]) - 1 and len(b["satirlar"]) > 1 else (255, 255, 255)
+                while d.textlength(sat, font=f) > W - 140: f = BR(f.size - 4)
+                d.text((W / 2 + 3, y + 4), sat, font=f, fill=(0, 0, 0, 150), anchor="mm")
+                d.text((W / 2, y), sat, font=f, fill=renk + (255,), anchor="mm"); y += int(f.size * 1.08)
+    # alt kıyas: iki çubuk + fark
+    K = P.get("kiyas")
+    if K and t >= K["t0"]:
+        y0 = K.get('y', 1260); maxw = W - 200
+        for j, (ad, fiyat, deger, renk) in enumerate(K["satirlar"]):
+            u = ease((t - K["t0"] - 0.35 * j) / 0.8)
+            if u <= 0: continue
+            yy = y0 + j * 150
+            d.text((100, yy), ad, font=BR(40), fill=(225, 232, 245, int(255 * u)), anchor="ls")
+            bw = maxw * deger / K["max"] * u
+            d.rounded_rectangle((100, yy + 18, 100 + max(bw, 30), yy + 78), 30, fill=tuple(renk) + (int(255 * u),))
+            d.text((100 + max(bw, 30) - 22, yy + 48), fiyat, font=BR(44), fill=(10, 16, 30, int(255 * u)) if renk[0] > 200 else (255, 255, 255, int(255 * u)), anchor="rm")
+        if K.get("fark") and t >= K["t0"] + 1.3:
+            u = ease((t - K["t0"] - 1.3) / 0.5); f = BR(int(96 * (0.8 + 0.2 * u)))
+            d.text((W / 2, y0 + 360), K["fark"], font=f, fill=TUR + (int(255 * u),), anchor="mm")
+            if K.get("fark_alt"): d.text((W / 2, y0 + 440), K["fark_alt"], font=BR(40), fill=(225, 232, 245, int(230 * u)), anchor="mm")
     return fr
 
 def vinyet():
