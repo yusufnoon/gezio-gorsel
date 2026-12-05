@@ -17,6 +17,8 @@ def video_indir(vid, hedef, yavas=1.0, kx=None):
     """Pixabay video ID → 1080x1920, 30 fps, 16 sn (yavas > 1 ise ağır çekim).
     kx: yatay videoda dikey kesitin yeri (0 = sol, 0,5 = orta, 1 = sağ); ozel.json "kirp": {"<id>": 0.35}."""
     if hedef.exists(): return hedef
+    if str(vid).startswith("yerel:"):   # 05.12: repoda hazır üretilmiş video (ör. harita25.py rota haritası) — olduğu gibi kullanılır
+        import shutil; shutil.copy(KOK / "sablon" / "yerel" / (str(vid)[6:] + ".mp4"), hedef); return hedef
     key = os.environ["PIXABAY_KEY"]
     d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?key={key}&id={int(vid)}", headers=UA), timeout=30))
     v = (d.get("hits") or [{}])[0].get("videos", {})
@@ -162,6 +164,7 @@ def kapak_yap(S, gk, klasor):
     hook = None
     if k and (k.get("satirlar") or k.get("vurgu")):
         hook = " ".join(k.get("satirlar") or []) + ("\n" + k["vurgu"].rstrip(".") if k.get("vurgu") else "")
+    if S.get("kapak_hook"): hook = S["kapak_hook"]   # 05.12: satır kırılımı elle ("…\n…")
     if S["tur"] == "tahmin":
         kapak_ciz(v, klasor / "kapak.jpg", S.get("kapak_ust", "Tahmin et"), hook or S.get("kapak_baslik") or S["sehir"], S.get("kapak_alt", "Gidiş-dönüş kaç TL sence?"), logo=S.get("hesap", "bilet"))
     else:

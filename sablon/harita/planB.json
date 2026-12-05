@@ -1,0 +1,8 @@
+{"sure": 5.6, "merkez_y": 470,
+ "noktalar": {"IST": [28.75, 41.26, "İstanbul"], "ALA": [77.04, 43.35, "Almatı"], "TYO": [140.39, 35.77, "Tokyo"]},
+ "ulkeler": ["TUR", "KAZ", "JPN"],
+ "yollar": [{"rota": ["IST","TYO"], "t0": -1, "t1": -0.5, "stil": "soluk", "ucak": false, "kavis": 0.16},
+            {"rota": ["IST","ALA"], "t0": 0.3, "t1": 1.8, "stil": "turuncu", "kavis": 0.12},
+            {"rota": ["ALA","TYO"], "t0": 2.5, "t1": 4.2, "stil": "turuncu", "kavis": 0.12}],
+ "pinler": [{"kod": "ALA", "t": 1.75, "etiket": "16 saat mola"}, {"kod": "TYO", "t": 4.1}],
+ "kamera": [[0, 84.5, 40, 0.325], [5.6, 84.5, 40.5, 0.34]]}

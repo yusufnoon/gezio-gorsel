@@ -268,7 +268,8 @@ def kart_verisi(s):
             "rota": s.get('rota', f"IST → {iata}" if iata else ''), "yon": s.get('yon', 'GİDİŞ-DÖNÜŞ' if 'dönüş' in fn else 'TEK YÖN'),
             "aktarma": s.get('aktarma', akt), "direkt": s.get('direkt', akt == 'AKTARMASIZ'), "fiyat": s['fiyat'],
             "den": s.get('den', "den" in fn), "tarih": s.get('tarih', buyuk(tarih)), "vize": s.get('vize', vz_ad),
-            "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz'), "birim": s.get('birim')}
+            "vize_iyi": s.get('vize_iyi', vz_ad == 'Vizesiz'), "birim": s.get('birim'),
+            "ortalama": s.get('ortalama'), "ortalama_etiket": s.get('ortalama_etiket', '')}   # 05.12: kıyas için üstü çizili satır (ör. "Direkt uçuşla 32.620 TL")
 
 # ---------------- V8 kapak parçaları (Yusuf 05.12: "kapaklar hâlâ eski tasarım" → fırsat 1.jpg, tatil kampanya kapağı, Reels kapakları) ----------------
 def cam_canli(im, box, r=40, ton=0.46, kenar=0.5):

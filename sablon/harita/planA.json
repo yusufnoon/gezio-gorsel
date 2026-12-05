@@ -1,0 +1,6 @@
+{"sure": 4.6, "merkez_y": 470,
+ "noktalar": {"IST": [28.75, 41.26, "İstanbul"], "TYO": [140.39, 35.77, "Tokyo"]},
+ "ulkeler": ["TUR", "JPN"],
+ "yollar": [{"rota": ["IST","TYO"], "t0": 0.35, "t1": 3.4, "stil": "soluk", "ucak": true, "kavis": 0.16}],
+ "pinler": [{"kod": "TYO", "t": 3.3, "etiket": "11 sa 15 dk"}],
+ "kamera": [[0, 84.5, 40, 0.325], [4.6, 84.5, 40.3, 0.34]]}

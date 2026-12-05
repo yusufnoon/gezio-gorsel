@@ -1,0 +1,115 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "hesap": "bilet",
+ "seri": "Dünyanın öbür ucuna en ucuz yol #1",
+ "baslik": "Tokyo'ya direkt uçma",
+ "kapak_ust": "",
+ "kapak_alt": "14.084 TL daha ucuz",
+ "videolar": [
+  211067,
+  "yerel:harita_ist_tyo_direkt",
+  "yerel:harita_ist_ala_tyo",
+  326281
+ ],
+ "kirp": {
+  "326281": 0.35
+ },
+ "muzik_tur": "asya",
+ "yavas": 1.0,
+ "gecis": 0.45,
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 640,
+   "boy": 104,
+   "satirlar": [
+    "Tokyo'ya direkt uçma.",
+    "Kazakistan'dan geç."
+   ],
+   "sure": 3.6,
+   "karart": 70,
+   "hap": "14.084 TL DAHA UCUZ"
+  },
+  {
+   "tip": "kart",
+   "video": 1,
+   "sira": "Direkt uçuş",
+   "sehir": "Tokyo",
+   "ulke": "Japonya",
+   "bayrak": "jp",
+   "rota": "IST → NRT",
+   "yon": "TEK YÖN",
+   "aktarma": "AKTARMASIZ",
+   "direkt": true,
+   "fiyat": "32.620",
+   "den": false,
+   "tarih": "17 OCAK",
+   "vize": "Vizesiz",
+   "sure": 4.4,
+   "karart": 0,
+   "z": [
+    1.0,
+    1.015
+   ]
+  },
+  {
+   "tip": "kart",
+   "video": 2,
+   "sira": "Almatı aktarmalı",
+   "sehir": "Tokyo",
+   "ulke": "Japonya",
+   "bayrak": "jp",
+   "rota": "IST → NRT",
+   "yon": "TEK YÖN",
+   "aktarma": "1 AKTARMA",
+   "direkt": false,
+   "fiyat": "18.536",
+   "den": false,
+   "ortalama": "32.620 TL",
+   "ortalama_etiket": "Direkt uçuşla",
+   "tarih": "17 OCAK",
+   "vize": "Vizesiz",
+   "kontrol": "Fiyatlar 5 Aralık'ta kontrol edildi",
+   "sure": 5.4,
+   "karart": 0,
+   "z": [
+    1.0,
+    1.015
+   ],
+   "gecis": 0.15
+  },
+  {
+   "tip": "kanca",
+   "video": 3,
+   "y": 620,
+   "boy": 100,
+   "satirlar": [
+    "Arada 16 saat",
+    "Almatı."
+   ],
+   "vurgu": "14.084 TL cepte.",
+   "hap": "KAZAKİSTAN · TÜRK VATANDAŞINA VİZESİZ",
+   "sure": 4.2,
+   "karart": 80,
+   "takip": true
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "buyuk": "Sıradaki şehir senden.",
+   "satir": "Yorumlara yaz, en ucuz yolu bulup paylaşalım.",
+   "not": "17 Ocak 2027 · İstanbul → Tokyo · tek yön · 1 kişi. Fiyatlar 5 Aralık'ta Skyscanner'da kontrol edildi, değişebilir.",
+   "sure": 4.4,
+   "karart": 150
+  }
+ ],
+ "aciklama": "Bunu birlikte gideceğin kişiye gönder. 🇯🇵\n\nTokyo'ya direkt uçmak: 32.620 TL (THY, 11 sa 15 dk)\nKazakistan üzerinden: 18.536 TL (Air Astana, Almatı aktarmalı, toplam 29 sa)\nFark: 14.084 TL\n\n📅 17 Ocak 2027 · İstanbul → Tokyo · tek yön · 1 kişi\n🇰🇿 Almatı'da 16 saat mola. Türk vatandaşları Kazakistan'a 30 güne kadar vizesiz girebiliyor.\n\nFiyatlar 5 Aralık'ta Skyscanner'da kontrol edildi, değişebilir.\n\n\"Dünyanın öbür ucuna en ucuz yol\" serisinin ilk bölümü. Sıradaki şehri yorumlara yaz, en ucuz yolu bulup paylaşalım.\nLinkler WhatsApp kanalımızda.\n\n#tokyo #japonya #ucuzbilet #uçakbileti #almatı #kazakistan #gezio",
+ "kaynak": {
+  "direkt": "Skyscanner 05.12 20:55, THY IST 15:25 → NRT 08:40+1, 32.620 TL (THY sitesi 32.917,65)",
+  "aktarmali": "Skyscanner 05.12 20:58, Air Astana IST 22:20 → ALA (16 sa 5 dk) → NRT 09:25 (19 Oca), 29 sa 5 dk; Kiwi 18.536, Trip.com 19.066, Air Astana sitesi 19.493 TL",
+  "vize_kz": "Kazakistan: TC vatandaşı 30 gün vizesiz (egov.kz / Allianz vize rehberi)"
+ },
+ "kapak_hook": "Tokyo'ya direkt uçma.\nKazakistan'dan geç."
+}
