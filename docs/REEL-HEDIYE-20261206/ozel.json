@@ -21,7 +21,7 @@
   {
    "tip": "kanca",
    "video": 0,
-   "y": 640,
+   "y": 720,
    "boy": 108,
    "satirlar": [
     "Birbirinize",
@@ -29,7 +29,8 @@
    ],
    "vurgu": "Bilet alın.",
    "sure": 3.6,
-   "karart": 80
+   "karart": 80,
+   "ust_buyuk": "Yılbaşında"
   },
   {
    "tip": "kanca",
@@ -73,46 +74,33 @@
    "karart": 90
   },
   {
-   "tip": "kanca",
+   "tip": "liste",
    "video": 4,
-   "y": 640,
-   "boy": 100,
-   "satirlar": [
-    "Aynı paraya:",
-    "2 kişi Tokyo"
+   "baslik": [
+    "Aynı paraya:"
    ],
-   "vurgu": "71.810 TL",
-   "hap": "GİDİŞ-DÖNÜŞ · 15–23 MART",
-   "sure": 4.2,
-   "karart": 80
-  },
-  {
-   "tip": "kanca",
-   "video": 5,
-   "y": 640,
-   "boy": 100,
-   "satirlar": [
-    "+ 2 kişi Paris,",
-    "Sevgililer Günü'nde"
+   "kalemler": [
+    [
+     "+ 2 kişi Tokyo",
+     "Gidiş-dönüş · 15–23 Mart",
+     71810
+    ],
+    [
+     "+ 2 kişi Paris",
+     "Sevgililer Günü · aktarmasız",
+     18944
+    ],
+    [
+     "+ 2 kişi Budapeşte",
+     "Yılbaşı · aktarmasız",
+     19282
+    ]
    ],
-   "vurgu": "18.944 TL",
-   "hap": "AKTARMASIZ · 12–15 ŞUBAT",
-   "sure": 4.2,
-   "karart": 50
-  },
-  {
-   "tip": "kanca",
-   "video": 6,
-   "y": 640,
-   "boy": 100,
-   "satirlar": [
-    "+ 2 kişi Budapeşte,",
-    "yılbaşında"
-   ],
-   "vurgu": "19.282 TL",
-   "hap": "AKTARMASIZ · 30 ARALIK–3 OCAK",
-   "sure": 3.6,
-   "karart": 80
+   "ilk_t": 0.5,
+   "ara": 1.6,
+   "toplam_etiket": "3 tatil, 6 bilet",
+   "sure": 6.6,
+   "karart": 120
   },
   {
    "tip": "kanca",

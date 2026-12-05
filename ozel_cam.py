@@ -45,6 +45,11 @@ def kanca(s):
     og = []
     if s.get("ust"): og.append(ortala(etiket(s["ust"], ALTIN, 32), 430, -1, 0.3))
     y = s.get("y", 520); zam = s.get("satir_t") or [-1] * 9
+    if s.get("ust_buyuk"):   # 05.12 Yusuf: başta büyükçe "Yılbaşında" gibi bağlam kelimesi
+        fu = G.BR(s.get("ust_boy", 170)); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+        while d0.textlength(s["ust_buyuk"], font=fu) > W - 140 and fu.size > 80: fu = G.BR(fu.size - 6)
+        uy = y - int(fu.size * 1.05)
+        og.append(oge(lambda k: G.golgeli(k, (W / 2, uy + fu.size * 0.5), s["ust_buyuk"], fu, TURUNCU, anchor="mm", g=210, bl=12), -1, 0.3, 0))
     for j, sat in enumerate(s.get("satirlar", [])):
         son = len(s.get("satirlar", [])) > 1 and j == len(s["satirlar"]) - 1
         b = blok(sat, baslik_f(s.get("boy", 96)), ALTIN if son else BEYAZ, hiza="orta", gen=W - 160, satir_ara=1.05)
@@ -332,7 +337,49 @@ def ikitarih(s):
         og.append(Yaz(*kes(lambda k: yaz(k, (W - 60, H - 120), s["temsili"], f("b6", 26), (230, 232, 238), hiza="sag")), -1, sure=0.3, kayma=0))
     return [o for o in og if o]
 
-TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45), "elyazi": (elyazi, 2.5, 30)}
+class Anlik(Yaz):
+    """Anında görünen/kaybolan öğe (sayaç kareleri için; geçişte hayalet bırakmaz)."""
+    def ciz(self, kare, t):
+        if self.t0 <= t < (self.t1 if self.t1 is not None else 1e9): kare.alpha_composite(self.img, (int(self.x), int(self.y)))
+
+def liste(s):
+    """05.12 (Yusuf: "artılar sahne geçmeden alt alta eklensin, para da artsın"):
+    {"tip": "liste", "baslik": ["Aynı paraya:"], "kalemler": [["+ 2 kişi Tokyo", "15–23 Mart", 71810], ...],
+     "ilk_t": 0.6, "ara": 1.5, "toplam_etiket": "Toplam"}"""
+    og = []; y = s.get("y", 470)
+    for j, sat in enumerate(s.get("baslik", [])):
+        b = blok(sat, baslik_f(s.get("boy", 96)), ALTIN if j else BEYAZ, hiza="orta", gen=W - 160, satir_ara=1.05)
+        og.append(ortala(b, y, -1, 0.3, 0)); y += b.height - 30
+    y += 30; t = s.get("ilk_t", 0.6); ara = s.get("ara", 1.5); toplam = 0; adim = []
+    fa, fb, ft = G.BR(62), G.IS(34), G.BR(64)
+    for ad, alt, tutar in s["kalemler"]:
+        tt_ = f"{tutar:,.0f} TL".replace(",", ".")
+        def ciz(k, ad=ad, alt=alt, tt_=tt_, yy=y):
+            d = ImageDraw.Draw(k)
+            G.golgeli(k, (110, yy + 34), ad, fa, BEYAZ, anchor="lm", g=190, bl=8)
+            d.text((112, yy + 88), alt, font=fb, fill=(225, 232, 245, 230), anchor="lm")
+            G.golgeli(k, (W - 110, yy + 34), tt_, ft, ALTIN, anchor="rm", g=190, bl=8)
+            d.line((110, yy + 124, W - 110, yy + 124), fill=(255, 255, 255, 70), width=2)
+        og.append(oge(ciz, t, 0.45, 30)); adim.append((t, toplam, toplam + tutar)); toplam += tutar
+        y += 140; t += ara
+    # toplam satırı: her kalemde 0,6 sn'de sayarak artar
+    ty = y + 30; et = s.get("toplam_etiket", "Toplam")
+    def sayi_img(v):
+        k = Image.new("RGBA", (W, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(k)
+        G.golgeli(k, (110, 70), et, G.BR(58), BEYAZ, anchor="lm", g=200, bl=10)
+        G.golgeli(k, (W - 110, 70), f"{v:,.0f} TL".replace(",", "."), G.BR(96), TURUNCU, anchor="rm", g=220, bl=12)
+        return k
+    son = None
+    for (t0, a, b) in adim:
+        n = 10
+        for i in range(n + 1):
+            v = round(a + (b - a) * (i / n) ** 0.7)
+            ts = t0 + 0.2 + i * 0.06
+            if son: son.t1 = ts
+            son = Anlik(sayi_img(v), 0, ty, ts, 0.01, 0); og.append(son)
+    return [o for o in og if o]
+
+TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45), "elyazi": (elyazi, 2.5, 30), "liste": (liste, 6.0, 110)}
 
 def sahneler(S, gk, Sahne):
     out = []
