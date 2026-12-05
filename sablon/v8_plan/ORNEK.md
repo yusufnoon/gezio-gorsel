@@ -38,3 +38,16 @@ Gezio zili ses logosu; son sayfa "Gitmek istediğin şehri yorumlara yaz, en ucu
 güvenli alan x 90–940, y 230–1480. Havayolu Reels'te yazılmaz, açıklamada olur.
 - `rozet` (Yusuf 04.12): kart sol üst köşesinde yan etiket. "FIRSAT" = doğrulanmış fırsat (dolu turuncu); "UYGUN" = yedek ya da sıradan güne göre %25'ten az ucuz (koyu cam, turuncu yazı). Boş = etiket yok.
 - `ortalama` + `ortalama_etiket`: "~1.822 TL" + "Şubat'ta normalde" (Sky takvimi "siradan"); kartta fiyatın üstünde kırmızı-turuncu çizgiyle üstü çizili. Veri yoksa null, uydurma yok, yüzde yok.
+
+## 05.12 kuralları (Yusuf) — öncekilerle çelişirse BUNLAR geçerli
+- `rozet` KALDIRILDI: fırsat Reels'inde FIRSAT / UYGUN köşe etiketi çizilmez; alan yazılmaz (yazılırsa yok sayılır).
+- `kanca` KISA: satır başına en fazla 24 karakter (2–4 kelime), iki satır. Örnek: "Noel'de Stockholm, / Antalya'dan aktarmasız!",
+  "Phuket'e vizesiz kaç, / gidiş-dönüş bu fiyata!", "Londra'da Noel ışıkları, / Antalya'dan aktarmasız!". Uzunsa üretici UYARI yazar.
+- `bilet_video` (ilk ekran) KESİNLİKLE HAREKETLİ VİDEO: `"foto": true` yasak. Görüntü uçuş TARİHİ ve MEVSİMİYLE uyumlu olur:
+  Aralık/Noel fırsatında o ülkenin karlı ya da Noel ışıklı çekimi (yazlık yeşillik, kano, plaj YOK); yaz fırsatında yaz çekimi.
+  O şehre ait mevsimlik video yoksa: o şehrin mevsimi belli etmeyen çekimi (gece ışıkları, mimari). Asla başka şehir/ülke.
+  Arama: Pexels arama sayfası (pexels.com/search/videos/<şehir> winter|christmas|snow/) → ID; Pixabay: "Video aday" iş akışı.
+- NETLİK: klip seçerken ≥1440p (tercihen 2160p) ve net çekim; yatay 1080p klip dikey kırpılınca bulanır (kaçın). Üretici her kaynağın
+  keskinliğini ölçer (gezio_kimlik.netlik_olc, eşik NETLIK_ESIK), yumuşak klibi hafif keskinleştirir ve bilet_reel_pro.json "netlik"e yazar;
+  `python kalite_kontrol.py <kimlik>` raporunda "DÜŞÜK" çıkan klip mümkünse değiştirilir.
+- KART YERİ: fırsat kartı x 110–900, otel kartları x 90–900 (y > 1080 bölgesinde sağ kenar 900'ü geçmez: Instagram sağ butonları).

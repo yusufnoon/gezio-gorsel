@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 KOK = pathlib.Path(__file__).resolve().parent
 S_ = KOK / 'sablon'
 W, H, FPS = 1080, 1920, 30
+KANCA_MAX = 24   # 05.12 Yusuf: ilk ekran başlığı daha kısa; satır başına en fazla 24 karakter (2–4 kelime)
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 BEYAZ, ALTIN, TURUNCU, YESIL, LACI_K = (255, 255, 255), (255, 196, 110), (254, 140, 1), (25, 179, 107), (14, 22, 40)
 
@@ -152,17 +153,29 @@ def foto_kareler(v, is_, ss, n):
     return out
 
 _cache = {}
+NETLIK = {}   # 05.12 netlik: kaynak başına {"id", "olcu", "cozunurluk", "keskinlestirildi", "foto"} → bilet_reel_pro.json + kalite kontrolü
 def kareler(v, is_, ss, n):
     k = (v['id'], ss, n)
     if k in _cache: return _cache[k]
+    from gezio_kimlik import netlik_olc, keskinlestir, NETLIK_ESIK
     if v.get('foto'):
-        _cache[k] = foto_kareler(v, is_, ss, n); return _cache[k]
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', str(video_yolu(v, is_)), '-t', f'{n / FPS + 0.3:.3f}',
-                          '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}',
-                          '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
-    if not len(fr): raise SystemExit(f"kare okunamadı: {v}")
-    out = [fr[min(i, len(fr) - 1)] for i in range(n)]; _cache[k] = out; return out
+        out = foto_kareler(v, is_, ss, n); coz = ''
+    else:
+        yol = video_yolu(v, is_)
+        coz = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0:s=x', str(yol)],
+                             capture_output=True, text=True).stdout.strip()
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{ss:.3f}', '-i', str(yol), '-t', f'{n / FPS + 0.3:.3f}',
+                              '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}',
+                              '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+        if not len(fr): raise SystemExit(f"kare okunamadı: {v}")
+        out = [fr[min(i, len(fr) - 1)] for i in range(n)]
+    olcu = float(np.median([netlik_olc(out[i]) for i in sorted({0, n // 2, n - 1})]))
+    yumusak = olcu < NETLIK_ESIK
+    if yumusak: out = [keskinlestir(f) for f in out]   # yumuşak kaynak: hafif keskinleştirme (hale yapmayacak kadar)
+    NETLIK.setdefault(str(v['id']), {'id': v['id'], 'olcu': round(olcu), 'cozunurluk': coz, 'keskinlestirildi': yumusak, 'foto': bool(v.get('foto'))})
+    if yumusak: print(f"NETLİK DÜŞÜK: {v['id']} ölçü {olcu:.0f} (< {NETLIK_ESIK}) {coz} → keskinleştirildi; mümkünse daha net/≥1440p bir çekim seç")
+    _cache[k] = out; return out
 
 # ------------------------------------------------------------------ ana iş
 def kapak_gorseli(klasor):
@@ -189,6 +202,12 @@ def main(kimlik):
         sec = muzik_sec(P.get('muzik_tur') or 'dj', kimlik)
         if sec: P.update(muzik=sec['muzik'], beat=sec['beat'], muzik_vurus=sec['muzik_vurus'])
     BEAT = float(P.get('beat', 0.4644))
+    UYARI = []
+    if P['bilet_video'].get('foto'):   # 05.12 16:40 Yusuf: "Arkadaki görsel kesinlikle hareketli olmalı"
+        UYARI.append("İLK EKRAN FOTOĞRAF: bilet_video hareketli VİDEO olmalı (tarih/mevsime uygun çekim seç)")
+    for i_, ks in enumerate(P['kanca']):
+        if len(ks) > KANCA_MAX: UYARI.append(f"KANCA UZUN: {i_ + 1}. satır {len(ks)} karakter (en fazla {KANCA_MAX}): “{ks}”")
+    for u in UYARI: print('UYARI ·', u)
     nv = lambda v: int(round(v * BEAT * FPS))
     # sahne planı
     PLAN = [('firsat', P['bilet_video'], 10, P['bilet_video'].get('bas', 0.0), None)]
@@ -208,7 +227,8 @@ def main(kimlik):
     T = lambda si: S[si] / FPS
 
     # ---- 1) fırsat kartı
-    BOX = (140, 830, 940, 1300)
+    BOX = (110, 830, 900, 1300)   # 05.12 Yusuf: sağ alt köşe Instagram sağ butonlarının altına giriyordu → kart 40 px sola, sağ kenar 900
+    KCX = (BOX[0] + BOX[2]) / 2
     def KART(im, d):
         x0, y0, x1, y1 = BOX
         logo_kucuk(im)
@@ -240,7 +260,9 @@ def main(kimlik):
             d.text((x0 + 42 + ga, y0 + 130), b, font=fb, fill=(255, 255, 255, 235), anchor='lm')
             d.line((x0 + 38 + ga, y0 + 136, x0 + 48 + ga + gb, y0 + 126), fill=(255, 84, 60, 245), width=5)
         pf = BC7(176); tl = "TL'den" if P.get('den') else 'TL'; tf = BC7(52 if P.get('den') else 64)
-        while d.textlength(P['fiyat'], font=pf) + d.textlength(tl, font=tf) > 520: pf = BC7(pf.size - 4)
+        sag = max(d.textlength(P['yon'], font=IB(29)), d.textlength(P['aktarma'], font=IB(29)), d.textlength(P['rota'], font=IB(40)) - 48) + 48
+        sinir = min(520, (x1 - x0) - 80 - sag - 24)   # fiyat sağdaki rota/haplara değmesin
+        while d.textlength(P['fiyat'], font=pf) + 10 + d.textlength(tl, font=tf) > sinir: pf = BC7(pf.size - 4)
         golgeli(im, (x0 + 40, y0 + 212), P['fiyat'], pf, ALTIN, anchor='lm', g=190)
         d.text((x0 + 50 + d.textlength(P['fiyat'], font=pf), y0 + 246), tl, font=tf, fill=ALTIN + (255,), anchor='lm')
         d.text((x1 - 40, y0 + 160), P['rota'], font=IB(40), fill=(255, 255, 255, 255), anchor='rm')
@@ -255,36 +277,16 @@ def main(kimlik):
         golgeli(im, (x0 + 40, y0 + 405), P['tarih'], tf2, anchor='lm')
         d.text((x1 - 40, y0 + 405), P['vize'], font=IB(34), fill=(150, 240, 190, 255) if P.get('vize_iyi', True) else (255, 214, 150, 255), anchor='rm')
         st = P['kontrol']; fs_ = IS(28); sw = d.textlength(st, font=fs_) + 92; cy = y1 + 52
-        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((W / 2 - sw / 2, cy - 22, W / 2 + sw / 2, cy + 30), 26, fill=(0, 0, 0, 90))
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((KCX - sw / 2, cy - 22, KCX + sw / 2, cy + 30), 26, fill=(0, 0, 0, 90))
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-        d.rounded_rectangle((W / 2 - sw / 2, cy - 26, W / 2 + sw / 2, cy + 26), 26, fill=(10, 16, 30, 190), outline=(255, 255, 255, 80), width=2)
-        cx_ = W / 2 - sw / 2 + 34; d.ellipse((cx_ - 13, cy - 13, cx_ + 13, cy + 13), fill=(37, 211, 102, 255))
+        d.rounded_rectangle((KCX - sw / 2, cy - 26, KCX + sw / 2, cy + 26), 26, fill=(10, 16, 30, 190), outline=(255, 255, 255, 80), width=2)
+        cx_ = KCX - sw / 2 + 34; d.ellipse((cx_ - 13, cy - 13, cx_ + 13, cy + 13), fill=(37, 211, 102, 255))
         d.line([(cx_ - 6, cy + 1), (cx_ - 1, cy + 6), (cx_ + 7, cy - 5)], fill=(255, 255, 255, 255), width=4)
-        d.text((W / 2 - sw / 2 + 62, cy + 1), st, font=fs_, fill=(255, 255, 255, 240), anchor='lm')
+        d.text((KCX - sw / 2 + 62, cy + 1), st, font=fs_, fill=(255, 255, 255, 240), anchor='lm')
     KK = katman(KART)
-    # 04.12 Yusuf: kartın sol üst köşesinde yan duran turuncu "FIRSAT" etiketi (plan "rozet"; boş = yok). İlk karede hazır, 0,5 ve 2,7 sn'de hafif nabız.
-    ROZET = None
-    if P.get('rozet'):   # plan "rozet": FIRSAT | UYGUN (onay hazırlığı yazar; boş = yok)
-        rz = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rz); rf = BR(46); rs = P['rozet']
-        rw = rd.textlength(rs, font=rf) + 56; rh = 74; rx, ry = BOX[0] + 8, BOX[1] - 44
-        g_ = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g_).rounded_rectangle((rx, ry + 8, rx + rw, ry + rh + 8), 22, fill=(0, 0, 0, 120))
-        rz.alpha_composite(g_.filter(ImageFilter.GaussianBlur(8)))
-        if rs.upper() == 'FIRSAT':   # doğrulanmış fırsat: dolu turuncu
-            rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=TURUNCU + (255,), outline=(255, 220, 170, 255), width=3)
-            rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 255, 255, 255), anchor='mm')
-        else:                         # "UYGUN" (yedek / daha küçük indirim): koyu cam, turuncu çerçeve ve yazı
-            rd.rounded_rectangle((rx, ry, rx + rw, ry + rh), 22, fill=(14, 22, 40, 235), outline=TURUNCU + (255,), width=4)
-            rd.text((rx + rw / 2, ry + rh / 2 + 2), rs, font=rf, fill=(255, 176, 80, 255), anchor='mm')
-        RC = (rx + rw / 2, ry + rh / 2)
-        rz = rz.rotate(9, center=RC, resample=Image.BICUBIC)
-        ROZET = np.asarray(rz, np.float32)
-    def rozet(img, t):
-        if ROZET is None: return img
-        sc = 1.0
-        for t0 in (0.45, 2.7):
-            if t0 <= t <= t0 + 0.4: sc = 1 + 0.13 * math.sin(math.pi * (t - t0) / 0.4)
-        L = ROZET if sc == 1.0 else cv2.warpAffine(ROZET, cv2.getRotationMatrix2D(RC, 0, sc), (W, H), flags=cv2.INTER_LINEAR)
-        return bindir(img, L, 1.0)
+    # 05.12 16:40 Yusuf: "Fırsat Reels'lerimizde UYGUN ya da FIRSAT etiketini kaldıralım (onaylanmış postlar ve bundan sonrakiler)".
+    # Köşe etiketi artık çizilmez; plandaki "rozet" alanı yok sayılır (kampanya/kaydet kapaklarındaki etiket ayrı, o duruyor).
+    def rozet(img, t): return img
 
     # ---- 2) perdeli cam
     def SORU(im, d):
@@ -340,7 +342,7 @@ def main(kimlik):
         return bindir(img, L, a, dy=(1 - a) * 50) if a > 0 else img
 
     # ---- 4) konaklama
-    O = P['otel']; OBOX = [(90, 720, 930, 975), (90, 1005, 930, 1260)]
+    O = P['otel']; OBOX = [(90, 720, 900, 975), (90, 1005, 900, 1260)]   # 05.12: sağ kenar 900 (IG butonları)
     def OTEL(im, d):
         golgeli(im, (W / 2, 420), 'Peki burada', BR(78), anchor='mm', g=190, bl=10)
         golgeli(im, (W / 2, 508), 'konaklama ne kadar?', BR(78), ALTIN, anchor='mm', g=190, bl=10)
@@ -349,9 +351,10 @@ def main(kimlik):
         renk = {'Ekonomik seçim': (255, 214, 130), 'Kaliteli seçim': (70, 190, 120)}
         for ot, (x0, y0, x1, y1) in zip(O['oteller'], OBOX):
             et = ot['etiket']; hap(d, x0 + 40 + d.textlength(et, font=BC6(31)) / 2 + 24, y0 + 54, et, BC6(31), dolgu=renk.get(et, (255, 214, 130)) + (255,), yazi=LACI_K, h=48)
-            af = BC6(44)
-            while d.textlength(ot['ad'], font=af) > 520: af = BC6(af.size - 2)
-            golgeli(im, (x0 + 40, y0 + 128), ot['ad'], af, anchor='lm', g=120)
+            af = BC6(44); ad_ = ot['ad']; amax = (x1 - x0) - 80 - d.textlength(f"{ot['fiyat']} TL", font=BC7(82)) - 28   # ad fiyata değmesin
+            while d.textlength(ad_, font=af) > amax and af.size > 34: af = BC6(af.size - 2)
+            while d.textlength(ad_, font=af) > amax and len(ad_) > 8: ad_ = ad_[:-2].rstrip() + '…'
+            golgeli(im, (x0 + 40, y0 + 128), ad_, af, anchor='lm', g=120)
             d.text((x0 + 40, y0 + 186), ot['puan'], font=IS(31), fill=(255, 214, 130, 255), anchor='lm')
             golgeli(im, (x1 - 40, y0 + 112), f"{ot['fiyat']} TL", BC7(82), ALTIN, anchor='rm', g=150)
             d.text((x1 - 40, y0 + 176), ot.get('alt', '1 gece · 2 kişi'), font=IM(29), fill=(230, 236, 246, 255), anchor='rm')
@@ -392,7 +395,7 @@ def main(kimlik):
             pr = perde(box, ac); pa = pr[..., 3:4] / 255 * m; out = out * (1 - pa) + pr[..., [2, 1, 0]] * pa
             return bindir(out, KS, 1 - giris(p, 0.6, 0.18))
         if tur == 'otel':
-            img = cv2.GaussianBlur(grade(it(img, j, n, 1.0, 1.03)) * 0.5, (0, 0), 6)
+            img = cv2.GaussianBlur(grade(it(img, j, n, 1.0, 1.03)) * 0.46, (0, 0), 2.2)   # 05.12 netlik: bulanıklık 6 → 2,2 (yer seçilsin, yazı cam kartlarda)
             for bx in OBOX: img = cam_panel(img, bx, r=34, ton=0.5)
             return bindir(img, KO, giris(t, t0 + 0.05), dy=(1 - giris(t, t0 + 0.05)) * 20)
         if tur == 'son':
@@ -425,7 +428,7 @@ def main(kimlik):
     Image.fromarray(cv2.cvtColor(kapak, cv2.COLOR_BGR2RGB)).save(klasor / 'kapak.jpg', quality=92)
     kapak_gorseli(klasor)
     json.dump({'muzik': pathlib.Path(muzik).name, 'muzik_tur': P.get('muzik_tur', ''), 'sure': round(sure, 2), 'tarz': 'v8', 'kanca': ' '.join(P['kanca']),
-               'yerler': [y['ad'] for y in yerler]}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
+               'yerler': [y['ad'] for y in yerler], 'netlik': list(NETLIK.values()), 'uyari': UYARI}, open(klasor / 'bilet_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
     gv.unlink(missing_ok=True)
     print(f'V8 Reels -> docs/{kimlik}/bilet_reel_pro.mp4 ({sure:.1f} sn)')
 

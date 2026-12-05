@@ -1,7 +1,7 @@
 {
  "kanca": [
-  "Noel'i İskandinavya'da geçirmek",
-  "Antalya'dan aktarmasız mümkün!"
+  "Noel'de Stockholm,",
+  "Antalya'dan aktarmasız!"
  ],
  "sehir": "STOCKHOLM",
  "ulke": "İsveç",
@@ -20,7 +20,7 @@
  "kontrol": "Fiyatlar 4 Aralık'ta kontrol edildi",
  "bilet_video": {
   "kaynak": "pexels",
-  "id": 13391687,
+  "id": 34508982,
   "bas": 0
  },
  "yerler": [
@@ -34,12 +34,6 @@
    "ad": "Riddarholmen Kilisesi",
    "kaynak": "pexels",
    "id": 32717694,
-   "bas": 0
-  },
-  {
-   "ad": "Slussen",
-   "kaynak": "pexels",
-   "id": 34508982,
    "bas": 0
   },
   {
@@ -85,6 +79,5 @@
   "id": 39238296,
   "bas": 0
  },
- "muzik_tur": "kuzey",
- "rozet": "FIRSAT"
+ "muzik_tur": "kuzey"
 }

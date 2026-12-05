@@ -1,0 +1,89 @@
+{
+ "kanca": [
+  "Phuket'e vizesiz kaç,",
+  "gidiş-dönüş bu fiyata!"
+ ],
+ "sehir": "PHUKET",
+ "ulke": "Tayland",
+ "bayrak": "th",
+ "rota": "IST → HKT",
+ "yon": "GİDİŞ-DÖNÜŞ",
+ "aktarma": "1 AKTARMALI",
+ "direkt": false,
+ "fiyat": "28.279",
+ "den": false,
+ "tarih": "22 – 30 MART",
+ "vize": "Vizesiz",
+ "vize_iyi": true,
+ "ortalama": "~34.000 TL",
+ "ortalama_etiket": "Mart'ta normalde",
+ "kontrol": "Fiyatlar 5 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 31196157,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "kaynak": "pexels",
+   "id": 35338532,
+   "bas": 0,
+   "ad": "Kata Plajı"
+  },
+  {
+   "kaynak": "pexels",
+   "id": 31608037,
+   "bas": 0,
+   "ad": "Phuket kıyıları"
+  },
+  {
+   "kaynak": "pexels",
+   "id": 31874294,
+   "bas": 0,
+   "ad": "Beyaz kumlu koylar"
+  },
+  {
+   "kaynak": "pexels",
+   "id": 31684496,
+   "bas": 0,
+   "ad": "Turkuaz sular"
+  },
+  {
+   "kaynak": "pexels",
+   "id": 30733145,
+   "bas": 0,
+   "ad": "Phuket plajları"
+  }
+ ],
+ "otel": {
+  "baslik": "Patong · varış: 23 Mart",
+  "not": "2 kişilik oda, 7 gece (23–30 Mart) · gecelik ortalama",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "The Sense 2",
+    "puan": "★ 9,1",
+    "fiyat": "1.668",
+    "alt": "gecelik · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "Patong Diya Coast Garden",
+    "puan": "★ 9,0",
+    "fiyat": "3.653",
+    "alt": "gecelik · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 31407448,
+  "bas": 0
+ },
+ "son_video": {
+  "kaynak": "pexels",
+  "id": 31273734,
+  "bas": 0
+ },
+ "muzik_tur": "tropik"
+}

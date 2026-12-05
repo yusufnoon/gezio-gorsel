@@ -24,6 +24,24 @@ S_ = KOK / 'sablon'
 W, H = 1080, 1920
 BEYAZ, ALTIN, TURUNCU, YESIL, LACI_K, WHATSAPP = (255, 255, 255), (255, 196, 110), (254, 140, 1), (25, 179, 107), (14, 22, 40), (37, 211, 102)
 GUVENLI = (90, 230, 940, 1480)
+SAG_BUTON_X, SAG_BUTON_Y = 900, 1080   # 05.12: y > 1080 bölgesinde kart/kutu sağ kenarı en fazla x 900 (Instagram beğen/yorum/gönder sütunu)
+
+# ---- NETLİK (Yusuf onayı 05.12): kaynak klip keskinliği. Ölçü = 1080x1920 karede Laplacian varyansı.
+# < NETLIK_ESIK → yumuşak çekim: üretici hafif keskinleştirir, kalite kontrolü "DÜŞÜK" yazar; seçimde ≥1440p ve net çekim tercih edilir.
+NETLIK_ESIK = 250
+def netlik_olc(bgr):
+    """Karenin en detaylı bölgelerinin keskinliği: 6x8 parçanın Laplacian varyanslarının 85. yüzdeliği
+    (düz gökyüzü/deniz gibi detaysız alanlar ölçüyü düşürmesin)."""
+    import cv2, numpy as np
+    g_ = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY) if bgr.ndim == 3 else bgr
+    L = cv2.Laplacian(g_, cv2.CV_32F); h, w = L.shape; v = []
+    for i in range(8):
+        for j in range(6):
+            v.append(float(L[i * h // 8:(i + 1) * h // 8, j * w // 6:(j + 1) * w // 6].var()))
+    return float(np.percentile(v, 85))
+def keskinlestir(bgr, guc=0.55, sigma=1.4):
+    import cv2
+    return cv2.addWeighted(bgr, 1 + guc, cv2.GaussianBlur(bgr, (0, 0), sigma), -guc, 0)
 # 03.12 21:45 Yusuf: bildirimler hep aynı yerde, içeriğin ALTINDA (yer adı / kart / yazılar üstte kalır, bildirim onların altında).
 # Bütün üreticiler bu değeri kullanır; sahne içeriği BILDIRIM_UST'ün üstünde bitmelidir (çakışma yok).
 # 04.12 00:30 Yusuf: "hâlâ biraz yukarıda, Reels'te kullanılabilir alanın alt sınırına kadar çek": kutu 1444–1556 (IG yazı/hesap
@@ -329,7 +347,7 @@ def kampanya_karti(im, d, box, P):
     if sag_ust:
         d.text((x1 - 40, y0 + 70), sag_ust, font=IS(29), fill=(255, 255, 255, 215), anchor='rm')
         pin_ikon(d, x1 - 40 - uw - 32, y0 + 78, 23, (255, 255, 255, 215), (40, 48, 66, 255))
-    alt = 'En uygun otel' + (f" · {P['yer']}" if P.get('yer') else '')
+    alt = P.get('alt') or ('En uygun otel' + (f" · {P['yer']}" if P.get('yer') else ''))
     d.text((x0 + 42, y0 + 130), alt, font=IM(31), fill=(255, 255, 255, 205), anchor='lm')
     pf = BC7(176); tl = P.get('birim') or "TL'den"; tf = BC7(52)
     haplar = [h for h in (P.get('kisi'), P.get('pansiyon')) if h]

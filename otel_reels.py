@@ -1,187 +1,212 @@
-"""Gezi Reels'i (otomatik) — @geziotatil'in kendi postları için (kampanya otelleri, sezon/tema postları).
-Yusuf 30.11: gezi Reels'i otomatiğe bağlanır ve @geziotatil'in kendi postlarıyla tetiklenir (bilet Reels'iyle çakışmaz).
-Format (Yusuf 30.11, "en güzelini seç, neden orası"): 1) kanca: kampanyanın en etkileyici otelinin farkı, fiyatsız
-2) neden orası: 2–3 kısa sahne  3) fiyat (eski çizili, % indirim)  4) "Listede N otel daha" (hepsi postta)
-5) kapanış: "Bunu birlikte gideceğin kişiye gönder." + WhatsApp + takip.
-Yavaş, sakin akış; müzik kütüphanedeki sakin parçalardan. Medya: sablon/is fotoğrafları (postun kendi bölge fotoğrafları);
-veri.json "reels_gezi.videolar" {"kanca": id, "yer0": id, ...} verilirse o Pixabay videoları kullanılır.
-Kampanya avcısı veri.json'a "reels_gezi" yazar: {"yildiz": otel sırası (0'dan), "kanca", "kanca_alt", "sebepler": [2–3],
-"videolar": {"kanca": id, "sebep0": id, "sebep1": id, "sebep2": id, "fiyat": id, "kapanis": id}} (Pixabay video ID). Yoksa:
-en yüksek puanlı otel, postun başlığı ve otelin etiketleri; görüntü olarak bölge fotoğrafları.
-Çıktı: docs/<kimlik>/gezi_reel_pro.mp4 + gezi_reel_pro.json
-Kullanım: python otel_reels.py <kimlik> [--foto klasör] [--kare s1,s2]"""
+"""@geziotatil kampanya Reels'i — V8 DİLİ (05.12 Yusuf: "tatil içerikleri de aynı dil; eski tarzda hiç tasarım kalmasın").
+Fırsat Reels'iyle (firsat_v8.py) aynı aile: Bricolage kanca (beyaz + turuncu), canlı cam kart, turuncu büyük fiyat, konum ikonu + ad,
+Gezio takip bildirimi, son sayfa (iki logo + yorum çağrısı + WhatsApp şeridi), Gezio zili, müzik katalogdan ve vuruşa oturur.
+
+AKIŞ (1 vuruş ≈ 0,45–0,6 sn; toplam ~20–25 sn; sonda ilk kareye yumuşak dönüş):
+ 1) Kampanya (10 vuruş): kampanyanın EN GÜZEL otelinin bölgesi (hareketli), üstte tatil logosu + kanca, cam kartta o otel:
+    ad, bölge, fiyat, kişi/gece, pansiyon, tarih, kaynak; köşede KAMPANYA etiketi.
+ 2) Neden orası (2–3 sahne × 5 vuruş): tam ekran çekim, sol üstte konum ikonu + otel/yer, altta büyük tek cümle. 2. sahnede takip bildirimi.
+ 3) Liste (9 vuruş): "Listede N otel daha" + cam satırlar (ad, yer, fiyat).
+ 4) Son (7 vuruş): ortak son sayfa.
+Görüntü: veri.json "reels_gezi.videolar" {"kanca", "sebep0..2", "liste", "kapanis"} Pixabay video ID'leri (hareketli; tercih edilen),
+yoksa postun bölge fotoğrafları (sablon/is) yavaş yakınlaşmayla. Müzik: "reels_gezi.muzik_tur" / veri "muzik_tur", yoksa temadan
+(yılbaşı/Noel → noel, termal/kayak/kar → piyano, sahil → lounge, diğer → akustik); gezio_kimlik.muzik_sec.
+Çıktı: docs/<kimlik>/gezi_reel_pro.mp4 + gezi_reel_pro.json (+ kapak.jpg ilk ekran). Kullanım: python otel_reels.py <kimlik> [--foto klasör]"""
 import sys, json, pathlib, subprocess
+import numpy as np, cv2
 from PIL import Image, ImageDraw
-from reels import KOK, W, H, FPS
-from gezi_reels import fotograflar
-from gezi_yazili import blok, etiket, Yaz, alttan, ortadan, baslik_f, metin_f, kalin_f, etiket_f, golge2, SOLUK, ALTIN, cizgi
-from bilet_pro import Sahne, kare_uret, CizilenFiyat, videolari_hazirla, say, tl, MUZIK
+import gezio_kimlik as G
+import firsat_v8 as V8
+from firsat_v8 import W, H, FPS, grade, it, bindir, cam_panel, alt_karartma, UST, giris
 
-SAKIN = ("02-", "03-", "04-", "06-")   # chill-upbeat-summer, lofi-upbeat-clouds, sunny-travel-diary, atlasaudio-travel
+KOK = pathlib.Path(__file__).resolve().parent
+S_ = KOK / 'sablon'
+BOX = (110, 830, 900, 1300)          # fırsat kartıyla aynı yer (sağ kenar 900: Instagram butonları)
+SATIR_X = (90, 900)
 
-def muzik_sec(kimlik):
-    parcalar = sorted(p for p in MUZIK.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".aac")) if MUZIK.exists() else []
-    sakin = [p for p in parcalar if p.name.startswith(SAKIN)] or parcalar
-    return sakin[sum(map(ord, kimlik)) % len(sakin)] if sakin else None
+def say(x): return int(''.join(c for c in str(x) if c.isdigit()) or 0)
+
+def tema_muzik(V):
+    R = V.get('reels_gezi') or {}
+    if R.get('muzik_tur') or V.get('muzik_tur'): return R.get('muzik_tur') or V.get('muzik_tur')
+    m = ' '.join(str(V.get(k) or '') for k in ('etiket', 'ust', 'baslik', 'kimlik')).lower()
+    if any(k in m for k in ('yılbaşı', 'yilbasi', 'noel')): return 'noel'
+    if any(k in m for k in ('termal', 'kayak', 'kar ', 'kış', 'kis')): return 'piyano'
+    if any(k in m for k in ('sahil', 'deniz', 'yaz', 'plaj')): return 'lounge'
+    return 'akustik'
 
 def ogeler(V):
-    """Sahnelere girecek öğeler: kampanya otelleri, yoksa gezilecek yerler. Her öğe bir bölge fotoğrafına eşlenir."""
-    yerler = [y for y in (V.get("yerler") or []) if y.get("ad")]
-    adlar = [str(y["ad"]).lower() for y in yerler]
-    R = V.get("reels_gezi") or {}
-    notlar = R.get("notlar") or []
+    yerler = [y for y in (V.get('yerler') or []) if y.get('ad')]; adlar = [str(y['ad']).lower() for y in yerler]
     out = []
-    oteller = [o for o in (V.get("oteller") or []) if o.get("ad")][:5]
-    for i, o in enumerate(oteller):
-        b = str(o.get("bolge") or o.get("yer", "")).split(",")[0].strip()
+    for i, o in enumerate([o for o in (V.get('oteller') or []) if o.get('ad')][:6]):
+        b = str(o.get('bolge') or o.get('yer', '')).split(',')[0].strip()
         j = adlar.index(b.lower()) if b.lower() in adlar else min(i, max(0, len(yerler) - 1))
-        alt = " · ".join(x for x in [o.get("pansiyon"), (f"{o['puan']} puan" if o.get("puan") else "")] if x)
-        out.append({"etiket": o.get("yer") or b, "ad": o["ad"], "alt": notlar[i] if i < len(notlar) and notlar[i] else alt,
-                    "fiyat": say(o.get("fiyat")), "eski": say(o.get("eski")), "indirim": o.get("indirim"), "foto": f"yer{j}"})
-    if not out:
-        for i, y in enumerate(yerler[:5]):
-            out.append({"etiket": V.get("bolge") or V.get("varis") or "", "ad": y["ad"],
-                        "alt": notlar[i] if i < len(notlar) and notlar[i] else " ".join(str(y.get("not", "")).split()), "foto": f"yer{i}"})
+        out.append({**o, 'bolge_kisa': b, 'foto': f'yer{j}'})
     return out
 
 def yildiz_sec(V, O):
-    """Reels'in odaklanacağı otel: kampanya avcısı reels_gezi.yildiz ile seçer; yoksa en yüksek puanlı, eşitse en çok indirimli."""
-    R = V.get("reels_gezi") or {}
-    y = R.get("yildiz")
+    y = (V.get('reels_gezi') or {}).get('yildiz')
     if isinstance(y, int) and 0 <= y < len(O): return y
-    ham = V.get("oteller") or []
-    def puan(i):
-        try: return float(str(ham[i].get("puan", "0")).replace(",", "."))
-        except (ValueError, IndexError): return 0.0
-    return max(range(len(O)), key=lambda i: (puan(i), say(O[i].get("indirim") or 0)))
+    def puan(o):
+        try: return float(str(o.get('puan', '0')).replace(',', '.'))
+        except ValueError: return 0.0
+    return max(range(len(O)), key=lambda i: (puan(O[i]), -say(O[i].get('fiyat'))))
 
-def sahneler(V, fotolar, plan, gk):
-    """Yusuf 30.11: listeyi saymak yerine kampanyanın EN GÜZEL otelini öne çıkaran, kancalı Reels.
-    1) kanca (fiyatsız, o otelin farkı)  2) neden orası: 2–3 kısa sahne  3) fiyat  4) "listede N otel daha"  5) kapanış."""
-    P = {s["ad"]: s for s in (plan or {}).get("sahneler", [])}
-    def kaynak(ad, foto, yon=1, z=(1.0, 1.10)):
-        v = P.get(ad, {}).get("video")
-        if v and (gk / v).exists(): return ("video", gk / v)
-        return ("foto", fotolar.get(foto, fotolar["bilet"]), yon, z)
-    R = V.get("reels_gezi") or {}
-    O = ogeler(V); n = len(O)
-    yi = yildiz_sec(V, O); Y = O[yi]; ham = (V.get("oteller") or [{}] * n)[yi] if V.get("oteller") else {}
-    yer_kisa = str(ham.get("bolge") or Y["etiket"]).split(",")[0].strip()
-    S = []
-    # 1) Kanca: fiyat YOK; o otelin farkı (avcı yazar), yoksa postun teması
-    k1 = " ".join(str(R.get("kanca") or V.get("baslik") or "").split())
-    k2 = " ".join(str(R.get("kanca_alt") or f"{Y['ad']} · {yer_kisa}").split())
-    spec = [(blok(k1, baslik_f(100 if len(k1) <= 30 else 84), hiza="orta", gen=W - 100, satir_ara=1.08), 0.0, 0)]
-    if k2: spec.append((blok(k2, metin_f(48), ALTIN, hiza="orta", gen=W - 120), 0.7, 10))
-    og = ortadan(spec, 700)
-    for o in og[:1]: o.sure, o.kayma = 0.16, 10
-    S.append(Sahne(3.0, kaynak("kanca", Y["foto"], 1, (1.0, 1.15)), og))
-    # 2) Neden orası (2–3 sahne)
-    seb = [str(s).strip() for s in (R.get("sebepler") or []) if str(s).strip()][:3]
-    if not seb:
-        seb = [x for x in list(ham.get("etiketler") or []) + [ham.get("pansiyon", ""), (f"Misafir puanı {ham['puan']}" if ham.get("puan") else "")] if x][:3]
-    for i, c in enumerate(seb):
-        spec = [(etiket(f"{Y['ad']}  ·  {yer_kisa}", ALTIN), 0.0, 0), (blok(c, baslik_f(80), satir_ara=1.1), 0.12, 4)]
-        S.append(Sahne(2.3, kaynak(f"sebep{i}", Y["foto"], -1 if i % 2 == 0 else 1, (1.04, 1.13)), alttan(spec)))
-    # 3) Fiyat
-    og = []
-    ust = blok(str(V.get("tarih") or V.get("birim") or ""), etiket_f(34), ALTIN); og.append(Yaz(ust, (W - ust.width) // 2, 520, 0.0))
-    ad = blok(Y["ad"], baslik_f(88), hiza="orta", gen=W - 100, satir_ara=1.06); og.append(Yaz(ad, (W - ad.width) // 2, 580, 0.1))
-    y = 600 + ad.height
-    if Y.get("fiyat"):
-        fy = blok(tl(Y["fiyat"]), kalin_f(180), ALTIN); og.append(Yaz(fy, (W - fy.width) // 2, y, 0.5, kayma=16)); y += fy.height - 20
-        if Y.get("eski", 0) > Y["fiyat"]:
-            e = blok("Normalde", metin_f(38), SOLUK); og.append(Yaz(e, (W - e.width) // 2, y, 0.9))
-            c = CizilenFiyat(tl(Y["eski"]), 0, y + 36, 0.9, 1.3); c.img = blok(tl(Y["eski"]), kalin_f(64), (205, 210, 222))
-            c.x = (W - c.img.width) // 2; og.append(c); y += 36 + c.img.height
-        if Y.get("indirim"):
-            hap = blok(f"%{Y['indirim']} indirim", etiket_f(44), (20, 22, 30))
-            z = Image.new("RGBA", (hap.width - 30, 72), (0, 0, 0, 0))
-            ImageDraw.Draw(z).rounded_rectangle((0, 0, z.width - 1, 71), 36, fill=(120, 220, 160, 255))
-            og += [Yaz(z, (W - z.width) // 2, y + 24, 1.6, kayma=10), Yaz(hap, (W - hap.width) // 2, y + 2, 1.6, kayma=10)]; y += 110
-    alt = " · ".join(x for x in [V.get("birim", ""), ham.get("pansiyon", "")] if x)
-    if alt: a = blok(alt, metin_f(40), SOLUK, hiza="orta", gen=W - 100); og.append(Yaz(a, (W - a.width) // 2, y + 10, 1.8))
-    S.append(Sahne(3.6, kaynak("fiyat", Y["foto"], 1, (1.06, 1.12)), og, karart=150, bulanik=True))
-    # 4) Listede N otel daha
-    digerleri = [o for j, o in enumerate(O) if j != yi]
-    if digerleri:
-        og = [Yaz(blok(f"Listede {len(digerleri)} otel daha", baslik_f(78), hiza="orta", gen=W - 100), 0, 470, 0.0)]
-        og[0].x = (W - og[0].img.width) // 2
-        y = 640
-        for j, o in enumerate(digerleri[:5]):
-            sat = blok(f"{o['ad']}", metin_f(42), hiza="sol", gen=W - 360)
-            yerl = blok(str(o["etiket"]).split(",")[0], metin_f(32), SOLUK)
-            og += [Yaz(sat, 110, y, 0.2 + j * 0.15, kayma=14), Yaz(yerl, 110, y + sat.height - 22, 0.25 + j * 0.15, kayma=14)]
-            if o.get("fiyat"):
-                f_ = blok(tl(o["fiyat"]), kalin_f(46), ALTIN); og.append(Yaz(f_, W - 110 - f_.width, y, 0.2 + j * 0.15, kayma=14))
-            y += sat.height + yerl.height - 10
-        son = blok("Hepsi postta · linkler WhatsApp kanalımızda", metin_f(36), SOLUK, hiza="orta", gen=W - 120)
-        og.append(Yaz(son, (W - son.width) // 2, y + 30, 1.2))
-        S.append(Sahne(3.4, kaynak("liste", "otel"), og, karart=175, bulanik=True))
-    # 5) Kapanış
-    logo = Image.open(KOK / "sablon/logo/gezio_tatil_yatay_koyu_zemin.png").convert("RGBA"); logo.thumbnail((440, 240))
-    og = [Yaz(logo, (W - logo.width) // 2, 400, 0.05)]
-    og += ortadan([(blok("Bunu birlikte gideceğin kişiye gönder.", baslik_f(86), hiza="orta", gen=880, satir_ara=1.12), 0.2, 0),
-                   (cizgi(), 0.6, 10),
-                   (blok("Otel linkleri WhatsApp kanalımızda, bağlantı profilde.", metin_f(42), SOLUK, hiza="orta", gen=860), 0.7, 6),
-                   (blok("Takip et, sıradaki fırsatı kaçırma.", metin_f(42), ALTIN, hiza="orta", gen=860), 1.0, 4),
-                   (blok("@geziotatil   ·   @geziobilet", etiket_f(32), SOLUK, aralik=2), 1.3, 20)], 640)
-    S.append(Sahne(3.8, kaynak("kapanis", "kapanis"), og, karart=160))
-    return S
+# ------------------------------------------------------------------ görüntü kaynakları
+def foto_bgr(yol):
+    im = Image.open(yol).convert('RGB'); BW, BH = int(W * 1.25), int(H * 1.25)
+    r = max(BW / im.width, BH / im.height); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    x0, y0 = (im.width - BW) // 2, (im.height - BH) // 2
+    return cv2.cvtColor(np.asarray(im.crop((x0, y0, x0 + BW, y0 + BH))), cv2.COLOR_RGB2BGR)
 
-def main(kimlik, foto_klasoru=None, anlar=None):
-    klasor = KOK / "docs" / kimlik
-    V = json.load(open(klasor / "veri.json", encoding="utf-8"))
-    tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
-    if not tatil or V.get("tip") == "ozet" or V.get("reels") is False:
-        print("@geziotatil'in kendi postu değil: gezi Reels'i üretilmedi"); return
-    if not ogeler(V) or len(ogeler(V)) < 3:
-        print("En az 3 otel/yer gerekir: gezi Reels'i üretilmedi"); return
-    fk = pathlib.Path(foto_klasoru) if foto_klasoru else KOK / "sablon" / "is"
-    gk = fk / "gezi_otel"
+def kaynak_kareler(src, n, yon=1):
+    """src: ('video', yol) → kareler; ('foto', yol) → yavaş yakınlaşma/uzaklaşma (fotoğraf da durağan kalmaz)."""
+    if src[0] == 'video':
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-stream_loop', '-1', '-i', str(src[1]), '-t', f'{n / FPS + 0.3:.3f}',
+                              '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}',
+                              '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+        if len(fr): return [fr[min(i, len(fr) - 1)] for i in range(n)]
+    base = foto_bgr(src[1]); BH_, BW_ = base.shape[:2]; out = []
+    for i in range(n):
+        p = i / max(1, n - 1); z = (1.0 + 0.22 * p) if yon > 0 else (1.22 - 0.22 * p)
+        cw, ch = BW_ / z, BH_ / z
+        M = np.float32([[W / cw, 0, -(BW_ / 2 - cw / 2) * W / cw], [0, H / ch, -(BH_ / 2 - ch / 2) * H / ch]])
+        out.append(cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT))
+    return out
+
+def main(kimlik, foto_klasoru=None):
+    klasor = KOK / 'docs' / kimlik
+    V = json.load(open(klasor / 'veri.json', encoding='utf-8'))
+    tatil = kimlik.startswith('TATIL-') or V.get('hesap') == 'tatil'
+    if not tatil or V.get('tip') == 'ozet' or V.get('reels') is False:
+        print("@geziotatil'in kendi postu değil: tatil Reels'i üretilmedi"); return
+    O = ogeler(V)
+    if len(O) < 3: print("En az 3 otel gerekir: tatil Reels'i üretilmedi"); return
+    R = V.get('reels_gezi') or {}
+    fk = pathlib.Path(foto_klasoru) if foto_klasoru else S_ / 'is'; gk = fk / 'gezi_otel'
     plan = None
-    if not foto_klasoru and (V.get("reels_gezi") or {}).get("videolar"):
-        plan = videolari_hazirla({"reels_bilet": {"videolar": V["reels_gezi"]["videolar"]}}, gk)
-    fotolar = fotograflar(fk); golge = golge2()
-    S = sahneler(V, fotolar, plan, gk); toplam = sum(s.sure for s in S)
-    if anlar:
-        bas, hedef = 0, {}
-        for sc in S:
-            for a in anlar:
-                if bas <= a < bas + sc.sure: hedef[(id(sc), round((a - bas) * FPS))] = a
-            bas += sc.sure
-        for t, rgb, sc in kare_uret(S, golge):
-            a = hedef.get((id(sc), round(t * FPS)))
-            if a is not None: rgb.save(klasor / f"_kare_{a:05.2f}.png")
-        print("kareler hazır, toplam", round(toplam, 1), "sn"); return
-    goruntu, gecici = klasor / "_gezi_v.mp4", klasor / "_gezi_tmp.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(goruntu)], stdin=subprocess.PIPE)
-    for _, rgb, _ in kare_uret(S, golge): ff.stdin.write(rgb.tobytes())
-    ff.stdin.close(); ff.wait()
-    if ff.returncode: raise SystemExit("ffmpeg hatası")
-    parca = muzik_sec(kimlik)
-    if not parca: raise SystemExit("Müzik kütüphanesi boş: gezi Reels'i otomatik gidemez")
-    filtre = f"[1:a]atrim=0:{toplam:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.6,afade=t=out:st={max(0, toplam - 2):.2f}:d=2,volume=0.85[a]"
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(goruntu), "-stream_loop", "-1", "-i", str(parca),
-                        "-filter_complex", filtre, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                        "-t", f"{toplam:.2f}", "-movflags", "+faststart", str(gecici)])
-    goruntu.unlink(missing_ok=True)
-    if r.returncode: raise SystemExit("ffmpeg hatası (müzik)")
-    gecici.replace(klasor / "gezi_reel_pro.mp4")
-    json.dump({"muzik": parca.name, "sure": round(toplam, 1), "tarz": "gezi"}, open(klasor / "gezi_reel_pro.json", "w", encoding="utf-8"), ensure_ascii=False)
-    try:
-        from kapak import kapak_ciz
-        O = ogeler(V); Y = O[yildiz_sec(V, O)]
-        P = {s_["ad"]: s_ for s_ in (plan or {}).get("sahneler", [])}
-        v = gk / P["kanca"]["video"] if "kanca" in P and (gk / P["kanca"]["video"]).exists() else None
-        fiyatlar = [o["fiyat"] for o in O if o.get("fiyat")]
-        kapak_ciz(v or fotolar.get(Y["foto"], fotolar["bilet"]), klasor / "kapak.jpg", V.get("ust") or V.get("etiket") or "",
-                  " ".join(str(V.get("baslik") or "").split()), (f"{V.get('birim', '')}, {tl(min(fiyatlar))}'den" if fiyatlar else ""), "tatil")
-    except Exception as e: print("kapak üretilemedi:", e)
-    print(f"Gezi Reels'i -> docs/{kimlik}/gezi_reel_pro.mp4 ({toplam:.1f} sn, {len(S)} sahne, {parca.name})")
+    if not foto_klasoru and R.get('videolar'):
+        from bilet_pro import videolari_hazirla
+        plan = videolari_hazirla({'reels_bilet': {'videolar': R['videolar']}}, gk)
+    VID = {s['ad']: gk / s['video'] for s in (plan or {}).get('sahneler', []) if (gk / s['video']).exists()}
+    def kaynak(ad, foto):
+        if ad in VID: return ('video', VID[ad])
+        for f in (foto, 'bilet'):
+            if (fk / f'{f}.jpg').exists(): return ('foto', fk / f'{f}.jpg')
+        raise SystemExit('Görüntü yok (sablon/is/bilet.jpg): tatil Reels\'i üretilmedi')
 
-if __name__ == "__main__":
+    yi = yildiz_sec(V, O); Y = O[yi]; diger = [o for j, o in enumerate(O) if j != yi][:4]
+    sebep = [str(s).strip() for s in (R.get('sebepler') or []) if str(s).strip()][:3] or \
+            [x for x in list(Y.get('etiketler') or []) + [Y.get('pansiyon', ''), (f"Misafir puanı {Y['puan']}" if Y.get('puan') else '')] if x][:3]
+    sec = G.muzik_sec(tema_muzik(V), kimlik) or G.muzik_sec('gezi', kimlik)
+    if not sec: raise SystemExit('Müzik kataloğu boş: tatil Reels\'i üretilemedi')
+    BEAT = float(sec['beat']); nv = lambda v: int(round(v * BEAT * FPS))
+    PLAN = [('kampanya', kaynak('kanca', Y['foto']), 10)] + [('sebep', kaynak(f'sebep{i}', Y['foto']), 5) for i in range(len(sebep))]
+    if diger: PLAN.append(('liste', kaynak('liste', 'otel'), 9))
+    PLAN.append(('son', kaynak('kapanis', 'kapanis'), 7))
+    seq = []; NET = []
+    for si, (tur, src, vur) in enumerate(PLAN):
+        n = nv(vur); fr = kaynak_kareler(src, n, 1 if si % 2 == 0 else -1)
+        olcu = float(np.median([G.netlik_olc(fr[i]) for i in sorted({0, n // 2, n - 1})]))
+        if olcu < G.NETLIK_ESIK: fr = [G.keskinlestir(f) for f in fr]
+        NET.append({'id': pathlib.Path(src[1]).name, 'olcu': round(olcu), 'cozunurluk': '', 'keskinlestirildi': olcu < G.NETLIK_ESIK, 'foto': src[0] == 'foto'})
+        seq += [(fr[i], i, n, si) for i in range(n)]
+    N = len(seq); S = [0]
+    for p in PLAN: S.append(S[-1] + nv(p[2]))
+    T = lambda si: S[si] / FPS
+
+    # ---- 1) kampanya kartı (yıldız otel)
+    KP = G.kampanya_verisi(V)
+    KP.update(baslik=G.buyuk(Y['ad']), adet=Y['bolge_kisa'], fiyat=str(Y.get('fiyat') or KP['fiyat']), birim='TL',
+              pansiyon=G.buyuk(Y.get('pansiyon') or ''), alt=' · '.join(x for x in [f"★ {Y['puan']}" if Y.get('puan') else '', (Y.get('etiketler') or [''])[0]] if x))
+    kanca = [s.strip() for s in str(R.get('kanca') or V.get('baslik') or V.get('etiket') or '').split('\n') if s.strip()]
+    if R.get('kanca_alt'): kanca = [kanca[0], str(R['kanca_alt']).strip()]
+    def KART(im, d):
+        G.logo_ortala(im, 'tatil', 250, 170)
+        G.kanca_iki(im, d, kanca, BOX[1] - 108, boy=88)
+        G.kampanya_karti(im, d, BOX, KP)
+        im.alpha_composite(G.rozet_katman((W, H), BOX, 'KAMPANYA'))
+    KK = G.katman(KART)
+
+    # ---- 2) neden orası
+    def SEBEP(metin):
+        def f(im, d):
+            fn = G.BR(84); kel = metin.split(); sat = [metin]
+            if d.textlength(metin, font=fn) > 800 and len(kel) > 1:   # iki dengeli satır (tek kelime altta kalmasın)
+                i_ = min(range(1, len(kel)), key=lambda q: abs(d.textlength(' '.join(kel[:q]), font=fn) - d.textlength(' '.join(kel[q:]), font=fn)))
+                sat = [' '.join(kel[:i_]), ' '.join(kel[i_:])]
+                while max(d.textlength(x, font=fn) for x in sat) > 820: fn = G.BR(fn.size - 2)
+            y = 1250 - (len(sat) - 1) * 92
+            for i, s_ in enumerate(sat): G.golgeli(im, (90, y + i * 92), s_, fn, G.ALTIN if i == len(sat) - 1 and len(sat) > 1 else G.BEYAZ, anchor='lm', g=200, bl=10)
+        return G.katman(f)
+    KS = [SEBEP(s) for s in sebep]
+    AD = G.yer_adi(f"{Y['ad']} · {Y['bolge_kisa']}" if len(Y['ad']) + len(Y['bolge_kisa']) < 34 else Y['ad'])
+    K_TAKIP = G.bildirim_takip()
+
+    # ---- 3) liste
+    RBOX = [(SATIR_X[0], 690 + i * 168, SATIR_X[1], 690 + i * 168 + 146) for i in range(len(diger))]
+    def LISTE(im, d):
+        G.kanca_iki(im, d, [f"Listede {len(diger)} otel daha,", 'hepsi kampanyalı!'], 560, boy=78, gen=820)
+        for o, (x0, y0, x1, y1) in zip(diger, RBOX):
+            fy = f"{o.get('fiyat', '')} TL" if o.get('fiyat') else ''
+            fw = d.textlength(fy, font=G.BC7(62)); af = G.BC6(42); ad_ = o['ad']; amax = (x1 - x0) - 76 - fw - 24
+            while d.textlength(ad_, font=af) > amax and af.size > 32: af = G.BC6(af.size - 2)
+            while d.textlength(ad_, font=af) > amax and len(ad_) > 8: ad_ = ad_[:-2].rstrip() + '…'
+            G.golgeli(im, (x0 + 36, y0 + 50), ad_, af, anchor='lm', g=120)
+            alt = ' · '.join(x for x in [o.get('yer') or o['bolge_kisa'], o.get('pansiyon', '')] if x)
+            d.text((x0 + 36, y0 + 104), alt, font=G.IM(28), fill=(230, 236, 246, 235), anchor='lm')
+            if fy: G.golgeli(im, (x1 - 36, y0 + 73), fy, G.BC7(62), G.ALTIN, anchor='rm', g=150)
+        if KP.get('tarih'): G.golgeli(im, (W / 2 - 45, RBOX[-1][3] + 62), f"{KP['tarih']} · {KP['kisi']}", G.IS(30), (230, 236, 246), anchor='mm', g=170)
+    KL = G.katman(LISTE) if diger else None
+    KSON = G.son_sayfa(serit='Otel linkleri WhatsApp kanalımızda')
+
+    durum = {'ilk': None}
+    def kare(k):
+        img, j, n, si = seq[k]; t = k / FPS; img = img.astype(np.float32); tur = PLAN[si][0]; t0 = T(si)
+        if tur == 'kampanya':
+            img = grade(it(img, j, n, 1.0, 1.05), isik=1.02) * (1 - UST * 0.8) * (1 - alt_karartma(1350, 1850, 0.5))
+            img = img * (1 - (np.clip(1 - np.abs(V8.yy - 690) / 200, 0, 1) * 0.35)[..., None])
+            out = bindir(cam_panel(img, BOX, ton=0.44), KK, 1.0)
+            if k == 0: durum['ilk'] = out.copy()
+            return out
+        if tur == 'sebep':
+            i = si - 1
+            img = grade(img) * (1 - alt_karartma(900, 1500, 0.6)) * (1 - UST * 0.6)
+            a = giris(t, t0 + 0.08, 0.3)
+            img = bindir(img, AD, a, dx=(1 - a) * -20); img = bindir(img, KS[i], a, dy=(1 - a) * 24)
+            if len(sebep) >= 2: img = G.bildirim_gir(img, K_TAKIP, t, T(2) + 0.15, T(3) - 0.1 if len(sebep) >= 3 and T(3) - T(2) >= 2.9 else None) if si >= 2 else img
+            return img
+        if tur == 'liste':
+            img = cv2.GaussianBlur(grade(it(img, j, n, 1.0, 1.03)) * 0.46, (0, 0), 2.2)
+            for bx in RBOX: img = cam_panel(img, bx, r=30, ton=0.5)
+            a = giris(t, t0 + 0.05); return bindir(img, KL, a, dy=(1 - a) * 20)
+        out = bindir(grade(img) * 0.5, KSON, giris(t, t0 + 0.05), dy=(1 - giris(t, t0 + 0.05)) * 20)
+        kalan = (N - 1 - k) / FPS
+        if kalan < 0.35 and durum['ilk'] is not None: a = 1 - kalan / 0.35; out = out * (1 - a) + durum['ilk'] * a
+        return out
+
+    gv = klasor / '_gezi_v.mp4'
+    pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(gv)], stdin=subprocess.PIPE)
+    kapak = None
+    for k in range(N):
+        fr = np.clip(kare(k), 0, 255).astype(np.uint8); pr.stdin.write(fr.tobytes())
+        if k == int(1.5 * FPS): kapak = fr
+    pr.stdin.close(); pr.wait()
+    sure = N / FPS; vurus = float(sec['muzik_vurus'])
+    gecici = klasor / '_gezi_tmp.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(gv), '-i', str(S_ / 'ses/gezio_ding.wav'), '-ss', f'{max(0, vurus - 2 * BEAT):.3f}', '-i', str(S_ / sec['muzik']),
+                    '-filter_complex', f"[2:a]atrim=0:{sure:.3f},asetpts=PTS-STARTPTS,afade=t=in:st=0:d={2 * BEAT:.3f},volume=0.95[m];"
+                                       f"[1:a][m]amix=inputs=2:normalize=0:duration=longest,atrim=0:{sure:.3f}[a]",
+                    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(gecici)], check=True)
+    gv.unlink(missing_ok=True); gecici.replace(klasor / 'gezi_reel_pro.mp4')
+    Image.fromarray(cv2.cvtColor(kapak, cv2.COLOR_BGR2RGB)).save(klasor / 'kapak.jpg', quality=92)
+    json.dump({'muzik': pathlib.Path(sec['muzik']).name, 'muzik_tur': sec['tur'], 'sure': round(sure, 1), 'tarz': 'v8-tatil', 'kanca': ' '.join(kanca),
+               'yildiz': Y['ad'], 'netlik': NET, 'uyari': (["GÖRÜNTÜ FOTOĞRAF: hareketli video tercih edilir (reels_gezi.videolar)"] if all(x['foto'] for x in NET) else [])},
+              open(klasor / 'gezi_reel_pro.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    print(f"Tatil Reels'i (V8) -> docs/{kimlik}/gezi_reel_pro.mp4 ({sure:.1f} sn, {len(PLAN)} sahne, {pathlib.Path(sec['muzik']).name})")
+
+if __name__ == '__main__':
     a = sys.argv[1:]
-    anlar = [float(x) for x in a[a.index("--kare") + 1].split(",")] if "--kare" in a else None
-    main(a[0], a[a.index("--foto") + 1] if "--foto" in a else None, anlar)
+    main(a[0], a[a.index('--foto') + 1] if '--foto' in a else None)

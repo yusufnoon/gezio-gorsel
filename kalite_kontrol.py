@@ -6,6 +6,7 @@ daha nasıl daha güzel ve kullanılır olur, neyi düzeltmek gerek bak, kalite 
   - "takip": true sahnedeki Gezio takip bildiriminin ekranda kalma süresi (≥ 2,5 sn olmalı)
   - toplam süre, ilk kare (0,0 sn) ve her 0,5 sn'den kareler → docs/<kimlik>/_kk_kareler.jpg (iletişim sayfası)
   - ses var mı, ortalama ses seviyesi
+  - NETLİK (05.12): kaynak kliplerin keskinlik ölçüsü ve çözünürlüğü; ilk ekran fotoğraf mı, kanca uzun mu uyarıları
 VİRAL PUANI (100): ilk kare mesajı 15 · kanca 15 · okunurluk 15 · hareket/akış 10 · kaydetme sebebi 10 · gönderme sebebi 10 ·
 doğruluk/kaynak 10 · marka ve güvenli alan 5 · son kare/çağrı 5 · ses 5. 80 altı → düzelt, yeniden üret, tekrar kontrol.
 Kullanım: python kalite_kontrol.py <kimlik>   (docs/<kimlik>/ozel.json + ozel_reel.mp4; ozel.json yoksa sadece video ölçülür)
@@ -47,6 +48,30 @@ def main(kimlik):
                 bil = max(0.9, sr - 0.6) - 0.35
                 durum += f" · takip bildirimi {bil:.1f} sn" + (" KISA" if bil < 2.5 else "")
             satir.append(f"| {i+1} | {s['tip']} | {t:.1f} | {sr:.1f} | {w} | {ger} | {durum} |"); t += sr
+    # ---- 05.12 NETLİK + ilk ekran denetimi (Yusuf onayı): kaynak klip ölçüleri üreticinin json'undan; yoksa bitmiş videodan yaklaşık ölçüm
+    from gezio_kimlik import NETLIK_ESIK
+    rj = next((d / n for n in ("bilet_reel_pro.json", "ozel_reel.json") if (d / n).exists()), None)
+    R = json.loads(rj.read_text(encoding="utf-8")) if rj else {}
+    satir += ["", f"## Netlik (eşik {NETLIK_ESIK}; altı DÜŞÜK → daha net / ≥1440p çekim seç)", ""]
+    if R.get("netlik"):
+        satir += ["| Kaynak | Çözünürlük | Ölçü | Durum |", "|---|---|---|---|"]
+        for x in R["netlik"]:
+            kisa = x.get("cozunurluk") and min(int(v) for v in x["cozunurluk"].split("x")) < 1080
+            dr_ = ("DÜŞÜK (keskinleştirildi)" if x.get("keskinlestirildi") else "OK") + (" · FOTOĞRAF" if x.get("foto") else "") + (" · ÇÖZÜNÜRLÜK DÜŞÜK" if kisa else "")
+            satir.append(f"| {x['id']} | {x.get('cozunurluk') or '-'} | {x['olcu']} | {dr_} |")
+        dus = [x for x in R["netlik"] if x.get("keskinlestirildi")]
+        satir.append(f"\n- Netlik puanı: {100 - round(100 * len(dus) / len(R['netlik']))}/100 ({len(dus)} yumuşak kaynak / {len(R['netlik'])})")
+    else:
+        import numpy as np, cv2
+        from gezio_kimlik import netlik_olc
+        ol = []
+        for x in [i + 0.5 for i in range(int(sure))]:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(x), "-i", str(mp4), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+            if len(raw) == 1080 * 1920 * 3: ol.append((x, netlik_olc(np.frombuffer(raw, np.uint8).reshape(1920, 1080, 3))))
+        dus = [f"{x:.1f} sn ({v:.0f})" for x, v in ol if v < NETLIK_ESIK]
+        satir.append("- Bitmiş videodan yaklaşık ölçüm (yazılar ölçüyü yükseltir): " + ("DÜŞÜK anlar: " + ", ".join(dus) if dus else "hepsi eşiğin üstünde"))
+    if R.get("uyari"):
+        satir += ["", "## Uyarılar (düzeltilmeden sunulmaz)", ""] + [f"- {u}" for u in R["uyari"]]
     satir += ["", "## Viral puanı (Claude doldurur, 80 altı → düzelt)", "",
               "| Ölçüt | Puan | Not |", "|---|---|---|"] + [f"| {k} | /{p} | |" for k, p in
               [("İlk kare mesajı", 15), ("Kanca", 15), ("Okunurluk", 15), ("Hareket/akış", 10), ("Kaydetme sebebi", 10),

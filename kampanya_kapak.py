@@ -64,7 +64,7 @@ def kareler_oku(yol, adet):
 import gezio_kimlik as G
 def yerlesim(Hh):
     """Kanvas yüksekliğine göre yerleşim: 1350 (karusel 1. öğe) / 1920 (Reels kapağı, fırsat V8 ile aynı yerler)."""
-    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (140, 830, 940, 1300), "bolge_y": 1356}
+    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (110, 830, 900, 1300), "bolge_y": 1356}   # 05.12: fırsat kartıyla aynı yer (sağ kenar 900)
     return {"logo_y": 64, "logo_gen": 190, "kart": (80, 470, 1000, 940), "bolge_y": 990}
 KART = yerlesim(H)["kart"]
 
@@ -154,9 +154,15 @@ def main(kimlik, arka_foto=None, sadece_kare=False):
         ff.stdin.write(im.tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode: raise SystemExit("ffmpeg hatası")
-    m = V.get("kapak_muzik") or "s02-acoustic-guitar.mp3"
-    parca = next((KOK / d / m for d in ("sablon/muzik_sakin", "sablon/muzik") if (KOK / d / m).exists()), None)
-    if not parca: raise SystemExit(f"müzik yok: {m}")
+    # 05.12: müzik sabit gitar değil, kural 13'e göre katalogdan (tema/bölge): veri "kapak_muzik" (dosya) verilirse o; yoksa muzik_tur / tema
+    parca = None
+    if V.get("kapak_muzik"):
+        parca = next((KOK / d / V["kapak_muzik"] for d in ("sablon/muzik_sakin", "sablon/muzik") if (KOK / d / V["kapak_muzik"]).exists()), None)
+    if not parca:
+        from otel_reels import tema_muzik
+        sec = G.muzik_sec(tema_muzik(V), kimlik + "-kapak", senkron=False) or G.muzik_sec("akustik", kimlik + "-kapak", senkron=False)
+        parca = (KOK / "sablon" / sec["muzik"]) if sec else KOK / "sablon/muzik_sakin/s02-acoustic-guitar.mp3"
+    if not parca.exists(): raise SystemExit(f"müzik yok: {parca}")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(gor), "-i", str(parca), "-filter_complex",
                         f"[1:a]atrim=0:{SURE},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st={SURE - 1.2}:d=1.2,volume=0.85[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{SURE}", "-movflags", "+faststart", str(gecici)])

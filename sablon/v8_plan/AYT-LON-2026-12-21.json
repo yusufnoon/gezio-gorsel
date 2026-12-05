@@ -1,0 +1,90 @@
+{
+ "kanca": [
+  "Londra'da Noel ışıkları,",
+  "Antalya'dan aktarmasız!"
+ ],
+ "sehir": "LONDRA",
+ "ulke": "İngiltere",
+ "bayrak": "gb",
+ "rota": "AYT → SEN",
+ "yon": "TEK YÖN",
+ "aktarma": "AKTARMASIZ",
+ "direkt": true,
+ "fiyat": "1.713",
+ "den": false,
+ "tarih": "21 ARALIK",
+ "vize": "İngiltere vizesi",
+ "vize_iyi": false,
+ "ortalama": "~2.873 TL",
+ "ortalama_etiket": "Aralık'ta normalde",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "kontrol": "Fiyatlar 5 Aralık'ta kontrol edildi",
+ "bilet_video": {
+  "kaynak": "pexels",
+  "id": 5914885,
+  "bas": 0
+ },
+ "yerler": [
+  {
+   "ad": "Big Ben",
+   "kaynak": "pixabay",
+   "id": 18792,
+   "bas": 0
+  },
+  {
+   "ad": "London Eye",
+   "kaynak": "pixabay",
+   "id": 202368,
+   "bas": 0
+  },
+  {
+   "ad": "Tower Bridge",
+   "kaynak": "pixabay",
+   "id": 143615,
+   "bas": 0
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "kaynak": "pexels",
+   "id": 5814761,
+   "bas": 0
+  },
+  {
+   "ad": "Thames kıyısı",
+   "kaynak": "pixabay",
+   "id": 239150,
+   "bas": 0
+  }
+ ],
+ "otel": {
+  "baslik": "Shoreditch · varış: 21 Aralık",
+  "not": "2 kişilik oda, 1 gece · fiyatlar 21 Aralık gecesine ait",
+  "oteller": [
+   {
+    "etiket": "Ekonomik seçim",
+    "ad": "Aimi Luxury Living",
+    "puan": "★ 8,1",
+    "fiyat": "7.157",
+    "alt": "1 gece · 2 kişi"
+   },
+   {
+    "etiket": "Kaliteli seçim",
+    "ad": "citizenM London Shoreditch",
+    "puan": "★ 8,7",
+    "fiyat": "8.419",
+    "alt": "1 gece · 2 kişi"
+   }
+  ]
+ },
+ "otel_video": {
+  "kaynak": "pexels",
+  "id": 29300146,
+  "bas": 0
+ },
+ "son_video": {
+  "kaynak": "pixabay",
+  "id": 287386,
+  "bas": 0
+ },
+ "muzik_tur": "noel"
+}
