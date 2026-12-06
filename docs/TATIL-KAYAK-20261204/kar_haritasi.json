@@ -1,7 +1,7 @@
 {
  "tur": "kar_haritasi",
  "sure": 20.5,
- "muzik": "piyano-mx614.mp3",
+ "muzik": "piyano-mx32.mp3",
  "plan": {
   "kimlik": "TATIL-KAYAK-20261204",
   "kanca": [
@@ -77,6 +77,7 @@
    "takip": 14.2,
    "son": 17.0,
    "bitis": 20.5
-  }
+  },
+  "uyari": "Reklam değildir, bilgilendirme amacıyla hazırlanmıştır."
  }
 }

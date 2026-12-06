@@ -142,6 +142,9 @@ def main(plan_yolu, kare_list=None):
     son_np = G.son_sayfa(serit=P.get("serit", "Otel linkleri WhatsApp kanalımızda"))
     SON = Image.fromarray(np.clip(son_np, 0, 255).astype(np.uint8), "RGBA")
     LOGO = G.pil_katman(lambda im, d: G.logo_ortala(im, "tatil", 250, 170))
+    def UYARI_(im, d):   # 06.12 Yusuf: videonun altında sabit not
+        if P.get("uyari"): G.golgeli(im, (W / 2, 1528), P["uyari"], G.IM(26), (255, 255, 255, 200), anchor="mm", g=170, bl=5)
+    UYARI = G.pil_katman(UYARI_)
     # --- kapak/hook katmanı
     def HOOK(im, d):
         G.kanca_iki(im, d, P["kanca"], 500, boy=96)
@@ -268,6 +271,7 @@ def main(plan_yolu, kare_list=None):
             a = G.ease((t - t_son + 0.1) / 0.45)
             kar_ = Image.new("RGBA", (W, H), (4, 10, 22, int(205 * a))); fr.alpha_composite(kar_)
             s_ = SON.copy(); s_.putalpha(SON.getchannel("A").point(lambda v: v * a)); fr.alpha_composite(s_)
+        fr.alpha_composite(UYARI)
         rgb = fr.convert("RGB")
         if i == int(1.0 * FPS): kapak = rgb
         if p: p.stdin.write(rgb.tobytes())
