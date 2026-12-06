@@ -22,7 +22,9 @@ from firsat_v8 import W, H, FPS, grade, it, bindir, cam_panel, alt_karartma, UST
 KOK = pathlib.Path(__file__).resolve().parent
 S_ = KOK / 'sablon'
 BOX = (140, 830, 940, 1300)          # fırsat kartıyla aynı yer (Yusuf 05.12 18:04: kapak kartı eski yerinde)
-SATIR_X = (90, 900)
+SATIR_X = (100, 980)              # 06.12 Yusuf: otel kartları fırsat kartıyla aynı genişlikte ve ORTADA (firsat_v8 OBOX)
+OLCEK = 1.10                      # 06.12: kampanya kartı da fırsat kartı gibi B boyutu (%10, üst-ortadan)
+BOXB = ((BOX[0] + BOX[2]) / 2 - (BOX[2] - BOX[0]) / 2 * OLCEK, BOX[1], (BOX[0] + BOX[2]) / 2 + (BOX[2] - BOX[0]) / 2 * OLCEK, BOX[1] + (BOX[3] - BOX[1]) * OLCEK)
 
 def say(x): return int(''.join(c for c in str(x) if c.isdigit()) or 0)
 
@@ -125,8 +127,11 @@ def main(kimlik, foto_klasoru=None):
     def KART(im, d):
         G.logo_ortala(im, 'tatil', 250, 170)
         G.kanca_iki(im, d, kanca, BOX[1] - 108, boy=88)
-        G.kampanya_karti(im, d, BOX, KP)
-        im.alpha_composite(G.rozet_katman((W, H), BOX, 'KAMPANYA'))
+        kat = Image.new('RGBA', (W, H), (0, 0, 0, 0)); G.kampanya_karti(kat, ImageDraw.Draw(kat), BOX, KP)
+        cx_ = (BOX[0] + BOX[2]) / 2
+        kat = kat.transform((W, H), Image.AFFINE, (1 / OLCEK, 0, cx_ - cx_ / OLCEK, 0, 1 / OLCEK, BOX[1] - BOX[1] / OLCEK), resample=Image.BICUBIC)
+        im.alpha_composite(kat)
+        im.alpha_composite(G.rozet_katman((W, H), BOXB, 'KAMPANYA'))
     KK = G.katman(KART)
 
     # ---- 2) neden orası
@@ -138,7 +143,7 @@ def main(kimlik, foto_klasoru=None):
                 sat = [' '.join(kel[:i_]), ' '.join(kel[i_:])]
                 while max(d.textlength(x, font=fn) for x in sat) > 820: fn = G.BR(fn.size - 2)
             y = 1250 - (len(sat) - 1) * 92
-            for i, s_ in enumerate(sat): G.golgeli(im, (90, y + i * 92), s_, fn, G.ALTIN if i == len(sat) - 1 and len(sat) > 1 else G.BEYAZ, anchor='lm', g=200, bl=10)
+            for i, s_ in enumerate(sat): G.golgeli(im, (100, y + i * 92), s_, fn, G.ALTIN if i == len(sat) - 1 and len(sat) > 1 else G.BEYAZ, anchor='lm', g=200, bl=10)
         return G.katman(f)
     KS = [SEBEP(s) for s in sebep]
     AD = G.yer_adi(f"{Y['ad']} · {Y['bolge_kisa']}" if len(Y['ad']) + len(Y['bolge_kisa']) < 34 else Y['ad'])
@@ -157,7 +162,7 @@ def main(kimlik, foto_klasoru=None):
             alt = ' · '.join(x for x in [o.get('yer') or o['bolge_kisa'], o.get('pansiyon', '')] if x)
             d.text((x0 + 36, y0 + 104), alt, font=G.IM(28), fill=(230, 236, 246, 235), anchor='lm')
             if fy: G.golgeli(im, (x1 - 36, y0 + 73), fy, G.BC7(62), G.ALTIN, anchor='rm', g=150)
-        if KP.get('tarih'): G.golgeli(im, (W / 2 - 45, RBOX[-1][3] + 62), f"{KP['tarih']} · {KP['kisi']}", G.IS(30), (230, 236, 246), anchor='mm', g=170)
+        if KP.get('tarih'): G.golgeli(im, (W / 2, RBOX[-1][3] + 62), f"{KP['tarih']} · {KP['kisi']}", G.IS(30), (230, 236, 246), anchor='mm', g=170)
     KL = G.katman(LISTE) if diger else None
     KSON = G.son_sayfa(serit='Otel linkleri WhatsApp kanalımızda')
 
@@ -167,7 +172,7 @@ def main(kimlik, foto_klasoru=None):
         if tur == 'kampanya':
             img = grade(it(img, j, n, 1.0, 1.05), isik=1.02) * (1 - UST * 0.8) * (1 - alt_karartma(1350, 1850, 0.5))
             img = img * (1 - (np.clip(1 - np.abs(V8.yy - 690) / 200, 0, 1) * 0.35)[..., None])
-            out = bindir(cam_panel(img, BOX, ton=0.44), KK, 1.0)
+            out = bindir(cam_panel(img, tuple(int(v) for v in BOXB), ton=0.44), KK, 1.0)
             if k == 0: durum['ilk'] = out.copy()
             return out
         if tur == 'sebep':

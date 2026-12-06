@@ -45,7 +45,7 @@ def reels_kapagi(V, arka, cikti):
     a = K.kapla(arka.convert("RGB"), W, 1920, 1.0)
     a = a.crop(((a.width - W) // 2, (a.height - 1920) // 2, (a.width - W) // 2 + W, (a.height - 1920) // 2 + 1920))
     Y = yerlesim(1920)
-    im = G.cam_canli(G.karart(a, alt0=Y["kart"][1] + 170), Y["kart"], ton=0.44).convert("RGBA")
+    im = G.cam_canli(G.karart(a, alt0=Y["kart"][1] + 170), Y.get("kart_cam", Y["kart"]), ton=0.44).convert("RGBA")
     im.alpha_composite(katman(V, 1920)); im.convert("RGB").save(cikti, quality=92); return cikti
 
 def kareler_oku(yol, adet):
@@ -64,7 +64,8 @@ def kareler_oku(yol, adet):
 import gezio_kimlik as G
 def yerlesim(Hh):
     """Kanvas yüksekliğine göre yerleşim: 1350 (karusel 1. öğe) / 1920 (Reels kapağı, fırsat V8 ile aynı yerler)."""
-    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (140, 830, 940, 1300), "bolge_y": 1356}
+    if Hh >= 1900: return {"logo_y": 250, "logo_gen": 170, "kart": (140, 830, 940, 1300), "bolge_y": 1403,   # 06.12 Yusuf: kart B boyutu (%10, üst-ortadan), fırsat kartıyla aynı
+                           "olcek": 1.10, "kart_cam": (100, 830, 980, 1347)}
     return {"logo_y": 64, "logo_gen": 190, "kart": (80, 470, 1000, 940), "bolge_y": 990}
 KART = yerlesim(H)["kart"]
 
@@ -74,8 +75,14 @@ def katman(V, Hh=H):
     G.logo_ortala(k, "tatil", Y["logo_y"], Y["logo_gen"])
     G.kanca_iki(k, d, [s.strip() for s in str(V.get("baslik") or V.get("etiket") or "").split("\n") if s.strip()],
                 box[1] - 108, boy=86 if Hh >= 1900 else 80)
-    G.kampanya_karti(k, d, box, P)
-    k.alpha_composite(G.rozet_katman((W, Hh), box, "KAMPANYA"))
+    if Y.get("olcek"):
+        s_ = Y["olcek"]; cx_ = (box[0] + box[2]) / 2
+        kk = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); G.kampanya_karti(kk, ImageDraw.Draw(kk), box, P)
+        k.alpha_composite(kk.transform((W, Hh), Image.AFFINE, (1 / s_, 0, cx_ - cx_ / s_, 0, 1 / s_, box[1] - box[1] / s_), resample=Image.BICUBIC))
+        k.alpha_composite(G.rozet_katman((W, Hh), Y["kart_cam"], "KAMPANYA"))
+    else:
+        G.kampanya_karti(k, d, box, P)
+        k.alpha_composite(G.rozet_katman((W, Hh), box, "KAMPANYA"))
     O = (V.get("oteller") or [])[:6]
     bolge = list(dict.fromkeys((o.get("bolge") or o.get("yer") or "").strip() for o in O if (o.get("bolge") or o.get("yer"))))
     if bolge: G.bolge_haplari(k, d, bolge, Y["bolge_y"])
@@ -115,7 +122,7 @@ def golge():
 def zemin(arka, Hh=H):
     """V8 zemin: üst/alt karartma + kartın arkasında canlı cam (her karede, video kartın arkasından akar)."""
     Y = yerlesim(Hh)
-    return G.cam_canli(G.karart(arka, alt0=Y["kart"][1] + 170), Y["kart"], ton=0.44).convert("RGBA")
+    return G.cam_canli(G.karart(arka, alt0=Y["kart"][1] + 170), Y.get("kart_cam", Y["kart"]), ton=0.44).convert("RGBA")
 
 def kare(arka, sabit, hap_, gl, t, adet):
     im = zemin(arka); im.alpha_composite(sabit)
