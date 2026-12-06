@@ -1,1 +1,6 @@
-{"muzik": "piyano-mx168.mp3", "muzik_tur": "piyano", "sure": 21.0, "tarz": "v8-tatil", "kanca": "Kayağa otelden başla Erzurum, Palandöken'in eteğinde", "yildiz": "Palan Otel", "netlik": [{"id": "v_kanca.mp4", "olcu": 171, "cozunurluk": "", "keskinlestirildi": true, "foto": false}, {"id": "v_sebep0.mp4", "olcu": 454, "cozunurluk": "", "keskinlestirildi": false, "foto": false}, {"id": "v_sebep1.mp4", "olcu": 45, "cozunurluk": "", "keskinlestirildi": true, "foto": false}, {"id": "v_sebep2.mp4", "olcu": 160, "cozunurluk": "", "keskinlestirildi": true, "foto": false}, {"id": "otel.jpg", "olcu": 337, "cozunurluk": "", "keskinlestirildi": false, "foto": true}, {"id": "v_kapanis.mp4", "olcu": 42, "cozunurluk": "", "keskinlestirildi": true, "foto": false}], "uyari": []}
+{
+ "tur": "kar_haritasi",
+ "sure": 20.5,
+ "muzik": "piyano-mx614.mp3",
+ "not": "06.12 Yusuf: Reels = Kar Haritası (eskisi gezi_reel_pro_eski.mp4)"
+}

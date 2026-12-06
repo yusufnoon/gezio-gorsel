@@ -135,7 +135,7 @@ def main(plan_yolu, kare_list=None):
     DOKU = doku()
     B = P["bolgeler"]                      # pahalıdan ucuza sırayla
     T = P["zaman"]; t_son = T["son"]; SURE = T["bitis"]
-    kam = [[0, 38.6, 39.3, 0.62], [T["zoom0"], 38.9, 39.3, 0.68], [T["zoom1"], 40.95, 40.0, 1.15],
+    kam = [[0, 36.0, 39.3, 0.34], [0.9, 38.6, 39.3, 0.62], [T["zoom0"], 38.9, 39.3, 0.68], [T["zoom1"], 40.95, 40.0, 1.15],
            [T["kazanan"], 41.0, 40.0, 1.22], [T["kazanan"] + 1.4, B[-1]["lon"], B[-1]["lat"], 1.7], [SURE, B[-1]["lon"], B[-1]["lat"], 1.85]]
     VIN = vinyet(0.9); VIN2 = vinyet(1.6); KOYU = Image.new("RGBA", (W, H), (4, 10, 24, 120))
     G.PIL_MOD = True; TK = G.bildirim_takip(); G.PIL_MOD = False
