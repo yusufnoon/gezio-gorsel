@@ -1,0 +1,204 @@
+{
+ "kimlik": "AYT-PRG-2026-12-20",
+ "ulke": "ÇEKYA",
+ "bayrak": "cz",
+ "kalkis": "Antalya",
+ "varis": "Prag",
+ "varisDa": "Prag'da",
+ "varisYa": "Prag'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "2.447",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "2.447",
+ "avia": "2.513",
+ "ucus": "20 Aralık · 12:00, direkt\nAntalya → Prag",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (3,5 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ESKİ ŞEHİR · STARÉ MĚSTO",
+  "tarihler": "20–21 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "6.422",
+  "liste": [
+   {
+    "ad": "Hotel Zlatá Váha",
+    "puan": "8,1",
+    "fiyat": "6.422",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · Eski Şehir, Konum 9,3"
+   },
+   {
+    "ad": "EA Hotel Rokoko",
+    "puan": "8,3",
+    "fiyat": "6.517",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Wenceslas Meydanı"
+   },
+   {
+    "ad": "Residence Corto Old Town",
+    "puan": "8,4",
+    "fiyat": "6.668",
+    "eski": "",
+    "kampanya": "",
+    "not": "Eski Kent Meydanı'na 250 m"
+   },
+   {
+    "ad": "Hotel U 3 Pstrosu",
+    "puan": "9,1",
+    "fiyat": "6.878",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · kahvaltı dahil · Karl Köprüsü dibinde"
+   },
+   {
+    "ad": "Hotel Melantrich Old Town",
+    "puan": "8,4",
+    "fiyat": "7.164",
+    "eski": "10.356",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "Kahvaltı dahil · Eski Kent Meydanı'na 200 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Karl Köprüsü",
+   "not": "Heykelli taş köprü,\nsabah erken git",
+   "foto": "https://pixabay.com/get/g7e6ed05cf9ddbe17d70365b54837e9a45b42160b523b757226f026a1a7851dfd8fd7f1dbaba899331f6666867abb62a97ca53d8fecefb32e2f9e873b5de6033d_1280.jpg"
+  },
+  {
+   "ad": "Eski Kent Meydanı",
+   "not": "Astronomik Saat\nve Noel pazarı",
+   "foto": "https://pixabay.com/get/g30762ba14e36a131f25b465f643b2dc0c11e93cec0d4a3584581e0339f18a6f48d00c84a78fc9f18e0a0817b1a6d0d3c54c8285a205092cd6509e16c28dafd3a_1280.jpg"
+  },
+  {
+   "ad": "Prag Kalesi",
+   "not": "Dünyanın en büyük\nkale kompleksi",
+   "foto": "https://pixabay.com/get/g4bcae113ffdd094d009fc680113e2163b2ecbafe1209ca5e6f3ba2d84580a41e167b58b5f0d4c82540e2ac68b794fc0e34b5dfa8a996de83f1b635f2b57f3071_1280.jpg"
+  },
+  {
+   "ad": "Vltava Nehri",
+   "not": "Köprüler arasında\nnehir manzarası",
+   "foto": "https://pixabay.com/get/g51ed5e0ed4a81b96c862795955caa8a58c5ac81081697a6a64f28b62898bdcfc96db3ff4513eacf73785c440e91ea1f2cf46bfc01dc5212e6b82e8f86f0ffe82_1280.jpg"
+  },
+  {
+   "ad": "Noel Pazarları",
+   "not": "Sıcak şarap ve\ntrdelník tadı",
+   "foto": "https://pixabay.com/get/gc5bce321297447bd79edb79aabbd6193bde7e676691f009596ea8d5f657b861ee6559a49cc60e4fcb2ffd0847255be8c8e2f0bdda63184647a9dcb033ac4ad28_1280.jpg"
+  },
+  {
+   "ad": "Petřín Tepesi",
+   "not": "Şehrin kızıl çatıları\nayağının altında",
+   "foto": "https://pixabay.com/get/g6a030407c06d192524a94e1e6e85fb21156c2c7ed4d3961d2499d3d5e9b7b1efb5a0dddd7023c0e7213e28cd489f4bdf73d64068297898d0cca679a78e188399_1280.jpg"
+  },
+  {
+   "ad": "Dans Eden Ev",
+   "not": "Vltava kıyısında\nmodern simge",
+   "foto": "https://pixabay.com/get/gf4021a7892a21d8d342591fb851e4627d5ffaa99d4c22d26c8ffd9667d53ce17d24a2b96afacd71366002ef13be0127032a909351107072b9a9d691fde252181_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g58210a0769dc1db4f5aa6ca89964fefa565aafceeed6c50aa163ca80b0f2e16113b41e3789434d808bae7a6ad4f0a1ba8ab78ea24910648d0b11344a904010a0_1280.jpg",
+  "otel": "https://pixabay.com/get/g2b4b7d58c10356c3596605e9a02184e033ca642726ca96f2e32f0a8e3ae0ad8aa72f7931da2aeff38bb2baeb85b8736de39e5aa037fba92e52b6afb07a77674b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gf6d8a94025e7bf96745bb8c667b6b8c00ddd462bd0ece6617649c24912d0213fdbacf5bcad4683d72c98e85b2654f2681689dc2872ba54d681b27cb35eb2794f_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Noel'de Prag,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "PRAG",
+  "ulke": "Çekya",
+  "bayrak": "cz",
+  "rota": "AYT → PRG",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.447",
+  "den": false,
+  "tarih": "20 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~4.867 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "etiket": "Aralık ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 6 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35675122,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Karl Köprüsü",
+    "kaynak": "pexels",
+    "id": 35998794,
+    "bas": 0
+   },
+   {
+    "ad": "Eski Kent Meydanı",
+    "kaynak": "pexels",
+    "id": 34650781,
+    "bas": 0
+   },
+   {
+    "ad": "Prag Kalesi",
+    "kaynak": "pexels",
+    "id": 34918678,
+    "bas": 0
+   },
+   {
+    "ad": "Vltava Nehri",
+    "kaynak": "pexels",
+    "id": 34914799,
+    "bas": 0
+   },
+   {
+    "ad": "Prag'ın kızıl çatıları",
+    "kaynak": "pexels",
+    "id": 17629907,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Eski Şehir · varış: 20 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 20 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Zlatá Váha",
+     "puan": "★ 8,1",
+     "fiyat": "6.422",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hotel U 3 Pstrosu",
+     "puan": "★ 9,1",
+     "fiyat": "6.878",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 6149862,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34918672,
+   "bas": 0
+  },
+  "muzik_tur": "noel"
+ }
+}
