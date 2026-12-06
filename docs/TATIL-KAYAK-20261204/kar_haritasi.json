@@ -1,7 +1,7 @@
 {
  "tur": "kar_haritasi",
  "sure": 20.5,
- "muzik": "piyano-mx32.mp3",
+ "muzik": "s04-emotional-piano.mp3",
  "plan": {
   "kimlik": "TATIL-KAYAK-20261204",
   "kanca": [
@@ -27,7 +27,7 @@
     "pin": "Erzincan",
     "bolge": "Erzincan",
     "otel": "Snow Dream Hotel",
-    "not": "Dağ manzaralı bungalov",
+    "not": "Kahvaltı dahil",
     "fiyat": 5460,
     "lon": 39.49,
     "lat": 39.75
@@ -46,11 +46,11 @@
     "pin": "Sarıkamış",
     "bolge": "Sarıkamış",
     "otel": "Dinamik Apart Otel Sarıkamış",
-    "not": "Sadece oda",
-    "fiyat": 2942,
+    "not": "Kahvaltı dahil",
+    "fiyat": 2936,
     "lon": 42.59,
     "lat": 40.33,
-    "_goster": 2942
+    "_goster": 2936
    }
   ],
   "kazanan": {
@@ -59,7 +59,7 @@
     "Sarıkamış"
    ],
    "otel": "Dinamik Apart Otel Sarıkamış",
-   "alt": "2 kişi · 1 gece · sadece oda",
+   "alt": "2 kişi · 1 gece · kahvaltı dahil",
    "yerel": "Sarıçam ormanında kristal kar"
   },
   "serit": "Otel linkleri WhatsApp kanalımızda",
