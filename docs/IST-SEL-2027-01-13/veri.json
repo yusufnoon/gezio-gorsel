@@ -1,0 +1,204 @@
+{
+ "kimlik": "IST-SEL-2027-01-13",
+ "ulke": "GÜNEY KORE",
+ "bayrak": "kr",
+ "kalkis": "İstanbul",
+ "varis": "Seul",
+ "varisDa": "Seul'de",
+ "varisYa": "Seul'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Turkmenistan Airlines",
+ "fiyat": "27.380",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Ocak ayının en uygun fiyatlarından",
+ "sky": "27.380",
+ "avia": "30.152",
+ "ucus": "13 Ocak 22:00 gidiş (Aşkabat aktarmalı)\n20 Ocak 06:30 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez\nK-ETA gerekir",
+ "otel": {
+  "bolge": "MYEONGDONG · ŞEHİR MERKEZİ",
+  "tarihler": "14–20 Ocak",
+  "gece": 6,
+  "kisi": 2,
+  "enUcuz": "2.554",
+  "liste": [
+   {
+    "ad": "Hotel Golden Park Myeongdong",
+    "puan": "8,1",
+    "fiyat": "2.554",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Myeongdong istasyonuna 0,7 km"
+   },
+   {
+    "ad": "The garden hotel",
+    "puan": "8,4",
+    "fiyat": "3.200",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Noble Hotel",
+    "puan": "8,3",
+    "fiyat": "3.436",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Myeongdong Merlin Hotel",
+    "puan": "8,6",
+    "fiyat": "3.528",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Dongdaemun Stay Garden",
+    "puan": "9,2",
+    "fiyat": "3.593",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · kahvaltı dahil · Dongdaemun"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gyeongbokgung Sarayı",
+   "not": "Nöbet değişimi töreni,\nhanbokla giriş ücretsiz",
+   "foto": "https://pixabay.com/get/gba88e79e6d4aae98ee652e295ab9e970672fafaa96a476eb654dc535b20d4a57f9f7bb0f12e51d7d60b01ce5bcc0ac4f5fb66eec6a7d5afbde79d34a9d3e16b8_1280.jpg"
+  },
+  {
+   "ad": "N Seoul Kulesi",
+   "not": "Namsan'dan şehir\nmanzarası",
+   "foto": "https://pixabay.com/get/gf6f04bec684ea78b1237a97ae7497b534c0035a155709b266fc044f1bf72f54764bbbfb20876bd9f2939f860e78982ac3aed504de752afef753702dfdacf6882_1280.jpg"
+  },
+  {
+   "ad": "Bukchon Hanok Köyü",
+   "not": "Geleneksel Kore\nevleri arasında yürü",
+   "foto": "https://pixabay.com/get/g423eafd521e19e98a17002a9d29ea76b6b280e6d39f73949849a2ff855cb2d471544a1b3b2c01ffc109d2cfe26250dbadbcb39735df790a8bc483b846663c342_1280.jpg"
+  },
+  {
+   "ad": "Myeongdong",
+   "not": "Sokak lezzetleri ve\nKore kozmetiği",
+   "foto": "https://pixabay.com/get/gbb57dbf0d6a2ccdd5eed140b72fc1d75570012ea2acb30056587b5ce834255381d18fb2aa6b505b9123263875ed21dada1598173745dbb734930f75ef8ed1d3e_1280.jpg"
+  },
+  {
+   "ad": "Lotte World Tower",
+   "not": "555 m'den\nSeul manzarası",
+   "foto": "https://pixabay.com/get/g58f1ff0e152643a131a6e45e1b4b09e36e5e20c438a2935a49e9bbffe19c6ae488a5d018ad61a332d7c93415ca0497c19fbac7a50abaa09906aa443b47de336f_1280.jpg"
+  },
+  {
+   "ad": "Cheonggyecheon",
+   "not": "Şehrin ortasında\nışıklı dere yürüyüşü",
+   "foto": "https://pixabay.com/get/ge7137df1e25d9c4019435b5f8150f74c22688ea8b9eec2cf77ae35be4179ac89a5fbfa29d2305ba2a48e92929dac33a94be7a68c3a8d8232ee88f98da4e155cd_1280.jpg"
+  },
+  {
+   "ad": "Han Nehri",
+   "not": "Akşam piknik ve\nköprü ışıkları",
+   "foto": "https://pixabay.com/get/g9c8a7d6b113dd2af03f991a639cfc1da44492c48e77c8597d4a71602a58eb09f1e46fb5a2ddce80abadd53e6aca49626e2214e9610844548987087c45f048b52_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g86503a7b9b0ca9817531552009eb88865c694042a12bb42806eea025fd49364c3f480c1e066e49b8bc537e9e629b941f283c0d757d6c59385990bc071a589dc2_1280.jpg",
+  "otel": "https://pixabay.com/get/ga7cbd845819271cc19eae3d23c4d2d3e1cdc4b4ca5447c46358a8e48ae633111484e0e177e2de09646c00a63120c4c272785116441e1ae8a31e9df2d07cff335_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g8d0dd7cbf2b0bed6132c3696e09975a9737ec395a07dd15178462a64f9f4a244ae70abaf0e313851ced33b7fb3da1b2b062436d2352b3b2b013e6b4e8e187438_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Seul'e kışın git,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "SEUL",
+  "ulke": "Güney Kore",
+  "bayrak": "kr",
+  "rota": "IST → ICN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "27.380",
+  "den": false,
+  "tarih": "13 – 20 OCAK",
+  "vize": "Vizesiz · K-ETA",
+  "vize_iyi": true,
+  "ortalama": "~34.400 TL",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "etiket": "Ocak ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 6 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 38259257,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Gyeongbokgung Sarayı",
+    "kaynak": "pexels",
+    "id": 40352276,
+    "bas": 0
+   },
+   {
+    "ad": "N Seoul Kulesi",
+    "kaynak": "pexels",
+    "id": 3560000,
+    "bas": 0
+   },
+   {
+    "ad": "Myeongdong",
+    "kaynak": "pexels",
+    "id": 37362904,
+    "bas": 0
+   },
+   {
+    "ad": "Lotte World Tower",
+    "kaynak": "pexels",
+    "id": 39815150,
+    "bas": 0
+   },
+   {
+    "ad": "Geleneksel hanok sokakları",
+    "kaynak": "pexels",
+    "id": 30120707,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Myeongdong · varış: 14 Ocak",
+   "not": "2 kişilik oda, gecelik fiyat · 14–20 Ocak (6 gece) ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Golden Park Myeongdong",
+     "puan": "★ 8,1",
+     "fiyat": "2.554",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Dongdaemun Stay Garden",
+     "puan": "★ 9,2",
+     "fiyat": "3.593",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 37448949,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 30605452,
+   "bas": 0
+  },
+  "muzik_tur": "asya"
+ }
+}
