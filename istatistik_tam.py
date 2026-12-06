@@ -68,6 +68,17 @@ def hesap_ozet(ig, tok):
                         o.setdefault(ad, {})[m] = kir
         except Exception as e:
             o[ad + "_hata"] = str(e)[:200]
+    # 06.12: takipçi demografisi (şehir/ülke/yaş-cinsiyet) — Instagram 100 takipçiden sonra verir
+    for kir in ["city", "country", "age", "gender"]:
+        try:
+            d = istek(f"{G}/{ig}/insights?" + q({"metric": "follower_demographics", "period": "lifetime", "metric_type": "total_value", "breakdown": kir, "access_token": tok}))
+            sonuc_ = {}
+            for x in d.get("data", []):
+                for bb in (x.get("total_value") or {}).get("breakdowns", []):
+                    for r_ in bb.get("results", []): sonuc_["/".join(r_.get("dimension_values", []))] = r_.get("value")
+            o.setdefault("takipci_demografi", {})[kir] = sonuc_
+        except Exception as e:
+            o.setdefault("takipci_demografi_hata", {})[kir] = str(e)[:160]
     # Günlük takipçi artışı
     try:
         d = istek(f"{G}/{ig}/insights?" + q({"metric": "follower_count", "period": "day", "since": simdi - 28 * 86400, "until": simdi, "access_token": tok}))
