@@ -1,0 +1,82 @@
+{
+ "tur": "kar_haritasi",
+ "sure": 20.5,
+ "muzik": "piyano-mx614.mp3",
+ "plan": {
+  "kimlik": "TATIL-KAYAK-20261204",
+  "kanca": [
+   "Bu hafta sonu kayak",
+   "kaç TL'ye?"
+  ],
+  "hap": "11–12 ARALIK · 2 KİŞİ · 1 GECE",
+  "baslik2": [
+   "4 kayak oteli,",
+   "pahalıdan ucuza"
+  ],
+  "bolgeler": [
+   {
+    "pin": "Erzurum",
+    "bolge": "Erzurum",
+    "otel": "Hilton Garden Inn Erzurum",
+    "not": "Yarım pansiyon plus",
+    "fiyat": 13600,
+    "lon": 41.27,
+    "lat": 39.905
+   },
+   {
+    "pin": "Erzincan",
+    "bolge": "Erzincan",
+    "otel": "Snow Dream Hotel",
+    "not": "Dağ manzaralı bungalov",
+    "fiyat": 5460,
+    "lon": 39.49,
+    "lat": 39.75
+   },
+   {
+    "pin": "Palandöken",
+    "bolge": "Palandöken",
+    "otel": "Palan Otel",
+    "not": "Kahvaltı dahil, kendi pisti",
+    "fiyat": 5049,
+    "lon": 41.29,
+    "lat": 39.82,
+    "yan": true
+   },
+   {
+    "pin": "Sarıkamış",
+    "bolge": "Sarıkamış",
+    "otel": "Dinamik Apart Otel Sarıkamış",
+    "not": "Sadece oda",
+    "fiyat": 2942,
+    "lon": 42.59,
+    "lat": 40.33,
+    "_goster": 2942
+   }
+  ],
+  "kazanan": {
+   "ust": [
+    "En ucuzu",
+    "Sarıkamış"
+   ],
+   "otel": "Dinamik Apart Otel Sarıkamış",
+   "alt": "2 kişi · 1 gece · sadece oda",
+   "yerel": "Sarıçam ormanında kristal kar"
+  },
+  "serit": "Otel linkleri WhatsApp kanalımızda",
+  "zaman": {
+   "zoom0": 3.0,
+   "zoom1": 4.6,
+   "satir": [
+    5.0,
+    6.7,
+    8.4,
+    10.1
+   ],
+   "acilis": 11.0,
+   "kazanan": 12.6,
+   "takip": 14.2,
+   "son": 17.0,
+   "bitis": 20.5
+  }
+ }
+}
