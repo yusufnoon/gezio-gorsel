@@ -27,12 +27,15 @@ def etiket_f(boy): return yazi_tipi("InterDisplay-SemiBold.otf", boy)
 def kalin_f(boy): return yazi_tipi("InterDisplay-Bold.otf", boy)
 
 def satirla(metin, f, gen, d):
-    satirlar, s = [], ""
-    for k in metin.split():
-        aday = (s + " " + k).strip()
-        if d.textlength(aday, font=f) <= gen or not s: s = aday
-        else: satirlar.append(s); s = k
-    if s: satirlar.append(s)
+    # 07.12: metindeki "\n" elle satır kırar (tek kalan kelimeyi önlemek için); yoksa eskisi gibi.
+    satirlar = []
+    for parca in str(metin).split("\n"):
+        s = ""
+        for k in parca.split():
+            aday = (s + " " + k).strip()
+            if d.textlength(aday, font=f) <= gen or not s: s = aday
+            else: satirlar.append(s); s = k
+        if s: satirlar.append(s)
     return satirlar
 
 def blok(metin, f, renk=BEYAZ, gen=W - SOL - SAG_BOS, hiza="sol", aralik=0, satir_ara=1.18, golge=True):
