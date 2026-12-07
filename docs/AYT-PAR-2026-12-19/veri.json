@@ -1,0 +1,209 @@
+{
+ "kimlik": "AYT-PAR-2026-12-19",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "Antalya",
+ "varis": "Paris",
+ "varisDa": "Paris'te",
+ "varisYa": "Paris'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "3.978",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatlarından",
+ "sky": "3.978",
+ "avia": "4.040",
+ "ucus": "19 Aralık · 13:35, direkt\nAntalya → Paris Charles de Gaulle",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "19 Ara",
+   "fiyat": "3.978"
+  },
+  {
+   "tarih": "23 Ara",
+   "fiyat": "4.066"
+  },
+  {
+   "tarih": "21 Ara",
+   "fiyat": "4.129"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MONTPARNASSE · PLACE D'ITALIE",
+  "tarihler": "19–20 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.335",
+  "liste": [
+   {
+    "ad": "Terminus Orléans Paris",
+    "puan": "8,6",
+    "fiyat": "5.335",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · Montparnasse"
+   },
+   {
+    "ad": "Hotel Le Richemont",
+    "puan": "8,1",
+    "fiyat": "5.699",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Place d'Italie"
+   },
+   {
+    "ad": "Residhome Paris Rosa Parks",
+    "puan": "8,3",
+    "fiyat": "5.699",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · stüdyo · La Villette"
+   },
+   {
+    "ad": "AMHotel Italie",
+    "puan": "8,4",
+    "fiyat": "5.733",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Place d'Italie"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eyfel Kulesi",
+   "not": "Trocadéro'dan izle,\ngece ışıl ışıl",
+   "foto": "https://pixabay.com/get/g7c6945fabc9eeef155cedf92cf78dfac446c7eb641f2b507d0a63027d1fb40003e190ddf6776e1f465acbd4f9424f4aff10a540fb4a7e8ae607845bcd668a4a8_1280.jpg"
+  },
+  {
+   "ad": "Louvre Müzesi",
+   "not": "Cam piramit ve\nMona Lisa",
+   "foto": "https://pixabay.com/get/g08255a79b5495416e2db3fd99c41f29feae9c3a543aa912e91a7b5a6bdcd28ef3b52320d23ecfccc000c3b5da3de1f1e9eb70826322accddfada7594a0f78c18_1280.jpg"
+  },
+  {
+   "ad": "Notre-Dame",
+   "not": "Seine kıyısında\nyeniden açılan katedral",
+   "foto": "https://pixabay.com/get/g46bf5146c4b5cc8b348b8beee19dbbe4648dbb72c2ed996cd1edb68a6fd061ebd60fb5a518afa6eea44694ba6e40568f124892b422594a2635390aab8dada3f3_1280.jpg"
+  },
+  {
+   "ad": "Sacré-Cœur",
+   "not": "Montmartre tepesinden\nParis manzarası",
+   "foto": "https://pixabay.com/get/g864ca0e6d9127e0521d68ac79a12954a669e363dda803f2ee18764982181b713efda101862e187ccea6e74bce6993a3af645aa4561dbfa28a8925049492c27d7_1280.jpg"
+  },
+  {
+   "ad": "Champs-Élysées",
+   "not": "Aralıkta Noel\nışıklarıyla süslü",
+   "foto": "https://pixabay.com/get/gac0914fbafd38f4ff28ae93b259b4b561eeaec6e5b4371ecd00b393867821dbe23ba6687a6bed804c39a0575cc489e5aee38f33622d1ff29dc266bd5f8b8fa5f_1280.jpg"
+  },
+  {
+   "ad": "Zafer Takı",
+   "not": "Terasından\n12 cadde manzarası",
+   "foto": "https://pixabay.com/get/gf9413eb9ac570eac4725cc89fbfe20d04867af49b102e61d1c0769d4f001d536e032ad98e15893e13f4b6906fffbab7c36c4018f95ad0d43d939441c7283373a_1280.jpg"
+  },
+  {
+   "ad": "Seine Nehri",
+   "not": "Akşam tekne turu\nve köprüler",
+   "foto": "https://pixabay.com/get/g3a75d92eea63034981db6274f3854908cf30c675c655468697e6c7cbde1391c640aae6c19e184e0f1293c86063d485e5d08b346cc550adf813789d3136c371a5_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gbb01d493a89055fe149c25d96d57bac06a05fbc87be1f42e82d454124277df2a9c714ae0c7873d9950e263ed820ab3da9daedb6e31dc6d98640949875840339f_1280.jpg",
+  "otel": "https://pixabay.com/get/g4424d2c46ac8dfd3881dbe1e25d81b7a9ae9772cef2b2e24b2b691787c659e1af18e8ac5b3b35763a5ba124fe2d4253c7ea9ff7f4cef263075269604c39cb219_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gd6f364f3ae7bfab3e3094f934dc453ff86d82be77537110e800d31c85967f56ab4056b713b9f72d30c1ff6d007f4b94c33c21f6e24f99f27950d9c242a0eda70_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Noel'de Paris,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "PARİS",
+  "ulke": "Fransa",
+  "bayrak": "fr",
+  "rota": "AYT → CDG",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "3.978",
+  "den": true,
+  "tarih": "19 · 21 · 23 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~5.332 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "etiket": "Aralık ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 7 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35113001,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Eyfel Kulesi",
+    "kaynak": "pexels",
+    "id": 35504161,
+    "bas": 0
+   },
+   {
+    "ad": "Notre-Dame",
+    "kaynak": "pexels",
+    "id": 32722355,
+    "bas": 0
+   },
+   {
+    "ad": "Sacré-Cœur",
+    "kaynak": "pexels",
+    "id": 29101999,
+    "bas": 0
+   },
+   {
+    "ad": "Zafer Takı",
+    "kaynak": "pexels",
+    "id": 30651409,
+    "bas": 0
+   },
+   {
+    "ad": "Noel ışıklı sokaklar",
+    "kaynak": "pexels",
+    "id": 35112998,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Montparnasse · varış: 19 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 19 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Terminus Orléans Paris",
+     "puan": "★ 8,6",
+     "fiyat": "5.335",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "AMHotel Italie",
+     "puan": "★ 8,4",
+     "fiyat": "5.733",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 36154964,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 15203565,
+   "bas": 0
+  },
+  "muzik_tur": "noel"
+ }
+}
