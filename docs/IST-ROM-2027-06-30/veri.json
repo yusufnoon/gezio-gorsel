@@ -1,0 +1,213 @@
+{
+ "kimlik": "IST-ROM-2027-06-30",
+ "ulke": "İTALYA",
+ "bayrak": "it",
+ "kalkis": "İstanbul",
+ "varis": "Roma",
+ "varisDa": "Roma'da",
+ "varisYa": "Roma'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "6.726",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Haziran ayının en uygun fiyatlarından",
+ "sky": "6.726",
+ "avia": "7.169",
+ "ucus": "30 Haziran 00:15 gidiş (Bükreş aktarmalı)\n4 Temmuz 12:50 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "30 Haz–4 Tem",
+   "fiyat": "6.726"
+  },
+  {
+   "tarih": "9–13 Haz",
+   "fiyat": "6.726"
+  }
+ ],
+ "bagaj": "Kabin bagajı + kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MONTİ · TERMİNİ",
+  "tarihler": "30 Haziran–4 Temmuz",
+  "gece": 4,
+  "kisi": 2,
+  "enUcuz": "8.531",
+  "liste": [
+   {
+    "ad": "Viminale View Hotel",
+    "puan": "8,6",
+    "fiyat": "8.531",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · 4 gece toplam 34.123 TL"
+   },
+   {
+    "ad": "DEM Hotel",
+    "puan": "8,0",
+    "fiyat": "9.366",
+    "eski": "11.442",
+    "kampanya": "Erken Rezervasyon",
+    "not": "İade edilmez · küçük çift kişilik oda"
+   },
+   {
+    "ad": "Hotel St. Moritz",
+    "puan": "8,3",
+    "fiyat": "10.406",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · kahvaltı dahil"
+   },
+   {
+    "ad": "Ruby Giulia Hotel Rome",
+    "puan": "9,1",
+    "fiyat": "10.432",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Termini yakını"
+   },
+   {
+    "ad": "Hotel Santa Prassede",
+    "puan": "9,4",
+    "fiyat": "11.003",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Santa Maria Maggiore yanı"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kolezyum",
+   "not": "Antik Roma'nın\nsimgesi",
+   "foto": "https://pixabay.com/get/g805ff0f63a52b1925360f73146e102fc5d7ee5b129c1ecab54f4dfd07b1a7a9519dea20a4833a25606c479f804d02e8d06bd72e8cd5318b39fd0ed3e2d080a48_1280.jpg"
+  },
+  {
+   "ad": "Trevi Çeşmesi",
+   "not": "Bozuk para at,\ngeri dön",
+   "foto": "https://pixabay.com/get/g414ebda33e912b6e1e1cfaffe54ce58c4a3b111f4fe5db6f07b2df6a4fb3d3b537f04b3add2bf481f6a263e0da638f4e722f7a0c9d2c53ad90aa06af81321a38_1280.jpg"
+  },
+  {
+   "ad": "Aziz Petrus Bazilikası",
+   "not": "Vatikan, kubbeden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g94363cf33c86b0bc017c9b02df30b10ab854e21d5a55f809a9955d5f85db84418949f488be6a91287c502a496c0c9ddd6b995403849660878056eb4e93e95467_1280.jpg"
+  },
+  {
+   "ad": "Pantheon",
+   "not": "2000 yıllık\ndev kubbe",
+   "foto": "https://pixabay.com/get/g858023907efd8cf3b8a1a135ff5f3794d1b2bd83f9876153c021d2831fd8f7da4f7d4d1eb5f83eb6054af64efd07142fa0359a9a93341810bff4d940a45fa852_1280.jpg"
+  },
+  {
+   "ad": "İspanyol Merdivenleri",
+   "not": "Akşam üstü\nbuluşma noktası",
+   "foto": "https://pixabay.com/get/g7fc8ad5c3566acb4a5b5f4b2971b29ecda6d3bfdc30c99028d53118f5a89eb02cbfab5760543f9621a523cb93e7be3efe599afbb015e1bdb2cd80288ec0f0c3c_1280.jpg"
+  },
+  {
+   "ad": "Roma Forumu",
+   "not": "Antik kentin\nkalbi",
+   "foto": "https://pixabay.com/get/g890f3d4ffd584b54d2e24af429afd681279321575cfaf20cceebac873637b5538f10eddd9a1c30a2185cfe590a5760c179ef4bc81d59f8790587de5be27ac88e_1280.jpg"
+  },
+  {
+   "ad": "Trastevere",
+   "not": "Taş sokaklar,\ntrattoria'lar",
+   "foto": "https://pixabay.com/get/gfbd4fafc2136fe621237668f0c596d8ff8052d51b36867f3b8573f945383ccdb0e3d91e3dd9afcf7c0060d5b0fe0342067125e2b50f091fb3536a97212a36981_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g8e5a60ec46645ce655fbf8e70bbdd9acfb0f0ef38da5029b08541bb92fc1b829ab63390f347d0efc19fb6cd036fc394db157349020ad239a9e03b1c0eef4a7de_1280.jpg",
+  "otel": "https://pixabay.com/get/g34706ce0cd2dadf44260cb6778f6ee5e080b167ceb89423202e35965647a974d387e523638c4ddd6ae97ab58e345a9a7111cfa037765f6f6d20370e02a234336_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc1f38510e91c06230324d27c9735be5b0f13d039fe28b096ab836014e559d3784989991879c1116c0c317ddeca13cfb0bc06243e11031e0bcab04981ce0d3c46_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Yazın Roma'ya kaç,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "ROMA",
+  "ulke": "İtalya",
+  "bayrak": "it",
+  "rota": "IST → FCO",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "6.726",
+  "den": true,
+  "tarih": "9–13 HAZ · 30 HAZ–4 TEM",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~9.181 TL",
+  "ortalama_etiket": "Haziran'da normalde",
+  "etiket": "Haziran ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 7 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31791491,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Kolezyum",
+    "kaynak": "pexels",
+    "id": 28001481,
+    "bas": 0
+   },
+   {
+    "ad": "Trevi Çeşmesi",
+    "kaynak": "pexels",
+    "id": 38405567,
+    "bas": 0
+   },
+   {
+    "ad": "Aziz Petrus Bazilikası",
+    "kaynak": "pexels",
+    "id": 34686551,
+    "bas": 0
+   },
+   {
+    "ad": "Pantheon",
+    "kaynak": "pexels",
+    "id": 36635421,
+    "bas": 0
+   },
+   {
+    "ad": "İspanyol Merdivenleri",
+    "kaynak": "pexels",
+    "id": 38405561,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Monti · varış: 30 Haziran",
+   "not": "2 kişilik oda, gecelik · 30 Haziran–4 Temmuz (4 gece) ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Viminale View Hotel",
+     "puan": "★ 8,6",
+     "fiyat": "8.531",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hotel Santa Prassede",
+     "puan": "★ 9,4",
+     "fiyat": "11.003",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 39230324,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 36633822,
+   "bas": 0
+  },
+  "muzik_tur": "akdeniz"
+ }
+}
