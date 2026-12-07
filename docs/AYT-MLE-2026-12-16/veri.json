@@ -1,0 +1,203 @@
+{
+ "kimlik": "AYT-MLE-2026-12-16",
+ "ulke": "MALDİVLER",
+ "bayrak": "mv",
+ "kalkis": "Antalya",
+ "varis": "Maldivler (Malé)",
+ "varisDa": "Maldivler'de",
+ "varisYa": "Maldivler'e",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Azerbaijan Airlines",
+ "fiyat": "18.203",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Aralık ayının en uygun fiyatlarından",
+ "sky": "18.203",
+ "avia": "18.549",
+ "ucus": "16 Aralık · 11:00, Bakü aktarmalı\nAntalya → Malé (17 Ara 09:45)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Kabin bagajı (10 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Maldivler, ücretsiz)",
+ "otel": {
+  "bolge": "HULHUMALÉ · HAVALİMANINA 10 DK",
+  "tarihler": "17–18 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.899",
+  "liste": [
+   {
+    "ad": "Coral Stay Rooms",
+    "puan": "8,6",
+    "fiyat": "2.899",
+    "eski": "",
+    "kampanya": "",
+    "not": "Hulhumalé merkeze 700 m"
+   },
+   {
+    "ad": "Nala Host- Seaside Bliss",
+    "puan": "9,3",
+    "fiyat": "3.759",
+    "eski": "",
+    "kampanya": "",
+    "not": "Deniz kenarı daire"
+   },
+   {
+    "ad": "Blue Sky Beach",
+    "puan": "8,2",
+    "fiyat": "3.910",
+    "eski": "",
+    "kampanya": "",
+    "not": "Plaja yakın · merkeze 500 m"
+   },
+   {
+    "ad": "Paralian Hulhumale'",
+    "puan": "8,1",
+    "fiyat": "4.574",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Moodhukoe",
+    "puan": "8,3",
+    "fiyat": "4.818",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Hulhumalé Plajı",
+   "not": "Beyaz kum,\nturkuaz sığ deniz",
+   "foto": "https://pixabay.com/get/gde3b110e6d3476f549ecfe6b6171d12e64c6d336911af1dfbdd093ebcc7480ce75e69e3a8c3cd3c7e9889a7952ad842c3aa95e448961885d41882448ac1bc50a_1280.jpg"
+  },
+  {
+   "ad": "Malé şehri",
+   "not": "Denizin ortasında\nrenkli başkent",
+   "foto": "https://pixabay.com/get/gae9c67f5ba7f74d9ff3a223c2f1a2f44ef79b4549f18646b880285348bb0c03f33b17b3fc7052f1e8d1e786b3e62d0d259a9857af19d842c20a5156f080e4866_1280.jpg"
+  },
+  {
+   "ad": "Maafushi Adası",
+   "not": "Bütçe dostu ada,\nferibotla ulaşım",
+   "foto": "https://pixabay.com/get/g54e5cb0dcc96e92026220659bfd533c7d32956daecee37f076441fbee88b56e46ea46a1a09fa4d4fed751217ee06bcb18fc18dfc3bbaaab4de99a3906ec67113_1280.jpg"
+  },
+  {
+   "ad": "Su üstü bungalovlar",
+   "not": "Resort günübirlik\nturlarıyla",
+   "foto": "https://pixabay.com/get/g2dab921976892d2da6103f69c22d6d5363b0fe07c86352484164a332623b9739494b95c130b387e4f1e2e9e795047329aa93b0fb23e79ee744a0ad7611832927_1280.jpg"
+  },
+  {
+   "ad": "Sandbank turu",
+   "not": "Okyanusun ortasında\nkum adası",
+   "foto": "https://pixabay.com/get/ge2575085cfb62fed87a9cdd0d47fdf802f08c3c40e1f33c4f7113f69d5c23ccae740f1bf1c5eb17b29acc2993e5d47f58590254701e5c1e3d850a5b30cba605b_1280.jpg"
+  },
+  {
+   "ad": "Şnorkel ve vatoz",
+   "not": "Mercanlarla\nrenkli dalış",
+   "foto": "https://pixabay.com/get/g938f5b7738226fa44c9b294777b778f7f5e2b24be82fa9050da8e1a0e6c449a4deabc764437221f564ed56fec5b105453a47fc13428ee8c7f72de954ae3a76e9_1280.jpg"
+  },
+  {
+   "ad": "Gün batımı tekne turu",
+   "not": "Yunuslarla\nakşam turu",
+   "foto": "https://pixabay.com/get/g5790dbd428400856808f09eb2abafba29321fc5f1ea4a1114696f4f1de2b4145c7e70503c848b5bfe903986ad079a9ad218185e0485dff8ea0084cd962ff79f3_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2d31098d02aaf5d467bcd1010a26cb1c62c2b4243b39767790819d5274c474c1ecc34206754a826f44bce6301e84be849b45ef7d65348c4ce822bd30978e95b1_1280.jpg",
+  "otel": "https://pixabay.com/get/g3dc5cb8c7ec243cdab4bcfa685ea6e046e08bdb351e13c099f3becd2a9a17a505854d2ae90fdaeb40fb5370a5005276e7b69cdad501cd9163c893a10115bf30c_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g0061bbb1b208629ce24dbb1562ba0f23bf5b08465ebbc9e630d27f5737bd41729ee7cd7885878157bc5ab4582934313f2708c5dd8b62bc5d7a04787de2746afa_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Aralık soğuğundan kaç,",
+   "Maldivler'de güneşe uç!"
+  ],
+  "sehir": "MALDİVLER",
+  "ulke": "Malé",
+  "bayrak": "mv",
+  "rota": "AYT → MLE",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "18.203",
+  "den": false,
+  "tarih": "16 ARALIK",
+  "vize": "Kapıda vize",
+  "vize_iyi": true,
+  "ortalama": "~21.300 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "kontrol": "Fiyatlar 7 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 39507145,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Okyanusta iskele",
+    "kaynak": "pexels",
+    "id": 6145259,
+    "bas": 0.5
+   },
+   {
+    "ad": "Maldiv resortları",
+    "kaynak": "pexels",
+    "id": 27689661,
+    "bas": 0.5
+   },
+   {
+    "ad": "Adalar arası tekne turu",
+    "kaynak": "pexels",
+    "id": 12541034,
+    "bas": 0.5
+   },
+   {
+    "ad": "Beyaz kumlu plajlar",
+    "kaynak": "pexels",
+    "id": 12541033,
+    "bas": 0.5
+   },
+   {
+    "ad": "Kıyıda gün batımı",
+    "kaynak": "pexels",
+    "id": 12541009,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Malé · Hulhumalé · varış: 17 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 17 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Coral Stay Rooms",
+     "puan": "★ 8,6",
+     "fiyat": "2.899",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Nala Host- Seaside Bliss",
+     "puan": "★ 9,3",
+     "fiyat": "3.759",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 28156618,
+   "bas": 2
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39507145,
+   "bas": 5
+  },
+  "muzik_tur": "lounge"
+ }
+}
