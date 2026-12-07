@@ -27,31 +27,11 @@
   },
   {
    "tip": "kart",
-   "video": 1,
-   "sira": "01 / 03",
-   "ad": "Saraybosna",
-   "satir": "İstanbul – Saraybosna · 25 Aralık",
-   "fiyat": "2.487",
-   "fiyat_not": "TL'den · tek yön",
-   "haplar": [
-    [
-     "AKTARMASIZ",
-     "cerceve"
-    ],
-    [
-     "VİZESİZ",
-     "yesil"
-    ]
-   ],
-   "sure": 4.8
-  },
-  {
-   "tip": "kart",
    "video": 2,
-   "sira": "02 / 03",
+   "sira": "01 / 03",
    "ad": "Tiran",
-   "satir": "İstanbul – Tiran · 22 Aralık",
-   "fiyat": "2.643",
+   "satir": "İstanbul – Tiran · 23 Aralık",
+   "fiyat": "2.433",
    "fiyat_not": "TL'den · tek yön",
    "haplar": [
     [
@@ -68,10 +48,10 @@
   {
    "tip": "kart",
    "video": 3,
-   "sira": "03 / 03",
+   "sira": "02 / 03",
    "ad": "Üsküp",
-   "satir": "İstanbul – Üsküp · 25 Aralık",
-   "fiyat": "2.694",
+   "satir": "İstanbul – Üsküp · 23 Aralık",
+   "fiyat": "2.700",
    "fiyat_not": "TL'den · tek yön",
    "haplar": [
     [
@@ -83,8 +63,28 @@
      "yesil"
     ]
    ],
-   "takip": true,
    "sure": 4.8
+  },
+  {
+   "tip": "kart",
+   "video": 1,
+   "sira": "03 / 03",
+   "ad": "Saraybosna",
+   "satir": "İstanbul – Saraybosna · 20 Aralık",
+   "fiyat": "2.805",
+   "fiyat_not": "TL'den · tek yön",
+   "haplar": [
+    [
+     "AKTARMASIZ",
+     "cerceve"
+    ],
+    [
+     "VİZESİZ",
+     "yesil"
+    ]
+   ],
+   "sure": 4.8,
+   "takip": true
   },
   {
    "tip": "kapanis",
@@ -93,6 +93,6 @@
    "satir": "Karadağ'a gidecek arkadaşına at."
   }
  ],
- "aciklama": "Bunu Karadağ'a gidecek arkadaşına gönder: Karadağ 1 Kasım 2026'dan beri Türk vatandaşlarına vize uyguluyor 🛂\n\nYerine vizesiz, aktarmasız 3 Balkan şehri:\n✈️ İstanbul – Saraybosna · 25 Aralık · 2.487 TL'den\n✈️ İstanbul – Tiran · 22 Aralık · 2.643 TL'den\n✈️ İstanbul – Üsküp · 25 Aralık · 2.694 TL'den\n\nKişi başı tek yön. Fiyatlar 1 Aralık itibarıyla, değişebilir. Yola çıkmadan vize bilgisini resmi kaynaktan kontrol et. Ucuz bilet çıkınca ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#karadağ #balkanlar #vizesizülkeler #saraybosna #tiran #üsküp #ucuzuçakbileti #gezio",
+ "aciklama": "Bunu Karadağ'a gidecek arkadaşına gönder: Karadağ 1 Kasım 2026'dan beri Türk vatandaşlarına vize uyguluyor 🛂\n\nYerine vizesiz, aktarmasız 3 Balkan şehri:\n✈️ İstanbul – Tiran · 23 Aralık · 2.433 TL'den\n✈️ İstanbul – Üsküp · 23 Aralık · 2.700 TL'den\n✈️ İstanbul – Saraybosna · 20 Aralık · 2.805 TL'den\n\nKişi başı tek yön. Fiyatlar 7 Aralık itibarıyla, değişebilir. Yola çıkmadan vize bilgisini resmi kaynaktan kontrol et. Ucuz bilet çıkınca ilk biz paylaşırız: @geziobilet'i takip et, linkler WhatsApp kanalımızda.\n\n#karadağ #balkanlar #vizesizülkeler #saraybosna #tiran #üsküp #ucuzuçakbileti #gezio",
  "takip_notu": "04.12: takip yalnız işaretli sahnede"
 }
