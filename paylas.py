@@ -8,6 +8,7 @@ TATİL modu (kimlik "TATIL-" ile başlar ya da "hesap": "tatil"): biletten bağ�
 THREADS METNİ modu (kimlik "THR-" ile başlar): @geziotatil Threads'e sadece yazı (görselsiz) gönderi.
 "THRB-" ile başlarsa aynı mod @geziobilet Threads'e (THREADS_TOKEN) gider."""
 import json, os, sys, time, urllib.parse, urllib.request, pathlib
+TATIL_AKTIF = False   # Yusuf 07.12: @geziotatil beklemede; True yapılırsa eski düzen (tatil içerikleri @geziotatil + Gezio Tatil) döner
 G = "https://graph.facebook.com/v23.0"
 T = "https://graph.threads.net/v1.0"
 KOK = pathlib.Path(__file__).parent
@@ -396,9 +397,11 @@ def sadece_reels(V):
     try:
         if ig_var: raise StopIteration   # Instagram'da zaten var: yalnız eksik Facebook sayfaları tamamlanır
         kp = f"{taban}/{kimlik}/kapak.jpg" if (KOK / "docs" / kimlik / "kapak.jpg").exists() and V.get("kapak", True) is not False else None
-        tatil = V.get("hesap") == "tatil"   # @geziotatil'in kendi Reels'i: Gezio Tatil sayfasından, ortak @geziobilet
+        # Yusuf 07.12: @geziotatil beklemede — tatil içerikleri de @geziobilet'ten, ortaksız (tatil hesabında sadece fırsat postları görünür)
+        tatil = V.get("hesap") == "tatil" and TATIL_AKTIF
         sayfa = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True) if tatil else sayfa_bilgisi(meta)
-        link = instagram_reel(sayfa, url, metin, V.get("ortak", "geziobilet" if tatil else "geziotatil"), kp)
+        ort_vars = "geziobilet" if tatil else ("" if V.get("hesap") == "tatil" else "geziotatil")
+        link = instagram_reel(sayfa, url, metin, V.get("ortak", ort_vars) if TATIL_AKTIF else ort_vars, kp)
         onceki["linkler"]["reels"] = link; onceki["hatalar"].pop("reels", None); onceki["reels_zaman"] = time.strftime("%d.%m.%Y %H:%M:%S")
         print("Reels:", link)
     except StopIteration:
@@ -450,11 +453,12 @@ def main(yol):
     kimlik = V["kimlik"]; hedefler = [h for h in (V.get("hedefler") or ["instagram", "facebook"]) if h != "threads"]   # Yusuf 04.12 23:22: Threads TÜM hesaplarda kapalı
     if kimlik.startswith("THR-") or kimlik.startswith("THRB-"):
         print("Threads kapalı (Yusuf 04.12): gönderilmedi."); return
-    tatil = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
+    tatil_icerik = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
+    tatil = tatil_icerik and TATIL_AKTIF   # Yusuf 07.12: @geziotatil beklemede → tatil postları @geziobilet + Gezio Bilet FB'den
     resimler = gorseller(kimlik)
     # Yusuf 02.12: tatil kampanyası IG ve Threads'te karusel, 1. öğe hareketli + müzikli kapak (kampanya_kapak.py).
     # Facebook görselli kalır (1.jpg aynı tasarımın ilk karesi). Kapak videosu varken ayrı gezi Reels'i gitmez ("reels": true ile gider).
-    kapak_video = tatil and (KOK / "docs" / kimlik / "kapak_video.mp4").exists() and V.get("kapak_video", True) is not False
+    kapak_video = tatil_icerik and (KOK / "docs" / kimlik / "kapak_video.mp4").exists() and V.get("kapak_video", True) is not False
     ogeler = ([f"{os.environ.get('PAGES_URL', 'https://yusufnoon.github.io/gezio-gorsel')}/{kimlik}/kapak_video.mp4"] + resimler[1:]) if kapak_video else resimler
     sonuc = {"kimlik": kimlik, "zaman": time.strftime("%d.%m.%Y %H:%M:%S"), "run": os.environ.get("GITHUB_RUN_ID", ""),
              "linkler": {}, "hatalar": {}, "zaten_yayindaydi": []}
@@ -466,7 +470,7 @@ def main(yol):
         try: sayfa = sayfa_bilgisi(meta, "Gezio Tatil", kesin=True) if tatil else sayfa_bilgisi(meta)
         except Exception as e: sonuc["hatalar"]["meta"] = str(e)
     tt = os.environ.get("THREADS_TATIL_TOKEN" if tatil else "THREADS_TOKEN", "")
-    ortak = V.get("ortak", "" if tatil else "geziotatil")
+    ortak = V.get("ortak", "" if tatil else "geziotatil") if TATIL_AKTIF else ("" if tatil_icerik else "geziotatil")
     metinler = {"instagram": V["ig"], "facebook": V.get("fb") or V["ig"], "threads": V.get("threads") or V["ig"]}
     if tekrar:
         # Önceki denemenin sonucu belirsizse: her kanalda gönderi zaten yayında mı? Yayındaysa gönderme.
@@ -550,7 +554,7 @@ def main(yol):
         if not sonuc["linkler"].get("facebook"):
             try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
             except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
-        if not tatil and meta and sonuc["linkler"].get("facebook"):
+        if not tatil_icerik and meta and sonuc["linkler"].get("facebook"):
             # @geziotatil'de yapılan Gezio Tatil Facebook'ta da olsun (Yusuf 29.11). Hata ana paylaşımı etkilemez.
             try:
                 l = None
