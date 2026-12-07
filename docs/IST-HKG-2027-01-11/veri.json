@@ -1,0 +1,213 @@
+{
+ "kimlik": "IST-HKG-2027-01-11",
+ "ulke": "HONG KONG",
+ "bayrak": "hk",
+ "kalkis": "İstanbul",
+ "varis": "Hong Kong",
+ "varisDa": "Hong Kong'da",
+ "varisYa": "Hong Kong'a",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "China Eastern",
+ "fiyat": "26.275",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Ocak ayının en uygun fiyatlarından",
+ "sky": "26.275",
+ "avia": "26.495",
+ "ucus": "11 Ocak 14:10 gidiş (Şanghay aktarmalı)\n17 Ocak dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "11–17 Oca",
+   "fiyat": "26.275"
+  },
+  {
+   "tarih": "15–19 Oca",
+   "fiyat": "26.275"
+  }
+ ],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez",
+ "otel": {
+  "bolge": "TSIM SHA TSUI · KOWLOON",
+  "tarihler": "12–17 Ocak",
+  "gece": 5,
+  "kisi": 2,
+  "enUcuz": "3.491",
+  "liste": [
+   {
+    "ad": "Premium Lounge",
+    "puan": "8,2",
+    "fiyat": "3.491",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · ekonomik misafirhane"
+   },
+   {
+    "ad": "Sleep Inn",
+    "puan": "8,4",
+    "fiyat": "5.161",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · vergiler dahil"
+   },
+   {
+    "ad": "Prudential Hotel",
+    "puan": "8,1",
+    "fiyat": "8.234",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · Jordan metrosu üstünde"
+   },
+   {
+    "ad": "Hotel Benito",
+    "puan": "8,7",
+    "fiyat": "8.973",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · Tsim Sha Tsui"
+   },
+   {
+    "ad": "Park Hotel Hong Kong",
+    "puan": "8,6",
+    "fiyat": "8.978",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal yok · Tsim Sha Tsui"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Victoria Limanı",
+   "not": "Gökdelenler ve\nkırmızı yelkenli tekneler",
+   "foto": "https://pixabay.com/get/ga0e33379e32b595197f271a63cbf055e87fd75c6fdb0abc9dbe74ea5dcefd0e9bd7497253913876cfe0db78817ae5afa60996497d084aac2593a77cceaef3961_1280.jpg"
+  },
+  {
+   "ad": "Victoria Peak",
+   "not": "Zirveden en ünlü\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g3ec0648cba36d68c655b800d35a99b8a6d64650a36e340bae7aa0f4c2d16dca267e489311a314da02fac1b9f135920bb299f45aefda7050d4ff9053784bdcbd2_1280.jpg"
+  },
+  {
+   "ad": "Star Ferry",
+   "not": "Limanı birkaç liraya\nvapurla geç",
+   "foto": "https://pixabay.com/get/g350cf484c45d259bb1b3739d6050d251d7cfbed30fe6f81060e03534c705fb4e3093d4522ef7ea4e3693cf0a708ea4e9b3b02d9ff749ea71ef062bf1f6323943_1280.jpg"
+  },
+  {
+   "ad": "Tian Tan Buda",
+   "not": "Lantau'da dev bronz Buda,\nteleferikle çık",
+   "foto": "https://pixabay.com/get/g45a4d226a6774993bae4a48bb7e38553e2f40a6d4422ddc8bc56e97ee9eae3d5c5b518e21a20a3a3ef7bd87e3e67a7c82641b4f4f473e7eb89997692d5e7f09b_1280.jpg"
+  },
+  {
+   "ad": "Symphony of Lights",
+   "not": "Her akşam 20:00'de\nışık gösterisi",
+   "foto": "https://pixabay.com/get/gbac7d8d824d4629e923015a38506d1c3e6fe9496ac8f984f61b957b4ca840ae9ffef65b30176dce0a88fd592940f90023e4efc9f54cec3f9b91a4ac8c2eb6e34_1280.jpg"
+  },
+  {
+   "ad": "Temple Street",
+   "not": "Gece pazarı ve\nsokak lezzetleri",
+   "foto": "https://pixabay.com/get/g07d681a0f1e01e3c35ec04e9d416da9376be756b7835ec4a997ce45fd2a32a704632d9a8303203df1cb619c2bfb8f0cae73394f43c5149368b3aed3a08deda97_1280.jpg"
+  },
+  {
+   "ad": "Mong Kok",
+   "not": "Neon tabelalı\nkalabalık sokaklar",
+   "foto": "https://pixabay.com/get/g1f1d4b9e518044c0ba21e9aec4e4a3ed5a92e700bf816e7fbb59f73583f1294ff010440a6e8cadfaea7fe065bfe544236d97ef1c858d949f10a821e4ba9f1056_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2913944f16de10f36177bd20082b68f6fff5c7aa962e6eb5811fbb6ee24a2c9b126293cbfa9abe05022de4c2107f99f41a1884ab37c7121ae6f4fab54623611a_1280.jpg",
+  "otel": "https://pixabay.com/get/g64575db5c120b17850eb28e3c2bb9a0c1df274caac0191e836cb7378e566301d6d57ea723b9864c311c6d67d731dee15dc714c8c41c7c1d9ece4e7bbb50dc4aa_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gaa3a48b8315c6e047596f3d5895b9a36490cce578c7da28b97e09c82ce0e744c4ec146d417ebcb44d2b87655ec809c7528358c49f79ec5a68f4bc0bfd2c9e6c6_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Hong Kong'a kışın uç,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "HONG KONG",
+  "ulke": "Hong Kong",
+  "bayrak": "hk",
+  "rota": "IST → HKG",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "26.275",
+  "den": true,
+  "tarih": "11–17 · 15–19 OCAK",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~37.500 TL",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "etiket": "Ocak ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 7 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31946278,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Victoria Limanı",
+    "kaynak": "pexels",
+    "id": 30337010,
+    "bas": 0
+   },
+   {
+    "ad": "Star Ferry",
+    "kaynak": "pexels",
+    "id": 20394804,
+    "bas": 0
+   },
+   {
+    "ad": "Tian Tan Buda",
+    "kaynak": "pexels",
+    "id": 35482282,
+    "bas": 0
+   },
+   {
+    "ad": "Neon ışıklı sokaklar",
+    "kaynak": "pexels",
+    "id": 30073057,
+    "bas": 0
+   },
+   {
+    "ad": "Gökdelenler ve tepeler",
+    "kaynak": "pexels",
+    "id": 37721399,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Tsim Sha Tsui · varış: 12 Ocak",
+   "not": "2 kişilik oda, gecelik fiyat · 12–17 Ocak (5 gece) ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Premium Lounge",
+     "puan": "★ 8,2",
+     "fiyat": "3.491",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hotel Benito",
+     "puan": "★ 8,7",
+     "fiyat": "8.973",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34731193,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 19378865,
+   "bas": 0
+  },
+  "muzik_tur": "asya"
+ }
+}
