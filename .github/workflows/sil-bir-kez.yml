@@ -24,3 +24,4 @@ jobs:
           git add docs/_sil_sonuc.json || true
           git commit -m "Silme sonucu" || echo yok
           git pull --rebase && git push
+# deneme 2

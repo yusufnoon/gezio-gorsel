@@ -13,12 +13,12 @@ hes = istek(f"{G}/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,acc
 for s in hes.get("data", []):
     if s.get("name") != "Gezio Bilet": continue
     pt = s["access_token"]
-    sonuc["fb"] = istek(f"{G}/{FB_VIDEO}?" + urllib.parse.urlencode({"access_token": pt}), "DELETE")
+    sonuc["fb_kontrol"] = istek(f"{G}/{FB_VIDEO}?" + urllib.parse.urlencode({"access_token": pt}))
     ig = (s.get("instagram_business_account") or {}).get("id")
     if ig:
         m = istek(f"{G}/{ig}/media?" + urllib.parse.urlencode({"fields": "id,permalink", "limit": 30, "access_token": pt}))
         hedef = [x["id"] for x in m.get("data", []) if IG_KOD in (x.get("permalink") or "")]
-        sonuc["ig_bulunan"] = hedef
+        sonuc["ig_bulunan"] = hedef; sonuc["ig_id"] = ig; sonuc["ig_liste"] = [(x["id"], x.get("permalink")) for x in m.get("data", [])][:8]; sonuc["ig_ham"] = m if not m.get("data") else "ok"
         for mid in hedef:
             sonuc["ig_" + mid] = istek(f"{G}/{mid}?" + urllib.parse.urlencode({"access_token": T}), "DELETE")
             if sonuc["ig_" + mid].get("hata"): sonuc["ig_" + mid + "_sayfa"] = istek(f"{G}/{mid}?" + urllib.parse.urlencode({"access_token": pt}), "DELETE")
