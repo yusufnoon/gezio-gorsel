@@ -1,0 +1,26 @@
+name: Sil bir kez
+on:
+  push:
+    paths: [".github/workflows/sil-bir-kez.yml"]
+permissions:
+  contents: write
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sil
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python sil_bir_kez.py
+      - name: Sonucu kaydet
+        if: always()
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs/_sil_sonuc.json || true
+          git commit -m "Silme sonucu" || echo yok
+          git pull --rebase && git push
