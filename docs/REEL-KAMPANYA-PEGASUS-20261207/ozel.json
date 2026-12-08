@@ -1,0 +1,59 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "baslik": "Pegasus Kıbrıs %40",
+ "kapak_ust": "Kampanya",
+ "kapak_hook": "Pegasus Kıbrıs'ta\n%40 indirim",
+ "kapak_alt": "Satış 9 Aralık 23.59'a kadar",
+ "videolar": [
+  "yerel:kibris_kale",
+  "yerel:kibris_liman"
+ ],
+ "muzik_tur": "akdeniz",
+ "hesap": "bilet",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "ust_buyuk": "Pegasus",
+   "satirlar": [
+    "Kıbrıs uçuşlarında"
+   ],
+   "vurgu": "%40 indirim.",
+   "hap": "SATIŞ 9 ARALIK 23.59'A KADAR",
+   "sure": 4.4
+  },
+  {
+   "tip": "kart",
+   "video": 1,
+   "baslik": [
+    "Ocak–Mart arası",
+    "hafta içi uçana."
+   ],
+   "sehir": "KIBRIS",
+   "ulke": "Kuzey Kıbrıs",
+   "bayrak": "tr",
+   "rota": "PEGASUS · DİREKT",
+   "yon": "SALI · ÇARŞ · PERŞ",
+   "aktarma": "AKTARMASIZ",
+   "direkt": true,
+   "fiyat": "%40",
+   "birim": "indirim",
+   "tarih": "5 OCAK – 3 MART",
+   "vize": "Kimlikle",
+   "vize_iyi": true,
+   "kontrol": "Vergiler hariç · Light paket",
+   "sure": 5.2,
+   "karart": 125
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "buyuk": "Son gün 9 Aralık.",
+   "satir": "Kıbrıs'a gideceğin kişiye gönder.",
+   "not": "26 Ocak – 4 Şubat hariç · Ödemede \"İlgili Kampanyalar\"dan seçilir · Kaynak: Pegasus kampanya duyurusu",
+   "sure": 5.2
+  }
+ ],
+ "aciklama": "Pegasus, Kuzey Kıbrıs uçuşlarında %40 indirim başlattı ✈️\n\n🗓 Satış: 9 Aralık Çarşamba 23.59'a kadar\n🛫 Uçuş: 5 Ocak – 3 Mart 2027, yalnız salı, çarşamba ve perşembe seferleri\n⛔ 26 Ocak – 4 Şubat arası kampanya dışında\n💸 %40, bilet ücretinin vergiler hariç kısmına uygulanıyor\n🎒 Light paket: koltuk altına sığan küçük çanta dahil; kabin bagajı ve valiz ayrıca\n🪪 Kuzey Kıbrıs'a kimlikle gidilir\n\nNasıl alınır: Pegasus'un sitesinde ya da uygulamasında ödeme adımında \"İlgili Kampanyalar\"dan kampanyayı seç; seçmezsen indirim yansımaz. Yalnız Pegasus'un direkt Kuzey Kıbrıs seferlerinde geçerli.\n\nBilgiler 8 Aralık'ta kontrol edildi, koşullar değişebilir.\n\nKaydet, Kıbrıs'a birlikte gideceğin kişiye gönder.\n\n#pegasus #kıbrıs #kuzeykıbrıs #girne #ucuzbilet #ucakbileti #kampanya #gezio"
+}
