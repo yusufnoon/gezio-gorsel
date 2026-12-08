@@ -1,0 +1,139 @@
+{
+ "tur": "tesekkur_haritasi",
+ "sure": 20.9,
+ "muzik": "dj-mx623.mp3",
+ "plan": {
+  "kimlik": "REEL-TESEKKUR-200",
+  "kanca": [
+   "5 gün önce 15 kişiydik."
+  ],
+  "sayac": [
+   15,
+   200
+  ],
+  "sayac_yazi": "kişi",
+  "kanca_alt": "Teşekkürler, iyi ki varsınız!",
+  "harita_baslik": [
+   "En çok buralardan",
+   "takip ediyorsunuz"
+  ],
+  "yerel_not": "Sürpriz: Konya, İzmir'i ve Ankara'yı geçti!",
+  "sehirler": [
+   {
+    "ad": "İstanbul",
+    "n": 34,
+    "lon": 28.98,
+    "lat": 41.01,
+    "dx": -30,
+    "dy": -52
+   },
+   {
+    "ad": "Konya",
+    "n": 15,
+    "lon": 32.49,
+    "lat": 37.87
+   },
+   {
+    "ad": "İzmir",
+    "n": 11,
+    "lon": 27.14,
+    "lat": 38.42,
+    "dy": 50
+   },
+   {
+    "ad": "Ankara",
+    "n": 10,
+    "lon": 32.85,
+    "lat": 39.93,
+    "dx": 120,
+    "dy": -10
+   },
+   {
+    "ad": "Adana",
+    "n": 7,
+    "lon": 35.32,
+    "lat": 37.0,
+    "dy": 50
+   },
+   {
+    "ad": "Antalya",
+    "n": 7,
+    "lon": 30.71,
+    "lat": 36.89,
+    "dy": 50
+   },
+   {
+    "ad": "Balıkesir",
+    "n": 6,
+    "lon": 27.88,
+    "lat": 39.65,
+    "dx": -40,
+    "dy": -46
+   },
+   {
+    "ad": "Kocaeli",
+    "n": 6,
+    "lon": 29.92,
+    "lat": 40.77,
+    "dx": 100,
+    "dy": -50
+   },
+   {
+    "ad": "Gaziantep",
+    "n": 5,
+    "lon": 37.38,
+    "lat": 37.07
+   }
+  ],
+  "ne_baslik": [
+   "Ne mi yapıyoruz?",
+   "Ucuz bileti bulup paylaşıyoruz"
+  ],
+  "firsatlar": [
+   {
+    "sehir": "TOKYO",
+    "bayrak": "jp",
+    "alt": "İstanbul'dan gidiş-dönüş · Mart",
+    "fiyat": "32.611",
+    "tarih": "04.12'de paylaştık"
+   },
+   {
+    "sehir": "PHUKET",
+    "bayrak": "th",
+    "alt": "İstanbul'dan gidiş-dönüş · Mart",
+    "fiyat": "28.279",
+    "tarih": "06.12'de paylaştık"
+   },
+   {
+    "sehir": "KIBRIS",
+    "bayrak": "tr",
+    "alt": "Antalya'dan tek yön · Ocak",
+    "fiyat": "992",
+    "tarih": "05.12'de paylaştık"
+   }
+  ],
+  "fiyat_notu": "Fiyatlar paylaşım günü kontrol edildi, değişebilir.",
+  "son": [
+   "Sıradaki ucuz bilet",
+   "kaçmasın."
+  ],
+  "son_alt": "Her gün yeni rota, yeni fırsat.",
+  "takip_y": 1010,
+  "yorum": "Şehrin haritada yoksa yorumlara yaz",
+  "muzik": "muzik_katalog/dj/dj-mx623.mp3",
+  "zaman": {
+   "sayac0": 0.15,
+   "sayac1": 2.2,
+   "harita": 3.6,
+   "etiket_ara": 0.4,
+   "yerel": 7.9,
+   "ne": 10.4,
+   "satir_ara": 0.7,
+   "son": 16.0,
+   "takip": 16.6,
+   "yorum": 17.4,
+   "bitis": 20.9,
+   "kapak": 2.6
+  }
+ }
+}
