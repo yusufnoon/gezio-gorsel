@@ -238,12 +238,14 @@ def main(plan_yolu, kare_list=None):
 def ses(P, klasor, SURE):
     T = P["zaman"]; S_ = KOK / "sablon"
     m = {"muzik": P["muzik"]} if P.get("muzik") else (G.muzik_sec("dj", P["kimlik"], senkron=False) or {"muzik": "muzik_katalog/dj/dj-mx623.mp3"})
-    olay = [("ses/gezio_ding.wav", 0.0, 0.9), ("ses/px_kasa.wav", T["sayac1"] - 0.05, 0.6), ("ses/px_vuus.wav", T["harita"], 0.5)] + \
+    if P.get("efekt") == "sade":   # Yusuf 08.12 14:10: sayaç/pin sesleri kötü → yalnız Gezio zili (başta + takip bildiriminde)
+        olay = [("ses/gezio_ding.wav", 0.0, 0.8), ("ses/gezio_ding.wav", T["takip"], 0.45)]
+    else: olay = [("ses/gezio_ding.wav", 0.0, 0.9), ("ses/px_kasa.wav", T["sayac1"] - 0.05, 0.6), ("ses/px_vuus.wav", T["harita"], 0.5)] + \
            [("ses/px_ding.wav", T["harita"] + 0.25 + k * T["etiket_ara"], 0.28) for k in range(len(P["sehirler"]))] + \
            [("ses/px_vuus.wav", T["ne"], 0.5)] + [("ses/px_tik3.wav", T["ne"] + 0.55 + k * T["satir_ara"], 0.5) for k in range(len(P["firsatlar"]))] + \
            [("ses/px_vuus.wav", T["son"], 0.5), ("ses/gezio_ding.wav", T["takip"], 0.7)]
     girdi = ["-i", str(klasor / "_sessiz.mp4"), "-i", str(S_ / m["muzik"])]
-    fl = [f"[1:a]atrim=0:{SURE},afade=t=in:st=0:d=0.4,afade=t=out:st={SURE - 1.4}:d=1.4,volume=0.7[m]"]
+    fl = [f"[1:a]atrim=0:{SURE},afade=t=in:st=0:d=0.4,afade=t=out:st={SURE - 1.4}:d=1.4,volume={P.get('muzik_ses', 0.7)}[m]"]
     for j, (f, t0, v) in enumerate(olay):
         girdi += ["-i", str(S_ / f)]; fl.append(f"[{j + 2}:a]adelay={int(t0 * 1000)}|{int(t0 * 1000)},volume={v}[e{j}]")
     fl.append("[m]" + "".join(f"[e{j}]" for j in range(len(olay))) + f"amix=inputs={len(olay) + 1}:normalize=0,atrim=0:{SURE}[a]")

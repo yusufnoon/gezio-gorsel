@@ -116,7 +116,7 @@
  "son_alt": "Her gün yeni rota, yeni fırsat.",
  "takip_y": 1010,
  "yorum": "Şehrin haritada yoksa yorumlara yaz",
- "muzik": "muzik_katalog/dj/dj-mx623.mp3",
+ "muzik": "muzik_katalog/akustik/akustik-mx963.mp3",
  "zaman": {
   "sayac0": 0.15,
   "sayac1": 2.2,
@@ -130,5 +130,7 @@
   "yorum": 17.4,
   "bitis": 20.9,
   "kapak": 2.6
- }
+ },
+ "efekt": "sade",
+ "muzik_ses": 0.8
 }
