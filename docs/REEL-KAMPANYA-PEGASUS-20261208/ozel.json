@@ -1,0 +1,58 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "baslik": "Pegasus İzmir–Saraybosna 1 €",
+ "kapak_ust": "Kampanya",
+ "kapak_hook": "İzmir'den Saraybosna'ya\n1 €'dan bilet",
+ "kapak_alt": "1.200 koltukla sınırlı",
+ "videolar": [
+  "yerel:saraybosna"
+ ],
+ "muzik_tur": "orta_dogu",
+ "hesap": "bilet",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "ust_buyuk": "Yeni hat",
+   "satirlar": [
+    "İzmir'den Saraybosna'ya"
+   ],
+   "vurgu": "1 €'dan bilet.",
+   "hap": "SADECE 1.200 KOLTUK",
+   "sure": 4.4
+  },
+  {
+   "tip": "kart",
+   "video": 0,
+   "baslik": [
+    "Mayıs–Ekim 2027",
+    "yaz boyunca."
+   ],
+   "sehir": "SARAYBOSNA",
+   "ulke": "Bosna-Hersek",
+   "bayrak": "ba",
+   "rota": "ADB → SJJ",
+   "yon": "PEGASUS",
+   "aktarma": "AKTARMASIZ",
+   "direkt": true,
+   "fiyat": "1",
+   "birim": "€'dan",
+   "tarih": "13 MAYIS – 30 EKİM",
+   "vize": "Vizesiz",
+   "vize_iyi": true,
+   "kontrol": "Vergiler hariç · 1.200 koltuk",
+   "sure": 5.2,
+   "karart": 125
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "buyuk": "Koltuklar bitmeden.",
+   "satir": "Saraybosna'ya gideceğin kişiye gönder.",
+   "not": "Vergiler hariç 1 €'dan başlayan fiyatlar · Kaynak: Pegasus kampanya duyurusu",
+   "sure": 5.2
+  }
+ ],
+ "aciklama": "Pegasus İzmir–Saraybosna hattını açıyor: biletler 1 €'dan başlıyor ✈️\n\n🛫 Yeni hat: İzmir → Saraybosna (Bosna-Hersek)\n💶 Fiyat: vergiler hariç 1 €'dan başlayan fiyatlarla\n🗓 Uçuş: 13 Mayıs – 30 Ekim 2027\n🎟 Kampanya 1.200 koltukla sınırlı\n🛂 Türk vatandaşlarına Bosna-Hersek vizesiz\n\nKampanyalı bilet sayısı sınırlı olduğu için erken davranan alır. Biletler Pegasus'un sitesinde ve uygulamasında.\n\nBilgiler 8 Aralık'ta kontrol edildi, koşullar değişebilir.\n\nBu bir iş birliği ya da reklam değildir; kampanyayı sizin için paylaşıyoruz.\n\nKaydet, Saraybosna'ya birlikte gideceğin kişiye gönder.\n\n#pegasus #saraybosna #bosnahersek #izmir #ucuzbilet #ucakbileti #vizesiz #balkanlar #gezio"
+}
