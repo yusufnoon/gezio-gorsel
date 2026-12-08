@@ -11,6 +11,8 @@ from paylas import G, istek
 KOK = pathlib.Path(__file__).parent
 DURUM = KOK / "docs" / "fb_ayna.json"
 ESLEME = {"geziobilet": "Gezio Bilet", "geziotatil": "Gezio Tatil"}
+GEZIO_TATIL_FB = False   # Yusuf 08.12: Gezio Tatil Facebook sayfasına Reels aktarılmaz
+if not GEZIO_TATIL_FB: ESLEME.pop("geziotatil")
 YAS_SINIRI_SAAT = 72  # bundan eski Reels otomatik aktarılmaz (ilk kurulumda geçmiş yığılmasın)
 
 def q(d): return urllib.parse.urlencode(d)

@@ -8,6 +8,7 @@ TATİL modu (kimlik "TATIL-" ile başlar ya da "hesap": "tatil"): biletten bağ�
 THREADS METNİ modu (kimlik "THR-" ile başlar): @geziotatil Threads'e sadece yazı (görselsiz) gönderi.
 "THRB-" ile başlarsa aynı mod @geziobilet Threads'e (THREADS_TOKEN) gider."""
 import json, os, sys, time, urllib.parse, urllib.request, pathlib
+GEZIO_TATIL_FB = False   # Yusuf 08.12: Gezio Tatil Facebook sayfasına hiçbir şey gönderilmez; True yapılırsa eski düzen döner
 TATIL_AKTIF = False   # Yusuf 07.12: @geziotatil beklemede; True yapılırsa eski düzen (tatil içerikleri @geziotatil + Gezio Tatil) döner
 G = "https://graph.facebook.com/v23.0"
 T = "https://graph.threads.net/v1.0"
@@ -383,7 +384,7 @@ def sadece_reels(V):
     except (OSError, ValueError): onceki = {"kimlik": kimlik, "linkler": {}, "hatalar": {}}
     onceki.setdefault("linkler", {}); onceki.setdefault("hatalar", {})
     ig_var = bool(onceki["linkler"].get("reels")) and not V.get("tekrar")
-    if ig_var and all(onceki["linkler"].get(k) for k in ("facebook", "facebook_tatil")):
+    if ig_var and all(onceki["linkler"].get(k) for k in (("facebook", "facebook_tatil") if GEZIO_TATIL_FB else ("facebook",))):
         print("Bu kimliğin Reels'i zaten paylaşılmış:", onceki["linkler"]["reels"]); return
     if not (KOK / "docs" / kimlik / dosya).exists(): raise SystemExit(f"docs/{kimlik}/{dosya} yok")
     gonder = "Bunu birlikte gideceğin kişiye gönder."
@@ -414,6 +415,7 @@ def sadece_reels(V):
         kp_yol = KOK / "docs" / kimlik / "kapak.jpg"
         for anahtar, ad in (("facebook", None), ("facebook_tatil", "Gezio Tatil")):
             if onceki["linkler"].get(anahtar): continue
+            if ad == "Gezio Tatil" and not GEZIO_TATIL_FB: continue   # Yusuf 08.12: Gezio Tatil FB durduruldu
             try:
                 sf = sayfa_bilgisi(meta, ad, kesin=True) if ad else sayfa_bilgisi(meta)
                 onceki["linkler"][anahtar] = facebook_reel(sf, url, metin, kp_yol if kp_yol.exists() else None)
@@ -554,7 +556,7 @@ def main(yol):
         if not sonuc["linkler"].get("facebook"):
             try: sonuc["linkler"]["facebook"] = facebook(sayfa, resimler, V.get("fb") or V["ig"]) if sayfa else None
             except Exception as e: sonuc["hatalar"]["facebook"] = str(e)
-        if not tatil_icerik and meta and sonuc["linkler"].get("facebook"):
+        if GEZIO_TATIL_FB and not tatil_icerik and meta and sonuc["linkler"].get("facebook"):   # Yusuf 08.12: Gezio Tatil FB durduruldu
             # @geziotatil'de yapılan Gezio Tatil Facebook'ta da olsun (Yusuf 29.11). Hata ana paylaşımı etkilemez.
             try:
                 l = None
