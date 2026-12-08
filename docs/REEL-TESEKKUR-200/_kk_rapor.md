@@ -1,6 +1,6 @@
 # Kalite kontrolü · REEL-TESEKKUR-200
 
-- Toplam süre: 20.9 sn · ses: var, ort. -19.4 dB
+- Toplam süre: 20.9 sn · ses: var, ort. -19.7 dB
 
 ## Netlik (eşik 250; altı DÜŞÜK → daha net / ≥1440p çekim seç)
 
@@ -10,15 +10,15 @@
 
 | Ölçüt | Puan | Not |
 |---|---|---|
-| İlk kare mesajı | 12/15 | Harita + 15 → 200 sayaç ilk saniyede |
-| Kanca | 13/15 | "5 gün önce 15 kişiydik" merak + rakam |
-| Okunurluk | 13/15 | Etiketler ≥0,4 sn arayla; kart alt yazıları küçük (27 px) |
-| Hareket/akış | 8/10 | Sayaç, nabız pinler, kart girişleri; harita sabit |
-| Kaydetme sebebi | 5/10 | Teşekkür videosu, kaydetme zayıf (beklenen) |
-| Gönderme sebebi | 6/10 | Şehir haritası: "bizim şehir var" etiketleme |
-| Doğruluk/kaynak | 10/10 | IG takipçi demografisi 08.12; fiyatlar Postlar, paylaşım tarihli |
-| Marka ve güvenli alan | 5/5 | Reklam alanı: içerik y 270–1248, sağ sütun boş |
-| Son kare/çağrı | 5/5 | Takip bildirimi + yorum çağrısı |
-| Ses | 4/5 | DJ parçası + sayaç/etiket sesleri |
+| İlk kare mesajı | /15 | |
+| Kanca | /15 | |
+| Okunurluk | /15 | |
+| Hareket/akış | /10 | |
+| Kaydetme sebebi | /10 | |
+| Gönderme sebebi | /10 | |
+| Doğruluk/kaynak | /10 | |
+| Marka ve güvenli alan | /5 | |
+| Son kare/çağrı | /5 | |
+| Ses | /5 | |
 
-**Toplam: 81/100** · Paylaşmadan önce takipçi ≥ 200 kontrol edilir.
+## Viral puanı: 81/100 (08.12 v3: harita 80 px aşağı, yazılar ferahladı)

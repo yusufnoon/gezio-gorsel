@@ -91,9 +91,9 @@ def main(plan_yolu, kare_list=None):
     BASLIK = G.pil_katman(BAS)
     def NOT_(im, d):
         s = P["yerel_not"]; f = G.IB(36); w = d.textlength(s, font=f) + 72
-        box = (W / 2 - w / 2, 1150, W / 2 + w / 2, 1222)
+        box = (W / 2 - w / 2, 1168, W / 2 + w / 2, 1240)
         d.rounded_rectangle(box, 36, fill=(10, 18, 34, 215), outline=TUR + (255,), width=3)
-        d.text((W / 2, 1187), s, font=f, fill=(255, 255, 255, 250), anchor="mm")
+        d.text((W / 2, 1205), s, font=f, fill=(255, 255, 255, 250), anchor="mm")
     NOTK = G.pil_katman(NOT_)
     def NE(im, d):
         G.kanca_iki(im, d, P["ne_baslik"], 470, boy=66)
@@ -186,7 +186,7 @@ def main(plan_yolu, kare_list=None):
             fr.alpha_composite(alfa(ust, a))
             if t > T["sayac1"] - 0.1:   # alt satır
                 b = G.ease((t - T["sayac1"] + 0.1) / 0.35) * a
-                alt = G.pil_katman(lambda im, dd: G.golgeli(im, (W / 2, 1180), P["kanca_alt"], G.BR(56), anchor="mm", g=200, bl=8))
+                alt = G.pil_katman(lambda im, dd: G.golgeli(im, (W / 2, 1200), P["kanca_alt"], G.BR(56), anchor="mm", g=200, bl=8))
                 fr.alpha_composite(alfa(alt, b), (0, int((1 - b) * 20)))
         # --- harita bölümü başlık + yerel not
         if T["harita"] < t < T["ne"] + 0.3:
