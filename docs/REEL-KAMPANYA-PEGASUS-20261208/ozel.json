@@ -4,7 +4,7 @@
  "baslik": "Pegasus İzmir–Saraybosna 1 €",
  "kapak_ust": "Kampanya",
  "kapak_hook": "İzmir'den Saraybosna'ya\n1 €'dan bilet",
- "kapak_alt": "1.200 koltukla sınırlı",
+ "kapak_alt": "Satış sadece bugün · 1.200 koltuk",
  "videolar": [
   "yerel:saraybosna"
  ],
@@ -19,7 +19,7 @@
     "İzmir'den Saraybosna'ya"
    ],
    "vurgu": "1 €'dan bilet.",
-   "hap": "SADECE 1.200 KOLTUK",
+   "hap": "SATIŞ SADECE BUGÜN · 1.200 KOLTUK",
    "sure": 4.4
   },
   {
@@ -41,18 +41,18 @@
    "tarih": "13 MAYIS – 30 EKİM",
    "vize": "Vizesiz",
    "vize_iyi": true,
-   "kontrol": "Vergiler hariç · 1.200 koltuk",
+   "kontrol": "Vergiler hariç · Satış 8 Aralık",
    "sure": 5.2,
    "karart": 125
   },
   {
    "tip": "kapanis",
    "video": 0,
-   "buyuk": "Koltuklar bitmeden.",
+   "buyuk": "Satış sadece bugün.",
    "satir": "Saraybosna'ya gideceğin kişiye gönder.",
-   "not": "Vergiler hariç 1 €'dan başlayan fiyatlar · Kaynak: Pegasus kampanya duyurusu",
+   "not": "Satış 8 Aralık 2026 · Vergiler hariç 1 €'dan başlayan fiyatlar · 1.200 koltuk · Kaynak: flypgs.com",
    "sure": 5.2
   }
  ],
- "aciklama": "Pegasus İzmir–Saraybosna hattını açıyor: biletler 1 €'dan başlıyor ✈️\n\n🛫 Yeni hat: İzmir → Saraybosna (Bosna-Hersek)\n💶 Fiyat: vergiler hariç 1 €'dan başlayan fiyatlarla\n🗓 Uçuş: 13 Mayıs – 30 Ekim 2027\n🎟 Kampanya 1.200 koltukla sınırlı\n🛂 Türk vatandaşlarına Bosna-Hersek vizesiz\n\nKampanyalı bilet sayısı sınırlı olduğu için erken davranan alır. Biletler Pegasus'un sitesinde ve uygulamasında.\n\nBilgiler 8 Aralık'ta kontrol edildi, koşullar değişebilir.\n\nBu bir iş birliği ya da reklam değildir; kampanyayı sizin için paylaşıyoruz.\n\nKaydet, Saraybosna'ya birlikte gideceğin kişiye gönder.\n\n#pegasus #saraybosna #bosnahersek #izmir #ucuzbilet #ucakbileti #vizesiz #balkanlar #gezio"
+ "aciklama": "Pegasus İzmir–Saraybosna hattını açıyor: biletler 1 €'dan başlıyor ✈️\n\n⏰ Satış SADECE BUGÜN: 8 Aralık 2026\n🛫 Yeni hat: İzmir → Saraybosna (Bosna-Hersek)\n💶 Fiyat: vergiler hariç 1 €'dan başlayan fiyatlarla\n🗓 Uçuş: 13 Mayıs – 30 Ekim 2027\n🎟 Kampanya 1.200 koltukla sınırlı\n🛂 Türk vatandaşlarına Bosna-Hersek vizesiz\n\nKampanyalı bilet sayısı sınırlı olduğu için erken davranan alır. Biletler Pegasus'un sitesinde ve uygulamasında. Bu hattaki ilk uçuş 13 Mayıs 2027.\n\nBilgiler 8 Aralık'ta kontrol edildi, koşullar değişebilir.\n\nBu bir iş birliği ya da reklam değildir; kampanyayı sizin için paylaşıyoruz.\n\nKaydet, Saraybosna'ya birlikte gideceğin kişiye gönder.\n\n#pegasus #saraybosna #bosnahersek #izmir #ucuzbilet #ucakbileti #vizesiz #balkanlar #gezio"
 }
