@@ -1,0 +1,196 @@
+{
+ "kimlik": "IST-NYC-2027-05-25",
+ "ulke": "ABD",
+ "bayrak": "us",
+ "kalkis": "İstanbul",
+ "varis": "New York",
+ "varisDa": "New York'ta",
+ "varisYa": "New York'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air Serbia",
+ "fiyat": "12.496",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "12.860",
+ "avia": "12.496",
+ "ucus": "25 Mayıs · 10:30, Belgrad aktarmalı\nİstanbul Havalimanı → New York JFK (26 May 11:55)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "2 × 23 kg bagaj dahil\nKabin 8 kg",
+ "vize": "ABD vizesi\ngerekir",
+ "otel": {
+  "bolge": "MANHATTAN · NEW YORK",
+  "tarihler": "26–27 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "11.566",
+  "liste": [
+   {
+    "ad": "Hotel Mimosa",
+    "puan": "8,5",
+    "fiyat": "11.566",
+    "eski": "12.668",
+    "kampanya": "%10 indirim",
+    "not": "Ücretsiz iptal (24 May'a kadar) · Queen oda"
+   },
+   {
+    "ad": "Edge Hotel Washington Heights",
+    "puan": "8,8",
+    "fiyat": "12.498",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Deluxe Queen oda"
+   },
+   {
+    "ad": "Riverside Tower Hotel",
+    "puan": "8,6",
+    "fiyat": "14.120",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · park manzaralı oda"
+   },
+   {
+    "ad": "Hotel Richland LES",
+    "puan": "8,5",
+    "fiyat": "14.957",
+    "eski": "17.288",
+    "kampanya": "%15 indirim",
+    "not": "İade edilmez · Lower East Side"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Times Meydanı",
+   "not": "Akşam ışıkları yanınca\ngit, en güzel saat",
+   "foto": "https://pixabay.com/get/gf443d8b970cf958b7b91700b6a4868a602ac750b53d6d584875a69568ec0ab88ad8ef44ebd6b8c401526d3adfce89998a73e13398cff1ec6d7953c432ee8ce10_1280.jpg"
+  },
+  {
+   "ad": "Özgürlük Heykeli",
+   "not": "Ücretsiz Staten Island\nferibotundan izle",
+   "foto": "https://pixabay.com/get/ge56129fcbae255f0ee1eaa8579eee5ce9e2ac6dd153dde86a13bd651886e7d9551d60b0ee4f64d3b3f048b382df9481a45dddbcb608d60bb3c43dec9a109df10_1280.jpg"
+  },
+  {
+   "ad": "Central Park",
+   "not": "Mayısta piknik ve\nkürek keyfi",
+   "foto": "https://pixabay.com/get/g82f2a57896750c609121835b7e8e6c70a2fbea8485ac603c4fd93d6819871df86aab78d7a3a603e2874bb350d54fead05b1d4002d188494b0a4b326255c36902_1280.jpg"
+  },
+  {
+   "ad": "Brooklyn Köprüsü",
+   "not": "Yürüyerek geç,\nmanzara muhteşem",
+   "foto": "https://pixabay.com/get/gadf531a581996c54f0d31fc2389962412ad7ef0fe539f2992ccbe7323f896b85040364ab148292f7502d9e423c6dec9c3e9a27a0b0bf32e0dd80077033b2ea28_1280.jpg"
+  },
+  {
+   "ad": "Empire State Binası",
+   "not": "Gün batımında\nşehre tepeden bak",
+   "foto": "https://pixabay.com/get/g423e0d696cfa40ff858e117359a8eb075a27e8d69b190fb50faa53b8d39e5649ab809d5a6d00fd5b8e3d5b79e76f2d50e02ef6ebf563bbe2a8b3aa4d029f9dab_1280.jpg"
+  },
+  {
+   "ad": "Top of the Rock",
+   "not": "Empire State'i en iyi\nburadan görürsün",
+   "foto": "https://pixabay.com/get/g94aac8f9dfada51d7b29ca9a38796d84072c9d44d9ad4232cf2524e97d2f3b7252816e5b2d9dc61b74a2980b898b96ef3f1dc60c5d92be1dc392405e9340b8fa_1280.jpg"
+  },
+  {
+   "ad": "DUMBO",
+   "not": "Köprü altında\nklasik NY fotoğrafı",
+   "foto": "https://pixabay.com/get/gfe6306818bd44b86c3d0ec33f7952718d4b2513858cd9111e8f18f24745944e6d75b0db75c3e0cbb003d3a54b981c19a893cebd09d55be4d57bbc873cc0bd633_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gf12986a58bc1effe01a03aa289f8f4d50f46fbf6189c957a4c28493e6b0dc5b44562d5988def790d1f4c89429fb21be9185be1930656057f494bb9db63ddfe38_1280.jpg",
+  "otel": "https://pixabay.com/get/gbd5868f95f2deb31a42ae15a57dca43d6f14fecad79b3953228c10dfa3248b7e56e82e067568fffeaba8433cecbd52925c53304a17ffc300bc91d40bc66b8788_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g061e663eebb537e67ef26a67548bd044428931e7f295c303920e4190d1bf47f608322bc85cf145fdf390255637ccb098934e5d84cae185b404dce1bc6df3388d_1280.jpg"
+ },
+ "reels_video": 3141,
+ "v8": {
+  "kanca": [
+   "New York'a Mayıs'ta,",
+   "bagaj dahil bu fiyata!"
+  ],
+  "sehir": "NEW YORK",
+  "ulke": "ABD",
+  "bayrak": "us",
+  "rota": "IST → JFK",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "12.496",
+  "den": false,
+  "tarih": "25 MAYIS",
+  "vize": "ABD vizesi",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 9 Aralık'ta kontrol edildi",
+  "ortalama": "~15.400",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": "28962558",
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Times Meydanı",
+    "kaynak": "pexels",
+    "id": "35819810",
+    "bas": 0
+   },
+   {
+    "ad": "Özgürlük Heykeli",
+    "kaynak": "pexels",
+    "id": "35156493",
+    "bas": 0
+   },
+   {
+    "ad": "Central Park",
+    "kaynak": "pexels",
+    "id": "35193378",
+    "bas": 0
+   },
+   {
+    "ad": "Manhattan silüeti",
+    "kaynak": "pexels",
+    "id": "19933085",
+    "bas": 0
+   },
+   {
+    "ad": "Empire State Binası",
+    "kaynak": "pexels",
+    "id": "29989204",
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Manhattan · varış: 26 Mayıs",
+   "not": "2 kişilik oda, 1 gece · 26–27 Mayıs (uçağın indiği gece)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Mimosa",
+     "puan": "★ 8,5",
+     "fiyat": "11.566",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Edge Hotel Washington Heights",
+     "puan": "★ 8,8",
+     "fiyat": "12.498",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": "35419124",
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": "13556904",
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ }
+}
