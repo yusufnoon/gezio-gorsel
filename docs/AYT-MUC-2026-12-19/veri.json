@@ -6,100 +6,118 @@
  "varis": "Münih",
  "varisDa": "Münih'te",
  "varisYa": "Münih'e",
- "yon": "Tek yön",
+ "yon": "Gidiş-dönüş",
  "aktarma": "aktarmasız",
  "havayolu": "Freebird Airlines",
- "fiyat": "2.004",
- "normal": "3.300",
- "sky": "2.004",
- "avia": "2.086",
- "ucus": "19 Aralık · 10:00, direkt\nAntalya Havalimanı → Münih",
+ "fiyat": "4.564",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "4.564",
+ "avia": "",
+ "ucus": "19 Aralık 10:00 gidiş\n9 Ocak 14:05 dönüş",
  "donus": "",
- "tarihler": [],
- "bagaj": "20 kg bagaj + kişisel eşya\ndahil",
+ "tarihler": [
+  {
+   "tarih": "19 Ara–9 Oca",
+   "fiyat": "4.564"
+  },
+  {
+   "tarih": "26 Ara–9 Oca",
+   "fiyat": "4.846"
+  }
+ ],
+ "bagaj": "20 kg bagaj dahil",
  "vize": "Schengen vizesi\ngerekir",
  "otel": {
-  "bolge": "ŞEHİR MERKEZİ",
-  "tarihler": "19–20 Aralık",
-  "gece": 1,
+  "bolge": "MÜNİH · ŞEHİR GENELİ",
+  "tarihler": "19 Aralık–9 Ocak",
+  "gece": 21,
   "kisi": 2,
-  "enUcuz": "7.915",
+  "enUcuz": "3.533",
   "liste": [
    {
-    "ad": "Hotel Der Tannenbaum",
+    "ad": "Holiday Inn Munich - South by IHG",
     "puan": "8,1",
-    "fiyat": "7.915",
-    "eski": "9.894",
-    "kampanya": "Black Friday",
-    "not": "Ücretsiz iptal"
-   },
-   {
-    "ad": "Superior Hotel Präsident",
-    "puan": "8,2",
-    "fiyat": "10.161",
-    "eski": "11.290",
-    "kampanya": "Black Friday",
+    "fiyat": "3.533",
+    "eski": "",
+    "kampanya": "",
     "not": "İade edilmez"
    },
    {
-    "ad": "relexa hotel München",
-    "puan": "8,6",
-    "fiyat": "10.665",
-    "eski": "16.466",
-    "kampanya": "Black Friday",
+    "ad": "Wyndham Garden Munich Messe",
+    "puan": "8,5",
+    "fiyat": "3.794",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · mini mutfaklı"
+   },
+   {
+    "ad": "WunderLocke Munich",
+    "puan": "8,4",
+    "fiyat": "4.002",
+    "eski": "4.694",
+    "kampanya": "%15 indirim",
+    "not": "İade edilmez · stüdyo, mutfaklı"
+   },
+   {
+    "ad": "Premier Inn München City Schwabing",
+    "puan": "8,1",
+    "fiyat": "4.123",
+    "eski": "",
+    "kampanya": "",
     "not": "İade edilmez"
    },
    {
-    "ad": "Bob W Munich City Centre",
-    "puan": "8,1",
-    "fiyat": "10.868",
-    "eski": "16.780",
-    "kampanya": "Black Friday",
-    "not": "İade edilmez · şehir merkezi"
+    "ad": "Revo Munich",
+    "puan": "8,8",
+    "fiyat": "4.655",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (12 Ara'ya kadar)"
    }
   ]
  },
  "yerler": [
   {
    "ad": "Marienplatz",
-   "not": "Noel pazarı ve\nRathaus kulesi",
-   "foto": "Marienplatz Munich aerial view"
+   "not": "Noel pazarı ve\nmeşhur kule saati",
+   "foto": "https://pixabay.com/get/g2f3176b2be1339e4f960b87ca8c2403a487027e88c800e18af877a7342198b8740e9b72e9b32ab13b132877809f6f65a775864da9e2a85bcd4baf4fca9edba55_1280.jpg"
+  },
+  {
+   "ad": "Nymphenburg Sarayı",
+   "not": "Barok saray ve\ndevasa bahçeler",
+   "foto": "https://pixabay.com/get/gb7f5e5794e534a6e9b4688b9a0ce943d24901715e4b61f107f55c9a6e889b6140482ccb017704c77d4e0653bf3469220b6378bb40b5fe5ec7554ab76c02a7961_1280.jpg"
+  },
+  {
+   "ad": "Englischer Garten",
+   "not": "Şehrin kalbinde\ndev park",
+   "foto": "https://pixabay.com/get/g0c47d69f3d56b68add4ed0d75c142e225b5ff473ec71e38705d2ad1eafd93cbbcc4ae33dcca60185bd92c5fcb5720ca09802c0c8a00f906b9a60823c6eabe960_1280.jpg"
+  },
+  {
+   "ad": "Olympiapark",
+   "not": "Olimpiyat kulesinden\nAlpler manzarası",
+   "foto": "https://pixabay.com/get/gdcadb5d0f0bea419d8b8b5d66a1354100718da21090ba87bf87aad18be308d12023f87ca2bb8dd76495497c3299afe2d01d3b9c64aa3e382e59642840dfc154c_1280.jpg"
   },
   {
    "ad": "Frauenkirche",
    "not": "İkiz kubbeli\nşehir simgesi",
-   "foto": "Frauenkirche Munich skyline panorama"
-  },
-  {
-   "ad": "Olympiapark",
-   "not": "Kuleden Alpler'e\nuzanan manzara",
-   "foto": "Olympiapark Munich aerial view"
-  },
-  {
-   "ad": "Nymphenburg Sarayı",
-   "not": "Kışın karlı\nbarok bahçeler",
-   "foto": "Nymphenburg Palace Munich aerial view"
-  },
-  {
-   "ad": "Englischer Garten",
-   "not": "Şehrin içinde\ndev park",
-   "foto": "English Garden Munich aerial view"
+   "foto": "https://pixabay.com/get/g9a0ac59e566cd191fe53097a2d82fae5e16264399d7f3f78d9ef01b9b2382c1734c521a4d146ee301895ef289faa15fef86b5844472e0c2bf36fdde791b4367c_1280.jpg"
   },
   {
    "ad": "Viktualienmarkt",
-   "not": "Yerel lezzetler\nve sıcak şarap",
-   "foto": "Viktualienmarkt Munich aerial view"
+   "not": "Yerel lezzetler\nve sokak tadı",
+   "foto": "https://pixabay.com/get/g9a883c642bf78105275f46877d91e81792097cf9895b828cf57806e8136e6829ffd47caad56381c2bc2b0fea30b649804530c236228d541c011507104ef8765b_1280.jpg"
   },
   {
-   "ad": "Residenz",
-   "not": "Bavyera krallarının\nsarayı",
-   "foto": "Munich Residenz palace aerial view"
+   "ad": "Neuschwanstein Şatosu",
+   "not": "Günübirlik masal\nşatosu turu",
+   "foto": "https://pixabay.com/get/geeec57a602edc998521da5e78f904a5d96d2409939356604caeee1494c34bfc03e71a032a7df30c10af5e650a9d6b65f9fa9d61d89f7927253a54fc3f79dc23d_1280.jpg"
   }
  ],
  "foto": {
-  "bilet": "Munich Frauenkirche Marienplatz",
-  "otel": "Munich city skyline aerial",
-  "kapanis": "Munich night"
- },
- "reels_video": 361362
+  "bilet": "https://pixabay.com/get/ga906ce86670d6c39fa1d91e02e174d12d8730ed8efc6375befb921a2447c81c874015a4e13047e68edac2d1154e1881730310b2596a5a270c79e8fe57ab2232f_1280.jpg",
+  "otel": "https://pixabay.com/get/g8c03f24e688b413e69aab745fe3e19e09a590b7d545be8692b26671aeced7f07057de03ea80f086c309d9a3c86d6beafa435ecbd847ef5b8d5ef3be710403e77_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g9cec5f5f7d374c974a52f73979c23d1c4654a214f11d9f2fb2f8960479abc1e2d0165641be7ca0a8763c68ef33e3a5efd26cec5e44e50643d941099043291a8c_1280.jpg"
+ }
 }
