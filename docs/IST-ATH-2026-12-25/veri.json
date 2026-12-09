@@ -1,0 +1,189 @@
+{
+ "kimlik": "IST-ATH-2026-12-25",
+ "ulke": "YUNANİSTAN",
+ "bayrak": "gr",
+ "kalkis": "İstanbul",
+ "varis": "Atina",
+ "varisDa": "Atina'da",
+ "varisYa": "Atina'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Aegean Airlines",
+ "fiyat": "2.128",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "2.128",
+ "avia": "2.202",
+ "ucus": "25 Aralık · 16:45, direkt\nİstanbul Havalimanı → Atina",
+ "donus": "4 Oca · 2.812 TL",
+ "tarihler": [],
+ "bagaj": "Kabin (8 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "PLAKA · AKROPOLİS'İN DİBİ",
+  "tarihler": "25–26 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.819",
+  "liste": [
+   {
+    "ad": "Cityzoe Athens Suites",
+    "puan": "9,3",
+    "fiyat": "4.819",
+    "eski": "6.092",
+    "kampanya": "%21 indirim",
+    "not": "İade edilmez · Deluxe Queen süit"
+   },
+   {
+    "ad": "NOOS Acropolis",
+    "puan": "8,8",
+    "fiyat": "4.864",
+    "eski": "6.112",
+    "kampanya": "%21 indirim",
+    "not": "İade edilmez · Akropolis'e yürüme mesafesi"
+   },
+   {
+    "ad": "Hermes Hotel",
+    "puan": "8,6",
+    "fiyat": "5.228",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal (21 Ara'ya kadar)"
+   },
+   {
+    "ad": "Hotel Adonis Athens",
+    "puan": "8,1",
+    "fiyat": "5.352",
+    "eski": "7.743",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "Kahvaltı dahil · ücretsiz iptal, tesiste ödeme"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Akropolis",
+   "not": "Sabah erken git,\nkışın kuyruk kısa",
+   "foto": "https://pixabay.com/get/g724801fa4e69e205c11f1c57b3530fa3bb324855903472645705aa9c1e2c9ba63e124258b784fe44f1a160f2dca96e72d0df34f14f90bfb9e41762526cd73701_1280.jpg"
+  },
+  {
+   "ad": "Plaka",
+   "not": "Akropolis eteğinde\ndar taş sokaklar",
+   "foto": "https://pixabay.com/get/gd5b7b61953e9159d3a06f05e96c3d467722412e2884f209523ed2c14d55b1a0ef98698483ec7e75d89e4a826d55afe9de23b2cbcc8b52dee832839f4e766e5ca_1280.jpg"
+  },
+  {
+   "ad": "Monastiraki",
+   "not": "Bit pazarı ve\nmeydan keyfi",
+   "foto": "https://pixabay.com/get/ga4dabf0d3559cf50944fd33ffbbe61dc06d6d12fa621405355a88880698992a22cb65c82cd508c918bd31af5ae7c4d6914cd12909ace8a7992220a729db6cf77_1280.jpg"
+  },
+  {
+   "ad": "Likavitos Tepesi",
+   "not": "Gün batımında\nşehre tepeden bak",
+   "foto": "https://pixabay.com/get/g8d6e3306171be410f21d38c9badb648602974150416e19950059d31d6802f6fa4e0766f85a1fcda2b0a4cdd64f638bc50eb874e231ed2b76dc7ccc51de7e2210_1280.jpg"
+  },
+  {
+   "ad": "Herodes Atticus Odeonu",
+   "not": "Akropolis'in dibindeki\nantik tiyatro",
+   "foto": "https://pixabay.com/get/g140e5fcedcfcecabcf904bcd45c3446a9fd325f1e489f233016fd6f12fc2c97ada5d4e4eee293cc1efba69e2b3571e9bcdd5da1caf6222633e6d9138d7d0770f_1280.jpg"
+  },
+  {
+   "ad": "Sintagma Meydanı",
+   "not": "Evzon nöbet\ndeğişimini izle",
+   "foto": "https://pixabay.com/get/g273f23c11c44e68797c5149cbeb08b1ac8861ac7df2363ee5374f5fbca1ff7efb13e453276eae1812108ec17750f2a40c19c7be5a46e7aaac936f859a27533e6_1280.jpg"
+  },
+  {
+   "ad": "Antik Agora",
+   "not": "Hefaistos Tapınağı\nçok iyi korunmuş",
+   "foto": "https://pixabay.com/get/g7ca679d2fc3738c152021b9017f4d0403e5b6c173f394a295f1f1b793494bb9d29fc1d276c3be667f224047c432a0a22bc3aa1c9a911e2106fc3cfb944e9d4f0_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gff8bd54068eadd6248dd6fd7e7d27f759bbd1d18677368e0b0a9837bbc5ba4763f1b347f015ea55eafee0189ba4be1faf58b19ab21ed91083d84e76e93ad3344_1280.jpg",
+  "otel": "https://pixabay.com/get/g5b5883fc2b1954b27e39145f83fa466363db92c3406027b10b7239d405fd7bf51d1672180dfee951ada32b0642400d818fefff8bc5446882c36c1d4907aa4add_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gec87ebff4a946da49968c0452c1b3420b0fc9f7a6b3002b2d173c501bee5a53eda457f863d4bb4b46a8f82fe78c011eb2bed3a17b3aa99dfee490ca615271e2d_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Noel'de Atina,",
+   "aktarmasız bu fiyata!"
+  ],
+  "sehir": "ATİNA",
+  "ulke": "Yunanistan",
+  "bayrak": "gr",
+  "rota": "IST → ATH",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.128",
+  "den": false,
+  "tarih": "25 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 9 Aralık'ta kontrol edildi",
+  "ortalama": "~3.410",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": "27374638",
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Akropolis",
+    "kaynak": "pexels",
+    "id": "38087423",
+    "bas": 0
+   },
+   {
+    "ad": "Herodes Atticus Odeonu",
+    "kaynak": "pexels",
+    "id": "29618387",
+    "bas": 0
+   },
+   {
+    "ad": "Atina sokakları",
+    "kaynak": "pexels",
+    "id": "41382877",
+    "bas": 0
+   },
+   {
+    "ad": "Atina kuşbakışı",
+    "kaynak": "pexels",
+    "id": "34315285",
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Plaka · varış: 25 Aralık",
+   "not": "2 kişilik oda, 1 gece · 25–26 Aralık (uçağın indiği gece)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Cityzoe Athens Suites",
+     "puan": "★ 9,3",
+     "fiyat": "4.819",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hermes Hotel",
+     "puan": "★ 8,6",
+     "fiyat": "5.228",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": "41471919",
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": "36173160",
+   "bas": 0
+  },
+  "muzik_tur": "akdeniz"
+ }
+}
