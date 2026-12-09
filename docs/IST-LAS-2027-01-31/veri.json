@@ -1,0 +1,183 @@
+{
+ "kimlik": "IST-LAS-2027-01-31",
+ "ulke": "ABD",
+ "bayrak": "us",
+ "kalkis": "İstanbul",
+ "varis": "Las Vegas",
+ "varisDa": "Las Vegas'ta",
+ "varisYa": "Las Vegas'a",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "2 aktarmalı",
+ "havayolu": "Delta (Air France, KLM)",
+ "fiyat": "37.825",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Ocak ayının en uygun fiyatlarından",
+ "sky": "37.825",
+ "avia": "",
+ "ucus": "31 Ocak 07:15 gidiş (Paris, Los Angeles aktarmalı)\n7 Şubat 09:56 dönüş (Los Angeles, Amsterdam aktarmalı)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "ABD vizesi\ngerekir",
+ "otel": {
+  "bolge": "LAS VEGAS STRIP",
+  "tarihler": "31 Ocak – 7 Şubat",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "6.262",
+  "liste": [
+   {
+    "ad": "Jockey Club Suites",
+    "puan": "9,0",
+    "fiyat": "6.262",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 43.832 TL · Strip'in ortasında"
+   },
+   {
+    "ad": "SAHARA Las Vegas",
+    "puan": "8,4",
+    "fiyat": "8.001",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 56.006 TL · ücretsiz iptal"
+   },
+   {
+    "ad": "Planet Hollywood Las Vegas",
+    "puan": "8,1",
+    "fiyat": "8.418",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 58.926 TL · ücretsiz iptal"
+   },
+   {
+    "ad": "Holiday Inn Express E Tropicana",
+    "puan": "8,8",
+    "fiyat": "9.097",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 63.679 TL · kahvaltı dahil"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Las Vegas Strip",
+   "not": "Gece ışıklar yanınca\nyürüyerek gez",
+   "foto": "https://pixabay.com/get/ge0ad0f9c1823a0d056724a3140916d6ccbae06123f7ffeeb2b2eb1721f720fd120c244ec2acfd7590d12adf67ba8fe9a721e586bfeb20a3ceec6c61058563451_1280.jpg"
+  },
+  {
+   "ad": "Bellagio Fıskiyeleri",
+   "not": "Ücretsiz su ve\nmüzik gösterisi",
+   "foto": "https://pixabay.com/get/g6d96e7cafed5f7aca9ad28fd760c13e1e18f8a2d73399c35235644eff8927a281b5ebf024dbb95e2f5d46ec51e4ffbb95c6d9c811c72e29effe30014e6a93c99_1280.jpg"
+  },
+  {
+   "ad": "Fremont Street",
+   "not": "Eski Vegas'ın\nışıklı tavanı",
+   "foto": "https://pixabay.com/get/g12a9a94e89e03d43ac7025275e0e8d95d39f48b8f39f3180a3d00342ef48f81f80920959317b14bc488dd4f158ce31a1_1280.jpg"
+  },
+  {
+   "ad": "Sphere",
+   "not": "Dev LED küre,\ngece görülmeli",
+   "foto": "https://pixabay.com/get/g767716f0869995b62fa600a2cb082eeaaadc8af3d3ac7eb3c3cd9a21d0c9d52e7041c72e8e80fce6e657941c998308a45faebd62960cc4854fd4160feceaa589_1280.jpg"
+  },
+  {
+   "ad": "Paris Las Vegas",
+   "not": "Eyfel'den Strip'e\ntepeden bak",
+   "foto": "https://pixabay.com/get/g3fed343834b2d38cbc3bb5ebacb390fd314d181cdda930d23ef99eaf9dfca176b3f8f2e49ccfaa0e240479998f6b3dbffdc2d5aa5924e598037df383f98d630f_1280.jpg"
+  },
+  {
+   "ad": "The Venetian",
+   "not": "Kanallarda\ngondol keyfi",
+   "foto": "https://pixabay.com/get/g40eef05191b852dd792c68bdb2b8c8f9cbb5dc2a27352cd04651833963e36562db361b44626435f8ceeb97c78c47f9df97e8cd3a26a4927d4e68a726c848eff6_1280.jpg"
+  },
+  {
+   "ad": "Büyük Kanyon",
+   "not": "Günübirlik tur\nile git",
+   "foto": "https://pixabay.com/get/g18b994449b3f3ee95e2b18e9a42bc7b0d4c1963e0f51ae1e6665a0563e1750cea9570c21229b357f11f89366cecfcd7c3c78adfd3d41128802d431fec44cd1e0_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g904519278a7bb1f0132a279da6d7c5c95af035e8a3da939d5afb9e1dc7fd982c7b1d314120668dea0569ffc585ecfd5353ed253233c8fe977d47779aef6f7946_1280.jpg",
+  "otel": "https://pixabay.com/get/g6f68c4cecf0f6b0d59e58b2374c23398ca02a72502b73fa5f5dcce2475e38f117e6c7717262e660f101729e8d81c1e81ef0388f664d1c0bc2af8cde30d46d47e_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g64e234810d24df4127510ef743b71188511b1d5017ddc213070ad57dac8b8a6303d55c6b8b0f4c8a91c838a80fc65e1756e2b0ca2ee9cd475209d37fbba2a892_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Las Vegas'a Ocak'ta,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "LAS VEGAS",
+  "ulke": "ABD",
+  "bayrak": "us",
+  "rota": "IST → LAS",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "2 AKTARMALI",
+  "direkt": false,
+  "fiyat": "37.825",
+  "den": false,
+  "tarih": "31 OCAK – 7 ŞUBAT",
+  "vize": "ABD vizesi",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 9 Aralık'ta kontrol edildi",
+  "ortalama": "~46.250",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": "18897215",
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Paris Las Vegas",
+    "kaynak": "pexels",
+    "id": "31946407",
+    "bas": 0
+   },
+   {
+    "ad": "Las Vegas çiçek bahçesi",
+    "kaynak": "pexels",
+    "id": "36977079",
+    "bas": 0
+   },
+   {
+    "ad": "Las Vegas sokakları",
+    "kaynak": "pexels",
+    "id": "35993954",
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Las Vegas Strip · varış: 31 Ocak",
+   "not": "2 kişilik oda, gecelik fiyat · 31 Oca – 7 Şub, 7 gece",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Jockey Club Suites",
+     "puan": "★ 9,0",
+     "fiyat": "6.262",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Holiday Inn Express E Tropicana",
+     "puan": "★ 8,8",
+     "fiyat": "9.097",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": "13784268",
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": "36446833",
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ }
+}
