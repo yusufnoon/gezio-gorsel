@@ -1,0 +1,205 @@
+{
+ "kimlik": "ADB-SJJ-2027-05-30",
+ "ulke": "BOSNA-HERSEK",
+ "bayrak": "ba",
+ "kalkis": "İzmir",
+ "varis": "Saraybosna",
+ "varisDa": "Saraybosna'da",
+ "varisYa": "Saraybosna'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.833",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "2.853",
+ "avia": "2.833",
+ "ucus": "30 Mayıs · 16:00, direkt\nİzmir Adnan Menderes → Saraybosna",
+ "donus": "3 Haz · 2.615 TL",
+ "tarihler": [
+  {
+   "tarih": "30 May",
+   "fiyat": "2.833"
+  },
+  {
+   "tarih": "6 Haz",
+   "fiyat": "2.853"
+  },
+  {
+   "tarih": "13 Haz",
+   "fiyat": "2.853"
+  },
+  {
+   "tarih": "27 May",
+   "fiyat": "2.941"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(pasaportla)",
+ "otel": {
+  "bolge": "BAŞÇARŞI · ESKİ ŞEHİR",
+  "tarihler": "30–31 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.501",
+  "liste": [
+   {
+    "ad": "Pigeon Square Rooms",
+    "puan": "9,3",
+    "fiyat": "2.501",
+    "eski": "2.912",
+    "kampanya": "%15 indirim",
+    "not": "Ortak banyolu oda · ücretsiz iptal, tesiste ödeme"
+   },
+   {
+    "ad": "Boutique Hotel Una",
+    "puan": "9,3",
+    "fiyat": "3.917",
+    "eski": "4.333",
+    "kampanya": "%10 indirim",
+    "not": "Özel banyo · ücretsiz iptal, tesiste ödeme"
+   },
+   {
+    "ad": "Hotel Old Sarajevo",
+    "puan": "9,1",
+    "fiyat": "5.223",
+    "eski": "6.115",
+    "kampanya": "%15 indirim",
+    "not": "Ücretsiz iptal, tesiste ödeme"
+   },
+   {
+    "ad": "Hotel Sana",
+    "puan": "9,0",
+    "fiyat": "6.154",
+    "eski": "6.813",
+    "kampanya": "%10 indirim",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Başçarşı ve Sebil",
+   "not": "Güvercinler arasında\nBoşnak kahvesi iç",
+   "foto": "https://pixabay.com/get/g6104bcdc06883bba5c5aaef43f5395fb2d045bd9565c25edf3212f3f4dac10139c6dcc153752ce0ec25dc4336b08a5e68f2079199168442c088007fadf7d6c45_1280.jpg"
+  },
+  {
+   "ad": "Latin Köprüsü",
+   "not": "Tarihin döndüğü\nköprü",
+   "foto": "https://pixabay.com/get/g7ef61ad8745a1388e750e15dfdfecd692975dd65d9f6b7bdbf44dd47816ed59565daafff186f51b99de2c16eacadafb77ed121c6aa9f0394fe54a21312e88186_1280.jpg"
+  },
+  {
+   "ad": "Vijećnica",
+   "not": "Saraybosna'nın\nen güzel binası",
+   "foto": "https://pixabay.com/get/g0983dc676f26f438ac270887ac0d1d7225b9701c67d16a697454f85c998df72432a97fbabe1d7e81f966d73fba8b22f51ef79246872d96f4af9ee574a61e10f4_1280.jpg"
+  },
+  {
+   "ad": "Gazi Hüsrev Bey Camii",
+   "not": "Osmanlı'dan kalma\nşehrin kalbi",
+   "foto": "https://pixabay.com/get/gae1b326aad9bb87028001c0a1af3908c453475c2335846221b30fa6fb13513448ad88c597976fcdedd328c932eb29ad0d0751a531c7877b50df196feec48a19c_1280.jpg"
+  },
+  {
+   "ad": "Sarı Tabya",
+   "not": "Gün batımında\nşehre tepeden bak",
+   "foto": "https://pixabay.com/get/ge75a11e69647251712bb5e5f3e80d6bfd2a92e1b24411b70295f996417fa4d8e93334ee858eb9e63e4f692e33feeb12c9488dc7ba55d15e233dbd4ed2ee1b689_1280.jpg"
+  },
+  {
+   "ad": "Trebević Teleferiği",
+   "not": "Dağdan şehir\nmanzarası",
+   "foto": "https://pixabay.com/get/g4ee0c059ff61ab7aa884758599b06c5d900d6196e23f823e08f0ea2a4756864636ed554a8a71899328daf6fb6a7da70f4e0d8a4f4b471e4cf2d84122415f712c_1280.jpg"
+  },
+  {
+   "ad": "Umut Tüneli",
+   "not": "Kuşatmanın\nhafızası",
+   "foto": "https://pixabay.com/get/g9d179252169eef7e252cdb193f8ca5a7b825e0202ab6e656565a28ce7807eb45365c6ed700f097b48818a58bf11ae16ad182d90d2b753acd6ba705b4b37aa5ea_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g65eeebb49eccc061ac56f3166f40f15d63d3f1f2d881e12eb3227f01ea804a34bc5b582fd34f7fd82d6a932d443d636a79e2f955889e9196103aae3c240c3a97_1280.jpg",
+  "otel": "https://pixabay.com/get/g8b0a726ad9370f068beecc266e9f012ab9a8289c3b88be222ce9203f448c4e6dcb83a0d41b0e961d618954f68c31be8406861abdbd2b44cbaefb78ef3241d2f2_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge32f31284719fd73a3847ce7b2a3df2b0dc40c01240a589e164571c5c019959f0852c93fb5ed1f7f9187971667bb89e9a57455cee41a706b2c1a323017d48187_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "İzmir'den Saraybosna'ya,",
+   "vizesiz bu fiyata!"
+  ],
+  "sehir": "SARAYBOSNA",
+  "ulke": "Bosna-Hersek",
+  "bayrak": "ba",
+  "rota": "ADB → SJJ",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.833",
+  "den": true,
+  "tarih": "27 · 30 MAYIS · 6 · 13 HAZİRAN",
+  "vize": "Vizesiz",
+  "kontrol": "Fiyatlar 9 Aralık'ta kontrol edildi",
+  "ortalama": "~4.169",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": "14855088",
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Başçarşı ve Sebil",
+    "kaynak": "pexels",
+    "id": "37550528",
+    "bas": 0
+   },
+   {
+    "ad": "Latin Köprüsü",
+    "kaynak": "pexels",
+    "id": "39669909",
+    "bas": 0
+   },
+   {
+    "ad": "Vijećnica",
+    "kaynak": "pexels",
+    "id": "36682912",
+    "bas": 0
+   },
+   {
+    "ad": "Başçarşı çarşısı",
+    "kaynak": "pexels",
+    "id": "37835937",
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Başçarşı · varış: 27 · 30 May · 6 · 13 Haz",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 30–31 Mayıs gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Pigeon Square Rooms",
+     "puan": "★ 9,3",
+     "fiyat": "2.501",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Boutique Hotel Una",
+     "puan": "★ 9,3",
+     "fiyat": "3.917",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": "36646336",
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": "19286719",
+   "bas": 0
+  },
+  "muzik_tur": "orta_dogu"
+ }
+}
