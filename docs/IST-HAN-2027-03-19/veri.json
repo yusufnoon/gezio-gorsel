@@ -1,0 +1,190 @@
+{
+ "kimlik": "IST-HAN-2027-03-19",
+ "ulke": "VİETNAM",
+ "bayrak": "vn",
+ "kalkis": "İstanbul",
+ "varis": "Hanoi",
+ "varisDa": "Hanoi'de",
+ "varisYa": "Hanoi'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air China",
+ "fiyat": "28.262",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "28.262",
+ "avia": "29.299",
+ "ucus": "19 Mart 14:55 gidiş\n30 Mart 04:30 dönüş\nPekin aktarmalı",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "23 kg bagaj dahil\nKabin 5 kg",
+ "vize": "Vietnam için\nE-vize",
+ "otel": {
+  "bolge": "HOÀN KIẾM · ESKİ ŞEHİR",
+  "tarihler": "20–30 Mart",
+  "gece": 10,
+  "kisi": 2,
+  "enUcuz": "1.346",
+  "liste": [
+   {
+    "ad": "Joye Hotel",
+    "puan": "8,4",
+    "fiyat": "1.346",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (18 Mar'a kadar)"
+   },
+   {
+    "ad": "Thaurelle Hotel – Classic Corner",
+    "puan": "9,3",
+    "fiyat": "1.359",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (13 Mar'a kadar)"
+   },
+   {
+    "ad": "Hoàng Kiên Hotel",
+    "puan": "8,6",
+    "fiyat": "1.514",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (17 Mar'a kadar), balkonlu stüdyo"
+   },
+   {
+    "ad": "Hanoi Grand Sun Hotel",
+    "puan": "8,2",
+    "fiyat": "1.706",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (13 Mar'a kadar)"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Ha Long Körfezi",
+   "not": "Kireçtaşı adalar,\ntekne turu",
+   "foto": "https://pixabay.com/get/g55d51a4db1a3b0e46254c51ebebaa6de5a5ae4649b899a0f8559c196159942faeeed0448321a0aa5e49dfd07874d627a4c57580a962ce191f73887839562a3d9_1280.jpg"
+  },
+  {
+   "ad": "Tren Sokağı",
+   "not": "Evlerin arasından\ngeçen tren",
+   "foto": "https://pixabay.com/get/g3551afa4fceb28cb68324740b9e91b870b528c32d563a6e8b7a6b37964bbc58025c9023d6518d88c5663a86bd31dea468b47d9a1271b22907ebd9772e6f1ed8c_1280.jpg"
+  },
+  {
+   "ad": "Hoàn Kiếm Gölü",
+   "not": "Şehrin kalbi,\nkırmızı köprü",
+   "foto": "https://pixabay.com/get/gbf63ab6d5589984f4d7b0a61d9f5cf9376e0222b3b108b3fe57b3d0ac8b681844f5743cf1a0f973b8b56abfce51c2da7826efdec8277b850b290f04a1e1795a6_1280.jpg"
+  },
+  {
+   "ad": "Eski Şehir",
+   "not": "36 sokak, sokak\nlezzetleri",
+   "foto": "https://pixabay.com/get/g3b60be87ad4412fdade4568673e2497362efb5923536d13e0293f933fd3be96abb3cbce9db0c6b71fe05deba73dae83bfed073458bccf09595d1208153552763_1280.jpg"
+  },
+  {
+   "ad": "Trang An",
+   "not": "Mağaralar arası\nkayık turu",
+   "foto": "https://pixabay.com/get/g2b18d8f7fa5c5508f9f84b6b8dd96b21e27e43339d02f288ca998db52f4ac7d49fe8501757d76cfa3c8540a4a0b508089bfb54acb10b839b0055daa6d62c870f_1280.jpg"
+  },
+  {
+   "ad": "Edebiyat Tapınağı",
+   "not": "1070'ten kalma\nilk üniversite",
+   "foto": "https://pixabay.com/get/gccf066e7fe1b780455c8ffecc0893adada6e07bae1704452dcef9ed2ff8cd2e70c9c5be78c0432fc8f6f7f6bee09a37f84e38977e4758b2029a440b058d2c881_1280.jpg"
+  },
+  {
+   "ad": "Hang Mua",
+   "not": "Ninh Bình'e tepeden\nbakan manzara",
+   "foto": "https://pixabay.com/get/g1efc5a4f5f7e2d44b3f54242838b712896c060e086a904788a4e3400db5c9fa397d018b969fa70b9b280a18c997120ede68725f23e37863b6d79c20ebddde299_1280.jpg"
+  }
+ ],
+ "reels_video": 183314,
+ "v8": {
+  "kanca": [
+   "Hanoi ve Ha Long,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "HANOİ",
+  "ulke": "Vietnam",
+  "bayrak": "vn",
+  "rota": "IST → HAN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "28.262",
+  "den": false,
+  "tarih": "19 – 30 MART",
+  "vize": "E-vize",
+  "vize_iyi": true,
+  "ortalama": "~35.300 TL",
+  "ortalama_etiket": "Mart'ta normalde",
+  "kontrol": "Fiyatlar 10 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 183314,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Ha Long Körfezi",
+    "kaynak": "pixabay",
+    "id": 183315,
+    "bas": 0.5
+   },
+   {
+    "ad": "Trang An",
+    "kaynak": "pixabay",
+    "id": 119107,
+    "bas": 0.5
+   },
+   {
+    "ad": "Hang Mua",
+    "kaynak": "pixabay",
+    "id": 119106,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bai Dinh Pagodası",
+    "kaynak": "pixabay",
+    "id": 150006,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Hoàn Kiếm · varış: 20 Mart",
+   "not": "2 kişilik oda, 10 gecenin gecelik ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Joye Hotel",
+     "puan": "★ 8,4",
+     "fiyat": "1.346",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Thaurelle Hotel",
+     "puan": "★ 9,3",
+     "fiyat": "1.359",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pixabay",
+   "id": 183314,
+   "bas": 6
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 183315,
+   "bas": 6
+  },
+  "muzik_tur": "asya"
+ },
+ "foto": {
+  "bilet": "https://pixabay.com/get/g538dc1af231bf221505c60ccbc2d8263df7795d554e3cc5226b9a6845ee5b932df811ce00496a53d0ee8b24b735128759a10abe300b310bb190ac911af1905ee_1280.jpg",
+  "otel": "https://pixabay.com/get/g3d65538430b98b85790bd8a167973059372c556b1dfa9f3bfd8687354de027918808b122dc94042d601bc07322fbe2bde0b8d911f94e56c444cbab63da7c7c72_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gf3b2e009b67cdd54ef170f67e44ff2b6ef5925e1bc6984b6fa48dc370ab8eb6b6d2ff29e89bc3589a07ee8bc4f6a9fd8d1aff117238a7496868cfba230e4a77c_1280.jpg"
+ }
+}
