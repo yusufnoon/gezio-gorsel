@@ -1,0 +1,198 @@
+{
+ "kimlik": "AYT-NUE-2026-12-23",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Nürnberg",
+ "varisDa": "Nürnberg'de",
+ "varisYa": "Nürnberg'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Corendon Airlines",
+ "fiyat": "2.677",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatı",
+ "sky": "2.677",
+ "avia": "2.815",
+ "ucus": "23 Aralık 10:15 gidiş\n6 Ocak 04:00 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "NÜRNBERG · ŞEHİR GENELİ",
+  "tarihler": "23 Aralık–6 Ocak",
+  "gece": 14,
+  "kisi": 2,
+  "enUcuz": "3.334",
+  "liste": [
+   {
+    "ad": "Pension Rinno",
+    "puan": "8,7",
+    "fiyat": "3.334",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, ortak banyolu oda"
+   },
+   {
+    "ad": "Holiday Inn – the niu, Leo Nuremberg",
+    "puan": "8,3",
+    "fiyat": "3.644",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Motel One Nürnberg-City",
+    "puan": "8,4",
+    "fiyat": "3.802",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez, merkeze 1,1 km"
+   },
+   {
+    "ad": "B&B Hotel Nürnberg-West",
+    "puan": "8,0",
+    "fiyat": "3.810",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Premier Inn Nürnberg City Nordost",
+    "puan": "8,2",
+    "fiyat": "3.933",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kaiserburg",
+   "not": "Şehre tepeden\nbakan imparator kalesi",
+   "foto": "https://pixabay.com/get/g3d698ee293c2f9e67d20b0c2f268612dad6571a0461daf8594b561d377649be7780f3a45756e07883d16be50a15fad9a4c0ed24b8251547ec839272a1fc1c42a_1280.jpg"
+  },
+  {
+   "ad": "Christkindlesmarkt",
+   "not": "Ünlü Noel pazarı\n(24 Ara'ya kadar)",
+   "foto": "https://pixabay.com/get/g1c754c735fe208b3cf18d6ecc13378eee90adf826a1102bf0adb5dc46ce81e3d61b2b9e2a19be7273229c02beb8b698901b5342da4c4cc4632ea3661b2d1e169_1280.jpg"
+  },
+  {
+   "ad": "Eski Şehir",
+   "not": "Yarı ahşap evler\nve taş sokaklar",
+   "foto": "https://pixabay.com/get/g8cdaeb10140c474b99ffb7f6fe86bf47820e64d05a89d5e74934323dc5745e6a04320e8b454636543d8b86b08536970b0ce6f29851d7462de3042f55cbeb820b_1280.jpg"
+  },
+  {
+   "ad": "Pegnitz Nehri",
+   "not": "Nehir üstündeki\nköprüler ve evler",
+   "foto": "https://pixabay.com/get/g731df5145ffdcea103b89c9ccac698d832287c39c0f80b0278c6d49d3f1ea40bd903bde4a8bbbb310c1a831141c77a9e75a9c25aa2f2f965bc2418e57a8a7349_1280.jpg"
+  },
+  {
+   "ad": "Henkersteg",
+   "not": "Cellat köprüsü,\nkartpostal köşe",
+   "foto": "https://pixabay.com/get/g85d20ba70680646b8ed63ed962a4e9bc3ab4a07a4c002100a2437fe451e336f546c24c160fdc37d656170e12fc90448fd28a8371849bc042fbf8063e168ba4e3_1280.jpg"
+  },
+  {
+   "ad": "St. Lorenz Kilisesi",
+   "not": "Gotik ikiz kuleler",
+   "foto": "https://pixabay.com/get/g3899c6bc7de3dc23d3e6d3e7baf105ab8c9041f027fff0a8502988a31c0415eae80ed223d68c3d09c8ac43ed05f7f9a52667cdd4d53d6812c33a92685de863dc_1280.jpg"
+  },
+  {
+   "ad": "Albrecht Dürer Evi",
+   "not": "Ressamın 500\nyıllık evi",
+   "foto": "https://pixabay.com/get/g1783e4ec2a30e18d2f1e880f37d7badb77b65983d7f963f5bcf2a9cff9bd500eb2d5a4ee856e547b8b7e44c15f2d6f7be59f2d0a3745c977d019b63a3a39f946_1280.jpg"
+  }
+ ],
+ "reels_video": 184991,
+ "v8": {
+  "kanca": [
+   "Nürnberg'de yılbaşı,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "NÜRNBERG",
+  "ulke": "Almanya",
+  "bayrak": "de",
+  "rota": "AYT → NUE",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.677",
+  "den": false,
+  "tarih": "23 ARALIK – 6 OCAK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~5.074 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "kontrol": "Fiyatlar 10 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 184991,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Tarihi merkez",
+    "kaynak": "pixabay",
+    "id": 184991,
+    "bas": 3
+   },
+   {
+    "ad": "Pegnitz Nehri",
+    "kaynak": "pixabay",
+    "id": 266563,
+    "bas": 0.5
+   },
+   {
+    "ad": "Pegnitz kıyısı",
+    "kaynak": "pixabay",
+    "id": 207699,
+    "bas": 0.5
+   },
+   {
+    "ad": "Wöhrder Gölü",
+    "kaynak": "pixabay",
+    "id": 276338,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Nürnberg · varış: 23 Aralık",
+   "not": "2 kişilik oda, 14 gecenin gecelik ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Pension Rinno",
+     "puan": "★ 8,7",
+     "fiyat": "3.334",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Motel One Nürnberg-City",
+     "puan": "★ 8,4",
+     "fiyat": "3.802",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pixabay",
+   "id": 276338,
+   "bas": 5
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 266563,
+   "bas": 5
+  },
+  "muzik_tur": "orta_avrupa"
+ },
+ "foto": {
+  "bilet": "https://pixabay.com/get/ga56cdd35e8739a7b75a3f4401217c8ad0b35972944881302fa91aa458ad873b2c7febd6d65e1ce78cb5386348e6c869d2407f5088e0a374ea1fb530e7794bf5e_1280.jpg",
+  "otel": "https://pixabay.com/get/g90cc62d67aa69be92d38612d2e83b8f2790ff01cd1132e52c0ee4b000f8eda77532779f6b0ab909d9207b33d8fb41edf9f009d6fc1000687048c13bb1e2485bf_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g71f3f95b68b3c524828bba94f85e9afe18290bc398b420bf39e91036f2fbfb912710b1342e79a1501caf44da02a5bc6ed5a0bf6e27dcf0b6f90dd9e6c232c954_1280.jpg"
+ }
+}
