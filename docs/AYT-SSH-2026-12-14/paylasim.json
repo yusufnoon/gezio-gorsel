@@ -1,0 +1,14 @@
+{
+ "kimlik": "AYT-SSH-2026-12-14",
+ "zaman": "10.12.2026 12:52:52",
+ "run": "48549786129",
+ "linkler": {
+  "instagram": "https://www.instagram.com/p/DgxM0qTl_g-/",
+  "facebook": "https://www.facebook.com/reel/1462624809271075"
+ },
+ "hatalar": {
+  "reels": "500 {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AbAlydIXiuRXV06usFuvI6R\"}}"
+ },
+ "zaten_yayindaydi": [],
+ "fb_bicim": "reels"
+}
