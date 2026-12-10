@@ -1,0 +1,204 @@
+{
+ "kimlik": "AYT-FRA-2026-12-23",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Frankfurt",
+ "varisDa": "Frankfurt'ta",
+ "varisYa": "Frankfurt'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus Airlines",
+ "fiyat": "1.578",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "1.668",
+ "avia": "1.578",
+ "ucus": "23 Aralık · 11:10, direkt\nAntalya → Frankfurt",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "FRANKFURT · ŞEHİR GENELİ",
+  "tarihler": "23–24 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "3.323",
+  "liste": [
+   {
+    "ad": "Mooncity Hotel & Boardinghouse",
+    "puan": "8,4",
+    "fiyat": "3.323",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Holiday Inn – the niu, Charly Frankfurt City",
+    "puan": "8,2",
+    "fiyat": "3.445",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 1,3 km"
+   },
+   {
+    "ad": "Premier Inn Frankfurt Westend",
+    "puan": "8,5",
+    "fiyat": "3.612",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Arena an der Friedberger Warte",
+    "puan": "8,6",
+    "fiyat": "3.706",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Adler Hotel Frankfurt",
+    "puan": "8,1",
+    "fiyat": "3.778",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Römerberg",
+   "not": "Masal gibi eski\nşehir meydanı",
+   "foto": "https://pixabay.com/get/g84ce5a20db793fe23bde3a84685cf179a1f1875f37952278d9ca596170ed6a1b349971c41c49c0a74e01844d20418a286e65f32a46e206d3ace27f913d4805de_1280.jpg"
+  },
+  {
+   "ad": "Main Tower",
+   "not": "200 metreden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gb2ea89f9dc7a884b61896d6d12c388ff3fc924c9bc303e349f72233d054f29a28458bb2f9e179a34c98312ca75a7166295673546960327aa19273c210b0f152f_1280.jpg"
+  },
+  {
+   "ad": "Eiserner Steg",
+   "not": "Main nehri üstünde\nikonik köprü",
+   "foto": "https://pixabay.com/get/gd6e111a11300641fe9f7b76edad95cfe1570c9dc2158d6fa48ab4052bbd246843018ed1f1a8cb93021827b827c9cd72b6a15a9f7c0b28c9379cf0f3c7d26de2b_1280.jpg"
+  },
+  {
+   "ad": "Frankfurt Katedrali",
+   "not": "Kuleden tüm\nşehir ayağında",
+   "foto": "https://pixabay.com/get/gb961fa52c1a242344b918d7c78e66572c96c30e814d3698bc67c26ff03fc083ae40f7ad94e6978d1b670ad9a90e0c35d1bf1b5e1d4cfb79c4ff17256ef96c495_1280.jpg"
+  },
+  {
+   "ad": "Sachsenhausen",
+   "not": "Elma şarabı\nmeyhaneleri",
+   "foto": "https://pixabay.com/get/g4c9098e2363d4e6e120f0324f3f5f96767f56c559abda7bd1a6a35ee29b78bd307eed2c433be2dba5fcff01a8deb6f6ce26f7d0cc13e1d125d29da0ca0e8740c_1280.jpg"
+  },
+  {
+   "ad": "Palmengarten",
+   "not": "Kışın da sıcak\ntropik seralar",
+   "foto": "https://pixabay.com/get/gb03094f1125da6691c1f0a80125177f4d8b95471c08324a4eea698b038a2f3c510aeead0497c6dea226f94f06c0c9d2b505851bade6700a7916cead78693840f_1280.jpg"
+  },
+  {
+   "ad": "Müzeler Kıyısı",
+   "not": "Städel ve nehir\nboyu müzeler",
+   "foto": "https://pixabay.com/get/gf242f0b07b5d3e0019bd73415302cbdc448a8977e25cf93b63e3afbf2efcfc660cc227499a17f70f0452f07cc4f74a83ce6d6fe18a3e3add0df346637ad867c4_1280.jpg"
+  }
+ ],
+ "reels_video": 99854,
+ "v8": {
+  "kanca": [
+   "Noel'de Frankfurt,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "FRANKFURT",
+  "ulke": "Almanya",
+  "bayrak": "de",
+  "rota": "AYT → FRA",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "1.578",
+  "den": false,
+  "tarih": "23 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~2.777 TL",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "kontrol": "Fiyatlar 10 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 99861,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Alte Oper",
+    "kaynak": "pixabay",
+    "id": 124044,
+    "bas": 0.5
+   },
+   {
+    "ad": "Main kıyısı ve silüet",
+    "kaynak": "pixabay",
+    "id": 99854,
+    "bas": 0.5
+   },
+   {
+    "ad": "Avrupa Merkez Bankası",
+    "kaynak": "pixabay",
+    "id": 123823,
+    "bas": 0.5
+   },
+   {
+    "ad": "Messeturm",
+    "kaynak": "pixabay",
+    "id": 124047,
+    "bas": 0.5
+   },
+   {
+    "ad": "Frankfurt silüeti",
+    "kaynak": "pixabay",
+    "id": 333339,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Frankfurt · varış: 23 Aralık",
+   "not": "2 kişilik oda, 1 gece · vergiler dahil",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Mooncity Hotel & Boardinghouse",
+     "puan": "★ 8,4",
+     "fiyat": "3.323",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Arena an der Friedberger Warte",
+     "puan": "★ 8,6",
+     "fiyat": "3.706",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pixabay",
+   "id": 99854,
+   "bas": 5
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 333339,
+   "bas": 5
+  },
+  "muzik_tur": "noel"
+ },
+ "foto": {
+  "bilet": "https://pixabay.com/get/g46b6f043874da8008580ce912a96b5ed6d6bed1d5392a71db28fea08b11e0bd68d7911e049a5e714a5a4c24fdc5c04844ab82a8937bf8e7a9ce6b0bd74f7bab5_1280.jpg",
+  "otel": "https://pixabay.com/get/g3a97fce71eaca2014e66927ca61a112b2f0b72833db6b6050d517bec8ec4e0a761ccf6d12aea21253c9ea3c99cfa99211d52f7a23f1ac75b138ba6a60cef0fe9_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gf67be111550693b8748e4272a96cada0665b980bbbca7b6a9e43ed800126422efc51568275dc39cae6339b00693392dffc751f81e70d6f56b1adee969531e800_1280.jpg"
+ }
+}
