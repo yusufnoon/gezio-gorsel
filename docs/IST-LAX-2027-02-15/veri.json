@@ -1,0 +1,213 @@
+{
+ "kimlik": "IST-LAX-2027-02-15",
+ "ulke": "ABD",
+ "bayrak": "us",
+ "kalkis": "İstanbul",
+ "varis": "Los Angeles",
+ "varisDa": "Los Angeles'ta",
+ "varisYa": "Los Angeles'a",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Royal Air Maroc",
+ "fiyat": "25.203",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Şubat ayının en uygun fiyatı",
+ "sky": "25.203",
+ "avia": "24.857",
+ "ucus": "15 Şubat 18:10 gidiş (Kazablanka aktarmalı)\n23 Şubat 09:20 dönüş (Kazablanka aktarmalı)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "15–23 Şub",
+   "fiyat": "25.203"
+  },
+  {
+   "tarih": "15 Şub–2 Mar",
+   "fiyat": "26.681"
+  }
+ ],
+ "bagaj": "23 kg bagaj dahil\nKabin 10 kg",
+ "vize": "ABD vizesi\ngerekir",
+ "otel": {
+  "bolge": "HOLLYWOOD",
+  "tarihler": "16–23 Şubat",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "5.317",
+  "liste": [
+   {
+    "ad": "The Hotel Hollywood",
+    "puan": "8,0",
+    "fiyat": "5.317",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 37.217 TL · Hollywood"
+   },
+   {
+    "ad": "Hollywood Historic Hotel",
+    "puan": "8,1",
+    "fiyat": "6.625",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 46.377 TL · Hollywood"
+   },
+   {
+    "ad": "The Hollywood Franklin Hotel",
+    "puan": "8,5",
+    "fiyat": "7.109",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 49.761 TL · Universal Studios'a yakın"
+   },
+   {
+    "ad": "Dunes Inn - Sunset",
+    "puan": "8,2",
+    "fiyat": "7.158",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 50.107 TL · Ücretsiz iptal"
+   },
+   {
+    "ad": "Loews Hollywood Hotel",
+    "puan": "8,8",
+    "fiyat": "12.270",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 85.887 TL · Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Hollywood Tabelası",
+   "not": "Tepelerdeki\ndev harfler",
+   "foto": "https://pixabay.com/get/gd414e7a64624481e1507dd975abdc34d1cfec8c4ae3f758d83bfa1f08ad7167bea41f1f206e49fc78cce35a282264407c63e1726451247fae5371676d2a6e4e7_1280.jpg"
+  },
+  {
+   "ad": "Griffith Gözlemevi",
+   "not": "Şehre ve tabelaya\nen güzel bakış",
+   "foto": "https://pixabay.com/get/g3111e9dd9bc2255354f9625c1f53882b727cab0b90619350a612a20293de067a280478ca13e508c9fe29443bb8dc2ec40f8ea1bf842ca763f1a395fb78a5d800_1280.jpg"
+  },
+  {
+   "ad": "Santa Monica İskelesi",
+   "not": "Dönme dolap ve\nokyanus",
+   "foto": "https://pixabay.com/get/gff7d3b258e4fdfa12be2980f0e878333d25efb5ea4f18ff340b942f870563e1076011332e6afdaac75fa3c1bf6aac000f8875496a187d6f2a5eb181008be493a_1280.jpg"
+  },
+  {
+   "ad": "Hollywood Bulvarı",
+   "not": "Şöhret Yolu\nyıldızları",
+   "foto": "https://pixabay.com/get/gb7d74262637094ec953cff64d930d6ffb3a59f90b6b1bf72b2fecc64c9b19e097b8f30ac2f455cee8467370b370fbbf8aba8f7db6479a6c20cb92340e05ac550_1280.jpg"
+  },
+  {
+   "ad": "Venice Beach",
+   "not": "Kanallar, paten\nve sahil",
+   "foto": "https://pixabay.com/get/g0905220e415468c2e3f9c1131cc0ef1d7511e0c26b098003cf8b59d85568e3f844602ffd717046f477f65ab93ef360819a4281c5b9812d65d5675010edd15a30_1280.jpg"
+  },
+  {
+   "ad": "Universal Studios",
+   "not": "Film setlerinde\ntam gün",
+   "foto": "https://pixabay.com/get/ge85f4eb6648b7a98b38605d3bf0c871c006843696d24fb546a6607075da656948927cd5ce7b8864dc14cd756441dfdc4_1280.jpg"
+  },
+  {
+   "ad": "Beverly Hills",
+   "not": "Rodeo Drive'da\nvitrin turu",
+   "foto": "https://pixabay.com/get/g70a2abe25382def67e5387597c1ba6e9ba7cd0aae096b13dd6b6bc40e791ce98fd98cb6ff2ac12d9c27c3cd434fd9465678163e1cb2c1161c6731f0bfaf8e0da_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd932115ec89747c9d7efc98f6ef964335e4d36c1bded8381f5bfedc79fa2687f9843c2c596b880a47d9caa54412fde61753e2dc148f4091cdc2401d1395ee59f_1280.jpg",
+  "otel": "https://pixabay.com/get/g4c252b0aac59039934722c1506d858d6e95c07174cb6b5c92303b748ae0cf604ecb83df6076120c114b9a0e9ab83059e448dd96eba0ab8b7693ea6246e16804f_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g66ae61d339c175cb5780a73e88d4f670e42e79fbebb1aea92819f34c103afd5be9493a198f926b9e44da7939df94591beafd877cb73796a9a8bce3ddc8318b8c_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Los Angeles'a Şubat'ta,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "LOS ANGELES",
+  "ulke": "ABD",
+  "bayrak": "us",
+  "rota": "IST → LAX",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "25.203",
+  "den": true,
+  "tarih": "15–23 ŞUB · 15 ŞUB–2 MAR",
+  "vize": "ABD vizesi",
+  "vize_iyi": false,
+  "ortalama": "~43.250 TL",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "etiket": "Şubat ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 11 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 29481340,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Hollywood Tabelası",
+    "kaynak": "pexels",
+    "id": 29481344,
+    "bas": 0
+   },
+   {
+    "ad": "Griffith Gözlemevi",
+    "kaynak": "pexels",
+    "id": 36362237,
+    "bas": 0
+   },
+   {
+    "ad": "Santa Monica İskelesi",
+    "kaynak": "pexels",
+    "id": 27905591,
+    "bas": 0
+   },
+   {
+    "ad": "Hollywood Bulvarı",
+    "kaynak": "pexels",
+    "id": 41382943,
+    "bas": 0
+   },
+   {
+    "ad": "Venice Beach",
+    "kaynak": "pexels",
+    "id": 38006052,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Hollywood · varış: 16 Şubat",
+   "not": "2 kişilik oda, gecelik fiyat · 16–23 Şubat (7 gece) ortalaması, vergiler dahil",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "The Hotel Hollywood",
+     "puan": "★ 8,0",
+     "fiyat": "5.317",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Loews Hollywood Hotel",
+     "puan": "★ 8,8",
+     "fiyat": "12.270",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 35887000,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 27947592,
+   "bas": 0
+  },
+  "muzik_tur": "lounge"
+ }
+}
