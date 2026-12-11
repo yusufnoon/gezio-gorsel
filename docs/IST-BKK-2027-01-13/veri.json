@@ -1,0 +1,217 @@
+{
+ "kimlik": "IST-BKK-2027-01-13",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Bangkok",
+ "varisDa": "Bangkok'ta",
+ "varisYa": "Bangkok'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "13.370",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Ocak ayının en uygun fiyatlarından",
+ "sky": "13.370",
+ "avia": "",
+ "ucus": "13 Ocak · 17:20, 1 aktarmalı (Kuala Lumpur)\nSabiha Gökçen → Don Mueang",
+ "donus": "20 Oca · 15.814 TL",
+ "tarihler": [
+  {
+   "tarih": "13 Oca",
+   "fiyat": "13.370"
+  },
+  {
+   "tarih": "15 Oca",
+   "fiyat": "13.370"
+  },
+  {
+   "tarih": "31 Oca",
+   "fiyat": "13.370"
+  }
+ ],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(Tayland)",
+ "otel": {
+  "bolge": "SUKHUMVIT · BTS HATTI",
+  "tarihler": "14–15 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.529",
+  "liste": [
+   {
+    "ad": "Ariston Hotel Bangkok",
+    "puan": "8,0",
+    "fiyat": "2.529",
+    "eski": "",
+    "kampanya": "",
+    "not": "Sukhumvit Soi 24"
+   },
+   {
+    "ad": "Sukhumvit Suites Hotel",
+    "puan": "8,2",
+    "fiyat": "2.776",
+    "eski": "",
+    "kampanya": "",
+    "not": "Sukhumvit Soi 13"
+   },
+   {
+    "ad": "Miami Hotel Bangkok",
+    "puan": "8,4",
+    "fiyat": "3.655",
+    "eski": "",
+    "kampanya": "",
+    "not": "Sukhumvit Soi 13, havuzlu"
+   },
+   {
+    "ad": "Adelphi Grande Sukhumvit",
+    "puan": "8,7",
+    "fiyat": "4.204",
+    "eski": "",
+    "kampanya": "",
+    "not": "Sukhumvit, suit daireler"
+   },
+   {
+    "ad": "Pipa Bangkok Sukhumvit 11",
+    "puan": "8,7",
+    "fiyat": "4.479",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · Soi 11 gece hayatı"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Wat Arun",
+   "not": "Nehir kıyısında\nŞafak Tapınağı",
+   "foto": "https://pixabay.com/get/g393e11de64e9ceb494de2888be630a86c246f8cb6487b1f5174c1e0787a335a040613c8706504d480a5ebbca697c598371cdb0b6327083f41590a4bf6fad0f4c_1280.jpg"
+  },
+  {
+   "ad": "Büyük Saray",
+   "not": "Altın kuleli\nkraliyet sarayı",
+   "foto": "https://pixabay.com/get/g4e216399fad661260a82a9ccaf291bb93def1fa9b7058299c9fabf996b51e511ecd87aa0d9d326541a6570f20b2b52d39e91e43c2b9a15d4751605687c9d5460_1280.jpg"
+  },
+  {
+   "ad": "Wat Pho",
+   "not": "Dev yatan Buda\nheykeli burada",
+   "foto": "https://pixabay.com/get/g12df604ea2ae8687f9173c2effa1699408fe0d4e8a6fd8538367bbfd115ce360ee4321903dad5efbd44e0cad79c5240011730db96a8b16a2683fa974ecffe525_1280.jpg"
+  },
+  {
+   "ad": "Chao Phraya",
+   "not": "Tekneyle nehir\nturu yap",
+   "foto": "https://pixabay.com/get/g242cdadd21c5086d294e787d478bb3924710c9c8580d707c3e4b6732aa5e77c10664c19adf7bbb7d8d500492963461680c409d14a953d8dbf92593b3af6c56ab_1280.jpg"
+  },
+  {
+   "ad": "Yaowarat",
+   "not": "Çin Mahallesi'nde\ngece sokak lezzetleri",
+   "foto": "https://pixabay.com/get/g0dd42bae84bf967fcdafc969903e81cce6d7dd74ecf75c41120c9580c654b0e3d909b4dd7a0eb7bdf8d3b93a0944e0d4dda99f6693488d0ce1077ca61176f5ec_1280.jpg"
+  },
+  {
+   "ad": "Chatuchak Pazarı",
+   "not": "Hafta sonu dev\nçarşı",
+   "foto": "https://pixabay.com/get/g6162a5b07ff9a44b9a67e9f3e21e660e2c8534ed9d65cd3a8e7a882fc21bf73fe19cb0de69dae7855f4306329e8f95c0060944e37b2009661275ea6639981d08_1280.jpg"
+  },
+  {
+   "ad": "Khao San Road",
+   "not": "Gece hayatının\nkalbi",
+   "foto": "https://pixabay.com/get/g9b85cf34c7eea5276c88f79d427a3e375c85e330ad056e08177f31c43881ae84b3235610a913cf621e976e857381bf71e2a2464c87e487f8357f3d3a65a59455_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g76bbe188a74350ae97e853c6c5e857c72158311ed927849b56436a2afaa0b95f5cdbd61db8951a0d31c11e5b3e6ef933ab6b14fa81ebd048ea302e9c01287b1d_1280.jpg",
+  "otel": "https://pixabay.com/get/gb4c3719d7bc578aa55cfe42885d2d01ec486856310838d90a661f1d7335c3951ff6f3983ff9367843345c2724d1ce815b570292d75cc7a18f347c3480ded0ce7_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g86af9fc291bbfb0a49d1d70e67694999d43594ac9393d5f5b7b8c1187a4ca666afde418fa425dc3f85e2f3e6c37a53a63dc1e5e9519edc61d43e5bcb0ab01025_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Bangkok'a vizesiz kaç,",
+   "Ocak'ta bu fiyata!"
+  ],
+  "sehir": "BANGKOK",
+  "ulke": "Tayland",
+  "bayrak": "th",
+  "rota": "SAW → DMK",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "13.370",
+  "den": true,
+  "tarih": "13 · 15 · 31 OCAK",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~16.500 TL",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "etiket": "Ocak ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 11 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35554135,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Wat Arun",
+    "kaynak": "pexels",
+    "id": 36401541,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok silüeti",
+    "kaynak": "pexels",
+    "id": 29635659,
+    "bas": 0.5
+   },
+   {
+    "ad": "Çin Mahallesi",
+    "kaynak": "pexels",
+    "id": 31387500,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok kanalları",
+    "kaynak": "pexels",
+    "id": 39068444,
+    "bas": 0.5
+   },
+   {
+    "ad": "Bangkok'ta gün batımı",
+    "kaynak": "pexels",
+    "id": 19409794,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Sukhumvit · varış: 14 · 16 Ocak · 1 Şubat",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 14 Ocak gecesine ait, vergiler dahil",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Ariston Hotel Bangkok",
+     "puan": "★ 8,0",
+     "fiyat": "2.529",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Pipa Bangkok Sukhumvit 11",
+     "puan": "★ 8,7",
+     "fiyat": "4.479",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 38292161,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 33804468,
+   "bas": 0
+  },
+  "muzik_tur": "asya"
+ }
+}
