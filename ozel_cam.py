@@ -379,7 +379,9 @@ def liste(s):
             son = Anlik(sayi_img(v), 0, ty, ts, 0.01, 0); og.append(son)
     return [o for o in og if o]
 
-TIP = {"ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45), "elyazi": (elyazi, 2.5, 30), "liste": (liste, 6.0, 110)}
+import binis_kart   # 09.12: iki yolcu, iki biniş kartı
+import recete_kart  # 12.12: Gezio Eczanesi reçetesi
+TIP = {"recete": (recete_kart.recete, 6.2, 60), "binis": (binis_kart.binis, 12.8, 70), "ikitarih": (ikitarih, 3.0, 120), "an": (an, 3.8, 40), "soru": (soru, 5.0, 120), "kanca": (kanca, 3.4, 70), "takvim": (takvim, 4.6, 120), "kart": (kart, 3.3, 30), "kapanis": (kapanis, 4.2, 95), "yer": (yer, 2.7, 45), "elyazi": (elyazi, 2.5, 30), "liste": (liste, 6.0, 110)}
 
 def sahneler(S, gk, Sahne):
     out = []

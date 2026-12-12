@@ -1,0 +1,127 @@
+{
+ "tur": "kaydet",
+ "duzen": "cam",
+ "hesap": "bilet",
+ "baslik": "Gezio reçetesi: derdine göre uçak bileti",
+ "kapak_ust": "",
+ "kapak_hook": "Derdine reçete yazdık.\nİlaç: uçak bileti.",
+ "videolar": [
+  "yerel:ucak_gokyuzu",
+  "yerel:prag_karli",
+  "yerel:kibris_liman",
+  "yerel:tokyo_shibuya",
+  "yerel:tiflis_nehir",
+  "yerel:ucak_kanat"
+ ],
+ "muzik": "gezio_eczane_besteli.mp3",
+ "gecis": 0.2,
+ "alt_golge": false,
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "video": 0,
+   "y": 560,
+   "boy": 104,
+   "sure": 3.0,
+   "karart": 55,
+   "satirlar": [
+    "Derdine reçete yazdık.",
+    "İlaç: uçak bileti."
+   ],
+   "hap": "DERDİNE GÖRE ROTA"
+  },
+  {
+   "tip": "recete",
+   "video": 1,
+   "sure": 7.0,
+   "karart": 80,
+   "no": "001",
+   "sikayet": "Aşk acısı",
+   "ilac": "Prag",
+   "ilac_alt": "Çekya",
+   "doz": "3 gece, tek kişilik",
+   "fiyat": "3.233 TL'den",
+   "fiyat_alt": "tek yön · 21 Şubat",
+   "not": "Eski sevgiliyi unutmak",
+   "damga": "ONAYLANDI",
+   "ilk": 0.5,
+   "ara": 0.5
+  },
+  {
+   "tip": "recete",
+   "video": 2,
+   "sure": 7.0,
+   "karart": 80,
+   "no": "002",
+   "sikayet": "Patron bunalttı",
+   "ilac": "Kıbrıs",
+   "ilac_alt": "KKTC",
+   "doz": "Bir hafta sonu",
+   "fiyat": "1.868 TL'den",
+   "fiyat_alt": "tek yön · 16 Ocak",
+   "not": "Pasaport gerekmez, kimlik yeter",
+   "not_etiket": "NOT",
+   "damga": "ONAYLANDI",
+   "ilk": 0.5,
+   "ara": 0.5
+  },
+  {
+   "tip": "recete",
+   "video": 3,
+   "sure": 7.0,
+   "karart": 80,
+   "no": "003",
+   "sikayet": "\"Ne zaman evleneceksin?\"",
+   "ilac": "Tokyo",
+   "ilac_alt": "Japonya",
+   "doz": "7 gece",
+   "fiyat": "36.307 TL'den",
+   "fiyat_alt": "gidiş-dönüş · 13–20 Ocak",
+   "not": "Sorulara 9.000 km uzaklık",
+   "damga": "ONAYLANDI",
+   "takip": true,
+   "ilk": 0.5,
+   "ara": 0.5
+  },
+  {
+   "tip": "recete",
+   "video": 4,
+   "sure": 7.0,
+   "karart": 80,
+   "no": "004",
+   "sikayet": "Pazartesi bunalımı",
+   "ilac": "Tiflis",
+   "ilac_alt": "Gürcistan",
+   "doz": "2 gece",
+   "fiyat": "4.255 TL'den",
+   "fiyat_alt": "tek yön · 20 Ocak",
+   "not": "Çipli kimlik yeter, seyahat sigortası şart",
+   "not_etiket": "NOT",
+   "damga": "ONAYLANDI",
+   "ilk": 0.5,
+   "ara": 0.5
+  },
+  {
+   "tip": "kanca",
+   "video": 5,
+   "y": 560,
+   "boy": 104,
+   "sure": 3.4,
+   "karart": 90,
+   "satirlar": [
+    "Reçeteni biz yazarız.",
+    "Sen sadece takip et."
+   ],
+   "hap": "HER GÜN YENİ REÇETE"
+  },
+  {
+   "tip": "kapanis",
+   "video": 0,
+   "sure": 4.8,
+   "buyuk": "Senin derdin ne?",
+   "satir": "Yorumlara yaz, reçeteni yazalım.",
+   "whatsapp": true
+  }
+ ],
+ "aciklama": "Derdine göre uçak bileti reçetesi yazdık ✈️\n\nAşk acısı → Prag · 3.233 TL'den (tek yön, 21 Şubat)\nPatron bunalttı → Kıbrıs · 1.868 TL'den (tek yön, 16 Ocak) · pasaport gerekmez, kimlik yeter\n\"Ne zaman evleneceksin?\" → Tokyo · 36.307 TL'den (gidiş-dönüş, 13–20 Ocak)\nPazartesi bunalımı → Tiflis · 4.255 TL'den (tek yön, 20 Ocak) · çipli kimlik yeter, seyahat sigortası şart\n\nSenin derdin ne? Yorumlara yaz, reçeteni biz yazalım 👇\nReçeteye ihtiyacı olan arkadaşını etiketle.\n\nYüzlerce rotanın fiyatını takip ediyor, her fiyatı tek tek kontrol ediyoruz. Ucuz rotaları biz buluruz, sen takip etmeyi unutma.\n\nFiyatlar 12 Aralık'ta Skyscanner'da kontrol edildi, değişebilir. Bilet satmıyoruz, sadece buluyoruz.\n\n#ucuzbilet #ucakbileti #seyahat #gezio"
+}
