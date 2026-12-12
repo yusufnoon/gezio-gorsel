@@ -1,0 +1,208 @@
+{
+ "kimlik": "IST-LON-2027-05-03",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "İstanbul",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Wizz Air",
+ "fiyat": "5.210",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "5.210",
+ "avia": "5.463",
+ "ucus": "3 Mayıs 13:10 gidiş (Luton)\n7 Mayıs 06:20 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "3–7 May",
+   "fiyat": "5.210"
+  },
+  {
+   "tarih": "3–9 May",
+   "fiyat": "5.304"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "LONDRA · MERKEZE 2–4 KM",
+  "tarihler": "3–7 Mayıs",
+  "gece": 4,
+  "kisi": 2,
+  "enUcuz": "6.932",
+  "liste": [
+   {
+    "ad": "The Grange Pub",
+    "puan": "8,2",
+    "fiyat": "6.932",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · merkeze 3,9 km"
+   },
+   {
+    "ad": "St Athans Hotel",
+    "puan": "8,0",
+    "fiyat": "6.943",
+    "eski": "",
+    "kampanya": "",
+    "not": "Bloomsbury · merkeze 2 km"
+   },
+   {
+    "ad": "NOX Edgware Road",
+    "puan": "8,0",
+    "fiyat": "7.198",
+    "eski": "",
+    "kampanya": "",
+    "not": "Maida Vale · merkeze 3,6 km"
+   },
+   {
+    "ad": "Central London Hotel",
+    "puan": "8,0",
+    "fiyat": "7.468",
+    "eski": "",
+    "kampanya": "",
+    "not": "Merkeze 3,1 km"
+   },
+   {
+    "ad": "hub London - Marylebone",
+    "puan": "8,1",
+    "fiyat": "7.965",
+    "eski": "",
+    "kampanya": "",
+    "not": "Marylebone"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Big Ben",
+   "not": "Westminster ve\nParlamento binası",
+   "foto": "https://pixabay.com/get/g06fde1340604981ae169e3a6aca86089161dda2e32655e0f44488c9fa0acab8859d52cd3802ea8d4ae0ca9f8d196ac662a3a81991c3f88300aafe1ad3e4491d2_1280.jpg"
+  },
+  {
+   "ad": "London Eye",
+   "not": "Dönme dolaptan\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gdcc475905513829890a9d0544011682e082e4327fb1845f4f1c0ff8a057b985d0f6b68b4c5f990190a084b46a7324b82_1280.jpg"
+  },
+  {
+   "ad": "Tower Bridge",
+   "not": "Thames üstünde\nsimge köprü",
+   "foto": "https://pixabay.com/get/g5b44fc57c6d024cb59ecf0e1c0be312555920e6a0ae5761cd1b852d6bb685d455b53dd725601885bfb5b41348612fa618d8063488aea082b838d04ffacc17e5d_1280.jpg"
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "not": "Kubbesinden\nLondra manzarası",
+   "foto": "https://pixabay.com/get/g27849dfe39fec9ee8c15e8de4565820c0ae36422b1a78b5d1a82732491aa5cf659e46b1093b5973e2a22a42537e286551c326c6deec0bcf0aeb7a41c41833def_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz,\ndev koleksiyon",
+   "foto": "https://pixabay.com/get/g0946554aff8aa0b9477b8d3f5087f6884a9b5111b89d27bd369838621ff464c9d5d6876024d00a5176bb981722fc2524f1edf21234fec938dd6982d5026e3b78_1280.jpg"
+  },
+  {
+   "ad": "Covent Garden",
+   "not": "Sokak sanatçıları,\nkafeler",
+   "foto": "https://pixabay.com/get/g02f6e6a5f512a3d31a9151bdbdec125859f159e70654cd95f70281851a4b4597661c341db2d625a63cd61c0436c23d16b066b4616fc78c440fa27bca4ebc5e55_1280.jpg"
+  },
+  {
+   "ad": "Camden Market",
+   "not": "Sokak lezzetleri\nve pazar",
+   "foto": "https://pixabay.com/get/gb192a58d447dcde0463a6ad25ac51515f8c2ac1c651f78732c03e5604909d0c657a4072d401b2daaec49fe9c832d441089482fa24336390986e0b27d3b54a034_1280.jpg"
+  }
+ ],
+ "reels_video": 286089,
+ "v8": {
+  "kanca": [
+   "Mayıs'ta Londra,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "LONDRA",
+  "ulke": "İngiltere",
+  "bayrak": "gb",
+  "rota": "IST → LTN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "5.210",
+  "den": true,
+  "tarih": "3–7 · 3–9 MAYIS",
+  "vize": "İngiltere vizesi",
+  "vize_iyi": false,
+  "ortalama": "~9.006 TL",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "etiket": "Mayıs ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 11 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 286089,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Big Ben",
+    "kaynak": "pixabay",
+    "id": 18792,
+    "bas": 0
+   },
+   {
+    "ad": "London Eye",
+    "kaynak": "pixabay",
+    "id": 202368,
+    "bas": 0
+   },
+   {
+    "ad": "St Paul's Katedrali",
+    "kaynak": "pexels",
+    "id": 5814761,
+    "bas": 0
+   },
+   {
+    "ad": "Thames kıyısı",
+    "kaynak": "pixabay",
+    "id": 239150,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Londra · varış: 3 Mayıs",
+   "not": "2 kişilik oda, gecelik fiyat · 3–7 Mayıs (4 gece) ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "The Grange Pub",
+     "puan": "★ 8,2",
+     "fiyat": "6.932",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "hub London - Marylebone",
+     "puan": "★ 8,1",
+     "fiyat": "7.965",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29300146,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 287386,
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ },
+ "foto": {
+  "bilet": "https://pixabay.com/get/gab84bc658ae543d33b8249a1ef5c4a4a91d1fd5c77d5b8387d818703bcdb3d42a21fd6fb9d95a0f7116cc7a04933acba670c57711d9dc1c7502ed13bd76ce609_1280.jpg",
+  "otel": "https://pixabay.com/get/ga945187c3c0045e334af76734c7be0bcf889a19d95e5aedfd6d90782170e579d045a1edd0b9d0f5b162c0a67e403f5ab112c40bc6ec82aa5fcd3b8352fca2e15_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g26f34fa0f1e2bb08d553c4252a2422ef96f4ad63999921a75d0c5c39fd9dcfe6ac28d1bf0d520a342dbbf1ba8925711e6a7c0bac988cf3a82ce9922f6dfeccee_1280.jpg"
+ }
+}
