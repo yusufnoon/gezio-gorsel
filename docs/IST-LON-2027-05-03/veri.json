@@ -82,37 +82,37 @@
   {
    "ad": "Big Ben",
    "not": "Westminster ve\nParlamento binası",
-   "foto": "https://pixabay.com/get/g06fde1340604981ae169e3a6aca86089161dda2e32655e0f44488c9fa0acab8859d52cd3802ea8d4ae0ca9f8d196ac662a3a81991c3f88300aafe1ad3e4491d2_1280.jpg"
+   "foto": "https://pixabay.com/get/gfa445267c9a02b2ff97e9cb5b612df3762cbe83cfa04faab5683855acd889b2ef85d4b2ce4159997ba0c75e053056f4d7ec10b1a0f13743b128ec3224efc1d70_1280.jpg"
   },
   {
    "ad": "London Eye",
    "not": "Dönme dolaptan\nşehir manzarası",
-   "foto": "https://pixabay.com/get/gdcc475905513829890a9d0544011682e082e4327fb1845f4f1c0ff8a057b985d0f6b68b4c5f990190a084b46a7324b82_1280.jpg"
+   "foto": "https://pixabay.com/get/gfe62d47481a112d95703afd1d7b78046a63014906eb8dd15c19dc97f85c7abc6cc96ad5906a43cd5ff50b409214e5ca5_1280.jpg"
   },
   {
    "ad": "Tower Bridge",
    "not": "Thames üstünde\nsimge köprü",
-   "foto": "https://pixabay.com/get/g5b44fc57c6d024cb59ecf0e1c0be312555920e6a0ae5761cd1b852d6bb685d455b53dd725601885bfb5b41348612fa618d8063488aea082b838d04ffacc17e5d_1280.jpg"
+   "foto": "https://pixabay.com/get/g7e7c3a9a8983d07068c7d80b26d7d5c103fb0220da050b6b0a48ffca27391d6817783cb7e0563e05c92a66aad3371fae3b8f7e86c873eb82d3a0acecae07ba78_1280.jpg"
   },
   {
    "ad": "St Paul's Katedrali",
    "not": "Kubbesinden\nLondra manzarası",
-   "foto": "https://pixabay.com/get/g27849dfe39fec9ee8c15e8de4565820c0ae36422b1a78b5d1a82732491aa5cf659e46b1093b5973e2a22a42537e286551c326c6deec0bcf0aeb7a41c41833def_1280.jpg"
+   "foto": "https://pixabay.com/get/g9dace2556e0b2c2163849d51bc4043cedf680240a76bd80d6c0ea83a5f9a35d1d1a3ddcf7a37a1428f07f03b1019c17489d24e6cf8289be9f4d11215bf3755af_1280.jpg"
   },
   {
    "ad": "British Museum",
    "not": "Giriş ücretsiz,\ndev koleksiyon",
-   "foto": "https://pixabay.com/get/g0946554aff8aa0b9477b8d3f5087f6884a9b5111b89d27bd369838621ff464c9d5d6876024d00a5176bb981722fc2524f1edf21234fec938dd6982d5026e3b78_1280.jpg"
+   "foto": "https://pixabay.com/get/g8159f89d9605a2ca5e56f85b6205d05ada76b1cfbb4748dfdba72bfcc3a11eef1f7bb7cc912072d7fae48ffb50d470945ef7144c06d4faaf8f74c0b7153698f3_1280.jpg"
   },
   {
    "ad": "Covent Garden",
    "not": "Sokak sanatçıları,\nkafeler",
-   "foto": "https://pixabay.com/get/g02f6e6a5f512a3d31a9151bdbdec125859f159e70654cd95f70281851a4b4597661c341db2d625a63cd61c0436c23d16b066b4616fc78c440fa27bca4ebc5e55_1280.jpg"
+   "foto": "https://pixabay.com/get/g33015cf58eccde90aae7c9ee62d2d5ac101ecfb4164f6e4c07281729fc69f8a9573aebb24aaeba2fa2e2d313d1d1db701c8936a16dbd92dbe1b03c7409f63106_1280.jpg"
   },
   {
    "ad": "Camden Market",
    "not": "Sokak lezzetleri\nve pazar",
-   "foto": "https://pixabay.com/get/gb192a58d447dcde0463a6ad25ac51515f8c2ac1c651f78732c03e5604909d0c657a4072d401b2daaec49fe9c832d441089482fa24336390986e0b27d3b54a034_1280.jpg"
+   "foto": "https://pixabay.com/get/g9ba0a4f58f3c7257fa536002b542efb3976a7d7e80212a3d1a6b9d6be56ec24acf23f0063f122f0646f993a94356f19da3f4cb9e8f719be1a6aea6210c04ffc4_1280.jpg"
   }
  ],
  "reels_video": 286089,
@@ -145,9 +145,9 @@
   "yerler": [
    {
     "ad": "Big Ben",
-    "kaynak": "pixabay",
-    "id": 18792,
-    "bas": 0
+    "kaynak": "pexels",
+    "id": 39282852,
+    "bas": 1
    },
    {
     "ad": "London Eye",
@@ -201,8 +201,8 @@
   "muzik_tur": "dj"
  },
  "foto": {
-  "bilet": "https://pixabay.com/get/gab84bc658ae543d33b8249a1ef5c4a4a91d1fd5c77d5b8387d818703bcdb3d42a21fd6fb9d95a0f7116cc7a04933acba670c57711d9dc1c7502ed13bd76ce609_1280.jpg",
-  "otel": "https://pixabay.com/get/ga945187c3c0045e334af76734c7be0bcf889a19d95e5aedfd6d90782170e579d045a1edd0b9d0f5b162c0a67e403f5ab112c40bc6ec82aa5fcd3b8352fca2e15_1280.jpg",
-  "kapanis": "https://pixabay.com/get/g26f34fa0f1e2bb08d553c4252a2422ef96f4ad63999921a75d0c5c39fd9dcfe6ac28d1bf0d520a342dbbf1ba8925711e6a7c0bac988cf3a82ce9922f6dfeccee_1280.jpg"
+  "bilet": "https://pixabay.com/get/g1f193e6124937e2251a8288af5fe8da5c5277335c305ab41476c7acc607d306346f85c124b3976a904a34809b0b5da2b5cf5d1b9fc2c2a0a8e52f069ce0aeb87_1280.jpg",
+  "otel": "https://pixabay.com/get/g7bf0a81d9c9ab71306c09d7e687e1070420bd3067195da7c5e7ed3cfd2516847ad57b868e6be7ab90a0d71863b695dfb851fcadfa23d38570551c7d408812f6b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc356b05be2bfff0d1255579c0edfac1ee094d617fe3fd07a555641fc66af19ad19e9b7c80a01591db07a625ad11a4de9b8882c8f3d5b4ab64f9e26ab45b57078_1280.jpg"
  }
 }
