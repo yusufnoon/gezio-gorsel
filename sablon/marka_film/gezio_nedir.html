@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:BR;src:url(../font/BricolageGrotesque.ttf)}
+@font-face{font-family:IN;font-weight:700;src:url(../font/InterDisplay-Bold.otf)}
+@font-face{font-family:IN;font-weight:600;src:url(../font/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IN;font-weight:500;src:url(../font/InterDisplay-Medium.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06102a}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IN,sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 20%,#123a7a 0%,#081a40 55%,#050c22 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:46px 46px}
+.ab{position:absolute;will-change:transform,opacity}
+.kanca{left:90px;right:90px;top:285px;text-align:center;font-family:BR;font-weight:800;font-size:80px;line-height:1.02;letter-spacing:-1px;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+.kanca .t{color:#FE8C01}
+.cam{background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.22);border-radius:36px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+/* sekmeler */
+.sekme{width:330px;height:64px;border-radius:18px 18px 8px 8px;background:#f3f5fb;color:#1a2240;font:600 24px IN;display:flex;align-items:center;gap:12px;padding:0 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sekme i{width:22px;height:22px;border-radius:6px;background:#c9d1e6;flex:none}
+.sayac{font:700 34px IN;color:#ffd7a3}
+/* tarayıcı */
+#tar{left:90px;width:900px;top:480px;height:740px;border-radius:30px;background:#f7f8fc;color:#17203f;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.45)}
+#tar .ust{height:66px;background:#e8ebf4;display:flex;align-items:center;padding:0 24px;gap:12px}
+#tar .ust b{width:16px;height:16px;border-radius:50%;display:block}
+#adres{margin-left:18px;flex:1;height:40px;border-radius:20px;background:#fff;font:500 22px IN;color:#6a7392;display:flex;align-items:center;padding:0 20px}
+#sekmeler{height:56px;display:flex;gap:8px;padding:10px 18px 0;background:#e8ebf4}
+.ts{flex:1;border-radius:14px 14px 0 0;background:#d7dcea;font:600 20px IN;color:#56607e;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.ts.akt{background:#f7f8fc;color:#17203f}
+#rota{padding:26px 34px 6px;font:700 40px BR;display:flex;justify-content:space-between;align-items:baseline}
+#rota small{font:500 24px IN;color:#6a7392}
+#ay{padding:0 34px;font:600 24px IN;color:#6a7392}
+#takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:16px 30px 0}
+.gun{height:74px;border-radius:14px;background:#eef1f8;font:600 24px IN;color:#3a4466;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.gun .ck{position:absolute;right:6px;top:4px;font:700 18px IN;color:#2fae6a;opacity:0}
+.gun.tar{background:#dfe6ff;outline:3px solid #4a6cf7}
+.gun.bul{background:#FE8C01;color:#fff;outline:4px solid #ffd2a0;transform:scale(1.12);z-index:3}
+#imlec{width:46px;height:46px;z-index:20}
+/* fırsat balonu */
+#balon{left:180px;width:720px;top:1010px;padding:30px 36px;border-radius:32px;background:#fff;color:#17203f;box-shadow:0 30px 80px rgba(0,0,0,.4);z-index:15}
+#balon .k{font:600 24px IN;color:#6a7392}
+#balon .f{font:800 96px BR;color:#FE8C01;line-height:1}
+#balon .e{display:inline-block;margin-top:10px;background:#e7f7ee;color:#1f8a4c;font:700 22px IN;padding:8px 16px;border-radius:20px}
+/* kontrol listesi */
+#kontrol{left:110px;width:860px;top:540px;padding:40px 44px;z-index:5}
+.kl{display:flex;align-items:center;gap:26px;padding:24px 0;font:600 40px IN;border-bottom:2px solid rgba(255,255,255,.12)}
+.kl:last-child{border-bottom:none}
+.kut{width:64px;height:64px;border-radius:18px;border:3px solid rgba(255,255,255,.55);flex:none;display:flex;align-items:center;justify-content:center;font:800 44px IN;color:#fff}
+.kut.ok{background:#2fae6a;border-color:#2fae6a}
+#dogru{left:290px;width:500px;top:1060px;text-align:center;font:800 52px BR;color:#2fae6a;border:6px solid #2fae6a;border-radius:24px;padding:10px 0;z-index:6;background:rgba(10,30,20,.35)}
+/* telefon */
+#tel{left:330px;width:420px;top:490px;height:760px;border-radius:56px;background:#0b0f1d;border:10px solid #1d2338;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);z-index:5}
+#tel .bas{height:76px;display:flex;align-items:center;gap:12px;padding:20px 20px 0}
+#tel .av{width:44px;height:44px;border-radius:50%;background:#2557D6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tel .av img{width:34px}
+#tel .ad{font:700 20px IN}
+#tel .post{position:absolute;left:0;right:0;top:86px;height:600px;background:#000 center/cover no-repeat}
+#tel .alt{position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:18px;font:700 30px IN}
+#bild{left:300px;width:480px;top:520px;padding:18px 22px;border-radius:26px;background:rgba(245,247,255,.96);color:#17203f;display:flex;gap:14px;align-items:center;z-index:9;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#bild .gi{width:52px;height:52px;border-radius:14px;background:#2557D6;flex:none;display:flex;align-items:center;justify-content:center}
+#bild .gi img{width:38px}
+#bild b{font:700 22px IN;display:block}
+#bild span{font:500 20px IN;color:#56607e}
+#kanal{left:150px;width:780px;top:1000px;padding:24px 28px;border-radius:28px 28px 28px 8px;background:#e3f9d6;color:#10301a;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#kanal .kb{font:700 22px IN;color:#1d8a4c;margin-bottom:6px}
+#kanal .km{font:600 30px IN;line-height:1.3}
+#kanal .kl2{display:inline-block;margin-top:12px;background:#1d8a4c;color:#fff;font:700 24px IN;padding:10px 22px;border-radius:22px}
+/* kanıt şeridi */
+.kanit{width:860px;left:110px;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;border-radius:28px}
+.kanit .r{font:700 34px IN}
+.kanit .d{font:500 22px IN;color:rgba(255,255,255,.7);margin-top:4px}
+.kanit .p{font:800 54px BR;color:#FE8C01}
+#takipbtn{left:300px;width:480px;top:1150px;height:96px;border-radius:26px;background:#2557D6;font:700 40px IN;display:flex;align-items:center;justify-content:center;z-index:8;box-shadow:0 20px 50px rgba(37,87,214,.5)}
+#logolar{left:0;right:0;top:1290px;display:flex;justify-content:center}
+#logolar img{height:74px}
+
+#hook{position:absolute;inset:0}
+#hk{left:90px;right:90px;top:520px;text-align:center;font-family:BR;font-weight:800;font-size:86px;line-height:1.02;letter-spacing:-1px;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+#hk .t{color:#FE8C01}
+#hkart{left:140px;width:800px;top:790px;height:420px;perspective:1600px}
+#hkart .ic{position:absolute;inset:0;border-radius:40px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);box-shadow:0 40px 100px rgba(0,0,0,.45);padding:40px 48px;transform-origin:50% 50%}
+#hkart .r{font:700 54px BR}
+#hkart .c{display:inline-block;margin-top:14px;font:700 26px IN;padding:8px 18px;border-radius:20px;border:2px solid rgba(255,255,255,.5)}
+#hkart .f{font:800 150px BR;color:#FE8C01;line-height:1;margin-top:18px}
+#hkart .d{font:500 26px IN;color:rgba(255,255,255,.75);margin-top:8px}
+#hbadge{left:0;right:0;top:1250px;text-align:center}
+#hbadge span{display:inline-block;background:#2fae6a;color:#fff;font:700 30px IN;padding:12px 26px;border-radius:30px}
+</style></head><body><div id="s">
+<div class="bg"></div>
+<div class="blob ab" id="b1" style="width:620px;height:620px;background:#2557D6"></div>
+<div class="blob ab" id="b2" style="width:520px;height:520px;background:#FE8C01;opacity:.28"></div>
+<div class="dots"></div>
+<div id="hook">
+<div class="ab" id="hk">Ucuz uçak biletlerini<br><span class="t">senin için buluyoruz.</span></div>
+<div class="ab" id="hkart"><div class="ic"><div class="r" id="hr"></div><span class="c" id="hc"></span><div class="f" id="hf"></div><div class="d" id="hd"></div></div></div>
+<div class="ab" id="hbadge"><span>✓ Hepsi gerçekten paylaştığımız fırsatlar</span></div>
+</div>
+<div id="icerik" style="position:absolute;inset:0">
+
+<div class="ab kanca" id="k1"></div>
+<div class="ab kanca" id="k2"></div>
+
+<div id="sekmeKap"></div>
+<div class="ab sayac" id="sayac" style="left:0;right:0;top:1200px;text-align:center"></div>
+
+<div class="ab" id="tar">
+ <div class="ust"><b style="background:#ff6158"></b><b style="background:#ffbd2e"></b><b style="background:#28c840"></b><div id="adres">ucuz bilet arama · tek yön · 1 yetişkin</div></div>
+ <div id="sekmeler"></div>
+ <div id="rota"><span id="rotaAd"></span><small id="rotaAlt"></small></div>
+ <div id="ay"></div>
+ <div id="takvim"></div>
+</div>
+<svg class="ab" id="imlec" viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<div class="ab" id="balon"><div class="k" id="balonK"></div><div class="f" id="balonF"></div><span class="e">✓ Ayın en ucuz günü</span></div>
+
+<div class="ab cam" id="kontrol">
+ <div class="kl"><div class="kut" id="c1"></div>Fiyat şu an canlı mı?</div>
+ <div class="kl"><div class="kut" id="c2"></div>Bilet hâlâ satışta mı?</div>
+ <div class="kl"><div class="kut" id="c3"></div>Gerçekten ayın en ucuzu mu?</div>
+</div>
+<div class="ab" id="dogru">DOĞRULANDI</div>
+
+<div class="ab" id="tel"><div class="bas"><div class="av"><img src="../logo/gezio_g_ikon.svg"></div><div class="ad">geziobilet</div></div>
+ <div class="post" id="post"></div>
+ <div class="alt"><span id="kalp">♡</span><span>💬</span><span>➤</span></div></div>
+<div class="ab" id="bild"><div class="gi"><img src="../logo/gezio_g_ikon.svg"></div><div><b>geziobilet yeni bir fırsat paylaştı</b><span>Antalya → Kıbrıs · 992 TL</span></div></div>
+<div class="ab" id="kanal"><div class="kb">Gezio Fırsatlar · kanal</div><div class="km">✈️ Antalya → Kıbrıs, tek yön<br><b>992 TL</b> · 19 Ocak · aktarmasız</div><div class="kl2">Bilete git →</div></div>
+
+<div class="ab cam kanit" id="p1"><div><div class="r">Antalya → Kıbrıs</div><div class="d">tek yön · 5 Aralık'ta paylaştık</div></div><div class="p">992 TL</div></div>
+<div class="ab cam kanit" id="p2"><div><div class="r">Antalya → Londra</div><div class="d">tek yön · 8 Aralık'ta paylaştık</div></div><div class="p">1.215 TL</div></div>
+<div class="ab cam kanit" id="p3"><div><div class="r">İstanbul → Tokyo</div><div class="d">gidiş-dönüş · 4 Aralık'ta paylaştık</div></div><div class="p">32.611 TL</div></div>
+<div class="ab" id="takipbtn">Takip et</div>
+<div class="ab" id="logolar"><img src="../logo/gezio_bilet_yatay_koyu_zemin.png"></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ez=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function goster(el,p,dy=30,sc=null){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`+(sc!==null?` scale(${sc})`:'');el.style.display=p<=0.001?'none':'flex'}
+function gosterB(el,p,dy=30){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;el.style.display=p<=0.001?'none':'block'}
+// sahne zamanları
+const T={s1:0,s2:3.4,s3:10.2,s4:14.6,s5:19.6,s6:26.0,son:32.5};
+// sekmeler (S1)
+const sekmeAd=["Havayolu sitesi 1","Bilet karşılaştırma","Havayolu sitesi 2","Ocak fiyatları","Şubat fiyatları","Aktarmalı mı?","Bagaj dahil mi?","Havayolu sitesi 3","Tarihi değiştir…","Hâlâ pahalı","Bir de buraya bak","Havayolu sitesi 4"];
+const SK=[];for(let i=0;i<30;i++){const d=document.createElement('div');d.className='sekme ab';d.innerHTML='<i></i>'+sekmeAd[i%sekmeAd.length];$('sekmeKap').appendChild(d);
+ const r=Math.sin(i*12.9898)*43758.5453;const fr=r-Math.floor(r);const r2=Math.sin(i*78.233)*12345.678;const fr2=r2-Math.floor(r2);
+ SK.push({el:d,x:100+fr*560,y:520+fr2*620,rot:(fr-.5)*16,t:-0.3+i*0.075});}
+// tarayıcı
+const rotalar=[["Antalya → Kıbrıs","Ocak 2027"],["İstanbul → Tokyo","Mart 2027"],["Antalya → Londra","Şubat 2027"],["İzmir → Saraybosna","Mayıs 2027"],["İstanbul → Hong Kong","Ocak 2027"]];
+rotalar.forEach((r,i)=>{const d=document.createElement('div');d.className='ts';d.id='ts'+i;d.textContent=r[0];$('sekmeler').appendChild(d)});
+const G=[];for(let i=0;i<31;i++){const d=document.createElement('div');d.className='gun';d.innerHTML=(i+1)+'<span class="ck">✓</span>';$('takvim').appendChild(d);G.push(d)}
+// sıra: 4 hızlı rota (her biri 1.25 sn), sonra Kıbrıs Ocak yavaş tarama, 19 Ocak bulunur
+const tarSira=[1,2,3,4,0];
+const DY=[[0,215],[3.4,200],[14.6,235],[19.6,170],[26.0,130]];
+function dyAt(t){let v=DY[0][1];for(let i=0;i<DY.length;i++){const [a,d]=DY[i];if(t>=a){const pv=i?DY[i-1][1]:d;v=pv+(d-pv)*ez(seg(t,a-0.3,a));}}return v;}
+function renderAna(t){
+ $('icerik').style.transform=`translateY(${dyAt(t)}px)`;
+ // arka plan hareket
+ $('b1').style.transform=`translate(${-120+Math.sin(t*.25)*120}px,${-80+Math.cos(t*.2)*90}px)`;
+ $('b2').style.transform=`translate(${620+Math.cos(t*.22)*110}px,${1250+Math.sin(t*.27)*120}px)`;
+ // KANCA metni
+ const k1=$('k1'),k2=$('k2');
+ let metin=null,m0=0,m1=0;
+ const metinler=[[T.s1,T.s2,'Ucuz bilet için','30 sekme açma.'],[T.s2,T.s3,'Her gün yüzlerce rotayı','tek tek kontrol ediyoruz.'],[T.s3,T.s4,'Ayın en ucuz gününü','buluyoruz.'],[T.s4,T.s5,'Sonra tek tek','doğruluyoruz.'],[T.s5,T.s6,'Ve hemen','paylaşıyoruz.'],[T.s6,T.son+5,'Sen sadece takip et.','Bileti biz buluruz.']];
+ for(const [a,b,l1,l2] of metinler){ if(t>=a-0.001&&t<b){ const p=a===0?1:out(seg(t,a,a+.35)); const q=1-ez(seg(t,b-.3,b)); k1.innerHTML=`${l1}<br><span class="t">${l2}</span>`; k1.style.opacity=Math.min(p,q); k1.style.transform=`translateY(${(1-p)*20}px)`; } }
+ // S1 sekmeler
+ const s1=t<T.s2+0.4;
+ SK.forEach((s,i)=>{const p=out(seg(t,s.t,s.t+.25));const top=1-ez(seg(t,2.75,3.25));
+   s.el.style.display=(s1&&p>0)?'flex':'none';s.el.style.opacity=p*top;
+   const topla=ez(seg(t,2.75,3.25));
+   s.el.style.transform=`translate(${s.x*(1-topla)+375*topla}px,${s.y*(1-topla)+820*topla}px) rotate(${s.rot*(1-topla)}deg) scale(${(0.6+0.4*p)*(1-0.5*topla)})`;});
+ const n=Math.min(30,Math.max(0,Math.floor((t+0.3)/0.075)+1));
+ $('sayac').textContent= t<2.75&&n>0 ? `${n} sekme açık` : '';
+ $('sayac').style.opacity= t<2.75?1:0;
+ // S2-S3 tarayıcı
+ const tar=$('tar');
+ const tg=out(seg(t,T.s2,T.s2+.45)), tc=1-ez(seg(t,T.s4-.35,T.s4));
+ tar.style.display=(t>=T.s2&&t<T.s4)?'block':'none';tar.style.opacity=Math.min(tg,tc);tar.style.transform=`translateY(${(1-tg)*40}px) scale(${.96+.04*tg})`;
+ let ri, yavas=false, rt0;
+ const hizli=1.25, h0=T.s2+0.3;
+ if(t<h0+hizli*4){ri=Math.max(0,Math.floor((t-h0)/hizli));rt0=h0+ri*hizli;ri=tarSira[Math.min(ri,3)];}
+ else {ri=0;yavas=true;rt0=h0+hizli*4;}
+ rotalar.forEach((r,i)=>$('ts'+i).className='ts'+(i===ri?' akt':''));
+ $('rotaAd').textContent=rotalar[ri][0];$('rotaAlt').textContent='tek yön';$('ay').textContent=rotalar[ri][1];
+ const hedef=18; // 19 Ocak (0 tabanlı)
+ const surek=yavas?2.4:1.0; const ilerle=seg(t,rt0+0.1,rt0+0.1+surek);
+ const tarandi=Math.floor(ilerle*31);
+ G.forEach((g,i)=>{g.className='gun'+(i===Math.min(30,tarandi)&&ilerle<1?' tar':'');g.querySelector('.ck').style.opacity=i<tarandi?1:0;});
+ // imleç
+ const im=$('imlec');
+ if(t>=T.s2+.3&&t<T.s4-.2){
+   const gi=Math.min(30,tarandi), col=gi%7,row=Math.floor(gi/7);
+   let x=90+30+col*(840/7)+70, y=480+66+56+80+34+16+row*84+46;
+   const vurgu=seg(t,T.s3-0.2,T.s3+0.4);
+   if(yavas&&t>T.s3-0.2){const hc=hedef%7,hr=Math.floor(hedef/7);const hx=90+30+hc*(840/7)+70,hy=480+66+56+80+34+16+hr*84+46;x=x+(hx-x)*ez(vurgu);y=y+(hy-y)*ez(vurgu);}
+   im.style.display='block';im.style.transform=`translate(${x}px,${y}px)`;
+ } else im.style.display='none';
+ // S3: bulundu
+ const bp=seg(t,T.s3+0.35,T.s3+0.6);
+ if(t>=T.s3+0.35&&t<T.s4){G[hedef].className='gun bul';G[hedef].querySelector('.ck').style.opacity=0;}
+ const bal=$('balon');const bo=back(seg(t,T.s3+0.55,T.s3+1.0))*(1-ez(seg(t,T.s4-.35,T.s4)));
+ $('balonK').textContent='Antalya → Kıbrıs · 19 Ocak · aktarmasız';$('balonF').textContent='992 TL';
+ bal.style.display=(t>T.s3+0.55&&t<T.s4)?'block':'none';bal.style.opacity=cl(bo);bal.style.transform=`translateY(${(1-cl(bo))*60}px) scale(${.8+.2*bo})`;
+ // S4 kontrol
+ const ko=$('kontrol');const kp=out(seg(t,T.s4,T.s4+.45))*(1-ez(seg(t,T.s5-.35,T.s5)));
+ ko.style.display=(t>=T.s4&&t<T.s5)?'block':'none';ko.style.opacity=kp;ko.style.transform=`translateY(${(1-kp)*40}px)`;
+ [['c1',T.s4+0.9],['c2',T.s4+1.8],['c3',T.s4+2.7]].forEach(([id,a])=>{const e=$(id);const ok=t>=a;e.className='kut'+(ok?' ok':'');e.textContent=ok?'✓':'';e.style.transform=`scale(${ok?back(seg(t,a,a+.25)):1})`});
+ const dg=$('dogru');const dgp=seg(t,T.s4+3.4,T.s4+3.6);
+ dg.style.display=(t>=T.s4+3.4&&t<T.s5)?'block':'none';dg.style.opacity=Math.min(1,dgp*1.5)*(1-ez(seg(t,T.s5-.35,T.s5)));dg.style.transform=`rotate(-6deg) scale(${2.2-1.2*Math.pow(dgp,2)})`;
+ // S5 telefon + bildirim + kanal
+ const tel=$('tel');const tp=out(seg(t,T.s5,T.s5+.5))*(1-ez(seg(t,T.s6-.35,T.s6)));
+ tel.style.display=(t>=T.s5&&t<T.s6)?'block':'none';tel.style.opacity=tp;tel.style.transform=`translateY(${(1-tp)*80}px)`;
+ const pp=seg(t,T.s5+0.9,T.s5+1.3);$('post').style.opacity=pp;$('post').style.transform=`scale(${1.06-.06*pp})`;
+ const kalp=t>T.s5+2.0;$('kalp').textContent=kalp?'♥':'♡';$('kalp').style.color=kalp?'#ff3b5c':'#fff';$('kalp').style.transform=`scale(${kalp?back(seg(t,T.s5+2.0,T.s5+2.3))*1.0:1})`;
+ const bl=$('bild');const blp=out(seg(t,T.s5+1.2,T.s5+1.55))*(1-ez(seg(t,T.s5+3.2,T.s5+3.5)));
+ bl.style.display=blp>0.001?'flex':'none';bl.style.opacity=blp;bl.style.transform=`translateY(${(1-blp)*-60}px)`;
+ const kn=$('kanal');const knp=back(seg(t,T.s5+3.4,T.s5+3.85))*(1-ez(seg(t,T.s6-.35,T.s6)));
+ kn.style.display=(t>T.s5+3.4&&t<T.s6)?'block':'none';kn.style.opacity=cl(knp);kn.style.transform=`translateY(${(1-cl(knp))*60}px) scale(${.85+.15*knp})`;
+ // S6 kanıt + takip
+ [['p1',T.s6+0.2,560],['p2',T.s6+0.55,720],['p3',T.s6+0.9,880]].forEach(([id,a,y])=>{const e=$(id);const p=out(seg(t,a,a+.4));e.style.display=(t>=a)?'flex':'none';e.style.opacity=p;e.style.top=y+'px';e.style.transform=`translateX(${(1-p)*-80}px)`});
+ const tb=$('takipbtn');const tbp=out(seg(t,T.s6+2.0,T.s6+2.4));const bas=t>=T.s6+3.2;
+ tb.style.display=t>=T.s6+2.0?'flex':'none';tb.style.opacity=tbp;tb.textContent=bas?'Takip ediliyor ✓':'Takip et';
+ tb.style.background=bas?'#1b2a52':'#2557D6';tb.style.border=bas?'2px solid rgba(255,255,255,.35)':'none';
+ tb.style.transform=`translateY(${(1-tbp)*40}px) scale(${t>=T.s6+3.05&&t<T.s6+3.25?0.94:1})`;
+ if(t>=T.s6+2.4&&t<T.s6+3.6){const q=ez(seg(t,T.s6+2.4,T.s6+3.05));im.style.display='block';im.style.transform=`translate(${760-200*q}px,${1340-140*q}px)`;}
+ const lg=$('logolar');const lp=out(seg(t,T.s6+3.8,T.s6+4.3));lg.style.display=lp>0?'flex':'none';lg.style.opacity=lp;
+}
+$('post').style.backgroundImage="url(../../docs/AYT-ECN-2027-01-19/kapak.jpg)";const H=3.0;
+const HK=[["Antalya → Kıbrıs","tek yön · aktarmasız","992 TL","5 Aralık'ta paylaştık"],["Antalya → Londra","tek yön · aktarmasız","1.215 TL","8 Aralık'ta paylaştık"],["İstanbul → Tokyo","gidiş-dönüş","32.611 TL","4 Aralık'ta paylaştık"]];
+function render(t){
+ const hookOp = 1 - ez(seg(t, H - 0.35, H));
+ $('hook').style.display = hookOp > 0.001 ? 'block' : 'none'; $('hook').style.opacity = hookOp;
+ if (t < H) {
+   $('b1').style.transform=`translate(${-120+Math.sin(t*.25)*120}px,${-80+Math.cos(t*.2)*90}px)`;
+   $('b2').style.transform=`translate(${620+Math.cos(t*.22)*110}px,${1250+Math.sin(t*.27)*120}px)`;
+   const adim = [0, 0.95, 1.9]; let i = 0; for (let k = 0; k < 3; k++) if (t >= adim[k]) i = k;
+   const [r,c,f,d] = HK[i]; $('hr').textContent=r; $('hc').textContent=c; $('hf').textContent=f; $('hd').textContent=d;
+   // kart dönüşü: her değişimde 0,22 sn'lik rotateX
+   let rot = 0; for (const a of adim.slice(1)) { const u = (t - a) / 0.22; if (u > -1 && u < 0) rot = -90 * (1 + u); if (u >= 0 && u < 1) rot = 90 * (1 - u); }
+   const giris = t < 0 ? 1 : 1;
+   const ic = document.querySelector('#hkart .ic'); ic.style.transform = `rotateX(${rot}deg) scale(${1 + 0.03 * Math.sin(t * 6)})`;
+   $('hf').style.transform = `scale(${1 + 0.06 * Math.max(0, 1 - ((t - adim[i]) / 0.3))})`;
+   $('hbadge').style.opacity = out(seg(t, 0.4, 0.8)); $('hbadge').style.transform = `translateY(${(1-out(seg(t,0.4,0.8)))*20}px)`;
+ }
+ const ana = t - H;
+ $('icerik').style.opacity = t < H - 0.35 ? 0 : ez(seg(t, H - 0.35, H + 0.1));
+ renderAna(Math.max(0, ana));
+}
+window.render=render;window.T=T;
+</script></body></html>

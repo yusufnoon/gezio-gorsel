@@ -5,7 +5,8 @@ import sys, subprocess, numpy as np
 from scipy.signal import fftconvolve
 
 SR = 44100
-BPM = 112
+import os
+BPM = int(os.environ.get("BESTE_BPM", 112))
 VURUS = 60 / BPM
 rng = np.random.default_rng(7)
 
@@ -68,6 +69,8 @@ def yap(sure):
     mel = np.zeros(L); kar = np.zeros(L); pd = np.zeros(L); bs = np.zeros(L); dr = np.zeros(L)
     # Akorlar (her biri 1 ölçü = 4 vuruş): C – Am – F – G
     akor = [(60, [48, 64, 67], 36), (57, [45, 60, 64], 33), (53, [53, 57, 60], 29), (55, [55, 59, 62], 31)]
+    if os.environ.get("BESTE_AKOR") == "pop":   # Am – F – C – G (hikâye/marka filmi)
+        akor = [(57, [45, 60, 64], 33), (53, [53, 57, 60], 29), (60, [48, 64, 67], 36), (55, [55, 59, 62], 31)]
     # Melodi deseni (8'lik nota adımları, None = sus): ölçü başına 8 adım
     motif = [
         [72, None, 76, 79, None, 76, 74, None],

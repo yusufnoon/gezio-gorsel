@@ -1,0 +1,35 @@
+{
+ "tur": "kaydet",
+ "duzen": "html",
+ "hesap": "bilet",
+ "baslik": "Gezio ne yapar: bir biletin bize gelişi",
+ "kaynak_html": "sablon/marka_film/gezio_nedir.html",
+ "muzik": "gezio_nedir_luks.mp3",
+ "sahneler": [
+  {
+   "tip": "kanca",
+   "sure": 3.4
+  },
+  {
+   "tip": "tarayici",
+   "sure": 6.8
+  },
+  {
+   "tip": "bulundu",
+   "sure": 4.4
+  },
+  {
+   "tip": "kontrol",
+   "sure": 5.0
+  },
+  {
+   "tip": "paylasim",
+   "sure": 6.4
+  },
+  {
+   "tip": "kapanis",
+   "sure": 6.5
+  }
+ ],
+ "aciklama": "Ucuz uçak biletlerini senin için buluyoruz ✈️\n\nHer gün yüzlerce rotanın fiyatını takip ediyor, ayın en ucuz gününü buluyoruz. Sonra her bileti tek tek kontrol ediyoruz: fiyat şu an canlı mı, bilet hâlâ satışta mı, gerçekten ayın en ucuzu mu? Doğrulananı hemen paylaşıyoruz, linkler WhatsApp kanalımızda.\n\nSon günlerde bulduklarımızdan:\nAntalya → Kıbrıs · tek yön · 992 TL (5 Aralık)\nAntalya → Londra · tek yön · 1.215 TL (8 Aralık)\nİstanbul → Tokyo · gidiş-dönüş · 32.611 TL (4 Aralık)\n\nSen sadece takip et, bileti biz buluruz.\n\nBilet satmıyoruz, sadece buluyoruz. Fiyatlar paylaşıldığı güne aittir, değişebilir.\n\n#ucuzbilet #ucakbileti #ucuzucakbileti #seyahat #gezio"
+}
