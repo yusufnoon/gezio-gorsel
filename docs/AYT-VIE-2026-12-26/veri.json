@@ -9,98 +9,186 @@
  "yon": "Tek yön",
  "aktarma": "aktarmasız",
  "havayolu": "Pegasus",
- "fiyat": "2.549",
- "normal": "3.700",
- "sky": "2.549",
- "avia": "2.631",
+ "fiyat": "1.949",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Aralık ayının en uygun fiyatlarından",
+ "sky": "2.171",
+ "avia": "1.949",
  "ucus": "26 Aralık · 07:05, direkt\nAntalya → Viyana",
  "donus": "",
- "tarihler": [
-  {
-   "tarih": "26 Ara",
-   "fiyat": "2.549"
-  },
-  {
-   "tarih": "27 Ara",
-   "fiyat": "2.590"
-  }
- ],
- "bagaj": "Sadece kişisel eşya (3 kg)\nValiz ücretli",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
  "vize": "Schengen vizesi\ngerekir",
  "otel": {
-  "bolge": "VİYANA · METROYA YAKIN",
+  "bolge": "VİYANA · MERKEZE 2,5–4 KM",
   "tarihler": "26–27 Aralık",
   "gece": 1,
   "kisi": 2,
-  "enUcuz": "4.945",
+  "enUcuz": "6.014",
   "liste": [
    {
-    "ad": "Lenas West Hotel",
+    "ad": "Leonardo Vienna Westbahnhof",
     "puan": "8,3",
-    "fiyat": "4.945",
+    "fiyat": "6.014",
     "eski": "",
     "kampanya": "",
-    "not": "Ücretsiz iptal · Westbahnhof"
+    "not": "İade edilmez · merkeze 2,9 km"
    },
    {
-    "ad": "smartments Heiligenstadt",
-    "puan": "8,7",
-    "fiyat": "5.733",
-    "eski": "8.083",
-    "kampanya": "Black Friday",
-    "not": "Mutfaklı stüdyo · iade edilmez"
-   },
-   {
-    "ad": "Living Hotel Kaiser Franz Joseph",
-    "puan": "8,2",
-    "fiyat": "7.970",
+    "ad": "Vienna Sporthotel",
+    "puan": "8,4",
+    "fiyat": "7.336",
     "eski": "",
     "kampanya": "",
-    "not": "Mutfaklı daire · iade edilmez"
+    "not": "İade edilmez · merkeze 3,2 km"
+   },
+   {
+    "ad": "Leonardo Hotel Vienna Schönbrunn",
+    "puan": "8,9",
+    "fiyat": "7.711",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Schönbrunn'a yakın"
+   },
+   {
+    "ad": "Moxy Vienna City East",
+    "puan": "8,8",
+    "fiyat": "7.736",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 3,5 km"
+   },
+   {
+    "ad": "Austria Trend Hotel Ananas Wien",
+    "puan": "8,1",
+    "fiyat": "8.284",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 2,4 km"
    }
   ]
  },
  "yerler": [
   {
-   "ad": "Schönbrunn Sarayı",
-   "not": "Habsburg sarayı,\nönünde kış pazarı",
-   "foto": "https://pixabay.com/get/gce96bb2bc2706a410675de8c963021ce383b0b590ba4987f8facc0a69609d5fe91c7c6c8c75f3fd521ea14b4b506c2046e81f240035be24f0ee87be384c1c491_1280.jpg"
+   "ad": "Stephansdom",
+   "not": "Gotik katedral,\nkulesinden manzara",
+   "foto": "https://pixabay.com/get/gb1102e6c56dc55c9e69ed42c76d0722fd488d543bacc9311d47e6e89dcf9ed80548e2dcfea454b1d31a4895514636a93567a2887d25c992acfa25caafc3ce111_1280.jpg"
   },
   {
-   "ad": "Stephansdom",
-   "not": "Gotik katedral,\nşehrin kalbi",
-   "foto": "https://pixabay.com/get/gf57e56be425e9d82758cffeb0ceff755717a3d216dfb39a75b42059e6a283a111c4d2c2cfe869ff55db69d5b19dad4f73cf9f2bceaf47f53222fbf1858f08119_1280.jpg"
+   "ad": "Schönbrunn Sarayı",
+   "not": "Habsburg sarayı\nve Gloriette",
+   "foto": "https://pixabay.com/get/gad368a4bd68c62f6ac92f3a0c1d299287354e69e66d6de77d51e240a194d94cc303a0c164626ebf6155e6c6e519474ac39caf84638ee2c47a351c8f6a0e25b65_1280.jpg"
+  },
+  {
+   "ad": "Hofburg Sarayı",
+   "not": "İmparatorluk sarayı,\nSisi Müzesi",
+   "foto": "https://pixabay.com/get/g01e21320d0c4553308503d79613052f48d9d8b1cfd8ea475f7259edb4b002599e85a3d9d82e8ef253c49b6adb0c1500d1ac9ad1e29e575169401cd7b231750c7_1280.jpg"
+  },
+  {
+   "ad": "Noel Pazarı",
+   "not": "Rathausplatz'ta\nsıcak şarap, ışıklar",
+   "foto": "https://pixabay.com/get/gd50f416ee7b0c8cbf7abd4cfcc27c82079a3fc3d961e2bf41c1584630ae4662f2cbd90dc06e7c6399b81dfc61701cd754a6a0fbca292eaa796217a0467e2d623_1280.jpg"
+  },
+  {
+   "ad": "Prater ve Riesenrad",
+   "not": "Tarihi dönme dolaptan\nViyana manzarası",
+   "foto": "https://pixabay.com/get/g3a12a5585619fac8bc4fa94b6f3bccc86129dc924d3dca82746072d9f5d62f84e4221b3e72a850e513d3de2c210b2343de9ecbe902167664a1ae13670a6cf6e0_1280.jpg"
   },
   {
    "ad": "Belvedere Sarayı",
    "not": "Klimt'in Öpücük\ntablosu burada",
-   "foto": "https://pixabay.com/get/gfdaf9f8cd08249c9086c8142a54e7119cc96eaa9924becadd12b38b39194dc54d9ad1bf16bf626c8808541d351ca41a0e02df3656ef27bf98a54b113446b5058_1280.jpg"
+   "foto": "https://pixabay.com/get/gf63950c69fe5195b21d9b9a17b13735bd29a6564696518aac62d5327583830f8d4f29bbf08b61c477e9d0bdadffb408ae5abb6f0c265b8d6da0a89d72753955f_1280.jpg"
   },
   {
-   "ad": "Hofburg",
-   "not": "İmparatorluk sarayı\nve Sisi Müzesi",
-   "foto": "https://pixabay.com/get/g79e48ec3d81f3812f9119738368ca4aff8e69a1e2b9c795ac6170b25e8a9a924013b38502f43e86f261f070322bd0d399dc198a7cbf0690a548d49caa93dc97e_1280.jpg"
-  },
-  {
-   "ad": "Prater dönme dolabı",
-   "not": "1897'den beri\ndönen dev çark",
-   "foto": "https://pixabay.com/get/g62c39ee7a229a271cd81b5f12384c94b54271666bf25b214af949fc1221807fc42e0c955bd0e04c3e40756eb4c79b9c9140807a0de0c0efcd1da122f50043487_1280.jpg"
+   "ad": "Naschmarkt",
+   "not": "Viyana'nın en ünlü\nsokak pazarı",
+   "foto": "https://pixabay.com/get/g925678f78af2eb5e7c1526990a7921633521bec37b476c20208c9128e2d818712981a4da7bf8080c1d19874fe35d5f8af1caf6f4f7279660702b7ea5dfb88dd1_1280.jpg"
   }
  ],
  "foto": {
-  "bilet": "https://pixabay.com/get/gab4f4aef7cc8f5ae6e0314d908a2f023df77b42b9dd2e847f1bc93363aad96dda67fbc942938d375c0d18c114d16b209790c2450ac9d4e549ce70f86f6b6ae80_1280.jpg",
-  "otel": "https://pixabay.com/get/gd93ff9d1630937c94fdde64b447c4163ef85bc3453941079dda2108ef4c9a968a44080554ae3748dcf6b309ef8fbd990611d4ed7bb6264421456127f93bc9fce_1280.jpg",
-  "kapanis": "https://pixabay.com/get/g82ff9a5a61b2f80146678a653afeb85f66c44ee1e0a71df6cdb373d1623269323090ac02dda394a17d57ae2c71f77db382d5f8db39a4729a977e6bda9f486f85_1280.jpg"
+  "bilet": "https://pixabay.com/get/g1118e77133af171789fc1f12ea40353a15a3165e510546cd90101256894362a18a49b6e1cbfbdef213001d98b665effbe7f7f6914ac0b336a194c037f368fa4d_1280.jpg",
+  "otel": "https://pixabay.com/get/g003648124423d879ea2ed3bc0907f07834630f53c32fcd2b3cd291f031895a4be967541b03962ca8cc3a0d315a8c18d6a38c70c85c85379ed3f199779bd30e5e_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gcfe6f5246f1e0274b4c9a207105f801f0b3dc591af39d040b34e47b81b5349a95adf7761f710032a8a7454577c1919fb5f0eac6677c6912921e9add961a4b9c8_1280.jpg"
  },
- "reels_bilet": {
-  "kanca": "Bu dönme dolap 1897'den beri döner",
-  "kanca_alt": "Viyana'nın simgesi, Prater'de.",
-  "yerler": [
-   "Habsburg'ların kış sarayı",
-   "Gotik kulesiyle şehrin kalbi",
-   "Klimt'in Öpücük tablosu burada"
+ "v8": {
+  "kanca": [
+   "Noel'de Viyana,",
+   "Antalya'dan aktarmasız!"
   ],
-  "puan": 6,
-  "neden": "Viyana çok istenen rota, %31 ucuz ve Noel tatiline denk; ama uygun video bulunamadı."
+  "sehir": "VİYANA",
+  "ulke": "Avusturya",
+  "bayrak": "at",
+  "rota": "AYT → VIE",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "1.949",
+  "den": false,
+  "tarih": "26 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 12 Aralık'ta kontrol edildi",
+  "ortalama": "~3.977",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35363137
+  },
+  "yerler": [
+   {
+    "ad": "Viyana Noel Pazarı",
+    "kaynak": "pexels",
+    "id": 34671324,
+    "bas": 0
+   },
+   {
+    "ad": "Stephansdom",
+    "kaynak": "pexels",
+    "id": 35363249,
+    "bas": 0
+   },
+   {
+    "ad": "Hofburg Sarayı",
+    "kaynak": "pexels",
+    "id": 35370519,
+    "bas": 0
+   },
+   {
+    "ad": "Schönbrunn Sarayı",
+    "kaynak": "pexels",
+    "id": 37618412,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Viyana · varış: 26 Aralık",
+   "not": "2 kişilik oda, 1 gece · 26–27 Aralık",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Leonardo Vienna Westbahnhof",
+     "puan": "★ 8,3",
+     "fiyat": "6.014 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Leonardo Hotel Vienna Schönbrunn",
+     "puan": "★ 8,9",
+     "fiyat": "7.711 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 39348253
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 35370424
+  },
+  "muzik_tur": "noel"
  }
 }
