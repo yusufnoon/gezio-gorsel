@@ -1,0 +1,206 @@
+{
+ "kimlik": "ESB-TBS-2027-01-14",
+ "ulke": "GÜRCİSTAN",
+ "bayrak": "ge",
+ "kalkis": "Ankara",
+ "varis": "Tiflis",
+ "varisDa": "Tiflis'te",
+ "varisYa": "Tiflis'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "AJet",
+ "fiyat": "3.392",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Ocak ayının en uygun fiyatı",
+ "sky": "3.454",
+ "avia": "3.392",
+ "ucus": "14 Ocak · 00:10, direkt\nAnkara Esenboğa → Tiflis",
+ "donus": "21 Ocak · 3.406 TL",
+ "tarihler": [
+  {
+   "tarih": "14 Oca",
+   "fiyat": "3.392"
+  },
+  {
+   "tarih": "30 Oca",
+   "fiyat": "3.463"
+  },
+  {
+   "tarih": "4 Oca",
+   "fiyat": "3.466"
+  },
+  {
+   "tarih": "21 Oca",
+   "fiyat": "3.466"
+  },
+  {
+   "tarih": "25 Oca",
+   "fiyat": "3.466"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nValiz ücretli",
+ "vize": "Çipli kimlik kartıyla\ngidilebilir",
+ "otel": {
+  "bolge": "TİFLİS · ESKİ ŞEHİR ÇEVRESİ",
+  "tarihler": "14–15 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "998",
+  "liste": [
+   {
+    "ad": "Tea for Two Hotel",
+    "puan": "9,0",
+    "fiyat": "998",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında · merkeze 1,5 km"
+   },
+   {
+    "ad": "New Meidan",
+    "puan": "9,1",
+    "fiyat": "1.426",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · merkeze 1,2 km"
+   },
+   {
+    "ad": "Gomi13",
+    "puan": "9,2",
+    "fiyat": "1.485",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında · merkeze 700 m"
+   },
+   {
+    "ad": "Boutique Hotel Diuma 5",
+    "puan": "8,4",
+    "fiyat": "1.524",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında · merkeze 150 m"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eski Tiflis",
+   "not": "Kükürt hamamları,\nrenkli balkonlar",
+   "foto": "https://pixabay.com/get/gc0363ad2df4519acde2d3c4ec3456cece102c3b73c6ed48dceb717210b8b966201a1f051790707d4bed0cf48b8497de59b722da5cb17ed86946d0a5b0262f691_1280.jpg"
+  },
+  {
+   "ad": "Narikala Kalesi",
+   "not": "Teleferikle çık,\nşehir ayağında",
+   "foto": "https://pixabay.com/get/g0313e6a5d6447683bae153aed9da1504aef42be984b6a9de97ad445aad4917e7413617373d56f43a4f11a757215c5511600c153cd003ff7f68f3452b8cf45cf2_1280.jpg"
+  },
+  {
+   "ad": "Kartlis Deda",
+   "not": "Gürcistan Ana\nheykeli",
+   "foto": "https://pixabay.com/get/gf76731c15271503f28546e2c61fd813baa987ad212a12b01c7a8e284b7a97809330b452836b6b60cc4ee786435e52acc059cffb2366aa2460e0302bcddec5dd1_1280.jpg"
+  },
+  {
+   "ad": "Sameba Katedrali",
+   "not": "Kafkasya'nın en büyük\nkatedrallerinden",
+   "foto": "https://pixabay.com/get/g5d218a12b0b37d52dd9db68c5d5c47ecc19d97e126a5325d80bf55d5ca0e779ca6017da348baacc3ac5d518162a42aaa1d58c4c05be43ba2700e74a035f2304f_1280.jpg"
+  },
+  {
+   "ad": "Barış Köprüsü",
+   "not": "Kura üstünde cam köprü,\ngece ışıklı",
+   "foto": "https://pixabay.com/get/g0b65311652c38b85cac15f525ff430f0459d6676bea4bd5ca3389f55a61a2121d9c9c39c6684445aaf48185ad88007c0216b22dff0f81701a38cd94fed1b9840_1280.jpg"
+  },
+  {
+   "ad": "Metekhi Kilisesi",
+   "not": "Kura kıyısında\nkayalık üstünde",
+   "foto": "https://pixabay.com/get/g356ad471f4c505e188f529d4c85a89a34eb29eba30a9633f4c40de3950a70a463f8ec202dfb3380ce1bb1ef265755b9721544da4241b9199e1c0aefd1ec04d7a_1280.jpg"
+  },
+  {
+   "ad": "Rustaveli Caddesi",
+   "not": "Opera, müzeler\nve kafeler",
+   "foto": "https://pixabay.com/get/g6aa10ae2491572ff8cb9997e2b6c5bfec9cf8041ccd514fb2d96a7e6069550a03675dd1f50d7dc1c38ad167cbf1ae2729a7928859f766d6e00b7896bd2597544_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g02984e27a808b283ab29b97d24b8aee86e3e1eae2bc245b4b0cd62674de9f19073166323dd917ee1e07af2e5591beb9625e29d6210a7c2f106dc8bdd6f7a20ed_1280.jpg",
+  "otel": "https://pixabay.com/get/gf74d4e93a3847e126aa09f51973fa4ac30aefb6f1eba09c5b86817e78459cdf159b3e379d78e7ff83adade9503591d1cb11467f1a9cb00efeaf24b25c1c8db52_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g0d50817d793e21d281e1abbf640ca8ab80bed410bba510e21b041e73b50f51709ebbf3698f80d275a69ca2c99e77d1b2dfc9bea86f66d53a35c921c5d30a9e00_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Kimlikle Tiflis'e,",
+   "Ankara'dan aktarmasız!"
+  ],
+  "sehir": "TİFLİS",
+  "ulke": "Gürcistan",
+  "bayrak": "ge",
+  "rota": "ESB → TBS",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "3.392",
+  "den": true,
+  "tarih": "4 · 14 · 21 · 25 · 30 OCAK",
+  "vize": "Kimlikle",
+  "kontrol": "Fiyatlar 12 Aralık'ta kontrol edildi",
+  "ortalama": "~5.949",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 34863915
+  },
+  "yerler": [
+   {
+    "ad": "Eski Tiflis",
+    "kaynak": "pexels",
+    "id": 31566383,
+    "bas": 0
+   },
+   {
+    "ad": "Kartlis Deda",
+    "kaynak": "pexels",
+    "id": 37445914,
+    "bas": 0
+   },
+   {
+    "ad": "Sameba Katedrali",
+    "kaynak": "pexels",
+    "id": 30372176,
+    "bas": 0
+   },
+   {
+    "ad": "Tiflis manzarası",
+    "kaynak": "pexels",
+    "id": 29132838,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Tiflis · varış: 4, 14, 21, 25, 30 Ocak",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 14 Ocak gecesine ait (uçak 03:00'te iniyor)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Tea for Two Hotel",
+     "puan": "★ 9,0",
+     "fiyat": "998 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Gomi13",
+     "puan": "★ 9,2",
+     "fiyat": "1.485 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29132840
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 29132823
+  },
+  "muzik_tur": "akustik"
+ }
+}
