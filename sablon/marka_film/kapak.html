@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:BR;src:url(../font/BricolageGrotesque.ttf)}
+@font-face{font-family:IN;font-weight:700;src:url(../font/InterDisplay-Bold.otf)}
+@font-face{font-family:IN;font-weight:600;src:url(../font/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IN;font-weight:500;src:url(../font/InterDisplay-Medium.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06102a}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:IN,sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#163f86 0%,#081a40 55%,#050c22 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:46px 46px}
+.a{position:absolute}
+#ust{left:0;right:0;top:352px;text-align:center}
+#ust span{display:inline-block;font:700 30px IN;letter-spacing:4px;padding:12px 28px;border-radius:30px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.25)}
+#bas{left:90px;right:90px;top:440px;text-align:center;font:800 90px/1.02 BR;letter-spacing:-2px;white-space:nowrap;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#bas .t{color:#FE8C01}
+.kart{width:720px;height:330px;left:180px;border-radius:40px;background:rgba(255,255,255,.11);border:2px solid rgba(255,255,255,.26);box-shadow:0 40px 100px rgba(0,0,0,.45);padding:34px 44px;backdrop-filter:blur(16px)}
+.kart .r{font:700 46px BR}
+.kart .c{display:inline-block;margin-top:10px;font:700 24px IN;padding:7px 16px;border-radius:20px;border:2px solid rgba(255,255,255,.5)}
+.kart .f{font:800 118px BR;color:#FE8C01;line-height:1;margin-top:14px}
+.kart .d{font:500 24px IN;color:rgba(255,255,255,.75);margin-top:6px}
+#k3{top:800px;transform:rotate(5deg) translate(40px,0);background:rgba(30,50,100,.85)}
+#k2{top:815px;transform:rotate(-4deg) translate(-40px,0);background:rgba(28,48,96,.9)}
+#k1{top:880px;background:rgba(36,62,120,.95);border-color:rgba(255,255,255,.38)}
+#dogru{left:560px;top:1150px;transform:rotate(-8deg);font:800 46px BR;color:#2fd17a;border:6px solid #2fd17a;border-radius:22px;padding:8px 26px;background:rgba(6,30,18,.75);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#alt{left:0;right:0;top:1300px;text-align:center;font:600 38px IN;color:rgba(255,255,255,.9)}
+#alt b{color:#FE8C01}
+#logo{left:0;right:0;top:1395px;display:flex;justify-content:center}
+#logo img{height:82px}
+</style></head><body><div id="s">
+<div class="bg"></div>
+<div class="blob" style="width:640px;height:640px;left:-160px;top:120px;background:#2557D6;opacity:.55"></div>
+<div class="blob" style="width:560px;height:560px;right:-180px;top:1150px;background:#FE8C01;opacity:.30"></div>
+<div class="dots"></div>
+<div class="a" id="ust"><span>GEZİO NE YAPAR?</span></div>
+<div class="a" id="bas">Ucuz uçak biletlerini<br><span class="t">senin için buluyoruz.</span></div>
+<div class="a kart" id="k3"></div>
+<div class="a kart" id="k2"></div>
+<div class="a kart" id="k1"><div class="r">Antalya → Kıbrıs</div><span class="c">tek yön · aktarmasız</span><div class="f">992 TL</div><div class="d">5 Aralık'ta paylaştık</div></div>
+<div class="a" id="dogru">✓ DOĞRULANDI</div>
+<div class="a" id="alt">Sen takip et, <b>bileti biz bulalım.</b></div>
+<div class="a" id="logo"><img src="../logo/gezio_bilet_yatay_koyu_zemin.png"></div>
+</div></body></html>
