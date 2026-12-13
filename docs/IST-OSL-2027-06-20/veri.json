@@ -1,0 +1,243 @@
+{
+ "kimlik": "IST-OSL-2027-06-20",
+ "ulke": "NORVEÇ",
+ "bayrak": "no",
+ "kalkis": "İstanbul",
+ "varis": "Oslo",
+ "varisDa": "Oslo'da",
+ "varisYa": "Oslo'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Norwegian",
+ "fiyat": "3.211",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "3.440",
+ "avia": "3.211",
+ "ucus": "20 Haziran · 11:40, direkt\nİstanbul Havalimanı → Oslo Gardermoen",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "20 Haz",
+   "fiyat": "3.211"
+  },
+  {
+   "tarih": "27 Haz",
+   "fiyat": "3.411"
+  },
+  {
+   "tarih": "23 Haz",
+   "fiyat": "3.454"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "OSLO · MERKEZ",
+  "tarihler": "20–21 Haziran",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.314",
+  "liste": [
+   {
+    "ad": "Emma Gjestehus",
+    "puan": "8,8",
+    "fiyat": "5.314",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Radisson Blu Park Hotel",
+    "puan": "8,2",
+    "fiyat": "6.030",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında"
+   },
+   {
+    "ad": "Comfort Hotel Xpress Central Station",
+    "puan": "8,4",
+    "fiyat": "6.680",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında · Oslo Merkez İstasyonu"
+   },
+   {
+    "ad": "Citybox Oslo",
+    "puan": "8,1",
+    "fiyat": "6.848",
+    "eski": "",
+    "kampanya": "",
+    "not": "İptal koşulu otel sayfasında · merkez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Opera Binası",
+   "not": "Çatısında yürü,\nfiyort ayağında",
+   "foto": "https://pixabay.com/get/g8cd3c24426a433b71422e5893af94701cde5bfb889dd47e41dddc5d7e499b1ffbe6b288aab99613619324d28182c4373470061cc0a19065ce0ec41f0909a42e3_1280.jpg"
+  },
+  {
+   "ad": "Akershus Kalesi",
+   "not": "Ortaçağ kalesi,\nliman manzaralı",
+   "foto": "https://pixabay.com/get/geb144242936d91f3b21c57c1fb3822595bac1d9960495cc055f24c984684f3e3c7a4d054c76f837abf6a012f4252a5d5eeaea67c1f95454210e5d98839f89613_1280.jpg"
+  },
+  {
+   "ad": "Vigeland Parkı",
+   "not": "200'den fazla\nheykel, ücretsiz",
+   "foto": "https://pixabay.com/get/gfc17e94d9999f188c5ca555574a4473badb93b7f0009e67724ba78a705f47ced7083d6d0d23724e98b0276435e11509ed1655f31b347e88f8b4ed77c7a4dbf43_1280.jpg"
+  },
+  {
+   "ad": "Kraliyet Sarayı",
+   "not": "Karl Johans gate'in\nucunda",
+   "foto": "https://pixabay.com/get/gc690a81200ae8ea515586d45c30a5d81eeaca1531b0f4d6eb31089c2cae9d0a3919ce830148e6aa6898266d9ddc49d9bcb87dddb777e934437cb66d3c2009b36_1280.jpg"
+  },
+  {
+   "ad": "Aker Brygge",
+   "not": "Fiyort kıyısında\nrestoranlar",
+   "foto": "https://pixabay.com/get/g13a1a1a8b82b67074b1ed40658c35ab8b946024453b944aecb0610f61b03d45f57d526e813b60c69dad122d1a25eb9137418dc2dd6f83a8c4e45e4583ea65d04_1280.jpg"
+  },
+  {
+   "ad": "Holmenkollen",
+   "not": "Kayak atlama kulesi,\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g2aa7a7831ac39a785f80e4167dddf2fc39917c4ddd41e81685b7f6073dc222b96afdd22c66431cd1632da23df010b79640cdaee58225705c41ede2b748f8c1a8_1280.jpg"
+  },
+  {
+   "ad": "Bygdøy",
+   "not": "Viking ve Fram\nmüzeleri",
+   "foto": "https://pixabay.com/get/g2fb5484a595a5dec091e345962b5d86d5e551664680ce78be48b3c87442d8a42e882cceb2ac1ce144f5bbe5c088688aae3cb8723710b14c580d6bf6fee2ad9cf_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gf2be2fdccc5ce66f09fe155339323185ed0efc6bd153196d9d485f507e217ceabf6f813dfbc39210f5d8dabfa43bdfa44a561270f5ebe574927cf53b63069c41_1280.jpg",
+  "otel": "https://pixabay.com/get/gbe649773dfc6309e9a7e8bb0560529edcc0b362fd0d4cfdc2123e4d77eafbfa4ee8867187dc6acd1f28250c09933d44901a1336af9542f701bb288129f2fec05_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g8aa8cb0c3ea5832fb36eb7adf8db2c6dff10065c8911adef5709ccd17d67d6edcfdd2027c0e965af6fcba689206cdd5fbff950800502eff91c8bd472b6518269_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Haziranda Oslo,",
+   "İstanbul'dan aktarmasız!"
+  ],
+  "sehir": "OSLO",
+  "ulke": "Norveç",
+  "bayrak": "no",
+  "rota": "IST → OSL",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "3.211",
+  "den": true,
+  "tarih": "20 · 23 · 27 HAZİRAN",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 13 Aralık'ta kontrol edildi",
+  "ortalama": "~4.650",
+  "ortalama_etiket": "Haziran'da normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 36659790
+  },
+  "yerler": [
+   {
+    "ad": "Opera Binası",
+    "kaynak": "pexels",
+    "id": 30455373,
+    "bas": 0
+   },
+   {
+    "ad": "Akershus Kalesi",
+    "kaynak": "pexels",
+    "id": 38045673,
+    "bas": 0
+   },
+   {
+    "ad": "Vigeland Parkı",
+    "kaynak": "pexels",
+    "id": 26057973,
+    "bas": 0
+   },
+   {
+    "ad": "Kraliyet Sarayı",
+    "kaynak": "pexels",
+    "id": 26146843,
+    "bas": 0
+   },
+   {
+    "ad": "Oslo limanı",
+    "kaynak": "pexels",
+    "id": 30455377,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Oslo · varış: 20, 23, 27 Haziran",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 20 Haziran gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Emma Gjestehus",
+     "puan": "★ 8,8",
+     "fiyat": "5.314 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Comfort Hotel Xpress Central Station",
+     "puan": "★ 8,4",
+     "fiyat": "6.680 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 26148020
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 37630530
+  },
+  "muzik_tur": "kuzey"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Havalimanı merkeze 50 km: Flytoget",
+    "treniyle yaklaşık 20 dakika."
+   ],
+   [
+    "Bilette sadece kişisel eşya var,",
+    "valiz eklersen fiyat artar."
+   ],
+   [
+    "Haziranda gün çok uzun: güneş",
+    "gece 22:30'dan sonra batıyor."
+   ]
+  ],
+  "puf": {
+   "Opera Binası": [
+    "Mermer çatısı halka açık, ücretsiz",
+    "çıkılıyor; gün batımı manzarası için ideal."
+   ],
+   "Akershus Kalesi": [
+    "Kale alanına giriş ücretsiz,",
+    "surlardan limanı tepeden görürsün."
+   ],
+   "Vigeland Parkı": [
+    "Heykellerin hepsi tek sanatçının:",
+    "Gustav Vigeland. Park 7/24 açık."
+   ],
+   "Kraliyet Sarayı": [
+    "Her gün 13:30'da muhafız",
+    "değişimi var, bahçe ücretsiz."
+   ],
+   "Oslo limanı": [
+    "Bygdøy'e limandan kalkan",
+    "feribotla müzelere geçebilirsin."
+   ]
+  }
+ }
+}
