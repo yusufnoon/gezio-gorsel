@@ -1,0 +1,228 @@
+{
+ "kimlik": "IST-SEL-2027-03-22",
+ "ulke": "GÜNEY KORE",
+ "bayrak": "kr",
+ "kalkis": "İstanbul",
+ "varis": "Seul",
+ "varisDa": "Seul'de",
+ "varisYa": "Seul'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air China",
+ "fiyat": "22.524",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "22.524",
+ "avia": "",
+ "ucus": "22 Mart 14:45 gidiş (Pekin aktarmalı)\n2 Nisan 10:50 dönüş (Pekin aktarmalı)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "22 Mar–2 Nis",
+   "fiyat": "22.524"
+  },
+  {
+   "tarih": "24 Mar–2 Nis",
+   "fiyat": "22.548"
+  }
+ ],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez\n(K-ETA gerekebilir)",
+ "otel": {
+  "bolge": "SEUL · MYEONGDONG / SEUL İSTASYONU",
+  "tarihler": "23 Mart–2 Nisan",
+  "gece": 10,
+  "kisi": 2,
+  "enUcuz": "3.248",
+  "liste": [
+   {
+    "ad": "EXTAY Mansion Chungmuro",
+    "puan": "8,3",
+    "fiyat": "3.248",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 10 gece toplam 32.479 TL"
+   },
+   {
+    "ad": "Gloryinn",
+    "puan": "8,0",
+    "fiyat": "4.234",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 10 gece toplam 42.335 TL"
+   },
+   {
+    "ad": "Quantum Hotel Seoul Station",
+    "puan": "8,9",
+    "fiyat": "4.487",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 10 gece toplam 44.867 TL"
+   },
+   {
+    "ad": "ARA Hotel",
+    "puan": "8,5",
+    "fiyat": "4.629",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 10 gece toplam 46.285 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gyeongbokgung Sarayı",
+   "not": "Joseon'un ana sarayı,\nmuhafız değişimi",
+   "foto": "https://pixabay.com/get/gc2f67af40c96139bc8816596aafc2bb6da6ec31fc58af5e27e33bb99a1e1581796d45549777fb5323c5006cc8939558f16ddb511038bd56ea4c64ef76c5c39f2_1280.jpg"
+  },
+  {
+   "ad": "N Seoul Tower",
+   "not": "Namsan tepesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/ge29862c0786658d0758c6a5d6aa45e83dab95a085cf5af5b81f1fd97cc0299f134b3f65498840841550b82712fc775673240796079156651da6548531311535e_1280.jpg"
+  },
+  {
+   "ad": "Bukchon Hanok Köyü",
+   "not": "Geleneksel\nKore evleri",
+   "foto": "https://pixabay.com/get/gdd8e8215865a7b7f13d29e28a49e8b69fdfc5924a84f2d4b9b793d4ebb1f81fee7aff004d0d90d00ad47a817a5dca5cf89dca8d1c46d5d6c2ff4abe96ca6447a_1280.jpg"
+  },
+  {
+   "ad": "Myeongdong",
+   "not": "Alışveriş ve\nsokak lezzetleri",
+   "foto": "https://pixabay.com/get/g866a052ff02ce80802e265296e4338b31c8fb2061459608026bb786b416915cfc5a670da53f5b5c8ae4d45429fb8a07d0d24ed5da403ddcd3f8a05dfdc593897_1280.jpg"
+  },
+  {
+   "ad": "Changdeokgung Sarayı",
+   "not": "UNESCO listesinde,\nGizli Bahçe",
+   "foto": "https://pixabay.com/get/g4a8b53b9c53bdfc66973056219dffa52258579b5b0d70bdabad3671fd2496eec750599c434b886dbb8e7aa14339428fd40be05c2eb79aeddd83681cb4d6595ee_1280.jpg"
+  },
+  {
+   "ad": "Yeouido Parkı",
+   "not": "Han kıyısında\nkiraz çiçekleri",
+   "foto": "https://pixabay.com/get/g8a583dbe27cd7d88882b635c2a80e7d1e55a0687f088e7f8a71de393ab5cc1455d3fcd16631b1f2373a20c21c840cab4e1f58b26cfbf5a256c6a1eca6f3c4920_1280.jpg"
+  },
+  {
+   "ad": "Lotte World Tower",
+   "not": "555 m, gözlem\nterası Seoul Sky",
+   "foto": "https://pixabay.com/get/gea698a940099567f923021ccb038396469fe60d0f272dd6a34f1d2a848e1943c3361ebc430afa74314c6154f1c4bb9db213cae687104e2d550c59c6e1fb08e2b_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g88ba6c1e43ee0d5a6609049b4e0332288c845532167acf92ce896186a890bb7f8461b7bba208610744e7026119e55dda0a216b21c8e7cb40b42eefa99780481f_1280.jpg",
+  "otel": "https://pixabay.com/get/g25c29498a5a24ef443c13659d594d8d032c06cf0bc127136693be4311f50f9c01420148cf698f477649a0990c6b3df1b9d20686a44d54800483278f762d18e3b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge95061f2e227be8fedc7107ab038d4c538a14a8609c3ea3c031fff1a3ed7add48531184935b8279b6cb000b548dd7b6ee27083cfe24660be42daabf3b9050636_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Baharda Seul'e,",
+   "gidiş-dönüş vizesiz!"
+  ],
+  "sehir": "SEUL",
+  "ulke": "Güney Kore",
+  "bayrak": "kr",
+  "rota": "IST → ICN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "22.524",
+  "den": true,
+  "tarih": "22 / 24 MART – 2 NİSAN",
+  "vize": "Vizesiz",
+  "kontrol": "Fiyatlar 13 Aralık'ta kontrol edildi",
+  "ortalama": "~38.950",
+  "ortalama_etiket": "Mart'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 36949171
+  },
+  "yerler": [
+   {
+    "ad": "Gyeongbokgung Sarayı",
+    "kaynak": "pexels",
+    "id": 36603607,
+    "bas": 0
+   },
+   {
+    "ad": "N Seoul Tower",
+    "kaynak": "pexels",
+    "id": 36949165,
+    "bas": 0
+   },
+   {
+    "ad": "Changdeokgung Sarayı",
+    "kaynak": "pexels",
+    "id": 40156295,
+    "bas": 0
+   },
+   {
+    "ad": "Seul gece pazarı",
+    "kaynak": "pexels",
+    "id": 40806775,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Seul · varış: 23 / 25 Mart",
+   "not": "2 kişilik oda, 10 gece (23 Mart–2 Nisan) · gecelik ortalama",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "EXTAY Mansion Chungmuro",
+     "puan": "★ 8,3",
+     "fiyat": "3.248 TL",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Quantum Hotel Seoul Station",
+     "puan": "★ 8,9",
+     "fiyat": "4.487 TL",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 30605452
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 37448949
+  },
+  "muzik_tur": "asya"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Gidiş ve dönüşte Pekin aktarması var;",
+    "tek bilet, havalimanı değişmiyor."
+   ],
+   [
+    "Dönüşte Pekin'de uzun bekleme var,",
+    "İstanbul'a ertesi sabah 07:55'te inersin."
+   ],
+   [
+    "Kore için yola çıkmadan önce K-ETA",
+    "başvurusu gerekebilir, kontrol et."
+   ]
+  ],
+  "puf": {
+   "Gyeongbokgung Sarayı": [
+    "Hanbok giyenlere saray girişi",
+    "ücretsiz; muhafız değişimini kaçırma."
+   ],
+   "N Seoul Tower": [
+    "Namsan teleferiği ya da yürüyüşle",
+    "çık; aşk kilitleri terasında."
+   ],
+   "Changdeokgung Sarayı": [
+    "UNESCO listesinde; arkasındaki",
+    "Gizli Bahçe rehberli turla gezilir."
+   ],
+   "Seul gece pazarı": [
+    "Sokak lezzetleri akşam saatlerinde",
+    "tezgâhlarla dolar, nakit yanında olsun."
+   ]
+  }
+ }
+}
