@@ -156,7 +156,8 @@ def ucus_satirlari(V, KR):
         sat = ' '.join(sat.split())
         if not sat: continue
         if 'dönüş' in sat.lower(): S.append(('inis', 'Dönüş ' + re.sub(r'\s*dönüş\s*', ' ', sat, flags=re.I).strip()))
-        else: S.append(('kalkis', 'Gidiş ' + re.sub(r'\s*gidiş\s*', ' ', sat, flags=re.I).strip()))
+        elif 'gidiş' in sat.lower() or re.search(r'\d', sat): S.append(('kalkis', 'Gidiş ' + re.sub(r'\s*gidiş\s*', ' ', sat, flags=re.I).strip()))
+        else: S.append(('inis', sat))   # tek yön verisinde 2. satır havalimanı rotası: "Antalya → Viyana"
     if V.get('bagaj'): S.append(('canta', ' · '.join(x.strip() for x in str(V['bagaj']).split('\n') if x.strip())))
     if V.get('vize'): S.append(('pasaport', ' '.join(str(V['vize']).split())))
     return S[:5]
