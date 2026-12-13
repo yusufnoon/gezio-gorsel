@@ -1,0 +1,236 @@
+{
+ "kimlik": "IST-SEL-2027-01-06",
+ "ulke": "GÜNEY KORE",
+ "bayrak": "kr",
+ "kalkis": "İstanbul",
+ "varis": "Seul",
+ "varisDa": "Seul'de",
+ "varisYa": "Seul'e",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air China",
+ "fiyat": "7.660",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "7.660",
+ "avia": "",
+ "ucus": "6 Ocak · 14:55, Pekin aktarmalı\nİstanbul Havalimanı → Seul Incheon",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "6 Oca",
+   "fiyat": "7.660"
+  },
+  {
+   "tarih": "13 Oca",
+   "fiyat": "7.660"
+  },
+  {
+   "tarih": "15 Oca",
+   "fiyat": "7.660"
+  },
+  {
+   "tarih": "24 Oca",
+   "fiyat": "7.660"
+  }
+ ],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez\n(K-ETA gerekebilir)",
+ "otel": {
+  "bolge": "SEUL · MYEONGDONG / JONGNO",
+  "tarihler": "7–8 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.386",
+  "liste": [
+   {
+    "ad": "The Garden Hotel",
+    "puan": "8,4",
+    "fiyat": "2.386",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Hotel Venue-G Seoul",
+    "puan": "8,5",
+    "fiyat": "3.013",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "New Cheonji Hotel",
+    "puan": "8,8",
+    "fiyat": "3.078",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "VIA Jongno",
+    "puan": "9,0",
+    "fiyat": "3.332",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gyeongbokgung Sarayı",
+   "not": "Joseon'un ana sarayı,\nmuhafız değişimi",
+   "foto": "https://pixabay.com/get/g7d4ce1a838611b4296bcd512ec47d94470938e0b57a85ce98fd94cebebb001e30a544fb7e037088df61e0ff14e861f108bbff92957b659b6ca35dce65d5a68e6_1280.jpg"
+  },
+  {
+   "ad": "N Seoul Tower",
+   "not": "Namsan tepesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/ge15b5cc02ffd83cb7ed081c79f6700732f9316654f0e3b1b0d076a5fdf89f20adad871efb12dbbf5d0e70362e6cc1ff371c903680bcc501aa7e9e1ea98c8f556_1280.jpg"
+  },
+  {
+   "ad": "Bukchon Hanok Köyü",
+   "not": "Geleneksel\nKore evleri",
+   "foto": "https://pixabay.com/get/g964d8160044032503a0f91e786773f8208e2e5c5732ac7bb7310d601fb2a9a9f957630191d5e87c12babadfa53851bfe1e80f229d0c57d8d578ba9303cbcfbac_1280.jpg"
+  },
+  {
+   "ad": "Myeongdong",
+   "not": "Alışveriş ve\nsokak lezzetleri",
+   "foto": "https://pixabay.com/get/g5cb6bbfbed6ea35bc0340b0529e1fa26d77f762e0c632fd48f9a66fbc6144bb16870b1733beac20e5bc5e57f2148101de5d5587eaaefbf86e51b486a72e568fd_1280.jpg"
+  },
+  {
+   "ad": "Changdeokgung Sarayı",
+   "not": "UNESCO listesinde,\nGizli Bahçe",
+   "foto": "https://pixabay.com/get/gd56a7e1ba8cd0942fcef28ae9e59430951f35e9b36fc0f591a623dbb437b0a758d677885b92995fd8df53f0443fd7b5397c9a7226d25d87b4fa43278adc26e4c_1280.jpg"
+  },
+  {
+   "ad": "Insadong",
+   "not": "Çay evleri ve\nsanat galerileri",
+   "foto": "https://pixabay.com/get/g1195ee72e55bea9ad862f44bbf122561f231361dea2a61a00f92bba1b958492a71d848fa32483479487cd02996183e0d51431d60518b9215a6950e45a03bb3be_1280.jpg"
+  },
+  {
+   "ad": "Lotte World Tower",
+   "not": "555 m, gözlem\nterası Seoul Sky",
+   "foto": "https://pixabay.com/get/g613eb25dba9ffc920f167a2ef803dd140dbdf16bff4e4fb8f5f70cf43434cadd509499360e0778cc2ccd81f72b64826602c105c09549651e182246a35800c04b_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g8c96610a05aa847846f01e53e861f2d5da17699d5b75bfcd18adc43700f723a0420c6cdb0b228f2e3f766941dc810b5e9bd5369a8fc3de5df865b2d4f2f9258f_1280.jpg",
+  "otel": "https://pixabay.com/get/gecee9a8f4661a6b17a6b1c5c40e05bf97965a017aa17dd7e66f026635af2b382dbddfe8879a446324ffb54555617e01dfc9fe7872fab4a8e6aa0ab6286fc9e7b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g1ddbd98ba9cb7f5b65698676350eb11f77fd50a9b8fdac33ebc4d8f5189d888bb4bb8ae0c772d2a1ef51e8f8a295829397ecef4125a17f674a645f2f14ec022a_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Kış tatili Seul'de,",
+   "vizesiz, tek bilet!"
+  ],
+  "sehir": "SEUL",
+  "ulke": "Güney Kore",
+  "bayrak": "kr",
+  "rota": "IST → ICN",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "7.660",
+  "den": false,
+  "tarih": "6 · 13 · 15 · 24 OCAK",
+  "vize": "Vizesiz",
+  "kontrol": "Fiyatlar 13 Aralık'ta kontrol edildi",
+  "ortalama": "~12.800",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 30975008
+  },
+  "yerler": [
+   {
+    "ad": "Gyeongbokgung Sarayı",
+    "kaynak": "pexels",
+    "id": 36603607,
+    "bas": 0
+   },
+   {
+    "ad": "N Seoul Tower",
+    "kaynak": "pexels",
+    "id": 36949165,
+    "bas": 0
+   },
+   {
+    "ad": "Changdeokgung Sarayı",
+    "kaynak": "pexels",
+    "id": 40156295,
+    "bas": 0
+   },
+   {
+    "ad": "Seul gece pazarı",
+    "kaynak": "pexels",
+    "id": 40806775,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Seul · varış: 7, 14, 16, 25 Ocak",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 7 Ocak gecesine ait (uçak ertesi gün 16:35'te iniyor)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "The Garden Hotel",
+     "puan": "★ 8,4",
+     "fiyat": "2.386 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "VIA Jongno",
+     "puan": "★ 9,0",
+     "fiyat": "3.332 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 30605452
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 37448949
+  },
+  "muzik_tur": "asya"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Pekin'de 8 saat bekleme var;",
+    "tek bilet, havalimanı değişmiyor."
+   ],
+   [
+    "Incheon merkeze uzak: AREX ekspres",
+    "treniyle Seul İstasyonu'na ~45 dk."
+   ],
+   [
+    "Kore için yola çıkmadan önce K-ETA",
+    "başvurusu gerekebilir, kontrol et."
+   ]
+  ],
+  "puf": {
+   "Gyeongbokgung Sarayı": [
+    "Hanbok giyenlere saray girişi",
+    "ücretsiz; muhafız değişimini kaçırma."
+   ],
+   "N Seoul Tower": [
+    "Namsan teleferiği ya da yürüyüşle",
+    "çık; aşk kilitleri terasında."
+   ],
+   "Changdeokgung Sarayı": [
+    "UNESCO listesinde; arkasındaki",
+    "Gizli Bahçe rehberli turla gezilir."
+   ],
+   "Seul gece pazarı": [
+    "Sokak lezzetleri akşam saatlerinde",
+    "tezgâhlarla dolar, nakit yanında olsun."
+   ]
+  }
+ }
+}
