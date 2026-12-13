@@ -20,15 +20,13 @@
 
 | Ölçüt | Puan | Not |
 |---|---|---|
-| İlk kare mesajı | 12/15 | Uçan uçak + kanca; reçete kâğıdı ilk karede yok |
-| Kanca | 13/15 | "Derdine reçete yazdık. İlaç: uçak bileti." merak ve mizah |
-| Okunurluk | 13/15 | El yazısı değerler büyük ve net; alan etiketleri küçük ama ikincil |
-| Hareket/akış | 8/10 | Kâğıt kayarak gelir, satırlar yazılır, damga çarparak basılır (+ses) |
-| Kaydetme sebebi | 7/10 | Gerçek fiyatlar + kimlikle gidilen yerler bilgisi |
-| Gönderme sebebi | 10/10 | "Ne zaman evleneceksin?" ve "patron" reçeteleri arkadaşa atılır |
-| Doğruluk/kaynak | 10/10 | 4 fiyat 12.12 Skyscanner canlı; KKTC kimlik, Gürcistan kimlik + sigorta doğrulandı; gerçek eczane imasından kaçınıldı |
-| Marka ve güvenli alan | 5/5 | Reçete y 335–1215, reklam güvenli alanı içinde |
-| Son kare/çağrı | 5/5 | "Reçeteni biz yazarız. Sen sadece takip et." + "Senin derdin ne?" |
-| Ses | 5/5 | Kodla bestelenmiş parça + damga "tak" sesi |
-
-**Toplam: 88/100**
+| İlk kare mesajı | /15 | |
+| Kanca | /15 | |
+| Okunurluk | /15 | |
+| Hareket/akış | /10 | |
+| Kaydetme sebebi | /10 | |
+| Gönderme sebebi | /10 | |
+| Doğruluk/kaynak | /10 | |
+| Marka ve güvenli alan | /5 | |
+| Son kare/çağrı | /5 | |
+| Ses | /5 | |
