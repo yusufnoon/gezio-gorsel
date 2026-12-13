@@ -1,0 +1,44 @@
+name: Karusel yenile
+# Yusuf 13.12: V9 fırsat karuselini (firsat_karusel.py) var olan postlar için yeniden üretir. kimlik: virgülle birden çok.
+on:
+  workflow_dispatch:
+    inputs:
+      kimlik:
+        description: "Post kimlikleri (virgülle)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: karusel-yenile-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kurulum
+        run: |
+          pip install pillow numpy opencv-python-headless
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Uret
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          KIMLIK: ${{ github.event.inputs.kimlik }}
+        run: python firsat_karusel.py "$KIMLIK"
+      - name: Kaydet
+        run: |
+          git config user.name "gezio-bot"
+          git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs
+          git commit -m "Karusel V9: $KIMLIK" || { echo "degisiklik yok"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true; sleep $((i * 7))
+          done
+          echo "Gönderilemedi"; exit 1
+        env:
+          KIMLIK: ${{ github.event.inputs.kimlik }}
