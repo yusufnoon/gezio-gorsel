@@ -1,0 +1,230 @@
+{
+ "kimlik": "AYT-STO-2027-02-08",
+ "ulke": "İSVEÇ",
+ "bayrak": "se",
+ "kalkis": "Antalya",
+ "varis": "Stockholm",
+ "varisDa": "Stockholm'de",
+ "varisYa": "Stockholm'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "6.259",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Şubat ayının en uygun fiyatlarından",
+ "sky": "6.451",
+ "avia": "6.259",
+ "ucus": "8 Şubat 10:55 gidiş\n15 Şubat 14:00 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "NORRMALM · ŞEHİR MERKEZİ",
+  "tarihler": "8–15 Şubat",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "4.959",
+  "liste": [
+   {
+    "ad": "Hotel With Urban Deli",
+    "puan": "8,1",
+    "fiyat": "4.959",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 34.714 TL · iptal koşulu otel sayfasında"
+   },
+   {
+    "ad": "Scandic Go Upplandsgatan",
+    "puan": "8,6",
+    "fiyat": "5.030",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 35.213 TL · iptal koşulu otel sayfasında"
+   },
+   {
+    "ad": "Bob W Stockholm Norrmalm",
+    "puan": "8,2",
+    "fiyat": "5.345",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 37.418 TL · iptal koşulu otel sayfasında"
+   },
+   {
+    "ad": "Scandic Wallin",
+    "puan": "8,5",
+    "fiyat": "5.988",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 gece toplam 41.917 TL · iptal koşulu otel sayfasında"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gamla Stan",
+   "not": "Renkli sokaklar,\nkraliyet sarayı",
+   "foto": "https://pixabay.com/get/g4319e87fdc0bde21b2cb29891ed0a9b91ece67eee7a6e3a93545cef411e741745c3fdcdb1e0ed6a90b5726174a9a1439cb8b6f2d2801f263a8c5814417c2631d_1280.jpg"
+  },
+  {
+   "ad": "Stadshuset",
+   "not": "Kule tepesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gbcf5894d101fd4158d76257c53e079df2d92a15a97b2cb0bd2865b2914ff1abbe42cee12c1716aa9f7aeeb5665703a6ecfc064209b5da4f6d7ada2164ed982bf_1280.jpg"
+  },
+  {
+   "ad": "Vasa Müzesi",
+   "not": "1628'den kalma\nsavaş gemisi",
+   "foto": "https://pixabay.com/get/gae30223d379bf6adb61e997aab703200239f42569225f9d9a85df2d29619f5825758c3403fa155c0652962775f68f4c921a17c30131550f6cea91ee21beb1b31_1280.jpg"
+  },
+  {
+   "ad": "Skansen",
+   "not": "Açık hava müzesi,\nİskandinav evleri",
+   "foto": "https://pixabay.com/get/g808ae29ecd205bc9e19b7cb1c9d733330f435c10f22d8060ba690da754ffcd418e9efeb8f0b167f3cdf124399102c33043db0049c7356886d60bd31733ef98bf_1280.jpg"
+  },
+  {
+   "ad": "Fotografiska",
+   "not": "Teras kafeden\nliman manzarası",
+   "foto": "https://pixabay.com/get/gf5feb74ea96105f744c95e7f8bea10faa23b00bf8882d9e25107d99055ecf671d72271b80fc4d0df6e34d79fb0d821970a9984f07cabc7c12d2e1a6bd3deda9b_1280.jpg"
+  },
+  {
+   "ad": "Riddarholmen",
+   "not": "Göl kıyısında\ngün batımı",
+   "foto": "https://pixabay.com/get/g0dcaf97f1ad5962a29577d66df625561d5254b5cb550f42b63b8ba9e6d97dc03c169cf6ad98327af3ef5fa33bd57df03385eb4e6e22590dc3ce92300214ed91c_1280.jpg"
+  },
+  {
+   "ad": "Monteliusvägen",
+   "not": "Şehrin en güzel\nseyir terası",
+   "foto": "https://pixabay.com/get/g03b6145c1a2fac192b15a2e5acdd0c5c617a06b40635bfb14cbe8abe343fed68697cfafe30e52ca57ee1acd365b9f1b8b1696a520ae682e116808abd0b0499a0_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/ge1a4ce890f3e66c983b0a614bdaaa1be0c9fda16841ce8ea819d734a312895d462b1f82baabc391f446a7fc1dba5ecf808bf9155759677298bae9d72c8ca3156_1280.jpg",
+  "otel": "https://pixabay.com/get/gc70aaf3df316395a0e1350f7a1b140258c8b1cc6e4da7ebac59f939cc108d7a5fae44959729d9c4fe98f505bf53a57282635416e919c45677f7020f8da12938f_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g69e0d8de392b3b794853c1f123d84cfe33b351bedc05cedacafa2d55d1b2045107ddb769ec4e4b061d66ef10dc563f20e2acf910cf25afd8d8bd3dad090bba48_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Bir hafta Stockholm,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "STOCKHOLM",
+  "ulke": "İsveç",
+  "bayrak": "se",
+  "rota": "AYT → ARN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "6.259",
+  "den": false,
+  "tarih": "8 – 15 ŞUBAT",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "kontrol": "Fiyatlar 13 Aralık'ta kontrol edildi",
+  "ortalama": "~9.756",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 13391687
+  },
+  "yerler": [
+   {
+    "ad": "Stadshuset",
+    "kaynak": "pexels",
+    "id": 12051091,
+    "bas": 0
+   },
+   {
+    "ad": "Riddarholmen Kilisesi",
+    "kaynak": "pexels",
+    "id": 32717694,
+    "bas": 0
+   },
+   {
+    "ad": "Slussen",
+    "kaynak": "pexels",
+    "id": 34508982,
+    "bas": 0
+   },
+   {
+    "ad": "Stockholm limanı",
+    "kaynak": "pexels",
+    "id": 33064447,
+    "bas": 0
+   },
+   {
+    "ad": "St. Jacobs Kilisesi",
+    "kaynak": "pexels",
+    "id": 9823241,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Norrmalm · varış: 8 Şubat",
+   "not": "2 kişilik oda, 7 gece (8–15 Şubat) · gecelik ortalama",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel With Urban Deli",
+     "puan": "★ 8,1",
+     "fiyat": "4.959 TL",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Scandic Go Upplandsgatan",
+     "puan": "★ 8,6",
+     "fiyat": "5.030 TL",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 32724738
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39238296
+  },
+  "muzik_tur": "piyano"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Arlanda merkeze ~40 km: Arlanda",
+    "Express treniyle yaklaşık 20 dakika."
+   ],
+   [
+    "Bilette sadece kişisel eşya var,",
+    "valiz eklersen fiyat artar."
+   ],
+   [
+    "Şubatta gün kısa, hava eksi",
+    "derecelerde; kalın giyin."
+   ]
+  ],
+  "puf": {
+   "Stadshuset": [
+    "Nobel ziyafeti her yıl burada,",
+    "Mavi Salon'da veriliyor."
+   ],
+   "Riddarholmen Kilisesi": [
+    "İsveç krallarının çoğu",
+    "bu kilisede gömülü."
+   ],
+   "Slussen": [
+    "Gamla Stan ile Södermalm'ı bağlar;",
+    "yakındaki Monteliusvägen manzaralı."
+   ],
+   "Stockholm limanı": [
+    "Şehir 14 ada üzerine kurulu;",
+    "Djurgården feribotu SL biletiyle."
+   ],
+   "St. Jacobs Kilisesi": [
+    "Kungsträdgården parkının hemen",
+    "yanında, 1643'te tamamlandı."
+   ]
+  }
+ }
+}
