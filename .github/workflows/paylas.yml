@@ -18,6 +18,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Karusel hazirla (Karuselini de zamanla, -K postu)
+        # Yusuf 14.12: aynı fırsatın ikinci postu (kimlik sonu -K) V9 karuselle gider. Asıl postun slaytları V9 değilse
+        # (13.12 öncesi postlar) V9 karusel -K klasörüne üretilir, yayınlanır ve Pages'ta görünene kadar beklenir.
+        env:
+          VERI: ${{ github.event.inputs.veri }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: |
+          K=$(printf '%s' "$VERI" | python -c "import json,sys;print(json.load(sys.stdin).get('kimlik',''))")
+          case "$K" in *-K) ;; *) echo "-K postu değil"; exit 0;; esac
+          B="${K%-K}"
+          if python -c "import json,sys;sys.exit(0 if json.load(open('docs/$B/karusel.json')).get('tarz')=='karusel_v9' else 1)" 2>/dev/null; then
+            echo "Asıl postta V9 karusel var ($B), o kullanılır"; exit 0; fi
+          if ls docs/$K/[0-9]*.jpg >/dev/null 2>&1; then echo "-K klasöründe slaytlar zaten var"; exit 0; fi
+          pip install -q pillow numpy opencv-python-headless
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p docs/$K && cp docs/$B/veri.json docs/$K/veri.json
+          python firsat_karusel.py "$K"
+          git config user.name "gezio-bot"; git config user.email "gezio-bot@users.noreply.github.com"
+          git add docs/$K && git commit -q -m "Karusel V9 (-K postu): $K"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
+          N=$(ls docs/$K/[0-9]*.jpg | wc -l)
+          for i in $(seq 1 60); do
+            ok=1; for n in $(seq 1 $N); do c=$(curl -s -o /dev/null -w '%{http_code}' "https://yusufnoon.github.io/gezio-gorsel/$K/$n.jpg?t=$(date +%s)"); [ "$c" = "200" ] || ok=0; done
+            [ $ok = 1 ] && { echo "Pages'ta yayında"; exit 0; }; sleep 15
+          done
+          echo "Pages 15 dakikada yayınlamadı"; exit 1
       - name: Paylas
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}

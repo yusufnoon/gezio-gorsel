@@ -465,7 +465,14 @@ def main(yol):
         print("Threads kapalı (Yusuf 04.12): gönderilmedi."); return
     tatil_icerik = kimlik.startswith("TATIL-") or V.get("hesap") == "tatil"
     tatil = tatil_icerik and TATIL_AKTIF   # Yusuf 07.12: @geziotatil beklemede → tatil postları @geziobilet + Gezio Bilet FB'den
-    resimler = gorseller(kimlik)
+    kaynak = kimlik
+    if kimlik.endswith("-K"):
+        # Yusuf 14.12: "Karuselini de zamanla" — aynı fırsatın ikinci postu, yalnız Instagram'a V9 karusel (etkileşim ölçümü).
+        # Slaytlar asıl postun klasöründen (docs/<kimlik>/1..N.jpg, yayında); sonuç docs/<kimlik>-K/paylasim.json'a yazılır.
+        kaynak = kimlik[:-2]; V["reels"] = False; V["ig_bicim"] = "karusel"
+        hedefler = [h for h in hedefler if h == "instagram"] or ["instagram"]
+        (KOK / "docs" / kimlik).mkdir(parents=True, exist_ok=True)
+    resimler = gorseller(kaynak if not any(f.stem.isdigit() for f in (KOK / "docs" / kimlik).glob("*.jpg")) else kimlik)
     # Yusuf 02.12: tatil kampanyası IG ve Threads'te karusel, 1. öğe hareketli + müzikli kapak (kampanya_kapak.py).
     # Facebook görselli kalır (1.jpg aynı tasarımın ilk karesi). Kapak videosu varken ayrı gezi Reels'i gitmez ("reels": true ile gider).
     kapak_video = tatil_icerik and (KOK / "docs" / kimlik / "kapak_video.mp4").exists() and V.get("kapak_video", True) is not False
@@ -524,12 +531,12 @@ def main(yol):
         except Exception as e:
             sonuc["hatalar"]["reels"] = str(e); print("Reels gönderilemedi, IG'ye karusel atılıyor:", e)
     if "instagram" in hedefler and not sonuc["linkler"].get("instagram"):
-        try: sonuc["linkler"]["instagram"] = instagram(sayfa, ogeler, karusel_metni(V["ig"], kimlik), ortak) if sayfa else None
+        try: sonuc["linkler"]["instagram"] = instagram(sayfa, ogeler, karusel_metni(V["ig"], kaynak), ortak) if sayfa else None
         except Exception as e:
             if not kapak_video: sonuc["hatalar"]["instagram"] = str(e)
             else:   # video öğe olmazsa post kaybolmasın: görsel karusel
                 print("Videolu karusel olmadı, görsellerle deneniyor:", e); sonuc["hatalar"]["instagram_video"] = str(e)
-                try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, karusel_metni(V["ig"], kimlik), ortak)
+                try: sonuc["linkler"]["instagram"] = instagram(sayfa, resimler, karusel_metni(V["ig"], kaynak), ortak)
                 except Exception as e2: sonuc["hatalar"]["instagram"] = str(e2)
     # Reels: müzikli kalkış panosu Reels'i (bilet_reel_pro.mp4) varsa Paylaş ile birlikte otomatik gider ("reels": false ile kapatılır).
     # Müziksizse otomatik gitmez (Yusuf telefondan trend müzikle elle atar). Eski reel.mp4 sadece "reels": true ile.
