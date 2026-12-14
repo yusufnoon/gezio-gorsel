@@ -1,0 +1,244 @@
+{
+ "kimlik": "ESB-BUD-2027-03-16",
+ "ulke": "MACARİSTAN",
+ "bayrak": "hu",
+ "kalkis": "Ankara",
+ "varis": "Budapeşte",
+ "varisDa": "Budapeşte'de",
+ "varisYa": "Budapeşte'ye",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Wizz Air",
+ "fiyat": "1.963",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "1.963",
+ "avia": "2.033",
+ "ucus": "16 Mart · 11:55, direkt\nAnkara Esenboğa → Budapeşte",
+ "donus": "20 Mar · 2.041 TL",
+ "tarihler": [
+  {
+   "tarih": "16 Mar",
+   "fiyat": "1.963"
+  },
+  {
+   "tarih": "11 Mar",
+   "fiyat": "1.969"
+  },
+  {
+   "tarih": "18 Mar",
+   "fiyat": "1.969"
+  }
+ ],
+ "bagaj": "Sadece kişisel çanta\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "BELVÁROS · ŞEHİR MERKEZİ",
+  "tarihler": "16–17 Mart",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.734",
+  "liste": [
+   {
+    "ad": "Budapest Panorama Central",
+    "puan": "8,2",
+    "fiyat": "2.734",
+    "eski": "3.797",
+    "kampanya": "%28 indirim",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Hotel President Budapest",
+    "puan": "8,0",
+    "fiyat": "3.594",
+    "eski": "4.940",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Pilvax Hotel Budapest",
+    "puan": "8,6",
+    "fiyat": "3.887",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · kahvaltı dahil"
+   },
+   {
+    "ad": "Three Corners Hotel Art",
+    "puan": "9,1",
+    "fiyat": "5.288",
+    "eski": "7.451",
+    "kampanya": "İndirim",
+    "not": "Ücretsiz iptal · tesiste ödeme"
+   },
+   {
+    "ad": "Three Corners Downtown Hotel",
+    "puan": "9,3",
+    "fiyat": "7.287",
+    "eski": "10.268",
+    "kampanya": "İndirim",
+    "not": "Ücretsiz iptal · kahvaltı dahil"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Macar Parlamentosu",
+   "not": "Tuna kıyısının\nen ünlü silueti",
+   "foto": "https://pixabay.com/get/g7e95e9ee4d964ccea2e9a847e3b82826abc119976a625a59464090ce319713d89bbab8238abfb4d8611e068813a88b171f98d2cbcb4de528b575d8b9b0a27914_1280.jpg"
+  },
+  {
+   "ad": "Balıkçı Tabyası",
+   "not": "Peri masalı kuleler,\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gc8ade810a50216f043b28e61a0ae7275d4b5b9a5dc9cf0241828050b05aa06116b6816737450a4f2274c16c1ce706fdba35278fb185be9e6bea8ecee49236b1d_1280.jpg"
+  },
+  {
+   "ad": "Zincir Köprü",
+   "not": "Buda ile Peşte'yi\nbirleştiren köprü",
+   "foto": "https://pixabay.com/get/g482e706cf243d2490c21e4ab56b315c858be498c07307d73d9a7bfe7972485ef0f85e3c8431cf1245c954c86dabf2759bcb97e644e239365ddd36052a1e04b64_1280.jpg"
+  },
+  {
+   "ad": "Buda Kalesi",
+   "not": "Tepeden Tuna\nmanzarası",
+   "foto": "https://pixabay.com/get/g425aad9fc7d898b34ea7e426c8afc09da92958d5ae542be7d24b972c4ce1b4bbbd03c2d4892af58e448a3c7ce788fe06f7a5f9caae018118db5e25ba33135fae_1280.jpg"
+  },
+  {
+   "ad": "Széchenyi Kaplıcası",
+   "not": "Açık havada\nsıcak su keyfi",
+   "foto": "https://pixabay.com/get/gd8e372e73339e48b46e17fb3f9d22e04c1fc85317393faeff848adeb53b068e9ec614a22b00c26ab3074188ef1457c5eaf039f69b5e855feadf98aac74bfd015_1280.jpg"
+  },
+  {
+   "ad": "Aziz İştvan Bazilikası",
+   "not": "Kubbeden şehri\n360° izle",
+   "foto": "https://pixabay.com/get/gac3561d5bac18b580809b96822ccda813fa7a0c8990b522006b6c06f56ae0a9390aa2474c13972d4c1d3f539aa5b05bcb58c67efb4634d9960256298c28e6ae5_1280.jpg"
+  },
+  {
+   "ad": "Gellért Tepesi",
+   "not": "Gün batımında\nen iyi manzara",
+   "foto": "https://pixabay.com/get/g54223fd7057eebffa6bf1c0aa45f507389cf9653c184e47e6d3e1714b6ba009949969f61525f7cb4c1428bf7da40ffd198d172da6f24f8660e42290984753be5_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g0adcf826ea37982c298d0b60ffb2337c17f604958611bedb56b17dd9253d415f91c9db15708ac87940306335945228caaa55ed94b01d5d7b53c0c956b6978daf_1280.jpg",
+  "otel": "https://pixabay.com/get/g423b1482538a09051eda695293aecc9b7d9e00ba4cfd1bdfb84502df646ea6be476252e66cb1630da7262b2a6288f455484dbca7f0a45688e2b534bb48366fd7_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g81af230f60d234ad8681776df2701b37cea10bff3032f440b9d2b4747987a254e9e3ed59757f2c88ab727175ecb20413fb6dad39e777925bb098e9c347fab770_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Ankara'dan Budapeşte'ye,",
+   "aktarmasız uç!"
+  ],
+  "sehir": "BUDAPEŞTE",
+  "ulke": "Macaristan",
+  "bayrak": "hu",
+  "rota": "ESB → BUD",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "1.963",
+  "den": true,
+  "tarih": "11 · 16 · 18 MART",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~4.343",
+  "ortalama_etiket": "Mart'ta normalde",
+  "kontrol": "Fiyatlar 14 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 38374245,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Macar Parlamentosu",
+    "kaynak": "pexels",
+    "id": 34564791,
+    "bas": 0
+   },
+   {
+    "ad": "Balıkçı Tabyası",
+    "kaynak": "pexels",
+    "id": 34430693,
+    "bas": 0
+   },
+   {
+    "ad": "Zincir Köprü",
+    "kaynak": "pexels",
+    "id": 38671793,
+    "bas": 0
+   },
+   {
+    "ad": "Buda Kalesi",
+    "kaynak": "pexels",
+    "id": 34874604,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Belváros · varış: 11 · 16 · 18 Mar",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 16 Mart gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Budapest Panorama Central",
+     "puan": "★ 8,2",
+     "fiyat": "2.734 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Three Corners Downtown Hotel",
+     "puan": "★ 9,3",
+     "fiyat": "7.287 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34899705,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 38374248,
+   "bas": 0
+  },
+  "muzik_tur": "orta_avrupa"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Wizz Air biletinde sadece kişisel",
+    "çanta var; valiz eklenirse fiyat artar."
+   ],
+   [
+    "Schengen vizesi gerekir; randevuyu",
+    "uçuştan haftalar önce al."
+   ],
+   [
+    "Dönüş 20 Mar sabah 05:55; son gece",
+    "havalimanına yakın kalmak rahat olur."
+   ]
+  ],
+  "puf": {
+   "Macar Parlamentosu": [
+    "Macaristan'ın en büyük binası;",
+    "Kutsal Taç içeride sergileniyor."
+   ],
+   "Balıkçı Tabyası": [
+    "Yedi kulesi, Macarlara yurt kuran",
+    "yedi Macar kabilesini simgeler."
+   ],
+   "Zincir Köprü": [
+    "Tuna'da Buda ile Peşte'yi bağlayan",
+    "ilk kalıcı köprü (1849)."
+   ],
+   "Buda Kalesi": [
+    "Tepeye füniküler çıkar; dönüşte",
+    "merdivenle inip manzarayı yakala."
+   ]
+  }
+ }
+}
