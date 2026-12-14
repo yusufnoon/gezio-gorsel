@@ -1,0 +1,214 @@
+{
+ "kimlik": "IST-PAR-2027-02-09",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "İstanbul",
+ "varis": "Paris",
+ "varisDa": "Paris'te",
+ "varisYa": "Paris'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Transavia",
+ "fiyat": "2.553",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Şubat ayının en uygun fiyatı",
+ "sky": "2.553",
+ "avia": "2.617",
+ "ucus": "9 Şubat · 19:50, direkt\nİstanbul Havalimanı → Paris Orly",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "9 Şub",
+   "fiyat": "2.553"
+  },
+  {
+   "tarih": "10 Şub",
+   "fiyat": "2.553"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "PARİS · ŞEHİR GENELİ",
+  "tarihler": "9–10 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.084",
+  "liste": [
+   {
+    "ad": "La Maison Montparnasse",
+    "puan": "8,3",
+    "fiyat": "5.084",
+    "eski": "",
+    "kampanya": "",
+    "not": "Montparnasse"
+   },
+   {
+    "ad": "Hôtel du Quai de Seine",
+    "puan": "8,0",
+    "fiyat": "5.584",
+    "eski": "",
+    "kampanya": "",
+    "not": "La Villette, kanal kıyısı"
+   },
+   {
+    "ad": "Libertel Canal Saint Martin",
+    "puan": "8,0",
+    "fiyat": "5.727",
+    "eski": "",
+    "kampanya": "",
+    "not": "La Villette"
+   },
+   {
+    "ad": "Kyriad Paris 18 Montmartre",
+    "puan": "8,3",
+    "fiyat": "5.727",
+    "eski": "",
+    "kampanya": "",
+    "not": "Montmartre"
+   },
+   {
+    "ad": "Hotel Luna Park",
+    "puan": "8,0",
+    "fiyat": "5.832",
+    "eski": "",
+    "kampanya": "",
+    "not": "Bastille"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eyfel Kulesi",
+   "not": "Trocadéro'dan izle,\ngece ışıl ışıl",
+   "foto": "https://pixabay.com/get/gedeea1aac73f5a645dd1d1d9c9fb97e4e7d1acb091cb7f15db0df4ceb7b18b768579b31e86b12a766c81091f2e028fa9f4ec110ac382308226b7e8e8c9b32b1a_1280.jpg"
+  },
+  {
+   "ad": "Louvre Müzesi",
+   "not": "Cam piramit ve\nMona Lisa",
+   "foto": "https://pixabay.com/get/g16e33d2582bd48095436d54930f8e5fccaa431dfe7f5a2b66bc8a7b8461a2dc70ea8709f10862a9081b6e93782b1935924545f1e29bcafed97ce55f7560ac536_1280.jpg"
+  },
+  {
+   "ad": "Notre-Dame",
+   "not": "Seine kıyısında\nyeniden açılan katedral",
+   "foto": "https://pixabay.com/get/g2f54d87a09cd398766276df5af9bb73b312bddba063716547e92f8464b0df6aaa0e1941f7f55d0554fd4ff43662f8683a71d72bdb0067f0456089e08289afe3c_1280.jpg"
+  },
+  {
+   "ad": "Sacré-Cœur",
+   "not": "Montmartre tepesinden\nParis manzarası",
+   "foto": "https://pixabay.com/get/g6166f10eed216b95aec52617206b7cfb6cbf45f4c377a1d68fedd6bd137d3b3c8b4a40bb1b41419f7b8f676d83a2ae690c0e89a8849bcf3f648c7a0cfc71a1bd_1280.jpg"
+  },
+  {
+   "ad": "Zafer Takı",
+   "not": "Terasından\n12 cadde manzarası",
+   "foto": "https://pixabay.com/get/gf8b4f5e4feecf31a857f9453aecbb48f8f0184c4c9027f6c4a1dea5ded52e514e85542feea89e8fbe595c9ab26a8b07c150d64d1ffa6f0f5b458cb814d0fa06c_1280.jpg"
+  },
+  {
+   "ad": "Seine Nehri",
+   "not": "Akşam tekne turu\nve köprüler",
+   "foto": "https://pixabay.com/get/g2c9d9335b58682bb40c9b5fac4ba5944b7ffc42371da2aece9ec4373e5bf4b3dffc16516cab5785a9f0911c32ed6aee2ca1f4bef44cb4d932b0df52a4ae83f70_1280.jpg"
+  },
+  {
+   "ad": "Champs-Élysées",
+   "not": "Paris'in en ünlü\nbulvarı",
+   "foto": "https://pixabay.com/get/g08e95513eb0d946b20e951f61a824a44bcc1f79df70d16b7dfd9d6a71b754a71bcd528cf15d52744c11952d443c6a7009800a3d6658242d0675936b6b7a2e50b_1280.jpg"
+  }
+ ],
+ "reels_video": 106217,
+ "v8": {
+  "kanca": [
+   "Şubat'ta Paris,",
+   "aktarmasız bu fiyata!"
+  ],
+  "sehir": "PARİS",
+  "ulke": "Fransa",
+  "bayrak": "fr",
+  "rota": "IST → ORY",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.553",
+  "den": true,
+  "tarih": "9 · 10 ŞUBAT",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~3.791 TL",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "etiket": "Şubat ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 11 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 106217,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Eyfel Kulesi",
+    "kaynak": "pexels",
+    "id": 35504161,
+    "bas": 0
+   },
+   {
+    "ad": "Notre-Dame",
+    "kaynak": "pexels",
+    "id": 32722355,
+    "bas": 0
+   },
+   {
+    "ad": "Sacré-Cœur",
+    "kaynak": "pexels",
+    "id": 29101999,
+    "bas": 0
+   },
+   {
+    "ad": "Zafer Takı",
+    "kaynak": "pexels",
+    "id": 30651409,
+    "bas": 0
+   },
+   {
+    "ad": "Seine ve tekneler",
+    "kaynak": "pixabay",
+    "id": 215421,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Paris · varış: 9 · 10 Şubat",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 9 Şubat gecesine ait, vergiler dahil",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "La Maison Montparnasse",
+     "puan": "★ 8,3",
+     "fiyat": "5.084",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Kyriad Paris 18 Montmartre",
+     "puan": "★ 8,3",
+     "fiyat": "5.727",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pixabay",
+   "id": 300045,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 282814,
+   "bas": 0
+  },
+  "muzik_tur": "akdeniz"
+ },
+ "foto": {
+  "bilet": "https://pixabay.com/get/ge14c206128d10d23d8a6478da410973e6561a0d15b674f98bb25acdb6c8d0edf6a186e1a34e34380d51b69edee5ff3a8b36e8eacfeffec2743b105f964e7cd0e_1280.jpg",
+  "otel": "https://pixabay.com/get/g4d405879f6565dab1b6aaa76716308678c451129927ba0a2c607b25971b54bcb6d057ff8dc7381b8e2c2d0644a7a1e3c83b794043a5f3a0bfc0a8f8b7428e60d_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gf2569c47e1dc0d3c7a0a81b2cc3572ca37f727cb79372ff67585711960e9e9bb0524d489b3c7b67cf8638a4c51e39f7d8146932146c51425c1828e8178397e45_1280.jpg"
+ }
+}
