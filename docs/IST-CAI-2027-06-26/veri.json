@@ -1,0 +1,232 @@
+{
+ "kimlik": "IST-CAI-2027-06-26",
+ "ulke": "MISIR",
+ "bayrak": "eg",
+ "kalkis": "İstanbul",
+ "varis": "Kahire",
+ "varisDa": "Kahire'de",
+ "varisYa": "Kahire'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "3.512",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Haziran ayının en uygun fiyatlarından",
+ "sky": "3.512",
+ "avia": "3.925",
+ "ucus": "26 Haziran · 17:45, Bükreş aktarmalı\nİstanbul Havalimanı → Kahire (03:30)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "26 Haz",
+   "fiyat": "3.512"
+  },
+  {
+   "tarih": "3 Haz",
+   "fiyat": "3.512"
+  }
+ ],
+ "bagaj": "Kabin çantası (6 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Mısır)",
+ "otel": {
+  "bolge": "ZAMALEK · NİL ADASI",
+  "tarihler": "27–28 Haziran",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.000",
+  "liste": [
+   {
+    "ad": "New President Hotel Cairo",
+    "puan": "8,9",
+    "fiyat": "5.000",
+    "eski": "7.109",
+    "kampanya": "%35 indirim",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Horus House Hotel Zamalek",
+    "puan": "8,5",
+    "fiyat": "5.738",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Lacasa Zamalek",
+    "puan": "9,8",
+    "fiyat": "5.889",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "The H Zamalek Suites",
+    "puan": "9,3",
+    "fiyat": "6.992",
+    "eski": "8.065",
+    "kampanya": "%15 indirim",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gize Piramitleri",
+   "not": "Sabah erken git,\nöğle sıcağı sert",
+   "foto": "https://pixabay.com/get/g8dd8e69d820be6017b1760590c8c1c218072e5fff8f075245e956dc514d3020fd5b2c1e39327ba1bae0c365ccb0dd65f9ccb1eb26692ea18bad2b46bb3e33120_1280.jpg"
+  },
+  {
+   "ad": "Büyük Sfenks",
+   "not": "Piramitlerin bekçisi",
+   "foto": "https://pixabay.com/get/gfabe0ee404627d77ef153c95828e812a3a83d619512ec42d98ed395985b4cdd367cc54e7845994bcd1c7d50a0dc4859aa0d9182b3d69a135ba37611341c88bdd_1280.jpg"
+  },
+  {
+   "ad": "Büyük Mısır Müzesi",
+   "not": "Tutankamon hazineleri\ntek çatı altında",
+   "foto": "https://pixabay.com/get/gda78116a356009c0e378e59531d49f1ff9d7d201ca189c88833b2a2dbea67f9c57f356c29f939d06bd2281f00e0380ff31723f79f7af7196aca66e02c6824be4_1280.jpg"
+  },
+  {
+   "ad": "Nil'de feluka",
+   "not": "Gün batımında\nyelkenli tur",
+   "foto": "https://pixabay.com/get/ge444d60cc084c28d82ee99542af06476aa30f7520abe3fe28a7ab3bdd23666fb9cb3eccdb1f6300c6d2afba32039a24225a55854b45ec831a16bd27230695380_1280.jpg"
+  },
+  {
+   "ad": "Han el-Halili",
+   "not": "Baharat, lamba, çay",
+   "foto": "https://pixabay.com/get/g0c2f9659765d5feb64d5b18e42ae2fdec387ccaa259962f87e01c73f84fcd9723a6f14a9036de48cca2aff90c4665ec3c51087560774a350e0acd55b1103b638_1280.jpg"
+  },
+  {
+   "ad": "Muhammed Ali Camii",
+   "not": "Kale'den Kahire\nmanzarası",
+   "foto": "https://pixabay.com/get/g5cc03f17b927e7ccaf56af58d383c162dad963a8f65d6b6552d4977f02597866c6a7a226f72d03f12873c872e0f713449222c02bbc1be5c7defb9604cea7d060_1280.jpg"
+  },
+  {
+   "ad": "Zamalek ve Kahire Kulesi",
+   "not": "Nil adasında akşam\nyürüyüşü",
+   "foto": "https://pixabay.com/get/g0656226facb070a47e12dba1a3aa2a3772b09e09311edee6513d076824eb65846980ab6ae104ae7bc37b2c6d825b3ff16bde51af9cf73b49d7c36340c0158ef9_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g40e46febc3fc6b9797d47c5c58b3aac041ee0c3ea0bb6fb36e109dd36780725121600c8c5a91a656529c6b19c6cac8f9f597e160ebb22ddb535bd1538f781ae1_1280.jpg",
+  "otel": "https://pixabay.com/get/g21f4cbdf522f41a97a66ae3931415bec661d089c6cf679f95f48e5bc5759c2e13c18700321bf9be8ec541549fbec0f5cc227e7b04fb5de7f50851a131b2532a2_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g0907333c94104c13e86b9f94d4eb6c7fb3f342a36bd32a0edd30637dccb28abf9c15361cec44f2d3a5d8ee20657c9319426998525056f0b4a9903cd6cb52d0ca_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Haziran'da piramitlere,",
+   "kapıda vizeyle uç!"
+  ],
+  "sehir": "KAHİRE",
+  "ulke": "Mısır",
+  "bayrak": "eg",
+  "rota": "IST → CAI",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "3.512",
+  "den": true,
+  "tarih": "3 · 26 HAZİRAN",
+  "vize": "Kapıda vize",
+  "vize_iyi": true,
+  "ortalama": "~6.272",
+  "ortalama_etiket": "Haziran'da normalde",
+  "kontrol": "Fiyatlar 14 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Gize Piramitleri",
+    "kaynak": "pexels",
+    "id": 19502910,
+    "bas": 0.5
+   },
+   {
+    "ad": "Büyük Sfenks",
+    "kaynak": "pexels",
+    "id": 36169637,
+    "bas": 0.5
+   },
+   {
+    "ad": "Nil'de gün batımı",
+    "kaynak": "pexels",
+    "id": 27433325,
+    "bas": 0.5
+   },
+   {
+    "ad": "Piramitlerin eteğinde",
+    "kaynak": "pexels",
+    "id": 25797443,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Zamalek · varış: 4 · 27 Haz",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 27 Haziran gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "New President Hotel Cairo",
+     "puan": "★ 8,9",
+     "fiyat": "5.000 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Lacasa Zamalek",
+     "puan": "★ 9,8",
+     "fiyat": "5.889 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 27433325,
+   "bas": 10
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 4
+  },
+  "muzik_tur": "orta_dogu"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Bükreş'te 5 sa 45 dk bekleme var;",
+    "tek bilet, havalimanı değişmiyor."
+   ],
+   [
+    "İniş sabaha karşı 03:30; otele",
+    "erken giriş için önceden yaz."
+   ],
+   [
+    "Haziran'da Kahire çok sıcak; gezileri",
+    "sabah erken ve akşama planla."
+   ]
+  ],
+  "puf": {
+   "Gize Piramitleri": [
+    "Büyük Piramit yaklaşık 3.800 yıl",
+    "dünyanın en yüksek yapısıydı."
+   ],
+   "Büyük Sfenks": [
+    "Tek parça ana kayadan oyuldu;",
+    "yüzü doğuya, gün doğumuna bakar."
+   ],
+   "Nil'de gün batımı": [
+    "Feluka turunu gün batımından",
+    "önce başlat, fiyatı baştan konuş."
+   ],
+   "Piramitlerin eteğinde": [
+    "Panorama noktasından dokuz",
+    "piramit aynı karede görünür."
+   ]
+  }
+ }
+}
