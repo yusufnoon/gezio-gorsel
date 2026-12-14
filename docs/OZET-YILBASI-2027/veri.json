@@ -1,0 +1,61 @@
+{
+ "kimlik": "OZET-YILBASI-2027",
+ "tip": "ozet",
+ "etiket": "Yılbaşı",
+ "baslik": "Yılbaşında",
+ "vurgu": "5 rota",
+ "altbaslik": "30 ARA–3 OCA · GİDİŞ-DÖNÜŞ",
+ "enucuz": "6.504",
+ "liste": [
+  {
+   "bayrak": "bg",
+   "kalkis": "İstanbul",
+   "varis": "Sofya",
+   "tarih": "30 Ara–3 Oca",
+   "havayolu": "Pegasus",
+   "fiyat": "6.504",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "hu",
+   "kalkis": "İstanbul",
+   "varis": "Budapeşte",
+   "tarih": "30 Ara–3 Oca",
+   "havayolu": "Wizz Air",
+   "fiyat": "8.374",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "si",
+   "kalkis": "İstanbul",
+   "varis": "Ljubljana",
+   "tarih": "30 Ara–3 Oca",
+   "havayolu": "Pegasus",
+   "fiyat": "8.726",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "se",
+   "kalkis": "İstanbul",
+   "varis": "Stockholm",
+   "tarih": "30 Ara–3 Oca",
+   "havayolu": "Pegasus",
+   "fiyat": "9.886",
+   "vize": "SCHENGEN"
+  },
+  {
+   "bayrak": "tr",
+   "kalkis": "İstanbul",
+   "varis": "Kıbrıs (Ercan)",
+   "tarih": "30 Ara–3 Oca",
+   "havayolu": "Pegasus",
+   "fiyat": "12.118",
+   "vize": "KİMLİKLE"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gcf5cd2657ca9dbac1f046f21fd11eb974461126fcef4edaedfc7b927fecf54df8224406269ed6188a304c1850ac943f30dab8e40324c939ccc764d5f540d0818_1280.jpg",
+  "otel": "https://pixabay.com/get/gf6e4af0ee153dfd69bdd827a1323ef377175601155a5d598650d3a701859cf69cf172b74ef03e5e68ebde1f13958d983e2f2cc759435a61c734a951a59771991_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g061b9dba2185b037a79785c0beeb54568cce996a05ae27e4bd2dae686b1095c4b818cd6888a9bd16266f7f59a88dc016d9eaa4dc73ee184f4faabb3fa3cc0950_1280.jpg"
+ }
+}
