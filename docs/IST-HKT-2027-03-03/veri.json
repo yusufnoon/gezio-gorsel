@@ -1,0 +1,237 @@
+{
+ "kimlik": "IST-HKT-2027-03-03",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Phuket",
+ "varisDa": "Phuket'te",
+ "varisYa": "Phuket'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Etihad Airways",
+ "fiyat": "29.471",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "29.471",
+ "avia": "30.343",
+ "ucus": "3 Mart 13:55 gidiş (Abu Dabi aktarmalı)\n18 Mart 02:40 dönüş (Abu Dabi aktarmalı)",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "25 kg bagaj dahil\n+ 7 kg kabin",
+ "vize": "Vize gerekmez",
+ "otel": {
+  "bolge": "PATONG · PLAJ ÇEVRESİ",
+  "tarihler": "4–17 Mart",
+  "gece": 13,
+  "kisi": 2,
+  "enUcuz": "2.870",
+  "liste": [
+   {
+    "ad": "Ali Residence Patong",
+    "puan": "10",
+    "fiyat": "2.870",
+    "eski": "5.219",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "Ücretsiz iptal · 13 gece 37.314 TL"
+   },
+   {
+    "ad": "Hotel Clover Patong Phuket",
+    "puan": "8,9",
+    "fiyat": "4.735",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · 13 gece 61.549 TL"
+   },
+   {
+    "ad": "Four Points by Sheraton Patong Beach",
+    "puan": "8,6",
+    "fiyat": "9.471",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 13 gece 123.122 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Patong Plajı",
+   "not": "Adanın en canlı\nplajı",
+   "foto": "https://pixabay.com/get/g1d8e399d83a0c6a4f9e6c4a8a882db7ef73b25fad811a889eca1552b45499b800309b3c1ea7d8653bd5f466300d238ac02712a0261c5009c90d2ef9c5761d1de_1280.jpg"
+  },
+  {
+   "ad": "Phi Phi Adaları",
+   "not": "Maya Bay'in\nturkuaz suları",
+   "foto": "https://pixabay.com/get/gfc780e437b7106e50c4863bb577606ffd598c2cda90a51a0420881ebbe4de2e697eb53caf6747c18e348b5296c5cc9b40c25f92390f60c633e6207073286b43d_1280.jpg"
+  },
+  {
+   "ad": "Büyük Buda",
+   "not": "45 metrelik heykel,\nada manzarası",
+   "foto": "https://pixabay.com/get/gad582700a3c6682dee47a46f64006c59e0db46c59e04e7eb02fd50221a952bc2dbec41ba7ea4b0d26e11048a74d8853fae29974f2b1dde7567e730a2e0538193_1280.jpg"
+  },
+  {
+   "ad": "Bangla Road",
+   "not": "Patong'un gece\nhayatı burada",
+   "foto": "https://pixabay.com/get/g310978100da5301bf43c3200fc455422e526a500eed7f4a902f78141be91cfacb1185f7540b5d3fd05a95cc053aaf714d070eab626673ee1be5cbf9987522060_1280.jpg"
+  },
+  {
+   "ad": "Wat Chalong",
+   "not": "Adanın en önemli\ntapınağı",
+   "foto": "https://pixabay.com/get/g5315fe9edd1823a2f80a42e681ca5d5b9ff0fe28fe8e207ce9f7e0c2413d48749e731462e10d3c549e55f7371cd3c2e097b2c10897d42289ba19eb24643bf964_1280.jpg"
+  },
+  {
+   "ad": "Promthep Burnu",
+   "not": "Phuket'in en güzel\ngün batımı",
+   "foto": "https://pixabay.com/get/gba35eeb14c62ce3adfad6c380b07f3e3de22b81bb3a99d0f314e42f900ac8482a1adfda334ac76eabf3447fcf7bc4445ea56374d9cb5f88600f75190ffb7fddf_1280.jpg"
+  },
+  {
+   "ad": "Phuket Eski Şehir",
+   "not": "Renkli Sino-Portekiz\nevleri",
+   "foto": "https://pixabay.com/get/gcdf36987b8cac01e405a543bcb94237cda45309dfd58a42327c892c2c96a71483ce21610859540a5785a982193c3a4a350fb554c5b5c1637207982aafcbafbb4_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g1f54b1110d05220b57e28d429a39b90e097f1cc47213ef8a4f2f932dff62b0dc8008147d87318e7b834e16608386252340b91948a4d97836fb57392e7652e94b_1280.jpg",
+  "otel": "https://pixabay.com/get/gda8b0121976c9af736f15ae7f9932d96fdb2a4f9b6ee7854e8573721d6eb94ddf0de6b7eba12ec453c6b38f9aa4ed9d7ca5fc3e01eaa64d8514c6739e224059d_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g677ed397888dd762aca9922ed6abfbd17a405957b68efe1dc66887a3bb41138abc09e865d0d75df53a2b751cf969882fe28412bf415fc49f896de1eafee65bae_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Phuket'e vizesiz kaç,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "PHUKET",
+  "ulke": "Tayland",
+  "bayrak": "th",
+  "rota": "IST → HKT",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "29.471",
+  "den": false,
+  "tarih": "3 – 18 MART",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~34.400",
+  "ortalama_etiket": "Mart'ta normalde",
+  "kontrol": "Fiyatlar 14 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31196157,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Patong Plajı",
+    "kaynak": "pexels",
+    "id": 31044567,
+    "bas": 0
+   },
+   {
+    "ad": "Maya Bay",
+    "kaynak": "pexels",
+    "id": 35329645,
+    "bas": 0
+   },
+   {
+    "ad": "Phi Phi Adaları",
+    "kaynak": "pexels",
+    "id": 34365159,
+    "bas": 0
+   },
+   {
+    "ad": "Kata Plajı",
+    "kaynak": "pexels",
+    "id": 35338532,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Patong · varış: 4 Mart",
+   "not": "2 kişilik oda · fiyatlar 4–17 Mart (13 gece) konaklamasının gecelik ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Ali Residence Patong",
+     "puan": "★ 10",
+     "fiyat": "2.870 TL",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hotel Clover Patong",
+     "puan": "★ 8,9",
+     "fiyat": "4.735 TL",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 30623762,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31407448,
+   "bas": 0
+  },
+  "muzik_tur": "tropik"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Gidişte Abu Dabi'de 18 sa 50 dk bekleme;",
+    "tek bilet, aktarma havayolu güvencesinde."
+   ],
+   [
+    "Phuket'e varış 4 Mar 23:50; ilk gece",
+    "için otelin geç girişi kabul ettiğine bak."
+   ],
+   [
+    "Dönüş 18 Mar gece 02:40; 17 Mar",
+    "akşamı havalimanına geçmek gerekir."
+   ]
+  ],
+  "puf": {
+   "Patong Plajı": [
+    "Bangla Road plaja yürüme mesafesinde;",
+    "kuzey ucu daha sakin."
+   ],
+   "Maya Bay": [
+    "Koyda yüzmek yasak; doğa korumaya",
+    "alındı, sadece kıyıdan izlenir."
+   ],
+   "Phi Phi Adaları": [
+    "Tekneler çoğunlukla Rassada",
+    "İskelesi'nden kalkar; erken çık."
+   ],
+   "Kata Plajı": [
+    "Patong'dan daha sakin; Karon",
+    "manzara noktası çok yakın."
+   ]
+  },
+  "ucus": [
+   [
+    "ucak",
+    "Etihad · 1 aktarmalı (Abu Dabi)"
+   ],
+   [
+    "kalkis",
+    "Gidiş 3 Mar 13:55 → 4 Mar 23:50"
+   ],
+   [
+    "inis",
+    "Dönüş 18 Mar 02:40 → 12:50 İstanbul"
+   ],
+   [
+    "canta",
+    "25 kg bagaj + 7 kg kabin dahil"
+   ],
+   [
+    "pasaport",
+    "Tayland'a vizesiz"
+   ]
+  ]
+ }
+}
