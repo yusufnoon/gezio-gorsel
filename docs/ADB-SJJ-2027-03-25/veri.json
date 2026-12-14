@@ -1,0 +1,240 @@
+{
+ "kimlik": "ADB-SJJ-2027-03-25",
+ "ulke": "BOSNA-HERSEK",
+ "bayrak": "ba",
+ "kalkis": "İzmir",
+ "varis": "Saraybosna",
+ "varisDa": "Saraybosna'da",
+ "varisYa": "Saraybosna'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "6.513",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "6.513",
+ "avia": "6.479",
+ "ucus": "25 Mart 17:10 gidiş\n8 Nisan 20:50 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "25 Mar–8 Nis",
+   "fiyat": "6.513"
+  },
+  {
+   "tarih": "25 Mar–1 Nis",
+   "fiyat": "6.522"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (~3,6 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(pasaportla)",
+ "otel": {
+  "bolge": "BAŞÇARŞI · ESKİ ŞEHİR",
+  "tarihler": "25 Mart–8 Nisan",
+  "gece": 14,
+  "kisi": 2,
+  "enUcuz": "2.281",
+  "liste": [
+   {
+    "ad": "Leopold Chillout Hostel",
+    "puan": "8,5",
+    "fiyat": "2.281",
+    "eski": "2.516",
+    "kampanya": "İndirimli fiyat",
+    "not": "Ücretsiz iptal · delüks çift kişilik oda"
+   },
+   {
+    "ad": "Pansion Fočin Han",
+    "puan": "8,6",
+    "fiyat": "2.788",
+    "eski": "4.531",
+    "kampanya": "İndirimli fiyat",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "D&K apartments",
+    "puan": "9,5",
+    "fiyat": "2.846",
+    "eski": "3.150",
+    "kampanya": "İndirimli fiyat",
+    "not": "Ücretsiz iptal · tesiste ödeme · daire"
+   },
+   {
+    "ad": "Biosphere Lux Apartments",
+    "puan": "8,9",
+    "fiyat": "2.964",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · daire"
+   },
+   {
+    "ad": "Riverside Residence",
+    "puan": "8,7",
+    "fiyat": "3.266",
+    "eski": "3.823",
+    "kampanya": "İndirimli fiyat",
+    "not": "Ücretsiz iptal · tesiste ödeme"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Başçarşı ve Sebil",
+   "not": "Güvercinler arasında\nBoşnak kahvesi iç",
+   "foto": "https://pixabay.com/get/g8039ed6f758119bd15e1631ffe09aa42cecc9da7e4e43aee696213d7c24dc074be43d76d85a9ba2b4efe2cce6d226303b87e63fe5b06040612784bdc46b17dc3_1280.jpg"
+  },
+  {
+   "ad": "Latin Köprüsü",
+   "not": "Tarihin döndüğü\nköprü",
+   "foto": "https://pixabay.com/get/gf794238598816c075266d2881822f556910311a69b00395ddda7f0d965c76908633671d71dc0499a5ebdcaf2d355fda5fdd442c02c9aa0f064e61167f845c786_1280.jpg"
+  },
+  {
+   "ad": "Vijećnica",
+   "not": "Saraybosna'nın\nen güzel binası",
+   "foto": "https://pixabay.com/get/geb0295c365a8514f74fca06d7f2e0502bd19b74171f7a1f4ed3cd54b055383cfd7290e803e5d0054503cd18bd14cec95a501f51b16ead21c47a5fd47f9cd8fa6_1280.jpg"
+  },
+  {
+   "ad": "Gazi Hüsrev Bey Camii",
+   "not": "Osmanlı'dan kalma\nşehrin kalbi",
+   "foto": "https://pixabay.com/get/gf71ffc5ee347bddbf0a335275c51465fc9d04e4e3fa120676b234db2952384dfc0d655b8375997d7b15762035a9e4e03704f652a0d3bbda9633919bc931236bb_1280.jpg"
+  },
+  {
+   "ad": "Sarı Tabya",
+   "not": "Gün batımında\nşehre tepeden bak",
+   "foto": "https://pixabay.com/get/ga1d03bbe964891b99ff3178ef880d37b41428df4f0fbfb81eb08e7ba6617461d286f9a79b7b0d95613e431d8d8eb5ce6c097cfd469c15f7a2ef2832919621020_1280.jpg"
+  },
+  {
+   "ad": "Trebević Teleferiği",
+   "not": "Dağdan şehir\nmanzarası",
+   "foto": "https://pixabay.com/get/g5a191da39dd6a66a8c6ec8e97f7ff1ab0940216e0f7565f485d892a5556c8bb62a74920973572bc09fd33a2984e534fd5439d94a3b071b73fc1c00db7039e41e_1280.jpg"
+  },
+  {
+   "ad": "Umut Tüneli",
+   "not": "Kuşatmanın\nhafızası",
+   "foto": "https://pixabay.com/get/gcaa2ddffe085f459fe198e5dcbcc2b59e0e8aa0fb4a9fad61043fcc58c24c4f2b604ef7d3a9d1d15494b841ad4a29c1018d93523b0ff39e6efada82a292922f7_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g79743e197fb8a480a5bb149538977e69e998a5880efe2dfbedad747a2d50216fd1a9c9e98d8fb94793924a8b484d7d1f9b219ef12b55a676942c410138cb797e_1280.jpg",
+  "otel": "https://pixabay.com/get/ge80bcc029ca69700ecb62ba084f1df23e791d8154281e1ff223e00b9245cb472fe45c0d37c538eed818582bca7611ae8cb17fbbc578791390addc741ed9c0958_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gd36d4fec4e45eb8f69b82a19c93f5a56fa9c929effa36ce4616596cbd017e1cf717095aea37a132c739ae7d2dae6b370b908f132c9496ef0405f3094dd233b35_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "İzmir'den Saraybosna'ya,",
+   "gidiş-dönüş vizesiz!"
+  ],
+  "sehir": "SARAYBOSNA",
+  "ulke": "Bosna-Hersek",
+  "bayrak": "ba",
+  "rota": "ADB → SJJ",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "6.513",
+  "den": true,
+  "tarih": "25 MART – 1 / 8 NİSAN",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~9.437",
+  "ortalama_etiket": "Mart'ta normalde",
+  "kontrol": "Fiyatlar 14 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": "14855088",
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Başçarşı ve Sebil",
+    "kaynak": "pexels",
+    "id": "37550528",
+    "bas": 0
+   },
+   {
+    "ad": "Latin Köprüsü",
+    "kaynak": "pexels",
+    "id": "39669909",
+    "bas": 0
+   },
+   {
+    "ad": "Vijećnica",
+    "kaynak": "pexels",
+    "id": "36682912",
+    "bas": 0
+   },
+   {
+    "ad": "Başçarşı çarşısı",
+    "kaynak": "pexels",
+    "id": "37835937",
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Başçarşı · varış: 25 Mar",
+   "not": "2 kişilik oda, gecelik · fiyatlar 25 Mart–8 Nisan (14 gece) konaklamasına ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Leopold Chillout Hostel",
+     "puan": "★ 8,5",
+     "fiyat": "2.281 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "D&K apartments",
+     "puan": "★ 9,5",
+     "fiyat": "2.846 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": "36646336",
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": "19286719",
+   "bas": 0
+  },
+  "muzik_tur": "akustik"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "İki yön de aktarmasız SunExpress;",
+    "dönüş akşam 20:50, son gün tam gün."
+   ],
+   [
+    "Bilette sadece kişisel eşya var;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Bosna-Hersek'e pasaportla vizesiz",
+    "girilir, 90 güne kadar kalınır."
+   ]
+  ],
+  "puf": {
+   "Başçarşı ve Sebil": [
+    "Efsaneye göre Sebil'den su içen",
+    "Saraybosna'ya mutlaka geri döner."
+   ],
+   "Latin Köprüsü": [
+    "1914'te Arşidük Franz Ferdinand",
+    "bu köprünün yanında vuruldu."
+   ],
+   "Vijećnica": [
+    "1992'de kütüphanesi yandı; restore",
+    "edilip 2014'te yeniden açıldı."
+   ],
+   "Başçarşı çarşısı": [
+    "Bakırcılar Sokağı'nda (Kazandžiluk)",
+    "el işi cezve ustalarını izleyebilirsin."
+   ]
+  }
+ }
+}
