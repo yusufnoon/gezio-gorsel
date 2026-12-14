@@ -1,0 +1,252 @@
+{
+ "kimlik": "IST-CAI-2027-05-04",
+ "ulke": "MISIR",
+ "bayrak": "eg",
+ "kalkis": "İstanbul",
+ "varis": "Kahire",
+ "varisDa": "Kahire'de",
+ "varisYa": "Kahire'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "3.512",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mayıs ayının en uygun fiyatlarından",
+ "sky": "3.512",
+ "avia": "3.896",
+ "ucus": "4 Mayıs · 17:45, Bükreş aktarmalı\nİstanbul Havalimanı → Kahire (03:30)",
+ "donus": "14 May · 4.297 TL",
+ "tarihler": [
+  {
+   "tarih": "4 May",
+   "fiyat": "3.512"
+  },
+  {
+   "tarih": "13 May",
+   "fiyat": "3.512"
+  },
+  {
+   "tarih": "20 May",
+   "fiyat": "3.512"
+  },
+  {
+   "tarih": "22 May",
+   "fiyat": "3.512"
+  },
+  {
+   "tarih": "30 May",
+   "fiyat": "3.512"
+  }
+ ],
+ "bagaj": "Sadece kabin (6 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Mısır)",
+ "otel": {
+  "bolge": "ZAMALEK · NİL ADASI",
+  "tarihler": "5–6 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.889",
+  "liste": [
+   {
+    "ad": "Lacasa Zamalek",
+    "puan": "9,8",
+    "fiyat": "5.889",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Horus House Hotel Zamalek",
+    "puan": "8,5",
+    "fiyat": "5.936",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "New President Hotel Cairo",
+    "puan": "8,9",
+    "fiyat": "5.994",
+    "eski": "8.014",
+    "kampanya": "İlave indirim",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "AJIRA Zamalek Hotel",
+    "puan": "8,7",
+    "fiyat": "7.937",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "The H Zamalek Suites",
+    "puan": "9,3",
+    "fiyat": "8.226",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Gize Piramitleri",
+   "not": "Sabah erken git,\nöğle sıcağı sert",
+   "foto": "https://pixabay.com/get/g5d0429d9bffd8ef3bb9130d9af07b9f23475e39733d524c5961dac2c8e5149b11c78f8ec6bb2126215f2762c207f30e0b61b20af434fdd9e59e793d7c8134a39_1280.jpg"
+  },
+  {
+   "ad": "Büyük Sfenks",
+   "not": "Piramitlerin bekçisi",
+   "foto": "https://pixabay.com/get/g792c829f378634ae63a1e1024ca562448d601203ffbff7891a3d27fb06c68d36a32cf5fc94567127b22eaee90390a8d8b9e755b412dfc8b183ab79949ac669ca_1280.jpg"
+  },
+  {
+   "ad": "Büyük Mısır Müzesi",
+   "not": "Tutankamon hazineleri\ntek çatı altında",
+   "foto": "https://pixabay.com/get/g747fccd00a7967666375512923b1af31fffbe3d685ebca8bf7191493a2fe6d241e1784487bb35ee56abe8fcd1ec87e9fe67a8dc2f2fb2352c23af7adea6db8e0_1280.jpg"
+  },
+  {
+   "ad": "Nil'de feluka",
+   "not": "Gün batımında\nyelkenli tur",
+   "foto": "https://pixabay.com/get/gb7ee295a65f6a82109142c9c6cf061f2f6b8d65e5a4fe04f2fe3e55a2b8c708aaa2c327fb366f4e90d88444fed8d073d6b9d4195a378aa0b04810ce0b1be74d4_1280.jpg"
+  },
+  {
+   "ad": "Han el-Halili",
+   "not": "Baharat, lamba, çay",
+   "foto": "https://pixabay.com/get/g3d013a4307208982c92fa4de5404c06040ad2dc8f1d26ab8500cdeadaed5b93e6fa6bff618e72d6531e0d00bcc7378b7c1729b8feab8b2d833e11f9d977d1f85_1280.jpg"
+  },
+  {
+   "ad": "Muhammed Ali Camii",
+   "not": "Kale'den Kahire\nmanzarası",
+   "foto": "https://pixabay.com/get/g9aaffa346494278eed9941a2660406741b3de7626169a648520e935963fad0b67bbd161c208c08f3e13f3509707925ceb650517a5832b73a379cd01f7ef787a6_1280.jpg"
+  },
+  {
+   "ad": "Zamalek ve Kahire Kulesi",
+   "not": "Nil adasında akşam\nyürüyüşü",
+   "foto": "https://pixabay.com/get/gef30a62ec137d4b45b3919e07ecd63121d3951684bc567e21826ce24ba852957b4823c62e74e10bcb2a6c83f8bcbcc3fe5ea91155a0b91b17fabd15d4cd29e0c_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gdc1ca8a77e4544c88c5e7ffdeb4df0fcac6cc507e58181d1c88ad03e92b45ebc071d7e7aed3ca29e00dd4412ab93fc773e38044235f8e10d669223fad71c4abe_1280.jpg",
+  "otel": "https://pixabay.com/get/g713743910e2b61f98080f4f8b9f0a1f5a401c6e6d61c5988bdd5507054efe801be79d1888928e9b1a46c228de329d8c2dab46b148060391fe335c386a17d45fe_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc21f1287683530ff29341f97064c0ad96b9829db010e626d0d94667beccd082df6026cb47d5ce5ab4db28a9e1a0cf6b87bb6cee7cc558482e58b2426476b2130_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Mayıs'ta piramitlere,",
+   "kapıda vizeyle uç!"
+  ],
+  "sehir": "KAHİRE",
+  "ulke": "Mısır",
+  "bayrak": "eg",
+  "rota": "IST → CAI",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "3.512",
+  "den": true,
+  "tarih": "4 · 13 · 20 · 22 · 30 MAYIS",
+  "vize": "Kapıda vize",
+  "vize_iyi": true,
+  "ortalama": "~5.401",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "kontrol": "Fiyatlar 14 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Gize Piramitleri",
+    "kaynak": "pexels",
+    "id": 19502910,
+    "bas": 0.5
+   },
+   {
+    "ad": "Büyük Sfenks",
+    "kaynak": "pexels",
+    "id": 36169637,
+    "bas": 0.5
+   },
+   {
+    "ad": "Nil'de gün batımı",
+    "kaynak": "pexels",
+    "id": 27433325,
+    "bas": 0.5
+   },
+   {
+    "ad": "Piramitlerin eteğinde",
+    "kaynak": "pexels",
+    "id": 25797443,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Zamalek · varış: 5 · 14 · 21 · 23 · 31 May",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 5 Mayıs gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Lacasa Zamalek",
+     "puan": "★ 9,8",
+     "fiyat": "5.889 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "The H Zamalek Suites",
+     "puan": "★ 9,3",
+     "fiyat": "8.226 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 27433325,
+   "bas": 10
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34939275,
+   "bas": 4
+  },
+  "muzik_tur": "orta_dogu"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Bükreş'te 5 sa 45 dk bekleme var;",
+    "tek bilet, havalimanı değişmiyor."
+   ],
+   [
+    "İniş sabaha karşı 03:30; otele",
+    "erken giriş için önceden yaz."
+   ],
+   [
+    "Mısır'a kapıda vizeyle girilir;",
+    "pasaport en az 6 ay geçerli olsun."
+   ]
+  ],
+  "puf": {
+   "Gize Piramitleri": [
+    "Büyük Piramit yaklaşık 3.800 yıl",
+    "dünyanın en yüksek yapısıydı."
+   ],
+   "Büyük Sfenks": [
+    "Tek parça ana kayadan oyuldu;",
+    "yüzü doğuya, gün doğumuna bakar."
+   ],
+   "Nil'de gün batımı": [
+    "Feluka turunu gün batımından",
+    "önce başlat, fiyatı baştan konuş."
+   ],
+   "Piramitlerin eteğinde": [
+    "Panorama noktasından dokuz",
+    "piramit aynı karede görünür."
+   ]
+  }
+ }
+}
