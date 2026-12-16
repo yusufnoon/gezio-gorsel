@@ -1,0 +1,284 @@
+{
+ "kimlik": "BJV-LON-2027-01-16",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "Bodrum",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AJet",
+ "fiyat": "4.812",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Ocak ayının en uygun fiyatı",
+ "sky": "4.812",
+ "avia": "4.742",
+ "ucus": "16 Ocak · 09:05, Sabiha Gökçen aktarmalı\nMilas-Bodrum → Londra Stansted",
+ "donus": "19 Oca · 4.440 TL",
+ "tarihler": [
+  {
+   "tarih": "16 Oca",
+   "fiyat": "4.812"
+  },
+  {
+   "tarih": "30 Oca",
+   "fiyat": "4.812"
+  },
+  {
+   "tarih": "15 Oca",
+   "fiyat": "4.821"
+  },
+  {
+   "tarih": "17 Oca",
+   "fiyat": "4.821"
+  },
+  {
+   "tarih": "14 Oca",
+   "fiyat": "4.855"
+  }
+ ],
+ "bagaj": "Sadece kişisel çanta\nValiz ücretli",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "LONDRA MERKEZ",
+  "tarihler": "16–17 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.811",
+  "liste": [
+   {
+    "ad": "Marylebone Inn",
+    "puan": "8,1",
+    "fiyat": "5.811",
+    "eski": "6.457",
+    "kampanya": "%10 indirim",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "hub London - Marylebone",
+    "puan": "8,1",
+    "fiyat": "6.121",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Lancaster Hall Hotel",
+    "puan": "8,3",
+    "fiyat": "6.812",
+    "eski": "7.569",
+    "kampanya": "%10 indirim",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Gem Fitzrovia Hotel",
+    "puan": "8,3",
+    "fiyat": "8.238",
+    "eski": "11.768",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "citizenM London Victoria Station",
+    "puan": "8,7",
+    "fiyat": "8.556",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Big Ben",
+   "not": "Şehrin simge\nsaat kulesi",
+   "foto": "https://pixabay.com/get/g5358c718adee31aa3c186c3e98b0481a6975a95661e6d23b6d991d4113d28753a8f49f7ec3e365f7ce3b5aec14a016044e2bafb5e83946b117dd2425725e1e1d_1280.jpg"
+  },
+  {
+   "ad": "London Eye",
+   "not": "Thames üstünden\nmanzara",
+   "foto": "https://pixabay.com/get/g2c5046b676d232af54a50e3f2abe625a14b8bafe6d113d09a5dabcb1a2752db8acd4d0261a4b8b9cc5aae784e846b4cf_1280.jpg"
+  },
+  {
+   "ad": "Tower Bridge",
+   "not": "Açılıp kapanan\nünlü köprü",
+   "foto": "https://pixabay.com/get/g7dca89a668a9ac2958cb66c6368642876b79d99c035ecfca68e563ff2a281b06d8edbe4f4290b0233e7c53a29ad0dcbad11363b60eb40432236e421740134aa8_1280.jpg"
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "not": "Dev kubbeli\nkatedral",
+   "foto": "https://pixabay.com/get/g67b8a73d60dd401ef5a3267f6797c5bda774105689545cc387bb2d64776989d922420272907f1193b090003afbaad8c4497e1925fdfb22d393b032506c5af337_1280.jpg"
+  },
+  {
+   "ad": "Kraliyet Muhafızları",
+   "not": "Saray önünde\ntören",
+   "foto": "https://pixabay.com/get/g681c6bad4c1791fb9b79bb867cee0cc7814d08bfcb7099dfab74498e294aff7d6f8e37dc1daeda9d191b491a03e6aee44e46ae6f21adcdf2d39edd35b6f0e27c_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz,\ndev müze",
+   "foto": "https://pixabay.com/get/g8f190f6a2d10c30ea3e845ad6b319510392adf7eb6798cc2c138f37324db402966068a1d2207e179a97980f627df16727b5deb45c61e2f482b018454aad20ecc_1280.jpg"
+  },
+  {
+   "ad": "Notting Hill",
+   "not": "Renkli evler,\nPortobello pazarı",
+   "foto": "https://pixabay.com/get/ga276d258eb59741a139238431f46bf57a49c845e4ceb47f8c21f4a3543f0542d2f5e7cfdb03d9e249d6c51663b02429542be53770beb36e62f898b6d66e90823_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g0f83986a42dfc6d760f9d52ed98387615be3ba6219cb44e626ebedd69aac55e1b8a8985844d8ea55c3776672fe899ecf3a0e3d6640e769214da4732a1563f71c_1280.jpg",
+  "otel": "https://pixabay.com/get/gdf259c04ac8262d414fdd2c1a68fa3d4aed3a94a2ae268360719b80ac8dcf263df0c9a8990163559749e080a33d48ee630de750479b00802bdd71b0003785062_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g2bd885d592ff7ec50c939de1c6775b9396dd38d7a45dcd14f845961231b9f6fc6b9c6fdd4b18d09012911eae3f8d0c04c74b85dbebd7327557f07a6d37257b12_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Bodrum'dan Londra'ya,",
+   "Ocak'ta bu fiyata!"
+  ],
+  "sehir": "LONDRA",
+  "ulke": "İngiltere",
+  "bayrak": "gb",
+  "rota": "BJV → STN",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "4.812",
+  "den": true,
+  "tarih": "14 · 15 · 16 · 17 · 30 OCAK",
+  "vize": "İngiltere vizesi",
+  "vize_iyi": false,
+  "ortalama": "~5.789 TL",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 37344816,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Big Ben",
+    "kaynak": "pexels",
+    "id": 39282852,
+    "bas": 0
+   },
+   {
+    "ad": "London Eye",
+    "kaynak": "pexels",
+    "id": 29161261,
+    "bas": 0
+   },
+   {
+    "ad": "Tower Bridge",
+    "kaynak": "pixabay",
+    "id": 143615,
+    "bas": 0
+   },
+   {
+    "ad": "St Paul's Katedrali",
+    "kaynak": "pexels",
+    "id": 5814761,
+    "bas": 0
+   },
+   {
+    "ad": "Kraliyet Muhafızları",
+    "kaynak": "pexels",
+    "id": 4686171,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Londra Merkez · varış: 16 Ocak",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 16 Ocak gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Marylebone Inn",
+     "puan": "★ 8,1",
+     "fiyat": "5.811 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "citizenM London Victoria",
+     "puan": "★ 8,7",
+     "fiyat": "8.556 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29300146,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39835784,
+   "bas": 0
+  },
+  "muzik_tur": "dunya"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "16 ve 30 Ocak'ta aktarma 3 saat;",
+    "diğer günlerde gece 10–13 saat bekleme."
+   ],
+   [
+    "Bilette sadece küçük kişisel çanta var;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "İniş Stansted'e; merkeze trenle",
+    "yaklaşık 50 dakika."
+   ]
+  ],
+  "puf": {
+   "Big Ben": [
+    "Asıl Big Ben kule değil, içindeki çan.",
+    "Kulenin adı Elizabeth Tower."
+   ],
+   "London Eye": [
+    "32 kapsülü var; her biri",
+    "Londra'nın bir ilçesini temsil eder."
+   ],
+   "Tower Bridge": [
+    "Sık sık London Bridge sanılır; asıl",
+    "London Bridge yandaki sade köprü."
+   ],
+   "St Paul's Katedrali": [
+    "Yanındaki One New Change terasından",
+    "kubbe ücretsiz ve yakından görünür."
+   ],
+   "Kraliyet Muhafızları": [
+    "Nöbet değişimi her gün yapılmaz;",
+    "gitmeden resmi takvime bak."
+   ]
+  },
+  "ucus": [
+   [
+    "ucak",
+    "AJet · 1 aktarmalı, tek bilet"
+   ],
+   [
+    "kalkis",
+    "16 Oca 09:05 → 14:40 Stansted"
+   ],
+   [
+    "inis",
+    "Dönüş 19 Oca 4.440 TL'den"
+   ],
+   [
+    "canta",
+    "Sadece kişisel çanta"
+   ],
+   [
+    "pasaport",
+    "İngiltere vizesi gerekir"
+   ]
+  ]
+ }
+}
