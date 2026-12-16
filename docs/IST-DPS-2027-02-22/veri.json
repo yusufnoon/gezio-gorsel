@@ -1,0 +1,259 @@
+{
+ "kimlik": "IST-DPS-2027-02-22",
+ "ulke": "ENDONEZYA",
+ "bayrak": "id",
+ "kalkis": "İstanbul",
+ "varis": "Bali",
+ "varisDa": "Bali'de",
+ "varisYa": "Bali'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "15.763",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Şubat ayının en uygun fiyatı",
+ "sky": "15.763",
+ "avia": "16.528",
+ "ucus": "22 Şubat · 17:20, Kuala Lumpur aktarmalı\nSabiha Gökçen → Bali (Denpasar)",
+ "donus": "2 Mart · 16.971 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Kapıda vize",
+ "otel": {
+  "bolge": "KUTA · HAVAALANINA YAKIN",
+  "tarihler": "23–24 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.063",
+  "liste": [
+   {
+    "ad": "Suka Beach Inn",
+    "puan": "8,2",
+    "fiyat": "1.063",
+    "eski": "1.969",
+    "kampanya": "%46 indirim",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Arnaya Homestay",
+    "puan": "9,2",
+    "fiyat": "1.336",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Adhi Jaya Hotel",
+    "puan": "8,6",
+    "fiyat": "2.117",
+    "eski": "2.868",
+    "kampanya": "%26 indirim",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "The Vira Bali Boutique Hotel",
+    "puan": "8,9",
+    "fiyat": "2.710",
+    "eski": "6.611",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "Ücretsiz iptal · kahvaltı + transfer"
+   },
+   {
+    "ad": "Amnaya Resort Kuta",
+    "puan": "9,3",
+    "fiyat": "3.774",
+    "eski": "8.537",
+    "kampanya": "%56 indirim",
+    "not": "Ücretsiz iptal · kahvaltı dahil"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Tanah Lot",
+   "not": "Denizin içindeki\ntapınak",
+   "foto": "https://pixabay.com/get/g2f1184cbb7cbff1784960dc910f1b4667e6cc46d5a4ace3e06205be21c4138ca104647cd96875ee9925f0d23d3ea15ecee19cc90be8d0d806d929235d14680db_1280.jpg"
+  },
+  {
+   "ad": "Uluwatu",
+   "not": "Uçurumun ucunda\ntapınak",
+   "foto": "https://pixabay.com/get/gb655b872018995e3de2a1715f9c933e57d36780739856ea7d47b670d67eedca1416f4dd6fad311ca7644129125b6a8cd3adf899a9ab47dc0ae0388ed83cfec52_1280.jpg"
+  },
+  {
+   "ad": "Kelingking Plajı",
+   "not": "Nusa Penida'nın\nünlü burnu",
+   "foto": "https://pixabay.com/get/g77467808164c45654f835f8aa56b7b65d326a06675bd033edc26494276a0f2d14b22d62ac5ad4ae3b4e2ebdd0029e9afea7c30a8c4ff3e8625509a7cad10d3b7_1280.jpg"
+  },
+  {
+   "ad": "Tegallalang",
+   "not": "Ubud'un pirinç\nterasları",
+   "foto": "https://pixabay.com/get/g27214ffcc7bd6ae48cc4e43fab379b179ad1fe6e20e5de365efbd0a9aeca8532662e7d85b2f4df45834c7893c2c77ee61d1881391e8e897710dbe3849b91bb9f_1280.png"
+  },
+  {
+   "ad": "Ulun Danu Tapınağı",
+   "not": "Göl üstünde\nbir tapınak",
+   "foto": "https://pixabay.com/get/g01931b867093d067f8f9abc26f544cdc4150ab4fbcbc2d1e72b7fed71138990df12a3993ce72736c9474c92740174ce91ebeca9848926b70f69d9ef29eebc3ba_1280.jpg"
+  },
+  {
+   "ad": "Seminyak",
+   "not": "Plaj kulüpleri,\ngün batımı",
+   "foto": "https://pixabay.com/get/g06751fe3996a50b74b07198d90ff88af86a0ddb3b7028268ab41534125053087f85e4bd347a9398d8ec27b1da4f44c2545f07a3cf61637fd5e03e6d1a9717feb_1280.jpg"
+  },
+  {
+   "ad": "Ubud Maymun Ormanı",
+   "not": "Orman içinde\ntapınaklar",
+   "foto": "https://pixabay.com/get/g67799f38005a85f84340c9fff627e719e3f42adc7cfc4e22f758268a62b00632fd711c1c470e1180b595c65807c1342535b6ea8d8cc42312830867bb447ccacf_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb9ff401467e12fdef8079eaee754ba35c7b2f706fcccc76c18982efe6931a923cfe02b1714921589759c99ccb96528bb6cff2cc4541e796cc0e4f7aea2114af1_1280.jpg",
+  "otel": "https://pixabay.com/get/g9143bf6205a5ffa104694d89a5d7f5ab637045753a8b7b4fd72fae748ffbf2f4d494df47fc509b74e2f18a7ec8440bbc58ec0f6fa61393ae51bd905dcbae5f2b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc41f1df3726da81ac014035c3c01fbc755bd899992cf9ca48f53b1b9fc3843754121da567cae44befdc7aed3bab496b66d1efd9c289250a6f3364c80153eb854_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Bali'ye Şubat'ta kaç,",
+   "tek yön bu fiyata!"
+  ],
+  "sehir": "BALİ",
+  "ulke": "Endonezya",
+  "bayrak": "id",
+  "rota": "IST → DPS",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "15.763",
+  "den": false,
+  "tarih": "22 ŞUBAT",
+  "vize": "Kapıda vize",
+  "vize_iyi": false,
+  "ortalama": null,
+  "ortalama_etiket": null,
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 39360472,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Tanah Lot",
+    "kaynak": "pexels",
+    "id": 29780078,
+    "bas": 0
+   },
+   {
+    "ad": "Uluwatu",
+    "kaynak": "pexels",
+    "id": 38701713,
+    "bas": 0.5
+   },
+   {
+    "ad": "Kelingking Plajı",
+    "kaynak": "pexels",
+    "id": 40255100,
+    "bas": 0
+   },
+   {
+    "ad": "Tegallalang",
+    "kaynak": "pexels",
+    "id": 29582795,
+    "bas": 0
+   },
+   {
+    "ad": "Ulun Danu Tapınağı",
+    "kaynak": "pexels",
+    "id": 33628474,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Kuta · varış: 23 Şubat",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 23 Şubat gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Suka Beach Inn",
+     "puan": "★ 8,2",
+     "fiyat": "1.063 TL",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Amnaya Resort Kuta",
+     "puan": "★ 9,3",
+     "fiyat": "3.774 TL",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 18310174,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 39909156,
+   "bas": 0
+  },
+  "muzik_tur": "lounge"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Kuala Lumpur'da ayrı bilet: bagajını al,",
+    "yeniden check-in yap (9 sa 45 dk var)."
+   ],
+   [
+    "Bilette sadece 7 kg kabin var;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Bali'ye varış gece 21:50; ilk gece",
+    "havaalanına yakın Kuta rahat olur."
+   ]
+  ],
+  "puf": {
+   "Tanah Lot": [
+    "Gelgitle adaya dönüşür; sular",
+    "çekilince yürüyerek yaklaşılır."
+   ],
+   "Uluwatu": [
+    "Gün batımında Kecak dansı yapılır;",
+    "maymunlara karşı gözlüğünü sakla."
+   ],
+   "Kelingking Plajı": [
+    "Bali'de değil, Nusa Penida adasında;",
+    "Sanur'dan hızlı tekneyle geçilir."
+   ],
+   "Tegallalang": [
+    "Teraslar, subak denen asırlık ortak",
+    "sulama düzeniyle hâlâ ekiliyor."
+   ],
+   "Ulun Danu Tapınağı": [
+    "Bir dönem 50.000 rupilik",
+    "banknotun üzerinde yer aldı."
+   ]
+  },
+  "ucus": [
+   [
+    "ucak",
+    "AirAsia X + AirAsia · ayrı bilet"
+   ],
+   [
+    "kalkis",
+    "22 Şub 17:20 → 23 Şub 21:50 Bali"
+   ],
+   [
+    "canta",
+    "Sadece kabin (7 kg)"
+   ],
+   [
+    "pasaport",
+    "Endonezya kapıda vize"
+   ]
+  ]
+ }
+}
