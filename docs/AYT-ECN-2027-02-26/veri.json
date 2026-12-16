@@ -1,0 +1,206 @@
+{
+ "kimlik": "AYT-ECN-2027-02-26",
+ "ulke": "KUZEY KIBRIS",
+ "bayrak": "tr",
+ "kalkis": "Antalya",
+ "varis": "Kıbrıs",
+ "varisDa": "Kıbrıs'ta",
+ "varisYa": "Kıbrıs'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "962",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Şubat ayının en uygun fiyatlarından",
+ "sky": "964",
+ "avia": "962",
+ "ucus": "26 Şubat · 07:25, direkt\nAntalya → Ercan",
+ "donus": "7 Mar · 1.258 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nValiz ücretli",
+ "vize": "Çipli kimlik kartıyla gidilebilir",
+ "otel": {
+  "bolge": "GİRNE · LİMAN VE KALE ÇEVRESİ",
+  "tarihler": "26–27 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.132",
+  "liste": [
+   {
+    "ad": "The Horse Farm Hotel",
+    "puan": "8,6",
+    "fiyat": "4.132",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · tesiste ödeme"
+   },
+   {
+    "ad": "Luxuriant Houses Kyrenia",
+    "puan": "8,9",
+    "fiyat": "4.408",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · tesiste ödeme"
+   },
+   {
+    "ad": "Lighthouse Hotel",
+    "puan": "8,1",
+    "fiyat": "4.512",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · merkeze 700 m"
+   },
+   {
+    "ad": "Sofia Boutique Hotel",
+    "puan": "8,6",
+    "fiyat": "4.745",
+    "eski": "5.786",
+    "kampanya": "%18 indirim",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Palmonte Suites Hotel & SPA",
+    "puan": "8,7",
+    "fiyat": "6.198",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · kahvaltı dahil"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Girne Antik Limanı",
+   "not": "Kalenin dibinde\ngün batımı yürüyüşü",
+   "foto": "https://pixabay.com/get/g64b31c651c30ba0921055ec2bf2ceb803b3acc045e35ee113061311f9983bc5e74f8cb0bf9e01e14511105609b3efe2b3b95254efb0fce4a507f36ccf6c6d825_1280.jpg"
+  },
+  {
+   "ad": "St. Hilarion Kalesi",
+   "not": "Dağın tepesinden\nGirne manzarası",
+   "foto": "https://pixabay.com/get/gf957669fc446f40dcec4541d73369c249eeec573f207f202067f11da40daa77d855acdbaa0b35aa15fecf5b20af2ddd37e52aaa77214940430b63dfd9c351a8c_1280.jpg"
+  },
+  {
+   "ad": "Bellapais Manastırı",
+   "not": "Gotik kemerler,\nköy kahvesi",
+   "foto": "https://pixabay.com/get/gd3b61dc93c2f7337ec01c4f263e72804ca5190edb0aabc83b721cdefb7b4eb70500411733b54f81742cdec96ef94b1f7903eb0d06a4b02650cdece99e2c6780c_1280.jpg"
+  },
+  {
+   "ad": "Salamis Antik Kenti",
+   "not": "Denize bakan\nRoma tiyatrosu",
+   "foto": "https://pixabay.com/get/g2e3c2252b014e692c5676193253ad40a0f610ab47de6752e3d7d810e801c4bcf517b75bd40c970f69f9b2dcde84f897de19b354dfa6e042914f608e2acfc7914_1280.jpg"
+  },
+  {
+   "ad": "Büyük Han (Lefkoşa)",
+   "not": "Osmanlı hanında\nkahve molası",
+   "foto": "https://pixabay.com/get/g1f59e7aaac7a401cdaefb6e207124eb3a1c82a7a0801bd8c7fc0f2d8d94bb176aa0530bd947a6610e489abbc047c49cfb1e30a59eca48261e69d436b0e4dbd68_1280.jpg"
+  },
+  {
+   "ad": "Altın Kum Plajı",
+   "not": "Karpaz'ın el değmemiş\nkumsalı",
+   "foto": "https://pixabay.com/get/g66ffcfcc264cec575aa3076904c6c0fa3929a92887808ff1f6fa7b3bdae17cf8b60e2de310b245d6995169dfce2eafe571d244c1e2a0fb556f74c81e290ae2b6_1280.jpg"
+  },
+  {
+   "ad": "Gazimağusa Surları",
+   "not": "Venedik surlarında\nyürüyüş",
+   "foto": "https://pixabay.com/get/g69f2e12a8a1501d3dff34a5e0d21116062fe570227ad36665198c6e462461c405c47f8ec2fa036a95bd04f6bd1138954a4e8163195112bf5fc4e5e33e301ceb6_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gbfacf06cdba3af3e084cce23b79c1a6e31485b177301ee6bfcfb53c16c87c65f6b8c9dd5698254f39e0bdfd13f99befadfb042fc646b1605dd35b2ce9835f3ab_1280.jpg",
+  "otel": "https://pixabay.com/get/g65d16071b99503a211158e6f815d607afb58468e024c473ced782056b579a465d892d7c305364e3a91c0f304c07415cbdf0ccf8bc3b0da6cef3e813e2af0edf7_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g34eaf8ba5c7542b7e9c97c7d462c1d35d035a7d5a67e006d48a670354ee970a962e67b5e01befbd52fb38c51ad3080b8fb73e0e30c29763e7f49cd73a981c1d1_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Şubat'ta Kıbrıs kaçamağı,",
+   "pasaport bile gerekmez!"
+  ],
+  "sehir": "KIBRIS",
+  "ulke": "Kuzey Kıbrıs",
+  "bayrak": "tr",
+  "rota": "AYT → ECN",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "962",
+  "den": false,
+  "tarih": "26 ŞUBAT CUMA",
+  "vize": "Kimlikle",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31341190,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Girne Antik Limanı",
+    "kaynak": "pexels",
+    "id": 31341184,
+    "bas": 3
+   },
+   {
+    "kaynak": "pexels",
+    "foto": true,
+    "id": 17577833,
+    "bas": 0,
+    "ad": "Bellapais Manastırı"
+   },
+   {
+    "kaynak": "pexels",
+    "foto": true,
+    "id": 19988752,
+    "bas": 0,
+    "ad": "Büyük Han (Lefkoşa)"
+   },
+   {
+    "kaynak": "pexels",
+    "foto": true,
+    "id": 33826152,
+    "bas": 0,
+    "ad": "Lala Mustafa Paşa Camii"
+   },
+   {
+    "kaynak": "pexels",
+    "foto": true,
+    "id": 34273653,
+    "bas": 0,
+    "ad": "Gazimağusa Limanı"
+   }
+  ],
+  "otel": {
+   "baslik": "Girne · varış: 26 Şubat",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 26 Şubat gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "The Horse Farm Hotel",
+     "puan": "★ 8,6",
+     "fiyat": "4.132",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Palmonte Suites Hotel & SPA",
+     "puan": "★ 8,7",
+     "fiyat": "6.198",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 31341182,
+   "bas": 2
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31341181,
+   "bas": 2
+  },
+  "muzik_tur": "akdeniz"
+ }
+}
