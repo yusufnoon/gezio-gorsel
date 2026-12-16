@@ -1,0 +1,211 @@
+{
+ "kimlik": "IST-TYO-2027-05-26",
+ "ulke": "JAPONYA",
+ "bayrak": "jp",
+ "kalkis": "İstanbul",
+ "varis": "Tokyo",
+ "varisDa": "Tokyo'da",
+ "varisYa": "Tokyo'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air Astana",
+ "fiyat": "32.218",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mayıs ayının en uygun fiyatlarından",
+ "sky": "32.466",
+ "avia": "32.218",
+ "ucus": "26 Mayıs 21:25 gidiş (Almatı aktarmalı)\n8 Haziran 10:55 dönüş (2 aktarmalı)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "26 May–8 Haz",
+   "fiyat": "32.218"
+  },
+  {
+   "tarih": "19 May–1 Haz",
+   "fiyat": "32.466"
+  }
+ ],
+ "bagaj": "23 kg bagaj dahil\n8 kg kabin dahil",
+ "vize": "Vize gerekmez\n(Japonya, 90 gün)",
+ "otel": {
+  "bolge": "ASAKUSA · SENSO-JI ÇEVRESİ",
+  "tarihler": "28 Mayıs–8 Haziran",
+  "gece": 11,
+  "kisi": 2,
+  "enUcuz": "4.152",
+  "liste": [
+   {
+    "ad": "APA Hotel Asakusa Kaminarimon Minami",
+    "puan": "8,5",
+    "fiyat": "4.152",
+    "eski": "4.885",
+    "kampanya": "Erken Rezervasyon",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "APA Hotel Asakusa Kuramae Kita",
+    "puan": "8,7",
+    "fiyat": "4.313",
+    "eski": "5.074",
+    "kampanya": "Erken Rezervasyon",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Hotel Sunroute Asakusa",
+    "puan": "8,4",
+    "fiyat": "4.816",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Hotel Tavinos Asakusa",
+    "puan": "8,3",
+    "fiyat": "5.341",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Hotel Gracery Asakusa",
+    "puan": "8,7",
+    "fiyat": "7.388",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya Kavşağı",
+   "not": "Dünyanın en kalabalık\nyaya geçidi",
+   "foto": "https://pixabay.com/get/gdf19df31bb03961b39e0fa23a634bd3ab8d6f49ee838261ec8a0cd2162102983fec63f6e490d5621272e5c5c013e9a1525e011b2a29b9ed01295e368e4eae409_1280.jpg"
+  },
+  {
+   "ad": "Senso-ji Tapınağı",
+   "not": "Asakusa'da sabah erken git",
+   "foto": "https://pixabay.com/get/g0f9560cb8dcdfc98265b3e5fed89c4633871dd42ba716d8647f897ee64c10967ff924aded3a64c1e497df5a9ce3577410bab487a02ff9d4a149de556809d12f2_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Kulesi",
+   "not": "Gün batımında manzara",
+   "foto": "https://pixabay.com/get/g40fe5a766c8ba4bb04e530cb954c1a808d8f3f12dc9b657f07777a0de40b7b7fd3c4b30d025d47dddf9082c3e408e45255509db7199ef487637d667354e8beb6_1280.jpg"
+  },
+  {
+   "ad": "Shinjuku",
+   "not": "Neon ışıklı geceler",
+   "foto": "https://pixabay.com/get/gf69f0dbb285028d4dd9a379d13d29ebc3b01b222ddeb4f692f6c310eaee000ca97a643d0d410419e6f1a3c0deeb1a2bc64fbb15f5e9678e8607e2a26ea16e0b5_1280.jpg"
+  },
+  {
+   "ad": "Fuji Dağı",
+   "not": "Günübirlik tura değer",
+   "foto": "https://pixabay.com/get/g4d025d6c230bfffef7c5678ad666d377f556be9f1f276b5e9808811efb2a9fde3d3fbd0739a5c934b94b26d1265cba56cd9a39f2c86a8197c6252f7d92b608cf_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Skytree",
+   "not": "634 m'den Tokyo",
+   "foto": "https://pixabay.com/get/g802ada8f941b393119e1c5f27b8e76a37e7379f3e713a708b8659f76eabbb7e4cc042017e8f0fea5c938d652d623564b2414fa4c0a69d5697d536b14510cbdef_1280.jpg"
+  },
+  {
+   "ad": "Meiji Tapınağı",
+   "not": "Şehrin ortasında orman",
+   "foto": "https://pixabay.com/get/g54daa81398fe887b8e14f2076cbda3013f0edc8da36fb883fee8c0725f82a44bee2252941133cb2e74a353fde93d6795abf7f295fc45f294909a96b1da3544a4_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gcc60e1979c596544b8e8e5d6be20fef1cb966da52d1669411ba25d9192c35c6fd8429fe3ec7da4523f241acf4adb0c0b5ac9716c0a4376bdf556efd9f0736da4_1280.jpg",
+  "otel": "https://pixabay.com/get/g1cf88828e2896c5cdfe820d5a7538c860bb1d30e6af1dc686d954c5aa26b49f2e5d474717e249b08fe9322ed937534406917597ea59d212e8968d84e5c418845_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g84dc8efdd0353181ef66f01d863d3dda9538d1b8747e2181689f846945bd63f3ccdd626bed448998c91b8ce4d4f93ce776785e7f1c2781a993b06f85c2cc2c28_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Japonya rüyası",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "TOKYO",
+  "ulke": "Japonya",
+  "bayrak": "jp",
+  "rota": "IST → NRT",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "32.218",
+  "den": true,
+  "tarih": "26 MAY–8 HAZ · 19 MAY–1 HAZ",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": null,
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31053919,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Shibuya Kavşağı",
+    "kaynak": "pexels",
+    "id": 28883548,
+    "bas": 0.5
+   },
+   {
+    "ad": "Tokyo Kulesi",
+    "kaynak": "pexels",
+    "id": 31380964,
+    "bas": 0.5
+   },
+   {
+    "ad": "Senso-ji Tapınağı",
+    "kaynak": "pexels",
+    "id": 37688848,
+    "bas": 0.5
+   },
+   {
+    "ad": "Shinjuku",
+    "kaynak": "pexels",
+    "id": 32287884,
+    "bas": 0.5
+   },
+   {
+    "ad": "Fuji Dağı",
+    "kaynak": "pexels",
+    "id": 35468483,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Asakusa · varış: 28 Mayıs",
+   "not": "2 kişilik oda, gecelik · 28 Mayıs–8 Haziran, 11 gece",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "APA Hotel Asakusa Kaminarimon Minami",
+     "puan": "★ 8,5",
+     "fiyat": "4.152",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hotel Gracery Asakusa",
+     "puan": "★ 8,7",
+     "fiyat": "7.388",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 31310968,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31013035,
+   "bas": 5
+  },
+  "muzik_tur": "asya"
+ }
+}
