@@ -1,0 +1,258 @@
+{
+ "kimlik": "IST-MIA-2027-02-17",
+ "ulke": "ABD",
+ "bayrak": "us",
+ "kalkis": "İstanbul",
+ "varis": "Miami",
+ "varisDa": "Miami'de",
+ "varisYa": "Miami'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Delta (uçuran KLM)",
+ "fiyat": "35.457",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Şubat ayının en uygun fiyatlarından",
+ "sky": "35.457",
+ "avia": "",
+ "ucus": "17 Şubat 18:00 gidiş (Amsterdam aktarmalı)\n9 Mart 16:55 dönüş (Amsterdam aktarmalı)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "17 Şub – 9 Mar",
+   "fiyat": "35.457"
+  },
+  {
+   "tarih": "17–24 Şub",
+   "fiyat": "35.457"
+  },
+  {
+   "tarih": "27 Şub – 9 Mar",
+   "fiyat": "35.457"
+  }
+ ],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "ABD vizesi\ngerekir",
+ "otel": {
+  "bolge": "MIAMI BEACH",
+  "tarihler": "18 Şubat – 9 Mart",
+  "gece": 19,
+  "kisi": 2,
+  "enUcuz": "9.634",
+  "liste": [
+   {
+    "ad": "Sherbrooke All Suites Hotel",
+    "puan": "8,6",
+    "fiyat": "9.634",
+    "eski": "",
+    "kampanya": "%10 indirim",
+    "not": "Ücretsiz iptal · 19 gece 183.051 TL"
+   },
+   {
+    "ad": "The Donovan",
+    "puan": "8,4",
+    "fiyat": "9.789",
+    "eski": "",
+    "kampanya": "%15 indirim",
+    "not": "Ücretsiz iptal · 19 gece 185.996 TL"
+   },
+   {
+    "ad": "Cavalier South Beach Hotel",
+    "puan": "8,1",
+    "fiyat": "14.638",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal · 19 gece 278.118 TL"
+   },
+   {
+    "ad": "Monte Carlo by Miami Vacations",
+    "puan": "9,0",
+    "fiyat": "28.537",
+    "eski": "",
+    "kampanya": "%15 indirim",
+    "not": "Ücretsiz iptal · 4 kişilik daire"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Miami Beach",
+   "not": "Kilometrelerce\nbeyaz kum",
+   "foto": "https://pixabay.com/get/g6b174f80b0601e6c837f7a3985ffb20a3886161e98d4e6c9aa166285c0bdc668eb6f847c9fea17f39369197d1f36a8d56c16b7764a356d89684491868c92aad5_1280.jpg"
+  },
+  {
+   "ad": "Ocean Drive",
+   "not": "Art Deco ve\nneon ışıkları",
+   "foto": "https://pixabay.com/get/gc5630c8978cc9b604261c6f58dffb4f78951e8fcd4b74b9b0e35d9a55838658c06c3cf959bfca35345b948dee2dd7a084811110708b44999a1a5d620c3a5c5d2_1280.jpg"
+  },
+  {
+   "ad": "Biscayne Körfezi",
+   "not": "Gökdelenler\nve tekneler",
+   "foto": "https://pixabay.com/get/g4b492baa83ac7ec527487362c9836fdbad86efa2909b6e5db4feed80ee4489814fcd024287cfeb055647aab90b58cab91fc13b2746b7292bda22654ec37c3557_1280.jpg"
+  },
+  {
+   "ad": "Wynwood Walls",
+   "not": "Dev duvar\nresimleri",
+   "foto": "https://pixabay.com/get/gf884f5ed3ee2f17faab506119b94fd05ffd7af35b047b4372ecc40d2b91e427f2aa622e6a6b56e9dfac950aaec08903b46be69c543f931ac9e838c1ae05be86f_1280.jpg"
+  },
+  {
+   "ad": "Everglades",
+   "not": "Timsahlı\nsulak alanlar",
+   "foto": "https://pixabay.com/get/g1c9db85b6cf195b9c8391a47c2b937ede401694a8dfd1fce83be4a2dbaeb4f12608a79a10c0aca06b05344fd739078d25740cef1b71a92f0f515b30eea20cb8d_1280.jpg"
+  },
+  {
+   "ad": "Little Havana",
+   "not": "Küba kahvesi\nve müziği",
+   "foto": "https://pixabay.com/get/g29c721905366ff0d77187ed62b331f0d9c1c8a82916dd187d50b9cd83aeeba7e5472ee6153c7c49223ad3eba12f69ac8005ee8d9ffff55ea92beac0680b5aaae_1280.jpg"
+  },
+  {
+   "ad": "Key Biscayne",
+   "not": "Deniz feneri\nve sakin plaj",
+   "foto": "https://pixabay.com/get/g183e7dac4b79d176a7d7be849007d99f845c6108553d0692f3c348ecbd082023ae20af07110fddae38ab35f609f442f638dc287d8b6ab356cf1cefbb505c2f92_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g0581204155c942ba97a3deae02d9df05cef24071affa82b0e8871fbcbff91d987022c9757e1f057fbd887073686a123dc30b8bb609b4680775af9109ad98031d_1280.jpg",
+  "otel": "https://pixabay.com/get/g834d164ff0dc3e7876e277ef8648ba10c9dc8ea032fda44745e7e1ff7db8bf10fe0b022525e99d7a158d3b16e9fb81142a55780800a93b1d8f6d5c37c9269378_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g20cbafcb559d7b089ecc6f3ae8c4d5d7f2b9329510051ca1c25f1044e72dc2ab37d0d6c416d22b5df3ab69cb1ac74bb4d71223c8b669580c3a1b1116e0df4800_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Kışın Miami güneşi,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "MIAMI",
+  "ulke": "ABD",
+  "bayrak": "us",
+  "rota": "IST → MIA",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "35.457",
+  "den": true,
+  "tarih": "17 ŞUBAT – 9 MART",
+  "vize": "ABD vizesi",
+  "vize_iyi": false,
+  "ortalama": "~40.900 TL",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 8060076,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Miami Beach",
+    "kaynak": "pexels",
+    "id": 9431769,
+    "bas": 0
+   },
+   {
+    "ad": "Ocean Drive",
+    "kaynak": "pexels",
+    "id": 32438232,
+    "bas": 0
+   },
+   {
+    "ad": "Biscayne Körfezi",
+    "kaynak": "pexels",
+    "id": 37461914,
+    "bas": 0
+   },
+   {
+    "ad": "Miami silüeti",
+    "kaynak": "pexels",
+    "id": 30679246,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Miami Beach · varış: 18 Şubat",
+   "not": "2 kişilik oda · fiyatlar 18 Şubat – 9 Mart (19 gece) konaklamasının gecelik ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Sherbrooke All Suites",
+     "puan": "★ 8,6",
+     "fiyat": "9.634 TL",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Monte Carlo Miami Beach",
+     "puan": "★ 9,0",
+     "fiyat": "28.537 TL",
+     "alt": "gecelik · daire"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 36032435,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 37461919,
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Gidişte Amsterdam'da 15 sa 30 dk gece",
+    "beklemesi var; aktarma tek bilet."
+   ],
+   [
+    "Schengen vizen yoksa beklemeyi",
+    "havalimanının transit alanında geçir."
+   ],
+   [
+    "17–24 Şub'da dönüş 2 aktarmalı;",
+    "9 Mart dönüşleri tek aktarmalı."
+   ]
+  ],
+  "puf": {
+   "Miami Beach": [
+    "Miami'den ayrı bir şehir; köprülerle",
+    "anakaraya bağlı uzun bir ada."
+   ],
+   "Ocean Drive": [
+    "Art Deco otellerin neonları için",
+    "hava kararınca yürü."
+   ],
+   "Biscayne Körfezi": [
+    "Downtown'daki Metromover ücretsiz;",
+    "körfezi yukarıdan görürsün."
+   ],
+   "Miami silüeti": [
+    "En iyi açılardan biri körfezdeki",
+    "tekne turları."
+   ]
+  },
+  "ucus": [
+   [
+    "ucak",
+    "Delta (KLM) · 1 aktarmalı, tek bilet"
+   ],
+   [
+    "kalkis",
+    "Gidiş 17 Şub 18:00 → 18 Şub 15:15"
+   ],
+   [
+    "inis",
+    "Dönüş 9 Mar 16:55 → 10 Mar 16:55"
+   ],
+   [
+    "canta",
+    "Bagaj bilgisi bilet sayfasında"
+   ],
+   [
+    "pasaport",
+    "ABD vizesi gerekir"
+   ]
+  ]
+ }
+}
