@@ -1,0 +1,214 @@
+{
+ "kimlik": "IST-LON-2027-03-31",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "İstanbul",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Wizz Air",
+ "fiyat": "4.328",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "4.328",
+ "avia": "4.541",
+ "ucus": "31 Mart 13:10 gidiş\n12 Nisan 06:20 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "31 Mar–12 Nis",
+   "fiyat": "4.328"
+  },
+  {
+   "tarih": "29 Mar–12 Nis",
+   "fiyat": "4.328"
+  },
+  {
+   "tarih": "28 Mar–12 Nis",
+   "fiyat": "4.336"
+  },
+  {
+   "tarih": "28 Mar–9 Nis",
+   "fiyat": "4.344"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "LONDRA · MERKEZ",
+  "tarihler": "31 Mart–12 Nisan",
+  "gece": 12,
+  "kisi": 2,
+  "enUcuz": "6.154",
+  "liste": [
+   {
+    "ad": "hub London - Marylebone",
+    "puan": "8,1",
+    "fiyat": "6.154",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "hub London - Clerkenwell",
+    "puan": "8,2",
+    "fiyat": "6.264",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "hub London - King's Cross",
+    "puan": "8,0",
+    "fiyat": "6.434",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "President Hotel",
+    "puan": "8,0",
+    "fiyat": "8.289",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "citizenM London Bankside",
+    "puan": "8,6",
+    "fiyat": "10.607",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Big Ben",
+   "not": "Westminster ve\nParlamento binası",
+   "foto": "https://pixabay.com/get/g96f54d8712276cf3e143ef4798c8bb90ebac1ae2c74243e20dc75705861a829bbeb9cc206982c165e9b66b878c4afb8aab8c7bd2fe0828839fefc5fc10c33c8a_1280.jpg"
+  },
+  {
+   "ad": "London Eye",
+   "not": "Dönme dolaptan\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g223bc19e5b3c3912709dbe6c3da5f175b939ff5ca2a34cedf882375b95ba8a2667df927364c1c2b65084d4294d66c6da_1280.jpg"
+  },
+  {
+   "ad": "Tower Bridge",
+   "not": "Thames üstünde\nsimge köprü",
+   "foto": "https://pixabay.com/get/gb54bfd01fe2057fa534ac909142ec55ccc7fe60c55cb823f166e39ce96639ea14a134edff0f2d496d1af1c5ea6883ce8a5ce9117b45b56027b8a4230fbef153c_1280.jpg"
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "not": "Kubbesinden\nLondra manzarası",
+   "foto": "https://pixabay.com/get/ge784d9dba97ecd8ac0fd1ea9ae4c0380a37fda836728141f4a4635441fac2b61838a0470f511b4272ecfb048b370039a50f14f6002586eb14be4749b84ef6e9b_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz,\ndev koleksiyon",
+   "foto": "https://pixabay.com/get/g52bf51d307db769a29787fff886809c32a5a6befdc4ba059ad3c88a064ba97a76f65ff83f21505d64e891d723594235a427f777c034f423790a34fe08f74ff4e_1280.jpg"
+  },
+  {
+   "ad": "Covent Garden",
+   "not": "Sokak sanatçıları,\nkafeler",
+   "foto": "https://pixabay.com/get/gccf6e0d5ab5d130ade59d429dd75740b1b178420236388b73fb2957811a498c8af12252cf800ecd9cd7d3862df5c264dc394e25cf8a9fbc6cf0b98163e22aa1d_1280.jpg"
+  },
+  {
+   "ad": "Camden Market",
+   "not": "Sokak lezzetleri\nve pazar",
+   "foto": "https://pixabay.com/get/ge41babcccc6132775d6501ea955060545be968f1dcb73c238701b8889dc1bccc8e5d43549e27234c41f94a4e829a4a661c7c0746b2b7121d7d190dcf563e42aa_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g74b69fda6fd33771e770b5d00ff0d78b5b0d10a298c324755a30ea0877620fad36c84c4995cda0d3d12bb4a7751a9066cec96ff4ad28689e9d55ca56571636b1_1280.jpg",
+  "otel": "https://pixabay.com/get/g7eeeb163af1c2705639c73dd5484db39d662345d1263649dbffc26fc079c59452147a98f0deb2b9e63811a1e192f68d8e3779a984377db0b4053ea1afa3a87aa_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gff96d282260f657e466ea73b9a9096c2a2e6847b3d7e66813899dc7f24f395a32a772e0b4cc3ffa5ebf540e413ccb76393028b1594186bb7cb0c452a9e417c62_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Baharda Londra,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "LONDRA",
+  "ulke": "İngiltere",
+  "bayrak": "gb",
+  "rota": "IST → LTN",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "4.328",
+  "den": true,
+  "tarih": "28 · 29 · 31 MART",
+  "vize": "İngiltere vizesi",
+  "vize_iyi": false,
+  "ortalama": null,
+  "etiket": "Mart ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 16 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pixabay",
+   "id": 286089,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Big Ben",
+    "kaynak": "pexels",
+    "id": 39282852,
+    "bas": 1
+   },
+   {
+    "ad": "London Eye",
+    "kaynak": "pixabay",
+    "id": 202368,
+    "bas": 0
+   },
+   {
+    "ad": "St Paul's Katedrali",
+    "kaynak": "pexels",
+    "id": 5814761,
+    "bas": 0
+   },
+   {
+    "ad": "Thames kıyısı",
+    "kaynak": "pixabay",
+    "id": 239150,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Londra · varış: 31 Mart",
+   "not": "2 kişilik oda, gecelik fiyat · 31 Mart–12 Nisan (12 gece)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "hub London - Marylebone",
+     "puan": "★ 8,1",
+     "fiyat": "6.154",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "citizenM London Bankside",
+     "puan": "★ 8,6",
+     "fiyat": "10.607",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29300146,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 287386,
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ }
+}
