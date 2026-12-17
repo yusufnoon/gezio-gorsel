@@ -1,0 +1,242 @@
+{
+ "kimlik": "AYT-DXB-2027-01-08",
+ "ulke": "BİRLEŞİK ARAP EMİRLİKLERİ",
+ "bayrak": "ae",
+ "kalkis": "Antalya",
+ "varis": "Dubai",
+ "varisDa": "Dubai'de",
+ "varisYa": "Dubai'ye",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "8.114",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "8.114",
+ "avia": "8.139",
+ "ucus": "8 Ocak 20:15 gidiş (Şarika'ya iner)\n16 Ocak 02:45 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "8–16 Oca",
+   "fiyat": "8.114"
+  },
+  {
+   "tarih": "8–20 Oca",
+   "fiyat": "8.139"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "E-vize\n(BAE, önceden alınır)",
+ "otel": {
+  "bolge": "DEİRA · DUBAİ",
+  "tarihler": "8–16 Ocak",
+  "gece": 8,
+  "kisi": 2,
+  "enUcuz": "3.257",
+  "liste": [
+   {
+    "ad": "ibis Dubai Al Rigga",
+    "puan": "8,1",
+    "fiyat": "3.257",
+    "eski": "",
+    "kampanya": "",
+    "not": "8 gece toplam 26.052 TL · iade edilmez"
+   },
+   {
+    "ad": "Kingsgate Clock Tower Hotel",
+    "puan": "8,8",
+    "fiyat": "3.992",
+    "eski": "",
+    "kampanya": "",
+    "not": "8 gece toplam 31.935 TL · iade edilmez"
+   },
+   {
+    "ad": "Royal Continental Hotel",
+    "puan": "8,8",
+    "fiyat": "4.489",
+    "eski": "",
+    "kampanya": "",
+    "not": "8 gece toplam 35.915 TL · ücretsiz iptal"
+   },
+   {
+    "ad": "Rove City Centre, Deira",
+    "puan": "9,4",
+    "fiyat": "4.650",
+    "eski": "",
+    "kampanya": "",
+    "not": "8 gece toplam 37.199 TL · ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Burj Khalifa",
+   "not": "Dünyanın en\nyüksek binası",
+   "foto": "https://pixabay.com/get/gd2809d9493e096da2760751e89590456550a97408ab3a16b24689150afac4b2fd2180af618e71cc60122032971c3e28c3c8dd37a0c415298492158eddce4b10d_1280.jpg"
+  },
+  {
+   "ad": "Burj Al Arab",
+   "not": "Yelken şeklinde\nsimge otel",
+   "foto": "https://pixabay.com/get/gbd851b947128c0ade7a451333e46d373e35d66c0f09d2cdf4fa02e87e27062a2d737dc8dae37a7a08c3a82434df7ea94d9e0fc0fbad4ddf973270ffb929cdd8e_1280.jpg"
+  },
+  {
+   "ad": "Dubai Marina",
+   "not": "Yatlar ve\nkıyı yürüyüşü",
+   "foto": "https://pixabay.com/get/g109f9aaeae9af809efda2c9a2ec12afcf873951518a0037c631fe576c7023b938461ba033640296f792c6b4eacf724debf0ce28b83422c6fd9db781d98e42204_1280.jpg"
+  },
+  {
+   "ad": "Atlantis The Palm",
+   "not": "Palmiye adanın\nucundaki otel",
+   "foto": "https://pixabay.com/get/gc20c808696749ce607829160d1f9e8700ed15d21ba912313b427b0a62b815c0f6f7d7fff699a66a6d432d0209a1ae0dca3d1a5a5d1a69a623df4b96625893ecd_1280.jpg"
+  },
+  {
+   "ad": "Dubai Çeşmesi",
+   "not": "Akşamları ücretsiz\nsu gösterisi",
+   "foto": "https://pixabay.com/get/g93e7ef993023941d0de61a60ccc6bc252f08c2fe68f0476691ebf728aacdc1854562e057c8c78f501e98c9c224d849e72394e0236df81e2fa890b0391e8616eb_1280.jpg"
+  },
+  {
+   "ad": "Eski Dubai",
+   "not": "Baharat ve\naltın çarşıları",
+   "foto": "https://pixabay.com/get/g448b09c24b58cad2ff8f7b0ccdc684edbe51220420b64cf5a20c0aa30bd18d3aeedd92485ffd1ed93e3177b8bb8fd1883ab13e0c287dd03346baa78a57f7edb2_1280.jpg"
+  },
+  {
+   "ad": "Dubai Çölü",
+   "not": "Kum tepelerinde\ngün batımı",
+   "foto": "https://pixabay.com/get/gb274a88f937233b4e37fe70263c16b049be991ca94f087bcc9f85b091eab46a5b2ad05ccb0e3159c15f6184813ccce01461f1f08e00dbf1590832210d0cb2224_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb07273c8333d9047cfb332b08acb6bdbb36b2a4ff06aac82755ac883286af5b5d7ffc10ab3aeb5356001c6cd887bb485a73c291a22475c544004beba540bbcb6_1280.jpg",
+  "otel": "https://pixabay.com/get/gd2c8717f23165903b5e019c93f82994adb22730803e20e902201503ad2d1c812acc63957b385f1249171edaa965f024423f9152d920962311ea58aa216859622_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g3fed525533db8a4ef0a3d16126dd6480708b8aadc23fe02c63f7b6fafa96273ccf10bdeb58e97a59f0202d8182db34fa4f2e49bbc017dd0f7dfe1a7356776359_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Kışın ortasında Dubai,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "DUBAİ",
+  "ulke": "BAE",
+  "bayrak": "ae",
+  "rota": "AYT → SHJ",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "8.114",
+  "den": true,
+  "tarih": "8 – 16 OCAK",
+  "vize": "E-vize",
+  "vize_iyi": false,
+  "ortalama": "~13.026",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "kontrol": "Fiyatlar 17 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 37525543,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Burj Khalifa",
+    "kaynak": "pexels",
+    "id": 38152263,
+    "bas": 0
+   },
+   {
+    "ad": "Burj Al Arab",
+    "kaynak": "pexels",
+    "id": 7848927,
+    "bas": 0
+   },
+   {
+    "ad": "Dubai Marina",
+    "kaynak": "pexels",
+    "id": 35696640,
+    "bas": 0
+   },
+   {
+    "ad": "Atlantis The Palm",
+    "kaynak": "pexels",
+    "id": 8243345,
+    "bas": 0
+   },
+   {
+    "ad": "Dubai Çeşmesi",
+    "kaynak": "pexels",
+    "id": 35373840,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Deira · varış: 9 Ocak",
+   "not": "2 kişilik oda, 8 gece (8–16 Ocak) · gecelik ortalama",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "ibis Dubai Al Rigga",
+     "puan": "★ 8,1",
+     "fiyat": "3.257",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Rove City Centre, Deira",
+     "puan": "★ 9,4",
+     "fiyat": "4.650",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 36253442,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 38464916,
+   "bas": 0
+  },
+  "muzik_tur": "lounge"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak Şarika'ya iniyor: Dubai'nin komşu",
+    "emirliği, Dubai'ye kara yoluyla geçilir."
+   ],
+   [
+    "Dönüş gece 02:45'te: son akşam",
+    "havalimanına gece yarısından önce var."
+   ],
+   [
+    "BAE e-vizesi yola çıkmadan alınır;",
+    "biletten önce vize şartlarına bak."
+   ]
+  ],
+  "puf": {
+   "Burj Khalifa": [
+    "828 metre; seyir katında en yoğun",
+    "saat gün batımıdır."
+   ],
+   "Burj Al Arab": [
+    "Kendi yapay adasında duruyor; en iyi",
+    "kare yanındaki halk plajından."
+   ],
+   "Dubai Marina": [
+    "Aslında çölde kazılmış yapay bir",
+    "kanal; kıyısı boydan boya yürünür."
+   ],
+   "Atlantis The Palm": [
+    "Palmiye adanın üzerinden",
+    "monorayla gidiliyor."
+   ],
+   "Dubai Çeşmesi": [
+    "Dubai Mall'un önündeki göl",
+    "kıyısından ücretsiz izlenir."
+   ]
+  }
+ }
+}
