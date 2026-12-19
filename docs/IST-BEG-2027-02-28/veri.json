@@ -1,0 +1,226 @@
+{
+ "kimlik": "IST-BEG-2027-02-28",
+ "ulke": "SIRBİSTAN",
+ "bayrak": "rs",
+ "kalkis": "İstanbul",
+ "varis": "Belgrad",
+ "varisDa": "Belgrad'da",
+ "varisYa": "Belgrad'a",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "2.874",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "2.874",
+ "avia": "2.929",
+ "ucus": "28 Şubat · 10:30, direkt\nSabiha Gökçen → Belgrad",
+ "donus": "4 Mar · 3.168 TL",
+ "tarihler": [
+  {
+   "tarih": "28 Şub",
+   "fiyat": "2.874"
+  },
+  {
+   "tarih": "8 Şub",
+   "fiyat": "2.929"
+  },
+  {
+   "tarih": "7 Şub",
+   "fiyat": "3.051"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(vizesiz)",
+ "otel": {
+  "bolge": "STARİ GRAD · SKADARLİJA",
+  "tarihler": "28 Şubat – 1 Mart",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.138",
+  "liste": [
+   {
+    "ad": "Fera",
+    "puan": "8,7",
+    "fiyat": "2.138",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (25 Şub'a kadar) · ekonomik çift kişilik oda"
+   },
+   {
+    "ad": "Ben Akiba Luxury Suites",
+    "puan": "8,6",
+    "fiyat": "2.719",
+    "eski": "3.679",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "Ücretsiz iptal · deluxe çift kişilik oda"
+   },
+   {
+    "ad": "Hotel Skadarlija NB",
+    "puan": "9,2",
+    "fiyat": "3.437",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Skadarlija sokağında"
+   },
+   {
+    "ad": "Iva Old Town",
+    "puan": "9,5",
+    "fiyat": "3.591",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (25 Şub'a kadar) · deluxe oda"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Kalemegdan Kalesi",
+   "not": "Tuna ile Sava'nın\nbuluştuğu tepe",
+   "foto": "https://pixabay.com/get/gff302356e62f77145b8a24a4cc3d760c29417a542836972abda0a8bc4c257ce716d312c8428a28ded474a7e94ed8d75672cb615e842044305dc5c2d1b9db3cd5_1280.jpg"
+  },
+  {
+   "ad": "Aziz Sava Katedrali",
+   "not": "Balkanlar'ın en\nbüyük kiliselerinden",
+   "foto": "https://pixabay.com/get/g4ccb97cbb3718cb29344de70d8f9100624a611aca66343aa4697e588996b1d31bc07ecdc32d529674b6d4deabb3490a991a1aa4fd861815627e3a26cff2423c9_1280.jpg"
+  },
+  {
+   "ad": "Knez Mihailova",
+   "not": "Şehrin ana\nyürüyüş caddesi",
+   "foto": "https://pixabay.com/get/g98f0526e77f70cb4c68971fc42e83214e53cb52fecd869e887822b80984fd53dd9dbb2870f19a2885566c0c1be1bdc496fd13f253cdb4a5407535bae1a24b193_1280.jpg"
+  },
+  {
+   "ad": "Skadarlija",
+   "not": "Arnavut kaldırımı,\nmeyhane sokağı",
+   "foto": "https://pixabay.com/get/g219977eb8757ab038fe593e94f02659344b83574de4b826703807f87db958d735f6cd624f2eef776190e59f9590ebe85978521a09ad24fa6f591194c9ba6607c_1280.jpg"
+  },
+  {
+   "ad": "Aziz Marko Kilisesi",
+   "not": "Tašmajdan Parkı'nın\nyanında",
+   "foto": "https://pixabay.com/get/g04cdcebaf4dd396fd9d35fabe612a4f41cf242c32792860bde851edb7754357edc90118467646fa685917205b4737b47f08461fc4a724fc30aa1e2e5fc7fccd7_1280.jpg"
+  },
+  {
+   "ad": "Sırbistan Meclisi",
+   "not": "Kubbeli meclis\nbinası",
+   "foto": "https://pixabay.com/get/g69db749533de3362fe7e625c78426cf10414e29411457cde1f7a10c4dd2758ba7b13dde0f7e898e95f56cf3e052b0b43cb4b5b6153a536f42e3d0d2cac1387e5_1280.jpg"
+  },
+  {
+   "ad": "Ada Ciganlija",
+   "not": "Sava üstünde\ngöl kıyısı ada",
+   "foto": "https://pixabay.com/get/g7753607b673eaaf22e0913caddc4d695e273e30324b5fc84a577f3ed8355a6b462073224ba2039ff2c466427e1c4aede5949cefecad85e59c3b2ad5f8c38d210_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g5ad54fbe1c88082fcb7c881e57f61a1dcaf2eb0f95aeaad40e3c8758a84b51a5f7872c8ea9d5e59b1d8ee84c8bf98258bd53c9d2d96af76e40458f16a5c799dd_1280.jpg",
+  "otel": "https://pixabay.com/get/g1542c7f871094690e5afb7b89d66ba241b52a33c40c711b13517a2b5ad8dfaa5d64a1de3d37b14d19482b59b110eef3b5c5a8d2cda5d048220d67d672e5ef56b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gebc19d2ea1a4f5222c64e5f33e54fff139913c87c097f7c614d7d24b50b6372ac1d731c49df693e4099e31866e2af7721412c373b98eff5e6633915827410d53_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Belgrad'a vizesiz kaç,",
+   "üç tarih, aktarmasız!"
+  ],
+  "sehir": "BELGRAD",
+  "ulke": "Sırbistan",
+  "bayrak": "rs",
+  "rota": "SAW → BEG",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.874",
+  "den": true,
+  "tarih": "7 · 8 · 28 ŞUBAT",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~5.044",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "rozet": "FIRSAT",
+  "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+  "kontrol": "Fiyatlar 19 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 34432587,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Kalemegdan Kalesi",
+    "kaynak": "pexels",
+    "id": 34432585,
+    "bas": 0
+   },
+   {
+    "ad": "Aziz Sava Katedrali",
+    "kaynak": "pexels",
+    "id": 34432450,
+    "bas": 0
+   },
+   {
+    "ad": "Aziz Marko Kilisesi",
+    "kaynak": "pexels",
+    "id": 34432441,
+    "bas": 0
+   },
+   {
+    "ad": "Sırbistan Meclisi",
+    "kaynak": "pexels",
+    "id": 39840271,
+    "bas": 0
+   },
+   {
+    "ad": "Ada Ciganlija",
+    "kaynak": "pexels",
+    "id": 34432417,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Stari Grad · varış: 7 · 8 · 28 Şubat",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 28 Şubat gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Fera",
+     "puan": "★ 8,7",
+     "fiyat": "2.138",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Iva Old Town",
+     "puan": "★ 9,5",
+     "fiyat": "3.591",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34432415,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34432508,
+   "bas": 0
+  },
+  "muzik_tur": "balkan"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Kalkış Sabiha Gökçen'den; uçak Belgrad'a",
+    "yerel saatle 10:15'te iner."
+   ],
+   [
+    "Sadece 2,7 kg kişisel eşya dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Türk vatandaşlarına vize yok;",
+    "pasaportla gidilir."
+   ]
+  ]
+ }
+}
