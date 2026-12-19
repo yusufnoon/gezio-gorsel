@@ -1,0 +1,207 @@
+{
+ "kimlik": "AYT-LON-2027-02-10",
+ "ulke": "İNGİLTERE",
+ "bayrak": "gb",
+ "kalkis": "Antalya",
+ "varis": "Londra",
+ "varisDa": "Londra'da",
+ "varisYa": "Londra'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "easyJet",
+ "fiyat": "987",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "987",
+ "avia": "1.007",
+ "ucus": "10 Şubat · 20:50, direkt\nAntalya → Londra Luton",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece küçük kabin çantası (15 kg)\nValiz ücretli",
+ "vize": "İngiltere vizesi\ngerekir",
+ "otel": {
+  "bolge": "KING'S CROSS · CAMDEN · SOHO",
+  "tarihler": "10–11 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.270",
+  "liste": [
+   {
+    "ad": "NOX Belsize Park",
+    "puan": "8,1",
+    "fiyat": "4.270",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · küçük çift kişilik oda"
+   },
+   {
+    "ad": "Otherwander Soho",
+    "puan": "8,4",
+    "fiyat": "4.305",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Soho, merkezde"
+   },
+   {
+    "ad": "Villas Apart Hotel",
+    "puan": "8,5",
+    "fiyat": "4.457",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · mini mutfaklı stüdyo"
+   },
+   {
+    "ad": "Alhambra Hotel",
+    "puan": "8,0",
+    "fiyat": "4.981",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · King's Cross, ortak banyo"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Big Ben",
+   "not": "Westminster ve\nParlamento binası",
+   "foto": "https://pixabay.com/get/g64b660410be1bba31cbbfa52537da4defd56c86dad16ca63ffa08218d871440b586d185254a9b0028746c77022d0c641a2960211546acf104a897a4ce833e3f5_1280.jpg"
+  },
+  {
+   "ad": "London Eye",
+   "not": "Dönme dolaptan\nşehir manzarası",
+   "foto": "https://pixabay.com/get/g32e9dc73894ae2e93b400b6c5233a817f1222ad67d9da5c1e997c6eb1e360faf1754790e685f297e1f66506a5190f804_1280.jpg"
+  },
+  {
+   "ad": "Tower Bridge",
+   "not": "Thames üstünde\nsimge köprü",
+   "foto": "https://pixabay.com/get/g630a3a68fd260f183207406780fd58d36a445c3c28e89ca1b5cb5c95d87e50a50101a62a0396603a3fbe091a3c690e5a37a04f777a3a31bee95fe5715c6da5d8_1280.jpg"
+  },
+  {
+   "ad": "St Paul's Katedrali",
+   "not": "Kubbesinden\nLondra manzarası",
+   "foto": "https://pixabay.com/get/g4d4ac51194212e906ac8f82e0b29f5bcbef35bf36cfa63c3d778d1d8500692816daeb0d8cee860b57713104c15a9bb1763b3497218df9881c2dc1ed2b29d8707_1280.jpg"
+  },
+  {
+   "ad": "British Museum",
+   "not": "Giriş ücretsiz,\ndev koleksiyon",
+   "foto": "https://pixabay.com/get/g34d341927921d5eff0febd0c657f15b69c4a96b7a35cee52cf575828bb397096e8e6e641a26d7408d03c7248757fded2e16fcbabff9cc81e858300c902d029bf_1280.jpg"
+  },
+  {
+   "ad": "Covent Garden",
+   "not": "Sokak sanatçıları,\nkafeler",
+   "foto": "https://pixabay.com/get/gf4eaf6e7bb82d9823393fe101352f852cfb7196033da1980d65afd8e008d72e1f932d117d387638ac1ea7de075aa9584ae5ee30d4aa9214968e53eca39baaf8e_1280.jpg"
+  },
+  {
+   "ad": "Camden Market",
+   "not": "Sokak lezzetleri,\nkanal kıyısı",
+   "foto": "https://pixabay.com/get/gd954421665baa58acd16ece6d6addcce1774e1e6e826194d1dbd5f253e4bce844148af9e221ac3b7c6154361b4e9cf942c40eae06515d813ee5324939e00a0d8_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gf234c35c30817838f8c9fff1c15791bcde92d55fd71adb4ba0ea8ee12fe820bfb3af20f54121f358cfdcae359db04690926e644204fbd0e5cc985bae485128af_1280.jpg",
+  "otel": "https://pixabay.com/get/g4b5ecb7876b70a91bd418d1dfb0e2531dba829238faa964a6c4bf2f8b07033b038a00787fabd380f437da3980c5eec0b50bc67757a27c213845576a939a0133e_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gbce53730078998688ff36fd39533e76671f1162eeb83b108fe8b901815ddf680b764d20f9127578bdda96ff75af3bf0a4252f0e10b73812697a248e1d269fdf3_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Şubat'ta Londra,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "LONDRA",
+  "ulke": "İngiltere",
+  "bayrak": "gb",
+  "rota": "AYT → LTN",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "987",
+  "den": false,
+  "tarih": "10 ŞUBAT",
+  "vize": "İngiltere vizesi",
+  "vize_iyi": false,
+  "ortalama": "~1.411",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "rozet": "FIRSAT",
+  "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+  "kontrol": "Fiyatlar 19 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 10251066,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Big Ben",
+    "kaynak": "pixabay",
+    "id": 18792,
+    "bas": 0
+   },
+   {
+    "ad": "London Eye",
+    "kaynak": "pixabay",
+    "id": 202368,
+    "bas": 0
+   },
+   {
+    "ad": "St Paul's Katedrali",
+    "kaynak": "pexels",
+    "id": 5814761,
+    "bas": 0
+   },
+   {
+    "ad": "Thames kıyısı",
+    "kaynak": "pixabay",
+    "id": 239150,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "King's Cross · varış: 10 Şubat",
+   "not": "2 kişilik oda, 1 gece (10–11 Şubat)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "NOX Belsize Park",
+     "puan": "★ 8,1",
+     "fiyat": "4.270",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Villas Apart Hotel",
+     "puan": "★ 8,5",
+     "fiyat": "4.457",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29300146,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pixabay",
+   "id": 287386,
+   "bas": 0
+  },
+  "muzik_tur": "dj"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak 22:35'te Luton'a iner; Luton,",
+    "merkeze trenle yaklaşık 1 saat."
+   ],
+   [
+    "Sadece küçük kabin çantası dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "İngiltere vizesi gerekir; başvuruyu",
+    "biletten önce planla."
+   ]
+  ]
+ }
+}
