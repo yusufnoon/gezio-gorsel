@@ -1,0 +1,213 @@
+{
+ "kimlik": "AYT-MIL-2027-01-19",
+ "ulke": "İTALYA",
+ "bayrak": "it",
+ "kalkis": "Antalya",
+ "varis": "Milano",
+ "varisDa": "Milano'da",
+ "varisYa": "Milano'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "6.587",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Ocak ayının en uygun fiyatı",
+ "sky": "6.587",
+ "avia": "6.683",
+ "ucus": "19 Ocak 17:10 gidiş (Malpensa)\n22 Ocak 19:40 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MİLANO CENTRALE",
+  "tarihler": "19–22 Ocak",
+  "gece": 3,
+  "kisi": 2,
+  "enUcuz": "4.499",
+  "liste": [
+   {
+    "ad": "Hotel Piola",
+    "puan": "8,0",
+    "fiyat": "4.499",
+    "eski": "",
+    "kampanya": "",
+    "not": "3 gece toplam 13.498 TL · iade edilmez"
+   },
+   {
+    "ad": "RELSTAY - Affori",
+    "puan": "9,3",
+    "fiyat": "4.510",
+    "eski": "",
+    "kampanya": "",
+    "not": "3 gece toplam 13.530 TL · iade edilmez · mutfaklı stüdyo"
+   },
+   {
+    "ad": "Hotel V7",
+    "puan": "8,4",
+    "fiyat": "4.695",
+    "eski": "",
+    "kampanya": "",
+    "not": "3 gece toplam 14.084 TL · iade edilmez"
+   },
+   {
+    "ad": "Hotel San Biagio",
+    "puan": "8,0",
+    "fiyat": "4.878",
+    "eski": "",
+    "kampanya": "",
+    "not": "3 gece toplam 14.633 TL · iade edilmez · Centrale'ye 1 km"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Duomo di Milano",
+   "not": "Çatısına çıkıp\nşehri izle",
+   "foto": "https://pixabay.com/get/gd01dd8d94afe32dc9b777eb49124c4552b0d4ab08e54b58c7d2605a4799768c042516f704a4f181ca2576a7efd3490a377262f8e84b7630d3dd07c519b440a59_1280.jpg"
+  },
+  {
+   "ad": "Galleria Vittorio Emanuele II",
+   "not": "Cam kubbeli\ntarihi pasaj",
+   "foto": "https://pixabay.com/get/g940133302b1a7ca20cff53fa69f694eaa4876c3d7a9e34ea5da51dc3018f34061045bd6c23b35bf7f0e1ed4f99842b737fa7b2f7e3738a9e0b225f8b63017c16_1280.jpg"
+  },
+  {
+   "ad": "Sforza Kalesi",
+   "not": "Rönesans kalesi\nve müzeleri",
+   "foto": "https://pixabay.com/get/g2b0e5efb8d70584e226dc57d137c54af0908fd9ba7628608bf75042ce78f9a353b02744a04eb9bdb08b236cdd61dda3e514cf1b0dfbcdeb2263473f96cac0640_1280.jpg"
+  },
+  {
+   "ad": "Navigli",
+   "not": "Kanal kıyısında\naperitivo",
+   "foto": "https://pixabay.com/get/ga9022529cd5178c64e03619401d8ef84818ef7dd93883fd09acad339f96cdeb550f1e666eccd9639941512cd575b03bf2632373d27f7960151ed4e173a852436_1280.jpg"
+  },
+  {
+   "ad": "Barış Kemeri",
+   "not": "Sempione Parkı'nın\nucunda",
+   "foto": "https://pixabay.com/get/ga12c703aa21bdb671f9c1dc85ec33b9129b0c4fcdd00425399d50eadc2ff2d0a8a2d83480edbf4af26d78df61126265bd20ac8e235d739e66d66b185c69607e8_1280.jpg"
+  },
+  {
+   "ad": "La Scala",
+   "not": "Dünyaca ünlü\nopera binası",
+   "foto": "https://pixabay.com/get/ga0cb15bea3eef4bb2e1c4de433e96fbe97eaf4afc46b0c9da23f6b9506769f7fc79186b4131458e1357ec4015fee3e44342dba067ad286d6793156c35f9d2a0e_1280.jpg"
+  },
+  {
+   "ad": "Brera",
+   "not": "Sanat galerileri,\ndar sokaklar",
+   "foto": "https://pixabay.com/get/ga18ebb7789b4d19078dad1333e66fd3040e84a5094b06bb9b5e4dd627cb0bc5e23626f836f643897d88085c46d7e445e21157d84f12a0e7714488de5bf7bd905_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb0aaac55d6c4fe66c2105934b4d9ac1e4fb770320b38578980b8357783ea2a050c3dfdb98ecf550531b5af1a3345b4497843ff0576860ffbc4d2289a0e68938d_1280.jpg",
+  "otel": "https://pixabay.com/get/g6e682534415af92c4f09d932be770d6e3cb493e24d237d08da093bc244ac2374314e7daabd6d738773cdf0f4234c6891ca75779f070c6ac25621172be89a45a9_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gdb28203235175d68bc30bf4318e66e204e7fb01339cd836d7c5fb7e95b201740d470dda2466faf1334a25326cece0a07526e9a880e1045884321cdf6d1794ba7_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Ocak'ta Milano,",
+   "aktarmasız gidiş-dönüş!"
+  ],
+  "sehir": "MİLANO",
+  "ulke": "İtalya",
+  "bayrak": "it",
+  "rota": "AYT → MXP",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "6.587",
+  "den": false,
+  "tarih": "19 – 22 OCAK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~9.348",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "rozet": "FIRSAT",
+  "etiket": "Ocak ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 19 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 32697877,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Duomo di Milano",
+    "kaynak": "pexels",
+    "id": 36238339,
+    "bas": 0
+   },
+   {
+    "ad": "Galleria Vittorio Emanuele II",
+    "kaynak": "pexels",
+    "id": 32697821,
+    "bas": 0
+   },
+   {
+    "ad": "Sforza Kalesi",
+    "kaynak": "pexels",
+    "id": 31540857,
+    "bas": 0
+   },
+   {
+    "ad": "Navigli",
+    "kaynak": "pexels",
+    "id": 34562574,
+    "bas": 0
+   },
+   {
+    "ad": "Barış Kemeri",
+    "kaynak": "pexels",
+    "id": 12309932,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Milano Centrale · varış: 19 Ocak",
+   "not": "2 kişilik oda, 3 gece (19–22 Ocak) · gecelik ortalama",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Piola",
+     "puan": "★ 8,0",
+     "fiyat": "4.499",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "RELSTAY - Affori",
+     "puan": "★ 9,3",
+     "fiyat": "4.510",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 35875228,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34603740,
+   "bas": 0
+  },
+  "muzik_tur": "italyan"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak Malpensa'ya iner; Malpensa",
+    "Express ile Centrale'ye yaklaşık 50 dk."
+   ],
+   [
+    "Dönüş 22 Ocak 19:40'ta; Antalya'ya",
+    "gece 00:55'te inilir."
+   ],
+   [
+    "Sadece 3,6 kg kişisel eşya dahil;",
+    "valiz eklenirse fiyat artar."
+   ]
+  ]
+ }
+}
