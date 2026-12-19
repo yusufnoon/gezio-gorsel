@@ -1,0 +1,226 @@
+{
+ "kimlik": "AYT-BER-2026-12-26",
+ "ulke": "ALMANYA",
+ "bayrak": "de",
+ "kalkis": "Antalya",
+ "varis": "Berlin",
+ "varisDa": "Berlin'de",
+ "varisYa": "Berlin'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "1.667",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "1.667",
+ "avia": "1.722",
+ "ucus": "26 Aralık · 08:45, direkt\nAntalya → Berlin Brandenburg",
+ "donus": "31 Ara · 2.326 TL",
+ "tarihler": [
+  {
+   "tarih": "26 Ara",
+   "fiyat": "1.667"
+  },
+  {
+   "tarih": "21 Ara",
+   "fiyat": "1.667"
+  },
+  {
+   "tarih": "24 Ara",
+   "fiyat": "1.667"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MİTTE · TİERGARTEN",
+  "tarihler": "26–27 Aralık",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.495",
+  "liste": [
+   {
+    "ad": "Steps-Hotel",
+    "puan": "8,0",
+    "fiyat": "2.495",
+    "eski": "3.262",
+    "kampanya": "Yıl Sonu Fırsatı",
+    "not": "Ortak banyolu oda · Yıl Sonu Fırsatı"
+   },
+   {
+    "ad": "MEININGER Hotel Berlin Tiergarten",
+    "puan": "8,1",
+    "fiyat": "3.234",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · iki yataklı oda"
+   },
+   {
+    "ad": "fjord hotel berlin",
+    "puan": "8,6",
+    "fiyat": "3.410",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal (24 Ara'ya kadar)"
+   },
+   {
+    "ad": "Living Hotel Berlin Mitte",
+    "puan": "8,4",
+    "fiyat": "3.577",
+    "eski": "5.796",
+    "kampanya": "Sınırlı süreli fırsat",
+    "not": "Business çift kişilik oda · Mitte"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Brandenburg Kapısı",
+   "not": "Şehrin simgesi,\nakşam ışıklı",
+   "foto": "https://pixabay.com/get/g9207919f8c270801ad38d3a31e3ee45a080f8ed28e78d0d92be34c319cb09f45f7243a57ed2cac2e49de9752cfdf9c304f0b581296a704f94108d1de150bc10c_1280.jpg"
+  },
+  {
+   "ad": "Noel pazarları",
+   "not": "Gendarmenmarkt ve\nAlexanderplatz",
+   "foto": "https://pixabay.com/get/g20c365a4f4c39a82c1cf3c510101537a8ab1f30df907c0d9866113098dacf491c9b5f69d87348aad1664934e1996c97590cd0ba590ed344e0313e3083d2b6c2e_1280.jpg"
+  },
+  {
+   "ad": "Berlin Katedrali",
+   "not": "Spree kıyısında\nkubbeli katedral",
+   "foto": "https://pixabay.com/get/g29d60f42e14e6576a3966e72a9785280efeb175f5ad19ac47b4608d96ffca4c299de4a3b2ae4220653c3bee0efaef15999a584631a7c96321775ac8dc94beb69_1280.jpg"
+  },
+  {
+   "ad": "Berlin TV Kulesi",
+   "not": "368 metreden\nBerlin manzarası",
+   "foto": "https://pixabay.com/get/g48c670f6816e6efda9a9eb0561abeb2b13c83f5fe73625db9a6470e93b518ac6782728e5a5e9e291775f02be3402a3c053641fc8737e37d9c5364c9ed5f6b8a3_1280.jpg"
+  },
+  {
+   "ad": "Müzeler Adası",
+   "not": "Beş müze\ntek adada",
+   "foto": "https://pixabay.com/get/g52f00b76494b70a42c1eb78c93041e74cd49ec955dc6f3e09c43626e22832135959addb248580804b199e0448c002cd51cadd1808a85aa0eec0bb1012340c948_1280.jpg"
+  },
+  {
+   "ad": "East Side Gallery",
+   "not": "Duvarın en uzun\nayakta kalan kısmı",
+   "foto": "https://pixabay.com/get/g61c19ce516db3f8f8c476bdcb727964d260f6a76469b08130a97bd59c8f90952feedb4b817f7b25c10bb13b31ddd4cee_1280.jpg"
+  },
+  {
+   "ad": "Oberbaum Köprüsü",
+   "not": "Kırmızı tuğla\nikonik köprü",
+   "foto": "https://pixabay.com/get/g74b068764f37db2369cce883c99eb40477ed23651d6b0febc6c56cb7dc1c763808500b15edad74b2a36d4e05498a33a70d9943e228bddf4af795307bf798a9f4_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gec1ea8696e121ce9d51c7060f4eb5db5bc596d2e06ba5cfd265eb52a972b0b87ea630980c91985f9a2fa780d9af710ab3e42fb60bfd4c60599583c91abdb935a_1280.jpg",
+  "otel": "https://pixabay.com/get/ge825fe770759f0fc1bac17082616c1a3046df8d294dbca3ebcdf74467e83f87eb9605822a1ebda3979063d73b74e56f15d9ac4033d954b99a2f99193db797040_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g6433b8fe903cb08c593771da1069d6b9efa383ce43795aac4f9f9e592426e59efdcb6fdaead6b08c58a8cc397e552da138b86d7e02e32450c1bebf2488d97942_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Noel'de Berlin,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "BERLİN",
+  "ulke": "Almanya",
+  "bayrak": "de",
+  "rota": "AYT → BER",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "1.667",
+  "den": true,
+  "tarih": "21 · 24 · 26 ARALIK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~2.398",
+  "ortalama_etiket": "Aralık'ta normalde",
+  "rozet": "FIRSAT",
+  "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+  "kontrol": "Fiyatlar 19 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 29898687,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Brandenburg Kapısı",
+    "kaynak": "pexels",
+    "id": 35059201,
+    "bas": 0
+   },
+   {
+    "ad": "Berlin Katedrali",
+    "kaynak": "pexels",
+    "id": 35564452,
+    "bas": 0
+   },
+   {
+    "ad": "Berlin TV Kulesi",
+    "kaynak": "pexels",
+    "id": 40319604,
+    "bas": 0
+   },
+   {
+    "ad": "Müzeler Adası",
+    "kaynak": "pexels",
+    "id": 30286457,
+    "bas": 0
+   },
+   {
+    "ad": "Oberbaum Köprüsü",
+    "kaynak": "pexels",
+    "id": 34295655,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Mitte · varış: 21 · 24 · 26 Aralık",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 26 Aralık gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Steps-Hotel",
+     "puan": "★ 8,0",
+     "fiyat": "2.495",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "fjord hotel berlin",
+     "puan": "★ 8,6",
+     "fiyat": "3.410",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34640566,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 36392829,
+   "bas": 0
+  },
+  "muzik_tur": "christmas"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Gidiş sabah 08:45'te; Berlin'e",
+    "öğleden önce, 10:10'da inersin."
+   ],
+   [
+    "Sadece 2,7 kg kişisel eşya dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Dönüş 31 Aralık 2.326 TL'den;",
+    "yılbaşı öncesi evde olursun."
+   ]
+  ]
+ }
+}
