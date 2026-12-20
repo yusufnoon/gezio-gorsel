@@ -1,0 +1,127 @@
+{
+ "kimlik": "AYT-SSH-2027-03-14",
+ "ulke": "MISIR",
+ "bayrak": "eg",
+ "kalkis": "Antalya",
+ "varis": "Şarm El-Şeyh",
+ "varisDa": "Şarm El-Şeyh'te",
+ "varisYa": "Şarm El-Şeyh'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Pegasus",
+ "fiyat": "5.845",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "5.877",
+ "avia": "5.845",
+ "ucus": "14 Mart 23:55 gidiş\n20 Mart 02:15 dönüş",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "14–20 Mar",
+   "fiyat": "5.845"
+  },
+  {
+   "tarih": "21–23 Mar",
+   "fiyat": "5.877"
+  },
+  {
+   "tarih": "12–20 Mar",
+   "fiyat": "5.962"
+  }
+ ],
+ "bagaj": "Sadece kişisel eşya (2,7 kg)\nValiz ücretli",
+ "vize": "Kapıda vize\n(Mısır)",
+ "otel": {
+  "bolge": "NAAMA KOYU · ŞARM'IN KALBİ",
+  "tarihler": "14–20 Mart",
+  "gece": 6,
+  "kisi": 2,
+  "enUcuz": "3.208",
+  "liste": [
+   {
+    "ad": "Naama Blue Hotel",
+    "puan": "8,1",
+    "fiyat": "3.208",
+    "eski": "4.087",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "Gecelik · iade edilmez"
+   },
+   {
+    "ad": "Oriental Rivoli Hotel & Spa",
+    "puan": "8,4",
+    "fiyat": "3.265",
+    "eski": "",
+    "kampanya": "",
+    "not": "Gecelik · ücretsiz iptal"
+   },
+   {
+    "ad": "Sanafir El Pacha Suites",
+    "puan": "8,3",
+    "fiyat": "3.459",
+    "eski": "",
+    "kampanya": "",
+    "not": "Yetişkinlere özel · ücretsiz iptal"
+   },
+   {
+    "ad": "Ghazala Gardens",
+    "puan": "8,0",
+    "fiyat": "5.810",
+    "eski": "",
+    "kampanya": "",
+    "not": "Gecelik · iade edilmez"
+   },
+   {
+    "ad": "Novotel Sharm El-Sheikh",
+    "puan": "9,1",
+    "fiyat": "7.301",
+    "eski": "",
+    "kampanya": "",
+    "not": "Gecelik · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Ras Muhammed",
+   "not": "Ünlü mercan\nresifleri, dalış",
+   "foto": "https://pixabay.com/get/g368271f6b078524da4ff8a35931ac89361ab85264e38cd601c80b4625dfc3892cf15659d7518560635fd72336837018f3c6f88ce1617d7737113dfcb58be53e5_1280.jpg"
+  },
+  {
+   "ad": "Tiran Adası",
+   "not": "Tekneyle şnorkel,\nturkuaz sular",
+   "foto": "https://pixabay.com/get/g3f7496426f8429f3b1e90e290924ede7dbab0e546e01dda540207e51e7baad590ada793baf139f160e5204c925f8335467b64ead97ee2bed3f90c6ede93ba88f_1280.jpg"
+  },
+  {
+   "ad": "Naama Koyu",
+   "not": "Plaj, kafeler\nve gece hayatı",
+   "foto": "https://pixabay.com/get/g3bad9e5b93fef9a849ed3824ded5677f1ac9d95583cab2151e58646ad9436629afe86aea1efd5250c90884e4eef518f05b846b51471d912b352e1c3be2e6d8a5_1280.jpg"
+  },
+  {
+   "ad": "Sina Dağı",
+   "not": "Gece tırman,\ngün doğumunu izle",
+   "foto": "https://pixabay.com/get/g38f8c29e6c796d5eb25337fff10bead2cf5c474afddfe009963277124f683ffcc3d1f05351104a0251bb1d69392c04aca6b083950a962b76346cc56be8d9aece_1280.jpg"
+  },
+  {
+   "ad": "Al Sahaba Camii",
+   "not": "Eski Pazar'ın\nbeyaz simgesi",
+   "foto": "https://pixabay.com/get/g1321a65370c9f62b1a0031bd5cc7471a31cbf82eb2ac488e64dfffbf8a09ef1c9d2af800f5cf0d5322470acfb82dc71a23d0cffa1bb96441bdb4e4c0f140b258_1280.jpg"
+  },
+  {
+   "ad": "Soho Meydanı",
+   "not": "Işıklı çeşmeler,\nakşam yürüyüşü",
+   "foto": "https://pixabay.com/get/g2d61385009f075e0075efc29f019c16141cb19ed7c57725100b9176297f539929cd0f147d9be86c158dbcb326e7c7d21534ec221a104f2613e9afdce05e92dd8_1280.jpg"
+  },
+  {
+   "ad": "Eski Pazar",
+   "not": "Baharat ve\nyerel lezzetler",
+   "foto": "https://pixabay.com/get/g6b62520447cef9a29f6da8a818468ad99492b1ed904c2275a2934ac9d63f6d623cb70bd59ba3c7ed7ef384991611a1bf463994d9bdedcfb20125a82e82bf44d8_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2103c6c83dde608ad1dc50634b0acb29aa21328ad8fa9a2bbd0c7260462a7f8019ddaceaffa1e451b02e8ce5b97a9c77e643d2657d925132d1245a55cc824d7e_1280.jpg",
+  "otel": "https://pixabay.com/get/g1c6557b252e1ed9af215efeff280cfd0e6e787e6895b25de1abe8dc55697dcffa2d4b128c9081ff349e4aae95a64a981e13d74175245dbf794b6a634a607b8ad_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g06b414f7845147e3551c9ad59b329c9188a9792bcbd46524ee96d35477b5ec57e4856c592daf7b66f9afd8f052286f65e8724d8f675fcf56ba28add39373bb82_1280.jpg"
+ }
+}
