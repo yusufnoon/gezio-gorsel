@@ -1,0 +1,106 @@
+{
+ "kimlik": "AYT-WAW-2027-01-16",
+ "ulke": "POLONYA",
+ "bayrak": "pl",
+ "kalkis": "Antalya",
+ "varis": "Varşova",
+ "varisDa": "Varşova'da",
+ "varisYa": "Varşova'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "aktarmasız",
+ "havayolu": "Corendon",
+ "fiyat": "4.859",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Ocak ayının en uygun fiyatı",
+ "sky": "4.880",
+ "avia": "4.859",
+ "ucus": "16 Ocak 14:15 gidiş\n23 Ocak 16:25 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "ŚRÓDMIEŚCIE · ŞEHİR MERKEZİ",
+  "tarihler": "16–23 Ocak",
+  "gece": 7,
+  "kisi": 2,
+  "enUcuz": "3.043",
+  "liste": [
+   {
+    "ad": "Ibis Warszawa Stare Miasto",
+    "puan": "8,5",
+    "fiyat": "3.043",
+    "eski": "",
+    "kampanya": "",
+    "not": "Gecelik · iade edilmez"
+   },
+   {
+    "ad": "Hotel Gromada Warszawa Centrum",
+    "puan": "8,5",
+    "fiyat": "3.358",
+    "eski": "",
+    "kampanya": "",
+    "not": "Gecelik · iade edilmez"
+   },
+   {
+    "ad": "SuperApart Polna 30",
+    "puan": "8,0",
+    "fiyat": "4.019",
+    "eski": "4.526",
+    "kampanya": "Haftalık indirim",
+    "not": "Daire · ücretsiz iptal"
+   },
+   {
+    "ad": "Hampton by Hilton City Centre",
+    "puan": "8,9",
+    "fiyat": "4.904",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · iade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eski Şehir",
+   "not": "UNESCO listesinde,\nrenkli meydan",
+   "foto": "https://pixabay.com/get/g0fa600dc3b377f5bc59aa63a26a31d43d14b4f8d22f28d64e3b764c64443795281601211d4d45f60786eddd29c610ba7af9e93d2df78405a97eaab3fa650679f_1280.jpg"
+  },
+  {
+   "ad": "Kültür ve Bilim Sarayı",
+   "not": "30. kat terasından\nşehri izle",
+   "foto": "https://pixabay.com/get/g1d7dcf6b47782fc9e48d6618f00607a1b7526b01b096cb3461351c6a036b9fa8a5048ad1713f5107f305ea4e94372af678a38016a9cad51cc0a363c2d6b7cb0b_1280.jpg"
+  },
+  {
+   "ad": "Kraliyet Şatosu",
+   "not": "Eski Şehir'in\ngirişinde",
+   "foto": "https://pixabay.com/get/ga9502554ded90847214927414752683070663d150b3151ebb6ae1acb81288917080e742897c0e3fe3198fa0c3b4c70eef6ec60874491f0d49744050c14544b5b_1280.jpg"
+  },
+  {
+   "ad": "Łazienki Parkı",
+   "not": "Su üstündeki saray,\nkışın masal gibi",
+   "foto": "https://pixabay.com/get/g23aa7951ab097d749126018c419f57561d6bf4a8013767f84dd260f59bad9a657c7ce5af80cfe84437fd0a854f9507fc5e90278c78cbd75d616c4a8f0662a7b3_1280.jpg"
+  },
+  {
+   "ad": "Wilanów Sarayı",
+   "not": "Barok saray\nve bahçeleri",
+   "foto": "https://pixabay.com/get/gcfa6b99b4caa06bb4d065dd767723fbec7a3881796bb198e2c37dcf7caa2ccd5179bbf6f1e8ffaa9d517e5de96e46f70cc365afa54e9019219c8429fc0e2d6de_1280.jpg"
+  },
+  {
+   "ad": "Vistül Kıyısı",
+   "not": "Nehir boyu\nakşam yürüyüşü",
+   "foto": "https://pixabay.com/get/g0eac7f6e36379d166cbf25e6ccb8168d60838ca7839faec265b8913fc48055af28418869c6910e6ebb331bda222b7d7523d6c5c39d63a0d88bbe67211971bf3c_1280.jpg"
+  },
+  {
+   "ad": "Ayaklanma Müzesi",
+   "not": "1944'ü anlatan\netkileyici müze",
+   "foto": "https://pixabay.com/get/g00f8681491c85689865022670bb0ed9e318774150523befb0c271ea75a78df40f12f168f415e5299e151c67d1ee4565c379c1357ce0c55381f2e4d76f33729ae_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/geddfa0b4ddcfdd6f19a1bea103cefc9290eb5704d5be7552f60a46979e87891ada2d62037c19e5cd93e9fbad4f48ea70e884db345147cbfe56c07bd0287a1ee6_1280.jpg",
+  "otel": "https://pixabay.com/get/g07cd250dd44eeac0df767f2361bf91ba1609923f55731a0d53e918a34d1acd5635e9cf039da32dfbfd708f8fa783817f50e2e1b6c28b365a042fd829e291949b_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ga3a92eb097a5c321ccba3e0de603e4d1c491ee7d5a8a1613fc38d67b0c13b0f0b748945ff3566966f45c805eacb6b3378e455bcd2b646e1c3967184a576a9f71_1280.jpg"
+ }
+}
