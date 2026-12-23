@@ -1,0 +1,234 @@
+{
+ "kimlik": "IST-PAR-2027-02-05",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "İstanbul",
+ "varis": "Paris",
+ "varisDa": "Paris'te",
+ "varisYa": "Paris'e",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "Transavia France",
+ "fiyat": "2.619",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "2.619",
+ "avia": "2.633",
+ "ucus": "5 Şubat · 13:40, direkt\nİstanbul Havalimanı → Paris Orly",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (10 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "MERKEZ · OPÉRA VE SAINT-GERMAIN",
+  "tarihler": "5–6 Şubat",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "6.752",
+  "liste": [
+   {
+    "ad": "WS Opéra - Malesherbes",
+    "puan": "8,0",
+    "fiyat": "6.752",
+    "eski": "7.312",
+    "kampanya": "%10 indirim",
+    "not": "İade edilmez · mutfaklı stüdyo"
+   },
+   {
+    "ad": "Hotel du Printemps",
+    "puan": "8,2",
+    "fiyat": "6.778",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · ekonomik çift kişilik oda"
+   },
+   {
+    "ad": "Hotel du Dragon",
+    "puan": "8,0",
+    "fiyat": "7.146",
+    "eski": "8.344",
+    "kampanya": "2027'e Merhaba Fırsatı",
+    "not": "İade edilmez · Saint-Germain, tesiste ödeme"
+   },
+   {
+    "ad": "Arc Elysées",
+    "puan": "8,8",
+    "fiyat": "7.955",
+    "eski": "9.201",
+    "kampanya": "%14 indirim",
+    "not": "İade edilmez · Champs-Élysées yakını"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eyfel Kulesi",
+   "not": "Akşam her saat başı\nışıl ışıl parlar",
+   "foto": "https://pixabay.com/get/gac4bf2129aeb403b3ab30dd4bd8c0e08f36ec879ad20f1d0b0e25d0521ea82575863b363b3fdd65002e0dd9c9a6775431ddd7222ddf07379b117324721bd2763_1280.jpg"
+  },
+  {
+   "ad": "Louvre Müzesi",
+   "not": "Cam piramit ve\nMona Lisa",
+   "foto": "https://pixabay.com/get/g044115ff7f0b91424f94ab1c993ceaf32de2a7d01ce60b0f45e76ffa787bb9a1427503dabc2e68440c7567d44bd23320e2ff9b8a0630f6f584d74353af565a5d_1280.jpg"
+  },
+  {
+   "ad": "Sacré-Cœur",
+   "not": "Montmartre tepesinden\nParis manzarası",
+   "foto": "https://pixabay.com/get/g23870712dd0d3e73bbad03f1d20f04960bb2b13af07ee25065ceae7e788fbfb08c3d94d6763854e3536a6c82f192aafea43681ae680328e3024ce49dbb7d7bc7_1280.jpg"
+  },
+  {
+   "ad": "Zafer Takı",
+   "not": "Terasından\nChamps-Élysées",
+   "foto": "https://pixabay.com/get/g9dbb9f50ff5d782e78cf7cf5083337c4d83c3c298990fda00950463e6ffe94e54e578a8fda80a67fb168e061bb98343023736404ff5839949010fb8859bfdeaf_1280.jpg"
+  },
+  {
+   "ad": "Notre-Dame",
+   "not": "Yeniden açılan\ngotik katedral",
+   "foto": "https://pixabay.com/get/g323ec56a066615f32636f5554398260675485103eb97da0ff471a00eefa2500982d517ed8dc00e5380dc5f288ffe2a55daa8cd3bb8451d8518df9b9e4c83ee11_1280.jpg"
+  },
+  {
+   "ad": "Montmartre",
+   "not": "Ressamlar meydanı,\ndar sokaklar",
+   "foto": "https://pixabay.com/get/gdcc54d55cedf0cd055340d8be4f6d4c97c35fc1bc9158d069775602cddd1821b160423dbf1fb69cbb56aa57b733cf247474ff11cc6dfef9556f3d17c59cd3847_1280.jpg"
+  },
+  {
+   "ad": "Seine Nehri",
+   "not": "Akşam tekne turu,\nköprüler",
+   "foto": "https://pixabay.com/get/g8b3d42f7407264eeb22032766a526ebbbf7668f15bd1bfe2d1facebed53c3c096c82f5182ccaf3a5133366ef39f2d5bfd464232bccd26cf5b0a76dec53af6667_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2603d2f3658a105fce1b5357636265e484742b8ffe9dc626e74fadf9e6a476c3ae1aa0d641a5cc3dc7f73dd2e83f02c66fbd9a8b9b77bd62623950f597e0da22_1280.jpg",
+  "otel": "https://pixabay.com/get/gaecc996388a3508bcf89be747064087c3181303783f1e6d9e9b808f0bff009f3717d84ad2a0d799c4605b49bf439853162591cc2882d34f6ff6152e46eab8fc9_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g73132694c0a184e69a1b8fcc1586301a87958069bd78429983930fb95d0cf3b2deadeebf1855e07cbda1e17c7f39f82ec8627f8f46f97dd006c8b87ff07e4c97_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Şubat'ta Paris,",
+   "İstanbul'dan aktarmasız!"
+  ],
+  "sehir": "PARİS",
+  "ulke": "Fransa",
+  "bayrak": "fr",
+  "rota": "IST → ORY",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.619",
+  "den": false,
+  "tarih": "5 ŞUBAT CUMA",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~3.754",
+  "ortalama_etiket": "Şubat'ta normalde",
+  "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+  "kontrol": "Fiyatlar 23 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 35751577,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Eyfel Kulesi",
+    "kaynak": "pexels",
+    "id": 36154964,
+    "bas": 0
+   },
+   {
+    "ad": "Louvre Müzesi",
+    "kaynak": "pexels",
+    "id": 35640299,
+    "bas": 0
+   },
+   {
+    "ad": "Sacré-Cœur",
+    "kaynak": "pexels",
+    "id": 35821474,
+    "bas": 0
+   },
+   {
+    "ad": "Zafer Takı",
+    "kaynak": "pexels",
+    "id": 28966428,
+    "bas": 0
+   },
+   {
+    "ad": "Notre-Dame",
+    "kaynak": "pexels",
+    "id": 29102000,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Paris merkez · varış: 5 Şubat",
+   "not": "2 kişilik oda, 1 gece (5–6 Şubat)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "WS Opéra - Malesherbes",
+     "puan": "★ 8,0",
+     "fiyat": "6.752",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Arc Elysées",
+     "puan": "★ 8,8",
+     "fiyat": "7.955",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29507902,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34103800,
+   "bas": 0
+  },
+  "muzik_tur": "piyano"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak 15:30'da Orly'ye iner; merkeze",
+    "metro 14 ile doğrudan gidilir."
+   ],
+   [
+    "Sadece kişisel eşya (10 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Schengen vizesi gerekir; randevuyu",
+    "biletten önce planla."
+   ]
+  ],
+  "puf": {
+   "Eyfel Kulesi": [
+    "Hava karardıktan sonra her saat başı",
+    "5 dakika boyunca ışıl ışıl parlar."
+   ],
+   "Louvre Müzesi": [
+    "Piramit kuyruğu uzunsa Carrousel",
+    "girişini dene, genelde daha sakin."
+   ],
+   "Sacré-Cœur": [
+    "Paris'in en yüksek tepesinde;",
+    "basamaklardan şehir ayağının altında."
+   ],
+   "Zafer Takı": [
+    "Kavşağı yeraltı geçidinden geç;",
+    "terasından Champs-Élysées görünür."
+   ],
+   "Notre-Dame": [
+    "2019 yangınından sonra Aralık 2024'te",
+    "yeniden açıldı; giriş ücretsiz."
+   ]
+  }
+ }
+}
