@@ -1,0 +1,160 @@
+{
+ "kimlik": "IST-ZNZ-2027-01-03",
+ "ulke": "TANZANYA",
+ "bayrak": "tz",
+ "kalkis": "İstanbul",
+ "varis": "Zanzibar",
+ "varisDa": "Zanzibar'da",
+ "varisYa": "Zanzibar'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Air Cairo",
+ "fiyat": "12.755",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "",
+ "sky": "12.755",
+ "avia": "",
+ "ucus": "3 Ocak · 17:45, Hurgada aktarmalı\nİstanbul Havalimanı → Zanzibar",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "E-vize\ngerekir",
+ "otel": {
+  "bolge": "STONE TOWN · ZANZİBAR",
+  "tarihler": "4–5 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.858",
+  "liste": [
+   {
+    "ad": "Tonys Homestay",
+    "puan": "8,8",
+    "fiyat": "1.858",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   },
+   {
+    "ad": "Jacob's Inn",
+    "puan": "8,0",
+    "fiyat": "2.369",
+    "eski": "",
+    "kampanya": "",
+    "not": "Stone Town"
+   },
+   {
+    "ad": "Firefly Boutique Hotel",
+    "puan": "8,5",
+    "fiyat": "2.951",
+    "eski": "",
+    "kampanya": "",
+    "not": "Çatı terası"
+   },
+   {
+    "ad": "Sea View Beach Hotel",
+    "puan": "8,0",
+    "fiyat": "3.763",
+    "eski": "",
+    "kampanya": "",
+    "not": "Deniz kenarı"
+   },
+   {
+    "ad": "Bellimena Stone Town",
+    "puan": "8,4",
+    "fiyat": "4.130",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Stone Town",
+   "not": "UNESCO mirası\ntaş sokaklar",
+   "foto": "https://pixabay.com/get/gdafff60454fa9c1c552ddee6fc58e7544303f02e26df88fd1403afb0ccc88b66b5d32ddccf271d9ac826988c1ead2bcc21f0f515582dea365ee612dbcf009d52_1280.jpg"
+  },
+  {
+   "ad": "Nungwi Plajı",
+   "not": "Gelgitten az etkilenen\nturkuaz plaj",
+   "foto": "https://pixabay.com/get/gf85edf6b0c817c0e70cde3afc7a3f241b6d3049497a2d3006b45141a996a2611d18039543b000bfae36dfb45fc965f8e41bd0f2522b4fb451148bbfaa88eba51_1280.jpg"
+  },
+  {
+   "ad": "Kendwa Plajı",
+   "not": "Adanın en güzel\ngün batımı",
+   "foto": "https://pixabay.com/get/g8ac1f4b8184757ad820f6e86ea35103e6a526fcf13d9f913033d1348be43713664a42d0707022ce77d468269f78b09950d2d41e9da7a3094ba5cb27a8ff82b87_1280.jpg"
+  },
+  {
+   "ad": "The Rock Restoran",
+   "not": "Denizin ortasında\nbir kaya üstünde",
+   "foto": "https://pixabay.com/get/g2916620eb80d2440388be22da52cbf374cd29ade92d10db846a96b0b5c9556cb710c1559e874c39450b19e98870baf06fdf11c106442cf65eae95b70f483f87b_1280.jpg"
+  },
+  {
+   "ad": "Prison Island",
+   "not": "Dev kaplumbağalar\nve şnorkel",
+   "foto": "https://pixabay.com/get/g5e21ee2dc6b998a7f864c79bd22ef610e6043e67ce93996e5745049235b3b1b30d4d3f4adb4b7a671ea0effc6ec3d299a3534d0c11bf7f6f175a4c051cca52b5_1280.jpg"
+  },
+  {
+   "ad": "Jozani Ormanı",
+   "not": "Kırmızı kolobus\nmaymunları",
+   "foto": "https://pixabay.com/get/g3936d1c6942a8b654e799b9608c627a0224c76e56c57a10f559df5dee4b37e4b7e4442194210d47fc1f08043a108048cbe63a43659bcda6ec844843b5cc88899_1280.jpg"
+  },
+  {
+   "ad": "Mnemba Atolü",
+   "not": "Yunuslarla yüzme\nve şnorkel",
+   "foto": "https://pixabay.com/get/g2574b0c685a2344a45e7f6ff1de0f6c7a0cfd41037032df902b38c8787438a4e0b476d5b0efb3d4787d39aa2d54bca8b9d9f0c954bef4cf4f691aadcf4b03e45_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g33ecfdc071546bfecaf5ca090ddc065f2a924eb6739775e28f317aa15f3411953d531f19bb60ba37528aa2d8e9be6be066b2ee830fc809b7935dec3b32b429b3_1280.jpg",
+  "otel": "https://pixabay.com/get/gf43d572b08a7e92c3ce0453791a48cd5d6a1076a3d51f1c89b280c8622bfdb03bb2c6f91177aadb85691b512456c9f4fcb4653c29d55ccb4a5019b7efd09f2d1_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gcf3b05325d908b1d5edb028343ed74c10bd4ca06492769fea334348fa561438e16b723fd3417d43184decf6f2525b37e3e273533a060bb11f85e6a684000e55a_1280.jpg"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak 4 Ocak sabah 05:25'te iner;",
+    "otel girişine kadar zaman planla."
+   ],
+   [
+    "Hurgada'da yaklaşık 3 sa 45 dk aktarma,",
+    "tek bilet (Air Cairo)."
+   ],
+   [
+    "Tanzanya için e-vize gerekir;",
+    "başvuruyu uçuştan önce yap."
+   ]
+  ],
+  "puf": {
+   "Stone Town": [
+    "Oyulmuş ahşap kapıları",
+    "şehrin simgesidir; her biri farklı."
+   ],
+   "Nungwi Plajı": [
+    "Gelgit farkı az olduğu için",
+    "günün her saati denize girilir."
+   ],
+   "Kendwa Plajı": [
+    "Batıya baktığı için",
+    "gün batımı denizin üstünden izlenir."
+   ],
+   "The Rock Restoran": [
+    "Gelgit yükselince",
+    "restorana tekneyle gidilir."
+   ],
+   "Prison Island": [
+    "Stone Town'dan tekneyle",
+    "kısa bir yolculuk."
+   ],
+   "Jozani Ormanı": [
+    "Kırmızı kolobus maymunu",
+    "yalnızca Zanzibar'da yaşar."
+   ],
+   "Mnemba Atolü": [
+    "Yunuslar en çok sabah erken",
+    "saatlerde görülür."
+   ]
+  }
+ }
+}
