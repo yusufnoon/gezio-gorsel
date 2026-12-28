@@ -1,0 +1,263 @@
+{
+ "kimlik": "IST-AMS-2027-04-29",
+ "ulke": "HOLLANDA",
+ "bayrak": "nl",
+ "kalkis": "İstanbul",
+ "varis": "Amsterdam",
+ "varisDa": "Amsterdam'da",
+ "varisYa": "Amsterdam'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "1.879",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Nisan ayının en uygun fiyatı",
+ "sky": "1.879",
+ "avia": "",
+ "ucus": "29 Nisan · 09:35, Bükreş aktarmalı\nİstanbul Havalimanı → Amsterdam Schiphol",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "29 Nis",
+   "fiyat": "1.879"
+  },
+  {
+   "tarih": "11 May",
+   "fiyat": "1.992"
+  },
+  {
+   "tarih": "12 May",
+   "fiyat": "1.992"
+  },
+  {
+   "tarih": "3 Haz",
+   "fiyat": "1.992"
+  },
+  {
+   "tarih": "4 Haz",
+   "fiyat": "1.992"
+  }
+ ],
+ "bagaj": "Sadece kabin (8 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "AMSTERDAM · ŞEHİR GENELİ",
+  "tarihler": "29–30 Nisan",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.752",
+  "liste": [
+   {
+    "ad": "Citiez Hotel Amsterdam",
+    "puan": "8,2",
+    "fiyat": "5.752",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · otopark dahil"
+   },
+   {
+    "ad": "Bunk Hotel Amsterdam",
+    "puan": "8,3",
+    "fiyat": "5.794",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · Amsterdam-Noord"
+   },
+   {
+    "ad": "Hotel New Kit",
+    "puan": "8,4",
+    "fiyat": "7.711",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "CityHub Amsterdam",
+    "puan": "9,3",
+    "fiyat": "8.176",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "NH Amsterdam Zuid",
+    "puan": "8,4",
+    "fiyat": "8.445",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Amsterdam Kanalları",
+   "not": "Kanal kuşağında\nbisikletle tur",
+   "foto": "https://pixabay.com/get/g6a505b49822fa06cd6b7f626842a9da40e19449bcb3212272a7f3e13c507327405713bf94d60bcb4f99a4bacf3140160dc135c015b8766da03b194beaba5bb12_1280.jpg"
+  },
+  {
+   "ad": "Rijksmuseum",
+   "not": "Rembrandt ve Vermeer\nbir arada",
+   "foto": "https://pixabay.com/get/g966d58d75bf5c1e5a6f03cc4eb1e8c100c40151aa68bd8ef1ba05bed5b8371ebe88d56b400ed6b5de47e14157b9fee06dc8ad4d5fe1595227780cc5b7ba79a21_1280.jpg"
+  },
+  {
+   "ad": "Anne Frank Evi",
+   "not": "Biletini önceden\nonline al",
+   "foto": "https://pixabay.com/get/gb9d7fe11dbd617c33328889d3321e3c5e626378f7d9e32e431f2fee72409de8828fa0b98c5d900a01190ddb6c80d8b08422f2a9c4d5d206d0ebba28a1e8a8b41_1280.jpg"
+  },
+  {
+   "ad": "Dam Meydanı",
+   "not": "Kraliyet Sarayı ve\nşehrin kalbi",
+   "foto": "https://pixabay.com/get/g3f841b784056bda2e9a6e88cd23c9baff4a7cce54c1b1d320fc23d3468a06418292d48075b33a01dc745a14c99a4491c8835fc5c6f318806b25a8920580088eb_1280.jpg"
+  },
+  {
+   "ad": "Jordaan",
+   "not": "Dar sokaklar,\nbutik kafeler",
+   "foto": "https://pixabay.com/get/g710c3183625829176ce8b974cee36d9806ac3ea0f53045eb03752c4e5cbc4c1eed54d9988b8fd28da6f99d4a36b760c4c02cad080d8fd31705ded81a2b7ac5d0_1280.jpg"
+  },
+  {
+   "ad": "Vondelpark",
+   "not": "Baharda piknik,\ngöl kenarı yürüyüş",
+   "foto": "https://pixabay.com/get/gb1ad9356c6076d85f43a99b16986209ec4349436cabac1859e1ea685cda6f0229404b216d209a545878d823d53ae3be10dbd05010c08b92c815a2ffb93e7d1d0_1280.jpg"
+  },
+  {
+   "ad": "Zaanse Schans",
+   "not": "Tarihi yel\ndeğirmenleri köyü",
+   "foto": "https://pixabay.com/get/g139a1a059a8b8b2278889a465625677582bb10a7c83172d1f39b2be6792d5d1ba5f85db05393ca00fcc959a0116e7ec97e02b010f40d0b927d53732918e9d70c_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2388c682c8503ceb1f7fef70b3a4ed684b83122f98d644a4b2d67b93dc9a60a6debc05af7221f400f43bfad960a64300160bf4f27dc386806530801f270659b7_1280.jpg",
+  "otel": "https://pixabay.com/get/g7766e3c6e1c58d9543c57fcc6c0f6917eaa8ca833ab5e43aa62a91252283a6e08118fd377b21ae4dcf99609bff726cf44ab2461696ffb96b006370468d2b5935_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g5f3871d1af7f5ccac4e45559195716cae334035076feea64878bce940c84fecaa805ac9b2b02669bc094ef76b98119b0a46e2f177cda3456becb32eaba6ed451_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Lale zamanı Amsterdam,",
+   "İstanbul'dan 1.879 TL!"
+  ],
+  "sehir": "AMSTERDAM",
+  "ulke": "Hollanda",
+  "bayrak": "nl",
+  "rota": "IST → AMS",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "1.879",
+  "den": true,
+  "tarih": "29 NİS · 11 · 12 MAY · 3 · 4 HAZ",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~2.485",
+  "ortalama_etiket": "Nisan'da normalde",
+  "etiket": "Nisan ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 28 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 40319681,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Amsterdam Kanalları",
+    "kaynak": "pexels",
+    "id": 40319833,
+    "bas": 0
+   },
+   {
+    "ad": "Kanal Turu",
+    "kaynak": "pexels",
+    "id": 40261965,
+    "bas": 0
+   },
+   {
+    "ad": "De Waag",
+    "kaynak": "pexels",
+    "id": 40304317,
+    "bas": 0
+   },
+   {
+    "ad": "Hollanda Yel Değirmenleri",
+    "kaynak": "pexels",
+    "id": 33788849,
+    "bas": 0
+   },
+   {
+    "ad": "Hollanda Lale Tarlaları",
+    "kaynak": "pexels",
+    "id": 16681536,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Amsterdam · varış: 29 Nisan",
+   "not": "2 kişilik oda, 1 gece (29–30 Nisan)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Citiez Hotel Amsterdam",
+     "puan": "★ 8,2",
+     "fiyat": "5.752",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "CityHub Amsterdam",
+     "puan": "★ 9,3",
+     "fiyat": "8.176",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34704500,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 40319812,
+   "bas": 0
+  },
+  "muzik_tur": "orta_avrupa"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Bükreş'te 6 saat aktarma var;",
+    "tek bilet, iki uçuş aynı rezervasyonda."
+   ],
+   [
+    "Sadece kabin çantası (8 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Uçak 18:55'te Schiphol'e iner;",
+    "merkeze tren doğrudan gider."
+   ]
+  ],
+  "puf": {
+   "Amsterdam Kanalları": [
+    "17. yüzyıl kanal kuşağı",
+    "UNESCO Dünya Mirası listesinde."
+   ],
+   "Kanal Turu": [
+    "Turu gün batımına denk getir;",
+    "köprü ışıkları yanınca çok güzel."
+   ],
+   "De Waag": [
+    "1488'de şehir kapısı olarak yapıldı;",
+    "Amsterdam'ın en eski laik binası."
+   ],
+   "Hollanda Yel Değirmenleri": [
+    "Değirmenleri görmenin en kolayı",
+    "Zaanse Schans; trenle kısa yolculuk."
+   ],
+   "Hollanda Lale Tarlaları": [
+    "Lale tarlaları çoğunlukla",
+    "Nisan sonunda tam çiçekte olur."
+   ]
+  }
+ }
+}
