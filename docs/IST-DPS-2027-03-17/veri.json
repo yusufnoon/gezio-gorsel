@@ -9,107 +9,152 @@
  "yon": "Gidiş-dönüş",
  "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
  "havayolu": "AirAsia X + AirAsia",
- "fiyat": "28.272",
+ "fiyat": "31.279",
  "normal": "",
  "rozet": "UYGUN FİYAT",
- "etiket": "Mart ayının en uygun fiyatlarından",
- "sky": "28.272",
- "avia": "29.303",
- "ucus": "17 Mart 17:20 gidiş\n27 Mart 19:45 dönüş",
+ "etiket": "",
+ "sky": "31.279",
+ "avia": "",
+ "ucus": "17 Mart 17:20 gidiş (Sabiha Gökçen, Kuala Lumpur aktarmalı)\n23 Mart 19:45 dönüş (Kuala Lumpur aktarmalı)",
  "donus": "",
  "tarihler": [],
  "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
- "vize": "Kapıda vize\n(Endonezya)",
+ "vize": "Kapıda vize\n(e-VOA)",
  "otel": {
-  "bolge": "SEMİNYAK · PLAJ VE GÜN BATIMI",
-  "tarihler": "18–27 Mart",
-  "gece": 9,
+  "bolge": "KUTA · BALİ",
+  "tarihler": "18–23 Mart",
+  "gece": 5,
   "kisi": 2,
-  "enUcuz": "1.350",
+  "enUcuz": "664",
   "liste": [
    {
-    "ad": "Bali Ayu Hotel & Villas",
-    "puan": "8,5",
-    "fiyat": "1.350",
-    "eski": "2.074",
-    "kampanya": "2027'e Merhaba Fırsatı",
-    "not": "İade edilmez · plaja 10 dk yürüme"
-   },
-   {
-    "ad": "Metland Seva Seminyak",
-    "puan": "8,7",
-    "fiyat": "1.426",
+    "ad": "Kalih Homestay Bali",
+    "puan": "8,8",
+    "fiyat": "664",
     "eski": "",
     "kampanya": "",
-    "not": "İade edilmez · beach club deneyimi"
+    "not": "Ücretsiz iptal"
    },
    {
-    "ad": "The Salila Beach Resort",
-    "puan": "8,5",
-    "fiyat": "2.665",
+    "ad": "Genta House",
+    "puan": "8,1",
+    "fiyat": "713",
     "eski": "",
     "kampanya": "",
-    "not": "Kahvaltı dahil · ücretsiz iptal"
+    "not": "Ücretsiz iptal"
    },
    {
-    "ad": "IZE Seminyak",
-    "puan": "8,5",
-    "fiyat": "3.769",
+    "ad": "D'Pande Kuta",
+    "puan": "8,4",
+    "fiyat": "738",
     "eski": "",
     "kampanya": "",
-    "not": "İade edilmez · çatı havuzu"
+    "not": "Ücretsiz iptal"
    },
    {
-    "ad": "Lasanti Villas Seminyak",
-    "puan": "9,1",
-    "fiyat": "4.281",
+    "ad": "Asta House",
+    "puan": "8,6",
+    "fiyat": "757",
     "eski": "",
     "kampanya": "",
-    "not": "Özel havuzlu villa · iade edilmez"
+    "not": "Ücretsiz iptal · deluxe oda"
+   },
+   {
+    "ad": "The Flora Kuta Bali",
+    "puan": "8,1",
+    "fiyat": "794",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
    }
   ]
  },
  "yerler": [
   {
    "ad": "Uluwatu Tapınağı",
-   "not": "Uçurumda gün batımı\nve Kecak dansı",
-   "foto": "https://pixabay.com/get/g9b8308461a1427e08aee9a975d97fe68d2ebcf530fb31c0a2275c360ff23f39ee9fa96b7bd2a8440b10d81c39fc7ce5b4cc3ae15d42206ea65a9c57e3459a06f_1280.jpg"
-  },
-  {
-   "ad": "Tegallalang Pirinç Terasları",
-   "not": "Ubud'un yeşil\nbasamakları",
-   "foto": "https://pixabay.com/get/g18604728aedc64f405baadeb444d48000801db0fdba9156c645df39f5605434e325c972f23250b5fcae64d6f78b8b21962ed59e8bef7145bac71256487c01c88_1280.png"
+   "not": "Okyanus üstü\nuçurumda tapınak",
+   "foto": "https://pixabay.com/get/g1510d63f7b88492a99a4e2554ea68e3f6ab31c9650bf8b6385bef43790f2f4580c7b4ad8edd837470b33b65ca9369b8e15ed15fac6b908334f0b137a65077ec8_1280.jpg"
   },
   {
    "ad": "Tanah Lot",
    "not": "Denizin içindeki\ntapınak",
-   "foto": "https://pixabay.com/get/g2d05a8d88e13522117bd2b067bf1f9e7e7b0f0242828084c2cffd9d42d6c991184e623618295ac665e65b1e5ee24c7718a2e1de7d9386fecd88e589a73a21f45_1280.jpg"
+   "foto": "https://pixabay.com/get/g663b688e7076d8cc9688f8c71188bb77b52d8aa4e00a9b00af2ed7f27e15e3b2a13975a1b9e37822c96d2d4dff486389b0b4e3986b2db2d3a3d0580079846d52_1280.jpg"
   },
   {
-   "ad": "Kelingking Plajı",
-   "not": "Nusa Penida'nın\nT-Rex burnu",
-   "foto": "https://pixabay.com/get/g99db253daf399ebd39f5c520eb7f0af5c4d7ef1c055c62fc518981862d7e13a00c0dd5390cd8e0378bbd8fcfc3fdb59b96ccbfbe6cf626711e44ea494bb81524_1280.jpg"
-  },
-  {
-   "ad": "Ulun Danu Beratan",
-   "not": "Göl üstünde\nsüzülen tapınak",
-   "foto": "https://pixabay.com/get/g5a1676a2edee24c5f6bb24f380b5bba92070ca917d5b6e0a72ccf616ef86bfa777241ed89ad73f801c21573bfaeafbc375bf5026aee4b2957c9ba75aea823d6b_1280.jpg"
+   "ad": "Tegallalang Pirinç Terasları",
+   "not": "Ubud'un ünlü\nyeşil basamakları",
+   "foto": "https://pixabay.com/get/g7ced3ca4e264c95eaa2e8838ad6c87c8b13a1f9f179a13192ca5e70a246c1dcfeadef7e66feeefc93d5d3001832b74c22a4c01da4f7820c4d87887612ac39d4a_1280.png"
   },
   {
    "ad": "Ubud Maymun Ormanı",
-   "not": "Kadim orman,\nyüzlerce maymun",
-   "foto": "https://pixabay.com/get/gf4cc0f697173812283d18c7ccaa20ea0406d43842e43883ca6d6a04c6a729da53864024f74df7d872539382a01b31db24fd0a6db743d01bc6a60a40de4b16704_1280.jpg"
+   "not": "Kutsal orman,\nyüzlerce maymun",
+   "foto": "https://pixabay.com/get/g20e36a72292b52a30017f1f0d63e2ba9a501dd9f93a2fda70e9154116044c3a711bbebbb147e074066514fa09a3e851d01934fc162d2c453bcfc307302aeaf27_1280.jpg"
+  },
+  {
+   "ad": "Nusa Penida",
+   "not": "Kelingking koyu,\ngünübirlik tekne",
+   "foto": "https://pixabay.com/get/gf195892ec6f338adddfa9faa12738dfb33d0c999afc96dd18554af02b2ae62921672b8f48f3a796d577a8852dd0db935a8299057d7e51a1072fef4bcebabf906_1280.jpg"
+  },
+  {
+   "ad": "Ulun Danu Beratan",
+   "not": "Göl kıyısında\nyüzen tapınak",
+   "foto": "https://pixabay.com/get/g992b381dfd415e18ade426d0a59744a5633ce015b367bc1f7528e7d0b7bf9dd1c64f3c9d0eafccb26b4054a4acbe33c19af8572869b85435d4004f51a21927ec_1280.jpg"
   },
   {
    "ad": "Seminyak Plajı",
-   "not": "Beach club'da\ngün batımı",
-   "foto": "https://pixabay.com/get/g8a609865dd9c5c1c3e17c22079754a535e157822b41f810ab6541a195d20d451a8f0ab4644b36a37bfdd9d08a6633f2171a0765e15c220ca1267a776d8ed381a_1280.jpg"
+   "not": "Gün batımı ve\nplaj kulüpleri",
+   "foto": "https://pixabay.com/get/gbb2d8e1a92adbc6abc95bf79aa01a9bcc57efffc71507ec7709f999760b3a480a637616f14aa686e349b4a247d58d30295e5d5b84315b8ebffdcdea08fd5f682_1280.jpg"
   }
  ],
  "foto": {
-  "bilet": "https://pixabay.com/get/g8112a10366f5717e2543d2ec4ddb427f864c85fc667fd68d3a581c16f5e02c0d9910713a8db37e91961f8323f4ab6e84a96fe821d4aea778275f1518ad4c9a72_1280.jpg",
-  "otel": "https://pixabay.com/get/g0c263969fc2edaa8ee30b2e58549bf9f12dc17515112372928231bac4c010a40f49ddb701cc057ec0f72e913dbd4ad7a40d4dfbb74bbda229afe3e409ee4947e_1280.jpg",
-  "kapanis": "https://pixabay.com/get/g96a4aa89d00225f6c21ad3d4af1f5bce87c9595e2c104bf638d7384722892de58416dd230b168c770eab348c1a06df9040f9b61b4f37d8c1be2c6e86a02b1aa3_1280.jpg"
+  "bilet": "https://pixabay.com/get/g3bd4fb3a0279db8790b62e20b33c5a97c4fdc8dced0f71e3d8207c310339287a1a1a67131b4e23507acb453953f346915aede49af47a4ec27fe67ef5163760ea_1280.jpg",
+  "otel": "https://pixabay.com/get/gab04e748348dba03bd1ab534ba6beff1047ea41e259c825c3fa563fcb1f1a0c61fbfcb08c200f3379e1cb8bddd312186238c29c1b5bd0e80da66f829af8fe69c_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g068d29213713e1209acdb59c1dbf05310eba82917b1f18211c403a34254c1339fb41b0215bc2b99a46d84b8503ef8312ccd7628a377fc3bfa9bb16804e64d047_1280.jpg"
  },
- "reels_video": 262603
+ "karusel": {
+  "ipucu": [
+   [
+    "Kuala Lumpur'da ayrı biletli aktarma:",
+    "bagajı alıp yeniden check-in gerekir."
+   ],
+   [
+    "Gidişte 9 sa 45 dk, dönüşte 10 sa 30 dk",
+    "bekleme var; Malezya vizesiz."
+   ],
+   [
+    "Sadece kabin çantası (7 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ]
+  ],
+  "puf": {
+   "Uluwatu Tapınağı": [
+    "Gün batımında uçurumda",
+    "Kecak dansı gösterisi yapılır."
+   ],
+   "Tanah Lot": [
+    "Gelgit alçaldığında tapınağın",
+    "dibine yürüyerek gidilebilir."
+   ],
+   "Tegallalang Pirinç Terasları": [
+    "Sabah erken git;",
+    "öğlen hem sıcak hem kalabalık olur."
+   ],
+   "Ubud Maymun Ormanı": [
+    "Gözlük ve yiyecekleri sakla;",
+    "maymunlar kapmayı çok sever."
+   ],
+   "Nusa Penida": [
+    "Kelingking'e inen patika dik;",
+    "spor ayakkabı şart."
+   ],
+   "Ulun Danu Beratan": [
+    "Dağlık bölgede, sahile göre",
+    "çok daha serin; hırka al."
+   ],
+   "Seminyak Plajı": [
+    "Batıya baktığı için",
+    "gün batımı tam karşında olur."
+   ]
+  }
+ }
 }
