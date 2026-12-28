@@ -1,0 +1,169 @@
+{
+ "kimlik": "IST-HKT-2027-03-15",
+ "ulke": "TAYLAND",
+ "bayrak": "th",
+ "kalkis": "İstanbul",
+ "varis": "Phuket",
+ "varisDa": "Phuket'te",
+ "varisYa": "Phuket'e",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "Etihad Airways",
+ "fiyat": "30.069",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "",
+ "sky": "30.069",
+ "avia": "",
+ "ucus": "15 Mart 13:55 gidiş (Abu Dabi aktarmalı)\n22 Mart 15:30 dönüş (Abu Dabi aktarmalı)",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "15–22 Mar",
+   "fiyat": "30.069"
+  },
+  {
+   "tarih": "17–24 Mar",
+   "fiyat": "31.763"
+  }
+ ],
+ "bagaj": "Bagaj bilgisi\nbilet sayfasında",
+ "vize": "Vize gerekmez\n(Vizesiz)",
+ "otel": {
+  "bolge": "PATONG · PHUKET",
+  "tarihler": "16–22 Mart",
+  "gece": 6,
+  "kisi": 2,
+  "enUcuz": "1.057",
+  "liste": [
+   {
+    "ad": "Patong Triple P",
+    "puan": "8,0",
+    "fiyat": "1.057",
+    "eski": "",
+    "kampanya": "",
+    "not": "Sadece yetişkinler · sınırlı süreli fırsat"
+   },
+   {
+    "ad": "Chapter 26 Guesthouse",
+    "puan": "8,0",
+    "fiyat": "1.115",
+    "eski": "",
+    "kampanya": "",
+    "not": "Balkonlu deluxe oda"
+   },
+   {
+    "ad": "Cha Cha Guesthouse",
+    "puan": "8,0",
+    "fiyat": "1.268",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ekonomik çift kişilik oda"
+   },
+   {
+    "ad": "Residy Retreat x Baan Suan Villa",
+    "puan": "8,3",
+    "fiyat": "1.318",
+    "eski": "",
+    "kampanya": "",
+    "not": "Manzaralı havuz"
+   },
+   {
+    "ad": "The Little Moon Residence",
+    "puan": "8,5",
+    "fiyat": "1.370",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ücretsiz iptal"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Patong Plajı",
+   "not": "Phuket'in en canlı\nplajı",
+   "foto": "https://pixabay.com/get/g93b6f036cc183dbe611f539f32411e3a6ccf4690bf3a3eece7666e6da8a132831295fad74aae41a89a67c8ff1790291e9462ac35c5e979abd84fe82d2a1ee644_1280.jpg"
+  },
+  {
+   "ad": "Bangla Road",
+   "not": "Gece hayatının\nkalbi",
+   "foto": "https://pixabay.com/get/g21aa33e74fe88c98dc710470d055279f8d94e247817f103944676f8e030781b90806199d3998969246a14375a1e7038fec367c0954ab109615692b940d702115_1280.jpg"
+  },
+  {
+   "ad": "Big Buddha",
+   "not": "45 metrelik heykel,\nada manzarası",
+   "foto": "https://pixabay.com/get/g88f92024271d8b9615eff4e9a9808bf23ab1267ec6b0da9edc8e911a8dc0f01510d4f2d9265555318964a901e7b81ce7af64c0b7ee64ffbd917612274bb3870f_1280.jpg"
+  },
+  {
+   "ad": "Wat Chalong",
+   "not": "Phuket'in en büyük\ntapınağı",
+   "foto": "https://pixabay.com/get/g2c6de0fa801fc6d40a92d8b76b3ac6b2406098f6e3276c20ef1a80b5a45c9f747a129128dbea0421d05591167bb6fa3984f1ce81e1f0823316284d63228e4210_1280.jpg"
+  },
+  {
+   "ad": "Phi Phi Adaları",
+   "not": "Günübirlik tekne\nturuyla",
+   "foto": "https://pixabay.com/get/g3dab75bcaec6289695258ad7ca53800f9a915e0436a1d6fba21fd8cff50e2ab56ffbb6200fcd463ca813ee7a04c4cba838ca9c353f43d58e1d9df6614582228e_1280.jpg"
+  },
+  {
+   "ad": "Promthep Burnu",
+   "not": "Gün batımı için\nen güzel nokta",
+   "foto": "https://pixabay.com/get/g32abcc17a288946e46743e554cb3d4c453fa453b04581a87176e48ee4aad8341f6d5d75cc0fa1a05b05672fdb318050e9fc1564938c766888193cc267cac1b42_1280.jpg"
+  },
+  {
+   "ad": "Phuket Eski Şehir",
+   "not": "Renkli Sino-Portekiz\nevleri",
+   "foto": "https://pixabay.com/get/gfec86f84d10c762b85ca4699a3de400fe7922b19d34bd451d4e4bbea6d71f6174e4b145250878e0ad0c24ccaf9c08f030b46a8ca00d2a04957eeaecd146c68ab_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gb18fea8e2b7ebb5c15a51c3a92f198a333dd4259d9077402674bda41b16740d9797938233bfd86436e998e6382138b60a75474d376d9d8e314308a420033c25c_1280.jpg",
+  "otel": "https://pixabay.com/get/ge5795011e12bd999ae5f7b3bc561cd52efa8bdc37dec72bb0f90968365ebc8177d1e105f04d34ddfbd9b767f1243903baf10508e56bda48d311a7edfb27dba66_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g86d2be6c6cef25046b7361500f3f7cb579ef196c86d7ebca8594d449faec6e5e640ba3a31a8ea487c27f21446de9f275f50800e750b1665d8094239b78d03888_1280.jpg"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "15 Mart uçuşu ertesi sabah 06:30'da iner;",
+    "ilk gece için otel gerekmez."
+   ],
+   [
+    "15–22 Mart dönüşünde Abu Dabi'de",
+    "13 saatlik aktarma var, tek bilet."
+   ],
+   [
+    "17–24 Mart seçeneği Air Arabia ile,",
+    "Sabiha Gökçen'den kalkar."
+   ]
+  ],
+  "puf": {
+   "Patong Plajı": [
+    "Kalabalıktan kaçmak istersen",
+    "kuzeydeki Kalim tarafı daha sakin."
+   ],
+   "Bangla Road": [
+    "Akşamları trafiğe kapanır,",
+    "asıl hareket gece yarısı başlar."
+   ],
+   "Big Buddha": [
+    "Tapınak alanında omuz ve dizler",
+    "kapalı olmalı; girişte örtü verilir."
+   ],
+   "Wat Chalong": [
+    "Adanın en çok ziyaret edilen",
+    "Budist tapınağıdır."
+   ],
+   "Phi Phi Adaları": [
+    "Maya Bay, The Beach filminin",
+    "çekildiği koydur."
+   ],
+   "Promthep Burnu": [
+    "Adanın en güney ucudur;",
+    "gün batımında kalabalık olur, erken git."
+   ],
+   "Phuket Eski Şehir": [
+    "Pazar akşamları Thalang Yolu'nda",
+    "yürüyüş pazarı kurulur."
+   ]
+  }
+ }
+}
