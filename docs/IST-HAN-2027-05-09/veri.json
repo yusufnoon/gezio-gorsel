@@ -1,0 +1,254 @@
+{
+ "kimlik": "IST-HAN-2027-05-09",
+ "ulke": "VİETNAM",
+ "bayrak": "vn",
+ "kalkis": "İstanbul",
+ "varis": "Hanoi",
+ "varisDa": "Hanoi'de",
+ "varisYa": "Hanoi'ye",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı · ayrı bilet, Kuala Lumpur'da yeniden check-in",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "16.682",
+ "normal": "",
+ "rozet": "UYGUN FİYAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "16.682",
+ "avia": "17.370",
+ "ucus": "9 Mayıs · 17:15, Kuala Lumpur aktarmalı\nSabiha Gökçen → Hanoi Noi Bai",
+ "donus": "13 May · 23.020 TL",
+ "tarihler": [
+  {
+   "tarih": "9 May",
+   "fiyat": "16.682"
+  },
+  {
+   "tarih": "7 May",
+   "fiyat": "17.201"
+  },
+  {
+   "tarih": "10 May",
+   "fiyat": "17.803"
+  }
+ ],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "E-vize\ngerekir",
+ "otel": {
+  "bolge": "ESKİ MAHALLE · HOÀN KIẾM",
+  "tarihler": "10–11 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "775",
+  "liste": [
+   {
+    "ad": "Hanoi Boutique House",
+    "puan": "8,8",
+    "fiyat": "775",
+    "eski": "",
+    "kampanya": "",
+    "not": "7 Mayıs'a kadar ücretsiz iptal"
+   },
+   {
+    "ad": "Hoàng Kiên Hotel",
+    "puan": "8,6",
+    "fiyat": "1.300",
+    "eski": "",
+    "kampanya": "",
+    "not": "Balkonlu oda"
+   },
+   {
+    "ad": "Tung Trang Hotel",
+    "puan": "8,7",
+    "fiyat": "1.631",
+    "eski": "2.880",
+    "kampanya": "İndirim",
+    "not": "Eski Mahalle"
+   },
+   {
+    "ad": "Eclipse Legend Hotel",
+    "puan": "8,4",
+    "fiyat": "1.739",
+    "eski": "4.293",
+    "kampanya": "İndirim",
+    "not": "Eski Mahalle"
+   },
+   {
+    "ad": "Aurora Premium - A Lifestyle Hotel",
+    "puan": "9,5",
+    "fiyat": "2.738",
+    "eski": "10.951",
+    "kampanya": "Sınırlı Süreli Fırsat",
+    "not": "5 yıldız"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Hoàn Kiếm Gölü",
+   "not": "Kaplumbağa Kulesi\nve kırmızı köprü",
+   "foto": "https://pixabay.com/get/g4fdfaaeb9f0033f3ff32dfd7f479091d492dfe3652508868292b2f9f3e02678ed93d400320648c1180f4341cfbec86b438627c71ff50367a0452ce2e04da1d40_1280.jpg"
+  },
+  {
+   "ad": "Ha Long Körfezi",
+   "not": "Hanoi'den günübirlik,\nUNESCO mirası",
+   "foto": "https://pixabay.com/get/g6f040b963dd0373fb7252eb4a1db1835713ff6ed17f765ac0443f7372318b29483e0e7b5aa7c0180ac59e39f1e9de74a70a670c65948e6c3f9190e4d958bb764_1280.jpg"
+  },
+  {
+   "ad": "Eski Mahalle",
+   "not": "36 sokak, sokak\nyemeği ve fenerler",
+   "foto": "https://pixabay.com/get/gf49a5c5ed755ab55b938caa6d5ade426c4677fc4a94e38ba8df56f8160d9902b25c037e6ec08c0e42f64936e870e547937cddcb8a97b97a0b01807caf959a5a8_1280.jpg"
+  },
+  {
+   "ad": "Tren Sokağı",
+   "not": "Tren evlerin\narasından geçer",
+   "foto": "https://pixabay.com/get/g17a34227e56df10d90124b3982435154c9476a55f5a6868eddaf9b6a447eb231bea78d3ca024dff96279a820f37a826d607b2a2afb7d31fe03ce4d982f27c868_1280.jpg"
+  },
+  {
+   "ad": "Ninh Binh",
+   "not": "Kayıkla kireçtaşı\nmağaralar",
+   "foto": "https://pixabay.com/get/g40bf78ebd61c0b02e76e97822cc97b937419f668881cedd30ea4a17cbeaffb9bb2220e09a3def9e34a5bb2b85b632843761a3075a03b14393ed8a7490ba9067a_1280.jpg"
+  },
+  {
+   "ad": "Edebiyat Tapınağı",
+   "not": "Vietnam'ın ilk\nüniversitesi",
+   "foto": "https://pixabay.com/get/g35fdff8534cfa54cc8f364da64ded613fa643f4d1a1f62e1bde597a5ad4a91106813fc914d567f63eb5d679071fa1a508dd2f66b3ac832596c9e194eaaab0849_1280.jpg"
+  },
+  {
+   "ad": "Ho Chi Minh Anıt Mezarı",
+   "not": "Ba Dinh Meydanı'nda\nnöbet değişimi",
+   "foto": "https://pixabay.com/get/g8dd2de334c543a45d3042977a47aa628cc8ceaf1b41c956b08bb89cbf6cb19fa15d500cec1753c8e6ce19e47e8196104e5481f098b0a9848a81ab68708b3d63f_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g4af180d9454dbdc5adedc17724dc220f06d1c1dd9668d55c7b44532dbbe8831bc25d2969d88200f86a9a97eb42aa5f6346ce4f06680df511b2d9b3324685f32d_1280.jpg",
+  "otel": "https://pixabay.com/get/g643c27ad8cab150d65486a73231536ec1e59ff8c8edc6b79fa158e5a87954ad6438ec0f08fe459a8c4faa8aaff505ed872e837f63f6624c812fcc6bbb4cca515_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gf8666a5d30ddbf121828f2ed324a46fd88ee71b4d53a87a776ed61eff3afb917cf6c63b46e967dc09fd1e8f745e6ca7723c4fa9c89378399d96c6f02e746b162_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Hanoi ve Ha Long,",
+   "İstanbul'dan 16.682 TL!"
+  ],
+  "sehir": "HANOİ",
+  "ulke": "Vietnam",
+  "bayrak": "vn",
+  "rota": "IST → HAN",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "16.682",
+  "den": true,
+  "tarih": "7 · 9 · 10 MAYIS",
+  "vize": "E-vize",
+  "ortalama": "~18.500",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "etiket": "Mayıs ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 33887925,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Hoàn Kiếm Gölü",
+    "kaynak": "pexels",
+    "id": 35970962,
+    "bas": 0
+   },
+   {
+    "ad": "Ha Long Körfezi",
+    "kaynak": "pexels",
+    "id": 35533883,
+    "bas": 0
+   },
+   {
+    "ad": "Eski Mahalle",
+    "kaynak": "pexels",
+    "id": 40120663,
+    "bas": 0
+   },
+   {
+    "ad": "Tren Sokağı",
+    "kaynak": "pexels",
+    "id": 28170091,
+    "bas": 0
+   },
+   {
+    "ad": "Ninh Binh",
+    "kaynak": "pexels",
+    "id": 29684375,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Hanoi · varış: 10 Mayıs",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 10–11 Mayıs gecesi için",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hanoi Boutique House",
+     "puan": "★ 8,8",
+     "fiyat": "775",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Aurora Premium",
+     "puan": "★ 9,5",
+     "fiyat": "2.738",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 40919573,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 32151277,
+   "bas": 0
+  },
+  "muzik_tur": "akustik"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Kuala Lumpur'da ayrı biletli aktarma;",
+    "bagajı alıp yeniden check-in yapılır."
+   ],
+   [
+    "Uçak 14:20'de Hanoi'ye iner;",
+    "akşamı Eski Mahalle'de geçirebilirsin."
+   ],
+   [
+    "Vietnam için e-vize gerekir;",
+    "başvuruyu uçuştan önce online yap."
+   ]
+  ],
+  "puf": {
+   "Hoàn Kiếm Gölü": [
+    "Hafta sonu akşamları çevresi trafiğe",
+    "kapanır, yürüyüş alanına döner."
+   ],
+   "Ha Long Körfezi": [
+    "Hanoi'den günübirlik ya da",
+    "teknede bir gece kalarak gezilir."
+   ],
+   "Eski Mahalle": [
+    "Sokak adlarının çoğu eskiden",
+    "orada satılan malın adını taşır."
+   ],
+   "Tren Sokağı": [
+    "Tren saatleri değişebilir;",
+    "treni kafelerin içinden izle."
+   ],
+   "Ninh Binh": [
+    "'Karadaki Ha Long' diye anılır;",
+    "Tam Coc'ta kayıkla mağaralardan geçilir."
+   ]
+  }
+ }
+}
