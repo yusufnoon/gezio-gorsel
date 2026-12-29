@@ -1,0 +1,225 @@
+{
+ "kimlik": "IST-TYO-2027-03-01",
+ "ulke": "JAPONYA",
+ "bayrak": "jp",
+ "kalkis": "İstanbul",
+ "varis": "Tokyo",
+ "varisDa": "Tokyo'da",
+ "varisYa": "Tokyo'ya",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AirAsia X",
+ "fiyat": "18.250",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "18.317",
+ "avia": "18.250",
+ "ucus": "1 Mart · 17:20, Kuala Lumpur aktarmalı\nSabiha Gökçen → Tokyo Haneda",
+ "donus": "11 Mar · 25.848 TL",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n(90 güne kadar)",
+ "otel": {
+  "bolge": "TOKYO · HANEDA VE ŞEHİR",
+  "tarihler": "2–3 Mart",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "1.874",
+  "liste": [
+   {
+    "ad": "Hotel Meigetsu",
+    "puan": "8,8",
+    "fiyat": "1.874",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ranzalı oda, ortak banyo · 27 Şubat'a kadar ücretsiz iptal"
+   },
+   {
+    "ad": "HOTEL MYSTAYS Higashi Jujo",
+    "puan": "8,5",
+    "fiyat": "2.542",
+    "eski": "",
+    "kampanya": "",
+    "not": "Küçük çift kişilik oda · 1 Mart'a kadar ücretsiz iptal"
+   },
+   {
+    "ad": "Mercure Tokyo Haneda Airport",
+    "puan": "9,2",
+    "fiyat": "5.941",
+    "eski": "",
+    "kampanya": "",
+    "not": "Havalimanında · İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Shibuya Kavşağı",
+   "not": "Dünyanın en kalabalık\nyaya geçidi",
+   "foto": "https://pixabay.com/get/gbe6e90c723704913fcae4e04728aa1c210ecfe464da159cf7badffd1eedaa3435f31808648c6f8b51740a93ea40029fa60492981320f37fe0f504d7deea83559_1280.jpg"
+  },
+  {
+   "ad": "Senso-ji Tapınağı",
+   "not": "Tokyo'nun en eski\ntapınağı, Asakusa",
+   "foto": "https://pixabay.com/get/g4f4efcaa3de3374dbba0d1b52047e2b114775bc52f792be82a89947b6eb4ceac33da6c57e40d02a648dce90c9a5106208b8408404e9d6a9e4d79ed9c52f181f2_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Skytree",
+   "not": "634 m, şehir\nayaklarının altında",
+   "foto": "https://pixabay.com/get/g8d845cb0a5cf6994cd761cf0aa1d402be47c182ce9b7476d3c27a15c1ade8ee2df529f98afba1085b80dd3db97edc9931222b0cf4db160f10ddb5739b9b9673e_1280.jpg"
+  },
+  {
+   "ad": "Tokyo Kulesi",
+   "not": "Gece ışıklarıyla\nşehrin simgesi",
+   "foto": "https://pixabay.com/get/gce62b6d4651dd6fd1d2fb35d03622561064d55089f60db182c8b694553b0411cebde6ddb736ca59ceebf39b8d2e832402999c3b915c976378bab30a0d26e736b_1280.jpg"
+  },
+  {
+   "ad": "Fuji Dağı",
+   "not": "Tokyo'dan günübirlik,\nkarlı zirve",
+   "foto": "https://pixabay.com/get/g53ec8459595b567e81ac98f1732183c5fd2b8dcfaf599ce19f05d826e15266b430b18944334e8f874eff4240297bd0a95d69b66da2e7508cc54bcf8d2f6e9bdb_1280.jpg"
+  },
+  {
+   "ad": "Shinjuku",
+   "not": "Neon sokaklar ve\ngece hayatı",
+   "foto": "https://pixabay.com/get/g4cdb41f9f3af8d417e157454ae6ed6d2de3b6cc30b5e15ee496bb7ce7d39b20887fce43db6497ea9d2e45b3d9fb73c9929ba63367da8e36b498382528727cbd1_1280.jpg"
+  },
+  {
+   "ad": "Meiji Tapınağı",
+   "not": "Şehrin ortasında\nsessiz bir orman",
+   "foto": "https://pixabay.com/get/g210fd7fc2ad4015c9ec1f7d8e46c7ccad9d8346565e828579755343c2afa4c92816b3d0fba2a1fa9b9de7832ba19a1b2bfcbda85b6ef7a9493ed48451812d0fd_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g2be0540a0ace0397ee7262a409974a9a909064b877835c15632af4e82a6e0a673964be1d4b8e2a7c9198f250812b3a51f4cfd22a78d2da6078b0989858f54772_1280.jpg",
+  "otel": "https://pixabay.com/get/g1a94a19ad5e2aff5b9b4806a425813fe65c7361194f85497e344c5aeb36715b055f3388bb738800be4cd27d6d5685f7f62f6e1f6cf2a083c040b7d59c7504bc5_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g2d56c0b29f37090b78f2c67e9aba48ccefe4bca03c9cd5e3056500a11ea1aa3f064c6a69a1af691d80456ff27701f26637293b27b8917c08eb593125c50d9f09_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Tokyo'ya vizesiz uç,",
+   "İstanbul'dan 18.250 TL!"
+  ],
+  "sehir": "TOKYO",
+  "ulke": "Japonya",
+  "bayrak": "jp",
+  "rota": "IST → TYO",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "18.250",
+  "den": false,
+  "tarih": "1 MART",
+  "vize": "Vizesiz",
+  "ortalama": "~23.400",
+  "ortalama_etiket": "Mart'ta normalde",
+  "etiket": "Mart ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 41366564,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Shibuya Kavşağı",
+    "kaynak": "pexels",
+    "id": 38779837,
+    "bas": 0
+   },
+   {
+    "ad": "Senso-ji Tapınağı",
+    "kaynak": "pexels",
+    "id": 37688859,
+    "bas": 0
+   },
+   {
+    "ad": "Tokyo Skytree",
+    "kaynak": "pexels",
+    "id": 39514032,
+    "bas": 0
+   },
+   {
+    "ad": "Tokyo Kulesi",
+    "kaynak": "pexels",
+    "id": 31381008,
+    "bas": 0
+   },
+   {
+    "ad": "Fuji Dağı",
+    "kaynak": "pexels",
+    "id": 35468483,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Tokyo · varış: 2 Mart",
+   "not": "2 kişilik oda, 1 gece (2–3 Mart) · uçak 22:40'ta iner",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Meigetsu",
+     "puan": "★ 8,8",
+     "fiyat": "1.874",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Mercure Tokyo Haneda Airport",
+     "puan": "★ 9,2",
+     "fiyat": "5.941",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 31310968,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 31024383,
+   "bas": 0
+  },
+  "muzik_tur": "asya"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak 22:40'ta Haneda'ya iner;",
+    "ilk gece havalimanı oteli en rahatı."
+   ],
+   [
+    "Kuala Lumpur'da 6 saat aktarma;",
+    "tek bilet, iki uçuş da AirAsia X."
+   ],
+   [
+    "Sadece kabin çantası (7 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ]
+  ],
+  "puf": {
+   "Shibuya Kavşağı": [
+    "Kavşağı en güzel yukarıdan izlersin;",
+    "Shibuya Sky terasından kuşbakışı görünür."
+   ],
+   "Senso-ji Tapınağı": [
+    "Tokyo'nun en eski tapınağı;",
+    "sabah erken git, Nakamise sakin olur."
+   ],
+   "Tokyo Skytree": [
+    "634 metreyle Japonya'nın",
+    "en yüksek yapısı."
+   ],
+   "Tokyo Kulesi": [
+    "Eyfel Kulesi'nden esinlenildi;",
+    "gece ışıkları mevsime göre değişir."
+   ],
+   "Fuji Dağı": [
+    "Tokyo'dan günübirlik gidilir;",
+    "zirve kışın ve baharda daha net görünür."
+   ]
+  }
+ }
+}
