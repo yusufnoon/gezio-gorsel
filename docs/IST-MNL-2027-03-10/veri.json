@@ -1,0 +1,234 @@
+{
+ "kimlik": "IST-MNL-2027-03-10",
+ "ulke": "FİLİPİNLER",
+ "bayrak": "ph",
+ "kalkis": "İstanbul",
+ "varis": "Manila",
+ "varisDa": "Manila'da",
+ "varisYa": "Manila'ya",
+ "yon": "Gidiş-dönüş",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "AirAsia X + AirAsia",
+ "fiyat": "23.504",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatlarından",
+ "sky": "23.504",
+ "avia": "",
+ "ucus": "10 Mart 17:20 gidiş\n21 Mart 23:05 dönüş",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (7 kg)\nValiz ücretli",
+ "vize": "Vize gerekmez\n30 güne kadar",
+ "otel": {
+  "bolge": "MAKATI · ŞEHRİN KALBİ",
+  "tarihler": "11–21 Mart",
+  "gece": 10,
+  "kisi": 2,
+  "enUcuz": "1.436",
+  "liste": [
+   {
+    "ad": "Cayco House by Hotel Durban",
+    "puan": "8,4",
+    "fiyat": "1.436",
+    "eski": "",
+    "kampanya": "",
+    "not": "Makati, 10 gece toplam 14.358 TL"
+   },
+   {
+    "ad": "mySTAY Hotel BGC West",
+    "puan": "8,0",
+    "fiyat": "1.449",
+    "eski": "",
+    "kampanya": "",
+    "not": "BGC yakını, 10 gece toplam 14.487 TL"
+   },
+   {
+    "ad": "Hop Inn Hotel Makati Avenue",
+    "puan": "8,2",
+    "fiyat": "1.500",
+    "eski": "",
+    "kampanya": "",
+    "not": "Makati Avenue, 10 gece toplam 15.001 TL"
+   },
+   {
+    "ad": "Solace Hotel",
+    "puan": "8,1",
+    "fiyat": "1.509",
+    "eski": "",
+    "kampanya": "",
+    "not": "Makati, 10 gece toplam 15.093 TL"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Intramuros",
+   "not": "Surlarla çevrili\neski İspanyol şehri",
+   "foto": "https://pixabay.com/get/g912c9dcb2dacd76ad10ca4e522bbaaa392b084e385dcd4319441c464687dabf0a58d83c87bc6db058eacb13a88bae2b6468ec4ab9781b048f841d02d0450b084_1280.jpg"
+  },
+  {
+   "ad": "Manila Körfezi",
+   "not": "Gün batımını\nkaçırma",
+   "foto": "https://pixabay.com/get/g90bbbc95a927bace2500f8135807fd199fc074d163530c9b0db6556d495d760a6bee598904746124e8fed3f4af729fc78776abb82d16516928aefbad679d78e4_1280.jpg"
+  },
+  {
+   "ad": "Rizal Parkı",
+   "not": "Şehrin en büyük\nyeşil alanı",
+   "foto": "https://pixabay.com/get/g9872bcf1e26134b8b83a8ffa448f7fe2a4737e9565bec23a3301d02944dc7b410496623488b28fa999ff6fc72a90b1122e10f46d0042244ff1bf228e4e76a010_1280.jpg"
+  },
+  {
+   "ad": "San Agustin Kilisesi",
+   "not": "UNESCO listesinde,\n400 yıllık",
+   "foto": "https://pixabay.com/get/ga21728c531f981713c7478cf5ef27af91d1f4f34661e5b1d720831f1169566d318227451ade30ba11f9d12d78075bb4cb548c0b3cfb05efc2f3c0159ba0ba794_1280.jpg"
+  },
+  {
+   "ad": "Binondo",
+   "not": "Dünyanın en eski\nÇin mahallesi",
+   "foto": "https://pixabay.com/get/g58df27f272182bde9fd039d339a19d626d51cabe2920137d42c4c283fc9eb8e74905c680f506b47d3386453e527c8a2a7985f312a84e0554a697db8d49e37a0d_1280.jpg"
+  },
+  {
+   "ad": "Bonifacio Global City",
+   "not": "Modern Manila,\nkafeler ve parklar",
+   "foto": "https://pixabay.com/get/g27e7ff747acb71a17808071175a8933ea6a19d7872403c8398f8f22278f44820dd2e922f3d18bc2a53601ee450e7190c064a31261e78e928c630954cb6d8212f_1280.jpg"
+  },
+  {
+   "ad": "Fort Santiago",
+   "not": "Pasig kıyısında\ntarihi kale",
+   "foto": "https://pixabay.com/get/g39a6bba323ed4c7b8f4bd0c08bc1ced1b1136d66b7933ffce51a40011d2a38acab1dd1087bf742370940c19c156e0dfdd1924e78c6a8c457c00da7869e3f2598_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/g6e6c649e81c61cb856874391a9e4ba3f26901238329d96991d2f8d404308dd977b862c20775e54bb543a095dbac28fa201b225a8b4787451e3d471ec5714c13e_1280.jpg",
+  "otel": "https://pixabay.com/get/gda4ca2c64600d3124b7ea2f0578d7254de55d5b1fea57e8945b97e5993a3599577bc08a038484c542fd652167807a3a3ac3e77df5c024968b682a7981223f945_1280.jpg",
+  "kapanis": "https://pixabay.com/get/ge9f8b038059588ee14df4ec61d60f392d16e1a06080764c2b55b94e2b23817ed29092438de9600b73c7bce8ab4d952074451555ca83f4f9f60acd40cfe61c1ca_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Filipinler'e vizesiz,",
+   "gidiş-dönüş bu fiyata!"
+  ],
+  "sehir": "MANİLA",
+  "ulke": "Filipinler",
+  "bayrak": "ph",
+  "rota": "IST → MNL",
+  "yon": "GİDİŞ-DÖNÜŞ",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "23.504",
+  "den": false,
+  "tarih": "10 – 21 MART",
+  "vize": "Vizesiz",
+  "vize_iyi": true,
+  "ortalama": "~32.600",
+  "ortalama_etiket": "Mart'ta normalde",
+  "etiket": "Mart ayının en uygun fiyatlarından",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 36976119,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Intramuros",
+    "kaynak": "pexels",
+    "id": 35958181,
+    "bas": 0.5
+   },
+   {
+    "ad": "Intramuros'ta kalesa",
+    "kaynak": "pexels",
+    "id": 35957844,
+    "bas": 0.5
+   },
+   {
+    "ad": "Quiapo Kilisesi",
+    "kaynak": "pexels",
+    "id": 35957697,
+    "bas": 0.5
+   },
+   {
+    "ad": "Quezon Anıtı",
+    "kaynak": "pexels",
+    "id": 36019377,
+    "bas": 0.5
+   },
+   {
+    "ad": "Manila sahili",
+    "kaynak": "pexels",
+    "id": 40326836,
+    "bas": 0.5
+   }
+  ],
+  "otel": {
+   "baslik": "Makati · varış: 11 Mart",
+   "not": "2 kişilik oda, gecelik fiyat · 11–21 Mart (10 gece) ortalaması",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Cayco House by Hotel Durban",
+     "puan": "★ 8,4",
+     "fiyat": "1.436",
+     "alt": "gecelik · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hop Inn Hotel Makati Avenue",
+     "puan": "★ 8,2",
+     "fiyat": "1.500",
+     "alt": "gecelik · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 36976119,
+   "bas": 5
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 40326836,
+   "bas": 5
+  },
+  "muzik_tur": "dj"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Gidişte Kuala Lumpur'da 9 sa 35 dk,",
+    "dönüşte 6 sa 25 dk aktarma; tek bilet."
+   ],
+   [
+    "Sadece kabin çantası (7 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Gidiş Sabiha Gökçen'den kalkar,",
+    "dönüş de Sabiha Gökçen'e iner."
+   ]
+  ],
+  "puf": {
+   "Intramuros": [
+    "İspanyol döneminden kalma surlarla",
+    "çevrili tarihi şehir merkezi."
+   ],
+   "Intramuros'ta kalesa": [
+    "Atlı kalesa arabasıyla surların",
+    "içini dolaşmak en keyifli yol."
+   ],
+   "Quiapo Kilisesi": [
+    "Kara Nazareth heykeliyle ünlü;",
+    "her Ocak'ta dev bir tören olur."
+   ],
+   "Quezon Anıtı": [
+    "Quezon City'nin simgesi olan anıt",
+    "geniş bir parkın ortasında."
+   ],
+   "Manila sahili": [
+    "Manila Körfezi gün batımıyla ünlü;",
+    "akşamüstü sahil yolunda yürü."
+   ]
+  }
+ }
+}
