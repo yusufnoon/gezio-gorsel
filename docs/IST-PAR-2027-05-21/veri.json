@@ -1,0 +1,251 @@
+{
+ "kimlik": "IST-PAR-2027-05-21",
+ "ulke": "FRANSA",
+ "bayrak": "fr",
+ "kalkis": "İstanbul",
+ "varis": "Paris",
+ "varisDa": "Paris'te",
+ "varisYa": "Paris'e",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "1.997",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mayıs ayının en uygun fiyatı",
+ "sky": "2.249",
+ "avia": "1.997",
+ "ucus": "21 Mayıs · 09:35, Bükreş aktarmalı\nİstanbul Havalimanı → Paris CDG",
+ "donus": "",
+ "tarihler": [
+  {
+   "tarih": "21 May",
+   "fiyat": "1.997"
+  },
+  {
+   "tarih": "27 May",
+   "fiyat": "1.997"
+  }
+ ],
+ "bagaj": "Sadece kabin (8 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "PARİS · ŞEHİR GENELİ",
+  "tarihler": "21–22 Mayıs",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "5.965",
+  "liste": [
+   {
+    "ad": "B&B HOTEL Paris Porte des Lilas",
+    "puan": "8,0",
+    "fiyat": "5.965",
+    "eski": "",
+    "kampanya": "",
+    "not": "Porte des Lilas, metro yakını"
+   },
+   {
+    "ad": "All Suites Appart Hôtel Paris 13 Porte d'Italie",
+    "puan": "8,3",
+    "fiyat": "6.515",
+    "eski": "",
+    "kampanya": "",
+    "not": "13. bölge, apart oda"
+   },
+   {
+    "ad": "Hôtel du Quai de Seine",
+    "puan": "8,1",
+    "fiyat": "6.660",
+    "eski": "",
+    "kampanya": "",
+    "not": "19. bölge, kanal kenarı"
+   },
+   {
+    "ad": "Hôtel Du Lion",
+    "puan": "8,3",
+    "fiyat": "6.717",
+    "eski": "",
+    "kampanya": "",
+    "not": "14. bölge, Montparnasse yakını"
+   },
+   {
+    "ad": "Hôtel La Conversation",
+    "puan": "9,1",
+    "fiyat": "10.658",
+    "eski": "",
+    "kampanya": "",
+    "not": "Butik otel, en yüksek puan"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Eyfel Kulesi",
+   "not": "Akşam her saat başı\nışıl ışıl parlar",
+   "foto": "https://pixabay.com/get/g649a78adbbb489ce9c60ed67de2fb4d0c87593c7028a1f8f7b4b845faacdb50b8d6af398c92777291f7e6de981adfbbcdcde78b79a61eac3ed8bf0e9dfb2ee9b_1280.jpg"
+  },
+  {
+   "ad": "Louvre Müzesi",
+   "not": "Cam piramit ve\nMona Lisa",
+   "foto": "https://pixabay.com/get/g7f6dfb76ff4dade6de07089176402c3683267f12d2a6cc0d2fee54290157e1af7dd14adbd7d9e6eaf13af375b115f3a472011373fab8c2b58e0fbcb93839315d_1280.jpg"
+  },
+  {
+   "ad": "Sacré-Cœur",
+   "not": "Montmartre tepesinden\nParis manzarası",
+   "foto": "https://pixabay.com/get/g57e3942341cda83d0bf3a3939ca43f5285ccd0c07d819c8ba41988c535ed0343e6f8fd9e81a707c93fe5814d7c7a45170c9c2b81244dd14063d73345f1fd1447_1280.jpg"
+  },
+  {
+   "ad": "Zafer Takı",
+   "not": "Terasından\nChamps-Élysées",
+   "foto": "https://pixabay.com/get/gb1e9b36eb09f8e8db684e9cdce74e0bd325e8b5a5dd70fa3ce732a68634eeccd1b5b0262dc71f5704cfb571c840ed1c5642348432add9ba07a903ff9da15bd9f_1280.jpg"
+  },
+  {
+   "ad": "Notre-Dame",
+   "not": "Yeniden açılan\ngotik katedral",
+   "foto": "https://pixabay.com/get/g3cbc32c5448fdfd02291173ecc4b5aa4a99073ced6a53f0675ed54b8f8af2e75edeb0055b60644577b56b91115bfb0317666f6fe45097514279ec6538ea682f3_1280.jpg"
+  },
+  {
+   "ad": "Montmartre",
+   "not": "Ressamlar meydanı,\ndar sokaklar",
+   "foto": "https://pixabay.com/get/g06d2ae1af59a2496401facd9c68d80e2b8e075fb627e5c1f947005d3925f5a1fa933e517743d5d55f6eee91b18f46e5c9525b0aeff8fb6afc63bf0e0fe629b24_1280.jpg"
+  },
+  {
+   "ad": "Seine Nehri",
+   "not": "Akşam tekne turu,\nköprüler",
+   "foto": "https://pixabay.com/get/g75a0ba4d29070b6e2cf34ad90c48d2debd9de5ab33a441dd6a211c00529b59cafe7556c41724c134174d7bab50ee19562e1e00b984d6fc775bc2d3c127f46815_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/ged1052333ac5cd55ad5164b266c311427f042d9b114029ddadce0654e950848d01182414bc55c4a58037090168d651b4abb05a2803cb8818636b3236bddde521_1280.jpg",
+  "otel": "https://pixabay.com/get/gdabb57360334c0a11075f6095710d26d0f50e6ab266d81b5bb5bc4a0879b27a915e8abbd3802ac2304870a1f8a2e3b96410675b24e9b19f3528f686e5bb9a118_1280.jpg",
+  "kapanis": "https://pixabay.com/get/gc99365df9091dc677705c1bf3ada786402b0923c134a49c1b77ed192a77b9b02cc588eaefc6eaee5cedfd7645086dcfda2c4cbdb62c1b5febbeea48f20d82124_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Baharda Paris,",
+   "İstanbul'dan 1.997 TL!"
+  ],
+  "sehir": "PARİS",
+  "ulke": "Fransa",
+  "bayrak": "fr",
+  "rota": "IST → CDG",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "1.997",
+  "den": false,
+  "tarih": "21 · 27 MAYIS",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~3.111",
+  "ortalama_etiket": "Mayıs'ta normalde",
+  "etiket": "Mayıs ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 37243133,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Eyfel Kulesi",
+    "kaynak": "pexels",
+    "id": 31513525,
+    "bas": 0
+   },
+   {
+    "ad": "Louvre Müzesi",
+    "kaynak": "pexels",
+    "id": 35640299,
+    "bas": 0
+   },
+   {
+    "ad": "Sacré-Cœur",
+    "kaynak": "pexels",
+    "id": 35821474,
+    "bas": 0
+   },
+   {
+    "ad": "Zafer Takı",
+    "kaynak": "pexels",
+    "id": 28966428,
+    "bas": 0
+   },
+   {
+    "ad": "Notre-Dame",
+    "kaynak": "pexels",
+    "id": 29102000,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Paris · varış: 21 · 27 Mayıs",
+   "not": "2 kişilik oda, 1 gece · fiyatlar 21–22 Mayıs gecesine ait",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "B&B HOTEL Paris Porte des Lilas",
+     "puan": "★ 8,0",
+     "fiyat": "5.965",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Hôtel La Conversation",
+     "puan": "★ 9,1",
+     "fiyat": "10.658",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 29507902,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34103800,
+   "bas": 0
+  },
+  "muzik_tur": "orta_avrupa"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Bükreş'te 5 sa 35 dk aktarma var;",
+    "tek bilet, iki uçuş aynı rezervasyonda."
+   ],
+   [
+    "Sadece kabin çantası (8 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Uçak 18:45'te CDG'ye iner; merkeze",
+    "RER B treni doğrudan gider."
+   ]
+  ],
+  "puf": {
+   "Eyfel Kulesi": [
+    "Hava karardıktan sonra her saat başı",
+    "5 dakika boyunca ışıl ışıl parlar."
+   ],
+   "Louvre Müzesi": [
+    "Piramit kuyruğu uzunsa Carrousel",
+    "girişini dene, genelde daha sakin."
+   ],
+   "Sacré-Cœur": [
+    "Paris'in en yüksek tepesinde;",
+    "basamaklardan şehir ayağının altında."
+   ],
+   "Zafer Takı": [
+    "Kavşağı yeraltı geçidinden geç;",
+    "terasından Champs-Élysées görünür."
+   ],
+   "Notre-Dame": [
+    "2019 yangınından sonra Aralık 2024'te",
+    "yeniden açıldı; giriş ücretsiz."
+   ]
+  }
+ }
+}
