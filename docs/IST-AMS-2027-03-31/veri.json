@@ -1,0 +1,232 @@
+{
+ "kimlik": "IST-AMS-2027-03-31",
+ "ulke": "HOLLANDA",
+ "bayrak": "nl",
+ "kalkis": "İstanbul",
+ "varis": "Amsterdam",
+ "varisDa": "Amsterdam'da",
+ "varisYa": "Amsterdam'a",
+ "yon": "Tek yön",
+ "aktarma": "1 aktarmalı",
+ "havayolu": "TAROM",
+ "fiyat": "1.739",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Mart ayının en uygun fiyatı",
+ "sky": "1.999",
+ "avia": "1.739",
+ "ucus": "31 Mart · 09:35, Bükreş aktarmalı\nİstanbul Havalimanı → Amsterdam Schiphol",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kabin (8 kg)\nValiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "AMSTERDAM · ŞEHİR GENELİ",
+  "tarihler": "31 Mart – 1 Nisan",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "4.601",
+  "liste": [
+   {
+    "ad": "Bunk Hotel Amsterdam",
+    "puan": "8,3",
+    "fiyat": "4.601",
+    "eski": "",
+    "kampanya": "",
+    "not": "Amsterdam-Noord"
+   },
+   {
+    "ad": "Hotel Levell",
+    "puan": "8,4",
+    "fiyat": "4.906",
+    "eski": "",
+    "kampanya": "",
+    "not": "Vergiler dahil"
+   },
+   {
+    "ad": "Joy Hotel",
+    "puan": "8,0",
+    "fiyat": "4.984",
+    "eski": "",
+    "kampanya": "",
+    "not": "Ekonomik oda"
+   },
+   {
+    "ad": "CityHub Amsterdam",
+    "puan": "9,3",
+    "fiyat": "5.252",
+    "eski": "",
+    "kampanya": "",
+    "not": "En yüksek puan"
+   },
+   {
+    "ad": "Hotel Casa Amsterdam",
+    "puan": "8,9",
+    "fiyat": "5.730",
+    "eski": "",
+    "kampanya": "",
+    "not": "Amstel kıyısı yakını"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Amsterdam Kanalları",
+   "not": "Kanal kuşağında\nbisikletle tur",
+   "foto": "https://pixabay.com/get/gf11d45dd0e12fc46cfefeee4f92c56f6e3355a8f94fe85116e27da49bf6c00de645d429c45973950de73d45810b1fae99a1059b3b214f6ecc8babf7b9053113a_1280.jpg"
+  },
+  {
+   "ad": "Rijksmuseum",
+   "not": "Rembrandt ve Vermeer\nbir arada",
+   "foto": "https://pixabay.com/get/gcccd0ff4d22abe64e25895c00165a2da0275d824fd0a91ecf9bf5e8e2ba2e5beecb4be9e2e260fada7333a2d310a8036471b7272a676bedb8a990354ea2331e8_1280.jpg"
+  },
+  {
+   "ad": "Anne Frank Evi",
+   "not": "Biletini önceden\nonline al",
+   "foto": "https://pixabay.com/get/g64d9795dc630bb6023db44c9ea4e09bf0d17071ae9bc3cc12ab97b645d379c57bdab8541b6efcbe159d81c51d1429dbec4e4b8ba5e320a7d43e8bfc716ed1281_1280.jpg"
+  },
+  {
+   "ad": "Dam Meydanı",
+   "not": "Kraliyet Sarayı ve\nşehrin kalbi",
+   "foto": "https://pixabay.com/get/g25d28ce9edabe7370b5b6c6f40e0fec2cf8c1a222a36a3deaa2eb2166badd92d8c364e039f76ef3c0ccd66c8624731e0ef6e8097157a2cabdcdb4b7a5c28c7d9_1280.jpg"
+  },
+  {
+   "ad": "Jordaan",
+   "not": "Dar sokaklar,\nbutik kafeler",
+   "foto": "https://pixabay.com/get/g19e7fef07edc62de8a688640f1d324f1e6a12561444e5fd3ffb5e79aeda6091dde92a06a57961d36643e94d9fe5dd0e58e49fb8b303c5b0fef94cd4ce45272f7_1280.jpg"
+  },
+  {
+   "ad": "Vondelpark",
+   "not": "Baharda piknik,\ngöl kenarı yürüyüş",
+   "foto": "https://pixabay.com/get/g6de91bcd99c2e616be64a6321e3e456323a0430f7b092c264d8b5c635ade86f799fcb23bc2d098e5497170b2ee6ecad68b7b3d99a1f111000b962dfe8c407199_1280.jpg"
+  },
+  {
+   "ad": "Zaanse Schans",
+   "not": "Tarihi yel\ndeğirmenleri köyü",
+   "foto": "https://pixabay.com/get/g251c6adb2ec06682cbc488602928ee065323cb29912f30ae1f825c30928e630c0ba58cd0cf4a86c33e4d16572503872bec1dc2e02eed6c76232699c074009956_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gd90621890d662b80685da43a219398974b94a3a509d41334b9d02e5deea02a1fa924fd5df0bdff3ebc1666bd58aedf7041eb20c0a353274d3df5e298eab49293_1280.jpg",
+  "otel": "https://pixabay.com/get/g3b97c218aaba70155b6157f5ce50b59b0f0d4f07adceeb8d5a13bab520d36fdee8a914cd9bfe06d85758d7ca02971f5368249c14bf92c93eaee604a8cc922db9_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g724ea39b1951c4b61b9b8520770941ff9211c3b69b3c0ac74ef6097d9ef715d6f3732f1fce62f51a8066bd3d60e06c399aded41b79808c7aed0e81ccc5e809a5_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Baharda Amsterdam,",
+   "İstanbul'dan 1.739 TL!"
+  ],
+  "sehir": "AMSTERDAM",
+  "ulke": "Hollanda",
+  "bayrak": "nl",
+  "rota": "IST → AMS",
+  "yon": "TEK YÖN",
+  "aktarma": "1 AKTARMALI",
+  "direkt": false,
+  "fiyat": "1.739",
+  "den": false,
+  "tarih": "31 MART ÇARŞAMBA",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~3.357",
+  "ortalama_etiket": "Mart'ta normalde",
+  "etiket": "Mart ayının en uygun fiyatı",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 40319681,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Amsterdam Kanalları",
+    "kaynak": "pexels",
+    "id": 40319833,
+    "bas": 0
+   },
+   {
+    "ad": "Kanal Turu",
+    "kaynak": "pexels",
+    "id": 40261965,
+    "bas": 0
+   },
+   {
+    "ad": "De Waag",
+    "kaynak": "pexels",
+    "id": 40304317,
+    "bas": 0
+   },
+   {
+    "ad": "Hollanda Yel Değirmenleri",
+    "kaynak": "pexels",
+    "id": 33788849,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Amsterdam · varış: 31 Mart",
+   "not": "2 kişilik oda, 1 gece (31 Mart – 1 Nisan)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Bunk Hotel Amsterdam",
+     "puan": "★ 8,3",
+     "fiyat": "4.601",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "CityHub Amsterdam",
+     "puan": "★ 9,3",
+     "fiyat": "5.252",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 34704500,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 40319812,
+   "bas": 0
+  },
+  "muzik_tur": "orta_avrupa"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Bükreş'te 6 saat aktarma var;",
+    "tek bilet, iki uçuş aynı rezervasyonda."
+   ],
+   [
+    "Sadece kabin çantası (8 kg) dahil;",
+    "valiz eklenirse fiyat artar."
+   ],
+   [
+    "Uçak 18:55'te Schiphol'e iner;",
+    "merkeze tren doğrudan gider."
+   ]
+  ],
+  "puf": {
+   "Amsterdam Kanalları": [
+    "17. yüzyıl kanal kuşağı",
+    "UNESCO Dünya Mirası listesinde."
+   ],
+   "Kanal Turu": [
+    "Turu gün batımına denk getir;",
+    "köprü ışıkları yanınca çok güzel."
+   ],
+   "De Waag": [
+    "1488'de şehir kapısı olarak yapıldı;",
+    "Amsterdam'ın en eski laik binası."
+   ],
+   "Hollanda Yel Değirmenleri": [
+    "Değirmenleri görmenin en kolayı",
+    "Zaanse Schans; trenle kısa yolculuk."
+   ]
+  }
+ }
+}
