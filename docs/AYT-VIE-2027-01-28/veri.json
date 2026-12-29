@@ -1,0 +1,234 @@
+{
+ "kimlik": "AYT-VIE-2027-01-28",
+ "ulke": "AVUSTURYA",
+ "bayrak": "at",
+ "kalkis": "Antalya",
+ "varis": "Viyana",
+ "varisDa": "Viyana'da",
+ "varisYa": "Viyana'ya",
+ "yon": "Tek yön",
+ "aktarma": "aktarmasız",
+ "havayolu": "SunExpress",
+ "fiyat": "2.555",
+ "normal": "",
+ "rozet": "FIRSAT",
+ "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+ "sky": "2.754",
+ "avia": "2.555",
+ "ucus": "28 Ocak · 12:05, direkt\nAntalya Havalimanı → Viyana",
+ "donus": "",
+ "tarihler": [],
+ "bagaj": "Sadece kişisel eşya (3,6 kg)\nKabin çantası ve valiz ücretli",
+ "vize": "Schengen vizesi\ngerekir",
+ "otel": {
+  "bolge": "VİYANA · ŞEHİR GENELİ",
+  "tarihler": "28–29 Ocak",
+  "gece": 1,
+  "kisi": 2,
+  "enUcuz": "2.702",
+  "liste": [
+   {
+    "ad": "Hotel Pension Walzerstadt",
+    "puan": "8,0",
+    "fiyat": "2.702",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez · merkeze 2,2 km"
+   },
+   {
+    "ad": "Kolbeck Rooms",
+    "puan": "8,3",
+    "fiyat": "2.906",
+    "eski": "",
+    "kampanya": "",
+    "not": "26 Ocak'a kadar ücretsiz iptal"
+   },
+   {
+    "ad": "ibis Wien City",
+    "puan": "8,4",
+    "fiyat": "3.253",
+    "eski": "",
+    "kampanya": "",
+    "not": "İade edilmez"
+   },
+   {
+    "ad": "Austria Classic Hotel Wien",
+    "puan": "9,1",
+    "fiyat": "4.466",
+    "eski": "",
+    "kampanya": "",
+    "not": "Kahvaltı dahil · İade edilmez"
+   }
+  ]
+ },
+ "yerler": [
+  {
+   "ad": "Stephansdom",
+   "not": "Güney kulesinden\nşehir manzarası",
+   "foto": "https://pixabay.com/get/gc39ddbc8f5d7819aa946f90f01558cf4614dc1dcf36bba62d2eb1ac411aa283383d2a1660e5aebf9783b68729b966e80c9accadcd6249982027d6cf419a668f3_1280.jpg"
+  },
+  {
+   "ad": "Schönbrunn Sarayı",
+   "not": "Gloriette'e çık,\nsaray ayağının altında",
+   "foto": "https://pixabay.com/get/g90660ad1d047605be9b0a780d061355f0727574383a9627b1f35080e71cf52e40f7050596a1bae9a155eea4566888effd3c66b60b6a4ff91efb7c64e9c6c7f7f_1280.jpg"
+  },
+  {
+   "ad": "Hofburg Sarayı",
+   "not": "Habsburg'ların kışlık\nsarayı, Sisi Müzesi",
+   "foto": "https://pixabay.com/get/gbf613c182d262dcdef47ec720c7784978056d81dfcc42b969c86d82f2cf01e83cfaaca7f7ca9e757442eedcbf9065c0b17888b4afd259c923d5f9e27d28eddd2_1280.jpg"
+  },
+  {
+   "ad": "Viyana Devlet Operası",
+   "not": "Ayakta izleme bileti\nçok uygun",
+   "foto": "https://pixabay.com/get/gc132d6d16393749b21ef46a8a84fa789dc692383e0ad95daa8c4e06d40283e8e395618fd12414e1442b6e19afccc9367c8e4318a03c0dd95186a5298c15d9c8a_1280.jpg"
+  },
+  {
+   "ad": "Prater Dönme Dolabı",
+   "not": "Riesenrad'dan\nViyana manzarası",
+   "foto": "https://pixabay.com/get/g25f76cece2ca7a7d255d10e9e953810d66fd541f2545991567894a6929a304853515a4deaf894724674b6eacac15e6dd1823798a1d7549fc0e64642d8c864f95_1280.jpg"
+  },
+  {
+   "ad": "Belvedere Sarayı",
+   "not": "Klimt'in Öpücük\ntablosu burada",
+   "foto": "https://pixabay.com/get/g7e3bdb8b13ef98b7c43eeaa8bd0b9d5d50b4d8c8beb7d49ad3981dba64ed28c203613f94df6de230652b929ade42a7252854b84253cf9dcac310b0c105ab6cb6_1280.jpg"
+  },
+  {
+   "ad": "Naschmarkt",
+   "not": "Viyana'nın en ünlü\nsemt pazarı",
+   "foto": "https://pixabay.com/get/gcc26f06c2b55ed8f5f5a7bee26b218bc060bbcaabad2ac7c974b667b7031d682453c49320e9e0040586b1c529a3971bf20f12fd68ad427fe720d25da57594ca0_1280.jpg"
+  }
+ ],
+ "foto": {
+  "bilet": "https://pixabay.com/get/gf82294e4d402d4df119dc4c7f9a997ec6c7deee69ff040cc0f964f664713b4b1261f4356d73a64a34465ce2701a0d2973cb05250ac718b9d61c6a7efcedb6453_1280.jpg",
+  "otel": "https://pixabay.com/get/g95c8ce9a3ea298a8b7375525530ec6cc2fddc4dda81006825b595d323ac8d3bd22998ad554593d2e7fa6c1c975d92b6586b15978d9b505ef3f17bb880bee6e05_1280.jpg",
+  "kapanis": "https://pixabay.com/get/g862ddc5e4bf74458f82d1b08d7252311ccb783c4e1d547404506c8214704271375ff2bdbf4ecc5a7c5a779bb7d962385b8671114fd57ddd8c0ad3b80b58d630b_1280.jpg"
+ },
+ "v8": {
+  "kanca": [
+   "Kışın Viyana keyfi,",
+   "Antalya'dan aktarmasız!"
+  ],
+  "sehir": "VİYANA",
+  "ulke": "Avusturya",
+  "bayrak": "at",
+  "rota": "AYT → VIE",
+  "yon": "TEK YÖN",
+  "aktarma": "AKTARMASIZ",
+  "direkt": true,
+  "fiyat": "2.555",
+  "den": false,
+  "tarih": "28 OCAK",
+  "vize": "Schengen",
+  "vize_iyi": false,
+  "ortalama": "~4.143",
+  "ortalama_etiket": "Ocak'ta normalde",
+  "etiket": "Önümüzdeki 3 ayın en uygun fiyatı",
+  "kontrol": "Fiyatlar 29 Aralık'ta kontrol edildi",
+  "bilet_video": {
+   "kaynak": "pexels",
+   "id": 31170694,
+   "bas": 0
+  },
+  "yerler": [
+   {
+    "ad": "Stephansdom",
+    "kaynak": "pexels",
+    "id": 35363249,
+    "bas": 0
+   },
+   {
+    "ad": "Hofburg Sarayı",
+    "kaynak": "pexels",
+    "id": 35370519,
+    "bas": 0
+   },
+   {
+    "ad": "Schönbrunn Sarayı",
+    "kaynak": "pexels",
+    "id": 37617652,
+    "bas": 0
+   },
+   {
+    "ad": "Viyana Devlet Operası",
+    "kaynak": "pexels",
+    "id": 34585837,
+    "bas": 0
+   },
+   {
+    "ad": "Prater Dönme Dolabı",
+    "kaynak": "pexels",
+    "id": 32661216,
+    "bas": 0
+   }
+  ],
+  "otel": {
+   "baslik": "Viyana · varış: 28 Ocak",
+   "not": "2 kişilik oda, 1 gece (28–29 Ocak)",
+   "oteller": [
+    {
+     "etiket": "Ekonomik seçim",
+     "ad": "Hotel Pension Walzerstadt",
+     "puan": "★ 8,0",
+     "fiyat": "2.702",
+     "alt": "1 gece · 2 kişi"
+    },
+    {
+     "etiket": "Kaliteli seçim",
+     "ad": "Austria Classic Hotel Wien",
+     "puan": "★ 9,1",
+     "fiyat": "4.466",
+     "alt": "1 gece · 2 kişi"
+    }
+   ]
+  },
+  "otel_video": {
+   "kaynak": "pexels",
+   "id": 38659131,
+   "bas": 0
+  },
+  "son_video": {
+   "kaynak": "pexels",
+   "id": 34141284,
+   "bas": 0
+  },
+  "muzik_tur": "piyano"
+ },
+ "karusel": {
+  "ipucu": [
+   [
+    "Uçak 13:05'te Viyana'ya iner;",
+    "City Airport Train merkeze 16 dk."
+   ],
+   [
+    "Sadece kişisel eşya (3,6 kg) dahil;",
+    "kabin çantası, valiz eklenirse fiyat artar."
+   ],
+   [
+    "Aktarmasız 3 saatlik uçuş;",
+    "öğlen kalkış, aynı gün şehri gezersin."
+   ]
+  ],
+  "puf": {
+   "Stephansdom": [
+    "Güney kulesine 343 basamakla çıkılır;",
+    "bütün eski şehir ayağının altında."
+   ],
+   "Hofburg Sarayı": [
+    "Habsburg'ların kışlık sarayıydı;",
+    "Sisi Müzesi de bu yapının içinde."
+   ],
+   "Schönbrunn Sarayı": [
+    "Bahçeye giriş ücretsiz;",
+    "tepedeki Gloriette'ten manzara harika."
+   ],
+   "Viyana Devlet Operası": [
+    "Ayakta izleme biletleri çok ucuzdur;",
+    "gösteriden önce kuyruğa girmek gerekir."
+   ],
+   "Prater Dönme Dolabı": [
+    "Riesenrad 1897'den beri dönüyor;",
+    "Viyana'nın en bilinen simgelerinden."
+   ]
+  }
+ }
+}
